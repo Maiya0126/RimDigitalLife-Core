@@ -587,7 +587,13 @@
   <RP_W_Stock_TipSectors>行业板块: {0}  |  基础波动率: {1}%</RP_W_Stock_TipSectors>
   <RP_W_Stock_TipFaction>所属派系: {0} (好感度: {1} / {2})</RP_W_Stock_TipFaction>
   <RP_W_Stock_TipPrice>当前价格: {0} @银  |  今日涨跌: {1}</RP_W_Stock_TipPrice>
-  <RP_W_Stock_TipHeld>国库持仓: {0} 股  |  当前市值: {1} @银  |  持仓盈亏: {2} @银</RP_W_Stock_TipHeld>
+  <RP_W_Stock_TipHeld>国库持仓：{0} 股  |  当前市值：{1} @银  |  持仓盈亏：{2} @银</RP_W_Stock_TipHeld>
+  <RP_Stock_DivYield>股息率：{0}%/期</RP_Stock_DivYield>
+  <RP_Stock_DivNext>距下次分红还有{0}天</RP_Stock_DivNext>
+  <RP_Stock_DivEst>预计分红：{0} @银</RP_Stock_DivEst>
+  <RP_Stock_DivAccum>国库累计股息：{0} @银</RP_Stock_DivAccum>
+  <RP_Stock_DivNone>该股票不分红</RP_Stock_DivNone>
+  <RP_Reason_StockDividend>股票股息</RP_Reason_StockDividend>
   <RP_W_Stock_TipHeadline>&lt;b&gt;【最新异动成因】&lt;/b&gt;\n{0}</RP_W_Stock_TipHeadline>
   <RP_W_Stock_TipNoEvent>&lt;i&gt;【近期动态】大盘交易正常进行中，暂无突发事件。&lt;/i&gt;</RP_W_Stock_TipNoEvent>
   <RP_W_Stock_Detail>详情</RP_W_Stock_Detail>
@@ -650,4 +656,74 @@
   <RP_W_Finance_NoColonists>暂无殖民者。</RP_W_Finance_NoColonists>
   <RP_W_Finance_RosterLine>  {0}  —  余额: {1} @银  |  预估日薪: {2} @银</RP_W_Finance_RosterLine>
   <RP_W_Finance_Footnote>&lt;i&gt;提示: 选中殖民者可在底部控制栏点击钱包图标, 查看该小人的收支流水。&lt;/i&gt;</RP_W_Finance_Footnote>
+  <!-- ==================== RimPay 信标 / 数字支付 / 引导信 ==================== -->
+  <RP_Beacon_Finance_Label>殖民地财报</RP_Beacon_Finance_Label>
+  <RP_Beacon_Finance_Desc>打开殖民地财报总览：全区资产、殖民者财政名册。</RP_Beacon_Finance_Desc>
+  <RP_Beacon_MapTrade_Label>全图贸易</RP_Beacon_MapTrade_Label>
+  <RP_Beacon_MapTrade_Desc>开关全图贸易：开启后任意地图只要有一个通电的贸易信标（含本信标），全图物品即可用于轨道贸易与吊舱发射，无需把货物搬到信标范围内。</RP_Beacon_MapTrade_Desc>
+  <RP_Beacon_MapTrade_On>全图贸易已开启：全图物品可用于轨道贸易与吊舱发射。</RP_Beacon_MapTrade_On>
+  <RP_Beacon_MapTrade_Off>全图贸易已关闭：轨道贸易只认信标范围内的物品。</RP_Beacon_MapTrade_Off>
+  <RP_Set_DigitalPay_Title>数字支付 (Digital Trade Payment)</RP_Set_DigitalPay_Title>
+  <RP_Set_DigitalPay_Desc>开启后交易窗口可用资金 = 全图物理白银 + 数字国库。RimPay 信标上的开关与此同步。</RP_Set_DigitalPay_Desc>
+  <RP_Set_DigitalPay_Enable>启用数字支付</RP_Set_DigitalPay_Enable>
+  <RP_Set_DigitalPay_EnableDesc>确认交易时优先扣除物理白银，不足部分自动从数字国库无缝扣款，商人对账不受影响。</RP_Set_DigitalPay_EnableDesc>
+  <RP_Intro_LetterTitle>欢迎进入数字经济时代 - RimPay</RP_Intro_LetterTitle>
+  <RP_Intro_LetterBody>殖民地的金融系统已接入 RimPay 数字经济网络！
+
+快速上手三步：
+1. 打开建筑菜单「杂项」分类，建造一座 RimPay 信标（无需研究，50 钢 + 30 白银，自带微聚变电池）。它同时是一台轨道贸易信标。
+2. 选中信标，点击「数字国库」把地图白银存入云端：白银不入地图财富、不引来更大袭击。
+3. 交易时可用资金 = 全图白银 + 数字国库（可在 mod 设置开关），买东西再也不用手忙脚乱地搬银子。若安装了量子网络拓展，信标上的「全图贸易」开关还能让全图物品直接用于轨道贸易。
+
+殖民者每日领工资、吃饭住宿自动扣费、余额宝每日结息，一切都在 RimPay 数字经济里运转。另外，边缘银联正在为新接入的殖民地送上开机豪礼：即使您不自行建造信标，第3天也会有一台免费信标空投送达（已有信标的殖民地会自动跳过）。祝经营愉快！</RP_Intro_LetterBody>
+
+  <RP_Deposit_Tab>定期存单</RP_Deposit_Tab>
+  <RP_Deposit_Title>定期存单</RP_Deposit_Title>
+  <RP_Deposit_Locked>锁定中：{0} @银    国库可用：{1} @银    存单：{2}/{3}</RP_Deposit_Locked>
+  <RP_Deposit_None>暂无存单。</RP_Deposit_None>
+  <RP_Deposit_Row>{0} @银，利率{1}%，存期{2}天，剩{3}天</RP_Deposit_Row>
+  <RP_Deposit_EarlyBtn>支取</RP_Deposit_EarlyBtn>
+  <RP_Deposit_TermHead>选择存期：</RP_Deposit_TermHead>
+  <RP_Deposit_Term15>15天 · 2%</RP_Deposit_Term15>
+  <RP_Deposit_Term30>30天 · 5%</RP_Deposit_Term30>
+  <RP_Deposit_Term60>60天 · 12%</RP_Deposit_Term60>
+  <RP_Deposit_NewHead>存入金额：</RP_Deposit_NewHead>
+  <RP_Deposit_OpenBtn>开立存单</RP_Deposit_OpenBtn>
+  <RP_Deposit_Full>存单数量已达上限（10张）。</RP_Deposit_Full>
+  <RP_Deposit_Insufficient>国库余额不足。</RP_Deposit_Insufficient>
+  <RP_Deposit_Opened>存单已开立：{0} @银 锁定{1}天。</RP_Deposit_Opened>
+  <RP_Deposit_Matured>存单到期：{0} @银 已入国库（利息收益：{1}）。</RP_Deposit_Matured>
+  <RP_Deposit_EarlyMsg>提前支取：{0} @银 本金已退回国库，利息全部损失。</RP_Deposit_EarlyMsg>
+  <RP_Deposit_Info>到期自动还本付息；提前支取仅还本金，利息全损。利息由星际基金凭空产生，无需国库预付。</RP_Deposit_Info>
+  <RP_Reason_DepositOpen>定期存单开立</RP_Reason_DepositOpen>
+  <RP_Reason_DepositMature>存单到期</RP_Reason_DepositMature>
+  <RP_Reason_DepositEarly>存单提前支取</RP_Reason_DepositEarly>
+  <RP_Reason_DepositRepay>存单本金返还</RP_Reason_DepositRepay>
+  <RP_Reason_DepositInterest>存单利息收益</RP_Reason_DepositInterest>
+  <RP_Milestone_LetterTitle>国库里程碑：{0} @银</RP_Milestone_LetterTitle>
+  <RP_Milestone_LetterBody>国库余额突破{0} @银！殖民地的财政已名动星域！</RP_Milestone_LetterBody>
+  <RP_Milestone_FeedTitle>【财经快讯】国库突破{0}</RP_Milestone_FeedTitle>
+  <RP_Milestone_FeedBody>据不具名消息人士透露，殖民地国库如今价值{0} @银，分析师集体沉默。</RP_Milestone_FeedBody>
+  <RP_Milestone_FeedTag>里程碑</RP_Milestone_FeedTag>
+  <RP_Crisis_LetterTitle>财政危机！</RP_Crisis_LetterTitle>
+  <RP_Crisis_LetterBody>国库已连续{0}天分文皆无，工资发不出来，人人自危。再不筹钱，人心就要散了！</RP_Crisis_LetterBody>
+  <RP_Crisis_FeedTitle>【财经快讯】殖民地国库空空如也</RP_Crisis_FeedTitle>
+  <RP_Crisis_FeedBody>殖民地国库已连续{0}天分文皆无，会不会有人揭竿而起？</RP_Crisis_FeedBody>
+  <RP_Crisis_FeedTag>财政危机</RP_Crisis_FeedTag>
+    <RP_Crisis_RecoveryTitle>危机解除</RP_Crisis_RecoveryTitle>
+  <RP_Crisis_RecoveryBody>国库重新有了银子。今晚工资照发，殖民者们总算能松口气了。</RP_Crisis_RecoveryBody>
+  <RP_Starter_MissionTitle>边缘银联 · 数字服务开通通知</RP_Starter_MissionTitle>
+  <RP_Guide_DepositTitle>首次存款成功</RP_Guide_DepositTitle>
+  <RP_Guide_DepositBody>很好。存入云国库的银子不会被袭击者搬走，也不会被计入地图财富——袭击规模会更小。继续攒。</RP_Guide_DepositBody>
+
+  <RP_Guide_PaydayTitle>首次发薪完成</RP_Guide_PaydayTitle>
+  <RP_Guide_PaydayBody>今天的工资已自动从国库发给殖民者。请保证国库有足够资金，以免有人领不到工资。</RP_Guide_PaydayBody>
+  <RP_Guide_LoanTitle>第一笔借贷已记录</RP_Guide_LoanTitle>
+  <RP_Guide_LoanBody>该借贷已记入「星际基金」。本金加利息每15天结算偿还，逾期将损害派系关系。</RP_Guide_LoanBody>
+  <RP_Starter_MissionBody>尊敬的客户：欢迎接入边缘银联数字经济网络！为回馈新客户，我们将于本殖民地历第3日免费空投一台RimPay数字服务信标（无需任何材料与研究，请留意查收并安装）。安装后即可在信标上打开「国库终端」，使用：数字国库存款（资金不计地图财富，降低袭击规模）；每日自动发薪；定期存单（15/30/60天三档利率）；星际借贷（按期偿还）；地球股市投资等。边缘银联，让每一枚白银都为你工作。</RP_Starter_MissionBody>
+  <RP_Starter_DeliveredTitle>边缘银联 · 信标已送达</RP_Starter_DeliveredTitle>
+  <RP_Starter_DeliveredBody>您的免费RimPay数字服务信标已由边缘银联空投送达！请拾取并安装。安装后打开「国库终端」：一、存银入云国库；二、国库有资金后每日自动发工资、收房租、结利息；三、开立定期存单（15/30/60天，2%/5%/12%利率）；四、向派系借贷并按15天周期偿还；五、投资地球股市。</RP_Starter_DeliveredBody>
+  <RP_Starter_FeedTitle>【财经快讯】新殖民地加入数字经济</RP_Starter_FeedTitle>
+  <RP_Starter_FeedBody>一座新手信标被空投至年轻殖民地，分析师预期其将快速增长。</RP_Starter_FeedBody>
+  <RP_Starter_FeedTag>新手礼包</RP_Starter_FeedTag>
 </LanguageData>

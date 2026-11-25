@@ -39,11 +39,11 @@ namespace RimDigitalLife_RimPay
             listing.GapLine();
 
             // 数字国库余额参考
-            listing.Label("RP_W_Wallet_TreasuryRef".Translate(comp.CloudTreasuryBalance));
+            listing.Label("RP_W_Wallet_TreasuryRef".Translate(comp.CloudTreasuryBalanceLong));
             listing.Gap(4f);
 
             // 当前余额
-            int balance = comp.GetBalance(pawn);
+            long balance = comp.GetBalanceLong(pawn);
             Text.Font = GameFont.Medium;
             listing.Label("RP_W_Wallet_Balance".Translate(balance));
             Text.Font = GameFont.Small;
@@ -110,7 +110,7 @@ namespace RimDigitalLife_RimPay
             Rect fineFullBtn = new Rect(fineInput.xMax + 5f, fineRow.y, 90f, fineRow.height);
             if (ColoredButton(fineFullBtn, "RP_W_Wallet_FineFullBtn".Translate(), new Color(0.55f, 0.15f, 0.15f)))
             {
-                Confiscate(comp, comp.GetBalance(pawn));
+                Confiscate(comp, comp.GetBalanceLong(pawn));
             }
             Rect fineBtn = new Rect(fineInput.xMax + 100f, fineRow.y, 105f, fineRow.height);
             if (ColoredButton(fineBtn, "RP_W_Wallet_FineBtn".Translate(), new Color(0.55f, 0.15f, 0.15f)))
@@ -143,7 +143,9 @@ namespace RimDigitalLife_RimPay
             {
                 comp.ModifyTreasury(-amount, "RP_Reason_GiveBonus");
                 comp.ModifyBalance(pawn, amount, "RP_Reason_PlayerBonus");
-                pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(DefDatabase<ThoughtDef>.GetNamed("RimDigital_ReceivedBonus"));
+                var bonusThought = DefDatabase<ThoughtDef>.GetNamedSilentFail("RimDigital_ReceivedBonus");
+                if (bonusThought != null)
+                    pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(bonusThought);
                 Messages.Message("RP_W_Wallet_BonusDone".Translate(pawn.LabelShort, amount), MessageTypeDefOf.PositiveEvent, false);
             }
             else
@@ -152,11 +154,11 @@ namespace RimDigitalLife_RimPay
             }
         }
 
-        private void Confiscate(GameComponent_RimPay comp, int amount)
+        private void Confiscate(GameComponent_RimPay comp, long amount)
         {
             if (amount <= 0) return;
-            int current = comp.GetBalance(pawn);
-            int toTake = Mathf.Min(amount, current);
+            long current = comp.GetBalanceLong(pawn);
+            long toTake = System.Math.Min(amount, current);
             if (toTake <= 0)
             {
                 Messages.Message("RP_W_Wallet_FineNoFunds".Translate(pawn.LabelShort), MessageTypeDefOf.RejectInput, false);
@@ -164,7 +166,9 @@ namespace RimDigitalLife_RimPay
             }
             comp.ModifyBalance(pawn, -toTake, "RP_Reason_Confiscated");
             comp.ModifyTreasury(toTake, "RP_Reason_ConfiscateIn");
-            pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(DefDatabase<ThoughtDef>.GetNamed("RimDigital_Fined"));
+            var fineThought = DefDatabase<ThoughtDef>.GetNamedSilentFail("RimDigital_Fined");
+            if (fineThought != null)
+                pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(fineThought);
             Messages.Message("RP_W_Wallet_FineDone".Translate(pawn.LabelShort, toTake), MessageTypeDefOf.NegativeEvent, false);
         }
     }

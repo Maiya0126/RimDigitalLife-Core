@@ -116,7 +116,7 @@ namespace RimDigitalLife_RimPay
                 if (!WalletUsable(p)) return;
                 var comp = PayComp();
                 if (comp == null) return;
-                __result += comp.GetBalance(p);
+                __result = (int)Math.Min((long)__result + comp.GetBalanceLong(p), (long)int.MaxValue);
             }
             catch (Exception ex)
             {

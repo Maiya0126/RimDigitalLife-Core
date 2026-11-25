@@ -38,7 +38,7 @@ namespace RimDigitalLife_RimPay
 
             // 资产总览
             int physicalSilver = map.resourceCounter.GetCount(ThingDefOf.Silver);
-            int treasury = comp.CloudTreasuryBalance;
+            long treasury = comp.CloudTreasuryBalanceLong;
             listing.Label("RP_W_Finance_AssetTitle".Translate());
             listing.Label("RP_W_Finance_AssetPhysical".Translate(physicalSilver));
             listing.Label("RP_W_Finance_AssetTreasury".Translate(treasury));
@@ -64,7 +64,7 @@ namespace RimDigitalLife_RimPay
             {
                 foreach (Pawn p in colonists)
                 {
-                    int bal = comp.GetBalance(p);
+                    long bal = comp.GetBalanceLong(p);
                     int salary = GetSalary(comp, p);
                     // 显示姓名、余额、预估日薪
                     inner.Label("RP_W_Finance_RosterLine".Translate(p.LabelShort, bal, salary));

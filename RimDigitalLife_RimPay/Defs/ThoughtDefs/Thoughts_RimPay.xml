@@ -83,6 +83,32 @@
 				<baseMoodEffect>-6</baseMoodEffect>
 			</li>
 		</stages>
+	<ThoughtDef>
+		<defName>RimDigital_FiscalCrisis</defName>
+		<durationDays>1</durationDays>
+		<stackLimit>2</stackLimit>
+		<stages>
+			<li>
+				<label>fiscal crisis</label>
+				<label>财政危机</label>
+				<description>The colony treasury is empty. Word has it pay can't be issued anymore. Is this place finished? Will my savings still be there?</description>
+				<baseMoodEffect>-4</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<ThoughtDef>
+		<defName>RimDigital_CrisisRelief</defName>
+		<durationDays>3</durationDays>
+		<stackLimit>1</stackLimit>
+		<stages>
+			<li>
+				<label>crisis over</label>
+				<label>危机解除</label>
+				<description>The treasury has money again. Wages will be paid and rent collected as usual. It's just numbers, but it feels reassuring.</description>
+				<baseMoodEffect>6</baseMoodEffect>
+			</li>
+		</stages>
 	</ThoughtDef>
 
 </Defs>

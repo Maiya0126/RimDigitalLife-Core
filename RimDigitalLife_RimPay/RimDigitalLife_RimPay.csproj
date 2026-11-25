@@ -120,6 +120,7 @@
     <Compile Include="Source\Compat\RimStockIntegration.cs" />
     <Compile Include="Source\Compat\CompatPatchHelper.cs" />
     <Compile Include="Source\Comps\NpcWalletGenerator.cs" />
+    <Compile Include="Source\Buildings\Building_RimPayBeacon.cs" />
     <Compile Include="Source\API\RimPayStockAPI.cs" />
     <Compile Include="Source\UI\Window_PawnWallet.cs" />
     <Compile Include="Source\UI\Window_ColonyFinance.cs" />
@@ -134,6 +135,9 @@
   <ItemGroup>
     <Content Include="About\About.xml" />
     <Content Include="Defs\ThoughtDefs\Thoughts_RimPay.xml" />
+    <Content Include="Defs\ThingDefs\Buildings_RimPayBeacon.xml" />
+    <Content Include="Textures\Things\Building\RimPayBeacon.png" />
+    <Content Include="Textures\Things\Building\RimPayBeacon_Icon.png" />
     <Content Include="Textures\UI\Icons\RimPay_Icon.png" />
     <Content Include="Textures\UI\Icons\RimPay_Treasury.png" />
     <Content Include="Textures\UI\Icons\RimPay_Bonus.png" />

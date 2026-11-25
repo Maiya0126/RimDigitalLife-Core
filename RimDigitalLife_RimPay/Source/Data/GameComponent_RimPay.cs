@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using UnityEngine;
@@ -12,7 +12,7 @@ namespace RimDigitalLife_RimPay
     {
         public int day = 0;
         public int year = 0;
-        public int amount = 0;
+        public long amount = 0;
         public string reason = "";
         public bool isIncome = false;
 
@@ -20,7 +20,7 @@ namespace RimDigitalLife_RimPay
         {
         }
 
-        public TransactionRecord(int day, int year, int amount, string reason, bool isIncome)
+        public TransactionRecord(int day, int year, long amount, string reason, bool isIncome)
         {
             this.day = day;
             this.year = year;
@@ -39,7 +39,7 @@ namespace RimDigitalLife_RimPay
         {
             Scribe_Values.Look(ref day, "day", 0);
             Scribe_Values.Look(ref year, "year", 0);
-            Scribe_Values.Look(ref amount, "amount", 0);
+            Scribe_Values.Look(ref amount, "amount", 0L);
             Scribe_Values.Look(ref reason, "reason", "");
             Scribe_Values.Look(ref isIncome, "isIncome", false);
         }
@@ -50,7 +50,7 @@ namespace RimDigitalLife_RimPay
     {
         public string factionName = "";
         public int factionKey = -1;
-        public int amount = 0;
+        public long amount = 0;
         public double rate = 0.08;
         public int dueDay = 0;
         public int dueYear = 0;
@@ -58,7 +58,7 @@ namespace RimDigitalLife_RimPay
 
         public LoanRecord() { }
 
-        public LoanRecord(string factionName, int factionKey, int amount, double rate, int dueDay, int dueYear, bool isFromPlayer)
+        public LoanRecord(string factionName, int factionKey, long amount, double rate, int dueDay, int dueYear, bool isFromPlayer)
         {
             this.factionName = factionName;
             this.factionKey = factionKey;
@@ -73,11 +73,38 @@ namespace RimDigitalLife_RimPay
         {
             Scribe_Values.Look(ref factionName, "factionName", "");
             Scribe_Values.Look(ref factionKey, "factionKey", -1);
-            Scribe_Values.Look(ref amount, "amount", 0);
+            Scribe_Values.Look(ref amount, "amount", 0L);
             Scribe_Values.Look(ref rate, "rate", 0.08);
             Scribe_Values.Look(ref dueDay, "dueDay", 0);
             Scribe_Values.Look(ref dueYear, "dueYear", 0);
             Scribe_Values.Look(ref isFromPlayer, "isFromPlayer", true);
+        }
+    }
+
+    // 定期存单
+    public class DepositRecord : IExposable
+    {
+        public long amount = 0;
+        public double rate = 0.02;
+        public int termDays = 15;
+        public int daysLeft = 15;
+
+        public DepositRecord() { }
+
+        public DepositRecord(long amount, double rate, int termDays)
+        {
+            this.amount = amount;
+            this.rate = rate;
+            this.termDays = termDays;
+            this.daysLeft = termDays;
+        }
+
+        public void ExposeData()
+        {
+            Scribe_Values.Look(ref amount, "amount", 0L);
+            Scribe_Values.Look(ref rate, "rate", 0.02);
+            Scribe_Values.Look(ref termDays, "termDays", 15);
+            Scribe_Values.Look(ref daysLeft, "daysLeft", 15);
         }
     }
 
@@ -116,6 +143,8 @@ namespace RimDigitalLife_RimPay
         public double price = 1.0;
         public double changePercent = 0.0;
         public double volatility = 0.1; // 波动率
+        public double dividendYield = 0.0; // 每期股息率 (除息制, 分红同时股价等额下调)
+        public int dividendDaysLeft = 15; // 距离下次除息天数
         public List<StockBar> priceHistory = new List<StockBar>(); // 近30天价格K线历史
         public int factionLoadID = -1; // 绑定的派系 loadID（>=0 表示派系股票）
         public string category = "Tech"; // 行业分类 (Tech/Entertainment/Food/Agri/Ranch/ECom/Media/Sports/Medical/Arms/Mining/Finance/Quantum/Faction)
@@ -148,6 +177,8 @@ namespace RimDigitalLife_RimPay
             Scribe_Values.Look(ref price, "price", 1.0);
             Scribe_Values.Look(ref changePercent, "changePercent", 0.0);
             Scribe_Values.Look(ref volatility, "volatility", 0.1);
+            Scribe_Values.Look(ref dividendYield, "dividendYield", 0.0);
+            Scribe_Values.Look(ref dividendDaysLeft, "dividendDaysLeft", 15);
             Scribe_Values.Look(ref factionLoadID, "factionLoadID", -1);
             Scribe_Values.Look(ref category, "category", "Tech");
             Scribe_Values.Look(ref desc, "desc", "");
@@ -165,15 +196,18 @@ namespace RimDigitalLife_RimPay
     public class GameComponent_RimPay : GameComponent
     {
         // 殖民地数字国库余额
-        private int cloudTreasuryBalance = 0;
+        private long cloudTreasuryBalance = 0;
         
         // 记录小人个人账户余额的字典
         // 使用小人的 ThingID 字符串作为键，确保存档安全
-        private Dictionary<string, int> personalWallets = new Dictionary<string, int>();
+        private Dictionary<string, long> personalWallets = new Dictionary<string, long>();
 
         // 每位小人最近 15 条交易流水
         private Dictionary<string, List<TransactionRecord>> transactionLogs = new Dictionary<string, List<TransactionRecord>>();
         private const int MaxTransactionPerPawn = 15;
+
+        // 定期存单数量上限
+        public const int MaxDeposits = 10;
 
         // 自定义类型覆盖
         private Dictionary<string, string> pawnCustomTypes = new Dictionary<string, string>();
@@ -186,10 +220,13 @@ namespace RimDigitalLife_RimPay
         private bool stocksInitialized = false;
 
         // 国库持仓: code → 股数
-        private Dictionary<string, int> treasuryStockHoldings = new Dictionary<string, int>();
+        private Dictionary<string, long> treasuryStockHoldings = new Dictionary<string, long>();
 
         // 国库持仓成本: code → 总成本 (@银)，用于计算盈亏
         private Dictionary<string, double> treasuryStockCost = new Dictionary<string, double>();
+
+        // 国库累计股息收入: code → 累计股息 (@银)
+        private Dictionary<string, long> treasuryStockDividends = new Dictionary<string, long>();
 
         // 上次更新股票价格的 tick
         private int lastStockUpdateTick = 0;
@@ -211,18 +248,73 @@ namespace RimDigitalLife_RimPay
         private string macroEventLabel = "";
         private string macroEventDesc = "";
 
+        // 开局引导信已发送标记（存读档，每存档只发一次）
+        public bool introLetterSent = false;
+
         // RimSim 商店联动统计（入国库的店铺收入）
-        private int storeSalesToday = 0;
-        private int storeSalesAccumulated = 0;
+        private long storeSalesToday = 0;
+        private long storeSalesAccumulated = 0;
         private int storeSalesDayStamp = -1;
+
+        // 定期存单（到期自动还本付息）
+        private List<DepositRecord> deposits = new List<DepositRecord>();
+
+        // 已达成的国库里程碑（存档记录，防重复发信）
+        private List<string> achievedMilestones = new List<string>();
+
+        // 财政危机状态
+        private int fiscalCrisisDays = 0;
+        private bool fiscalCrisisActive = false;
+
+        // 开局迎新任务与逐步引导状态
+        private bool starterMissionSent = false;
+        private bool starterDelivered = false;
+        private bool guideDepositHintSent = false;
+        private bool guidePaydayHintSent = false;
+        private bool guideLoanHintSent = false;
 
         // 股市事件驱动系统（动态事件缓存，每日结算后衰减/清空）
         private List<string> recentResearchTags = new List<string>();
         private List<int> recentRaidFactionIDs = new List<int>();
-        private Dictionary<int, int> recentBigTradeFactions = new Dictionary<int, int>();
+        private Dictionary<int, long> recentBigTradeFactions = new Dictionary<int, long>();
 
         public GameComponent_RimPay(Game game)
         {
+        }
+
+        // ======== 开局引导信（新档发一封；老档若从未发过也补发一次） ========
+        public override void StartedNewGame()
+        {
+            base.StartedNewGame();
+            TrySendStarterMission();
+        }
+
+        public override void LoadedGame()
+        {
+            base.LoadedGame();
+            // 老档迁移：RimPay 信标上线前的存档没有发过引导信，补发一次
+            TrySendIntroLetter();
+        }
+
+        // 新档开通服务信：边缘银联告知将在第3天免费空投信标
+        private void TrySendStarterMission()
+        {
+            if (starterMissionSent) return;
+            starterMissionSent = true;
+            Find.LetterStack.ReceiveLetter(
+                "RP_Starter_MissionTitle".Translate(),
+                "RP_Starter_MissionBody".Translate(),
+                LetterDefOf.PositiveEvent, (LookTargets)null);
+        }
+
+        private void TrySendIntroLetter()
+        {
+            if (introLetterSent) return;
+            introLetterSent = true;
+            Find.LetterStack.ReceiveLetter(
+                "RP_Intro_LetterTitle".Translate(),
+                "RP_Intro_LetterBody".Translate(),
+                LetterDefOf.NeutralEvent);
         }
 
         public override void GameComponentTick()
@@ -277,9 +369,9 @@ namespace RimDigitalLife_RimPay
                 aiInterestDelta = RimPayAIProvider.interestRateDelta;
             }
 
-            int totalPaid = 0;
-            int totalRent = 0;
-            int totalInterest = 0;
+            long totalPaid = 0;
+            long totalRent = 0;
+            long totalInterest = 0;
             int totalColonists = 0;
 
             // 范围：全体玩家殖民者（所有地图 + 车队 + 运输舱 + 奴隶），
@@ -305,14 +397,16 @@ namespace RimDigitalLife_RimPay
                     else
                     {
                         // 欠薪
-                        pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(DefDatabase<ThoughtDef>.GetNamed("RimDigital_UnpaidWage"));
+                        var unpaidThought = DefDatabase<ThoughtDef>.GetNamedSilentFail("RimDigital_UnpaidWage");
+                        if (unpaidThought != null)
+                            pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(unpaidThought);
                     }
                 }
 
                 // 2. 收取当日房租 (CalculateRent 内部已应用设备折扣)
                 int rent = Mathf.RoundToInt(CalculateRent(pawn) * aiRentMult);
 
-                int currentBalance = GetBalance(pawn);
+                long currentBalance = GetBalanceLong(pawn);
                 if (currentBalance >= rent)
                 {
                     ModifyBalance(pawn, -rent, "RP_Reason_LodgingRent");
@@ -322,7 +416,7 @@ namespace RimDigitalLife_RimPay
                 else
                 {
                     // 钱不够付房租，强制清空，但不扣负数
-                    int actualPaid = currentBalance;
+                    long actualPaid = currentBalance;
                     ModifyBalance(pawn, -actualPaid, "RP_Reason_LodgingRentArrears");
                     ModifyTreasury(actualPaid, "RP_Reason_RentArrears");
                     totalRent += actualPaid;
@@ -332,11 +426,11 @@ namespace RimDigitalLife_RimPay
                 var S_interest = RimPayMod.settings;
                 if (S_interest != null && S_interest.enableInterest)
                 {
-                    int newBalance = GetBalance(pawn);
+                    long newBalance = GetBalanceLong(pawn);
                     if (newBalance > S_interest.interestMinBalance) // 达到门槛才计息
                     {
                         float effRate = S_interest.interestRate + aiInterestDelta / 100f; // 基础利率 + AI 浮动增量
-                        int interest = (int)(newBalance * effRate);
+                        long interest = (long)(newBalance * effRate);
                         if (interest > 0)
                         {
                             ModifyBalance(pawn, interest, "RP_Reason_FundInterest");
@@ -345,7 +439,9 @@ namespace RimDigitalLife_RimPay
                             // 定期给小人一点好心情，概率从设置读取
                             if (Rand.Chance(S_interest.interestMoodChance)) 
                             {
-                                pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(DefDatabase<ThoughtDef>.GetNamed("RimDigital_InterestYield"));
+                                var interestThought = DefDatabase<ThoughtDef>.GetNamedSilentFail("RimDigital_InterestYield");
+                                if (interestThought != null)
+                                    pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(interestThought);
                             }
                         }
                     }
@@ -355,6 +451,7 @@ namespace RimDigitalLife_RimPay
             if (totalPaid > 0 || totalRent > 0)
             {
                 Messages.Message("RP_Settle_DailyDone".Translate(totalColonists, totalPaid, totalRent, totalInterest), MessageTypeDefOf.NeutralEvent, false);
+                if (totalPaid > 0 && !guidePaydayHintSent) NotifyFirstPayday();
             }
 
             // 4. 处理贷款利息
@@ -366,6 +463,21 @@ namespace RimDigitalLife_RimPay
             // 5. 更新股票价格 + 小人自动炒股
             UpdateStockPrices();
             ProcessPawnAutoTrading();
+
+            // 5.5 定期存单到期结算
+            ProcessDeposits();
+
+            // 5.5 股票股息除息结算
+            ProcessStockDividends();
+
+            // 5.6 财政危机监测
+            ProcessFiscalCrisis(map);
+
+            // 5.7 国库里程碑检测
+            CheckTreasuryMilestones();
+
+            // 5.8 边缘银联免费交付信标（第3天）
+            ProcessStarterMission(map);
 
             // 6. 每日财经日报信封 (默认开启，可在 RimPay 设置中关闭)
             if (RimPayMod.settings?.showDailyEconomyLetter ?? false)
@@ -533,11 +645,11 @@ namespace RimDigitalLife_RimPay
             storeSalesAccumulated += amount;
         }
 
-        public int StoreSalesToday => storeSalesToday;
-        public int StoreSalesAccumulated => storeSalesAccumulated;
+        public int StoreSalesToday => storeSalesToday > int.MaxValue ? int.MaxValue : (int)storeSalesToday;
+        public int StoreSalesAccumulated => storeSalesAccumulated > int.MaxValue ? int.MaxValue : (int)storeSalesAccumulated;
 
         // ---- 发送每日财经日报信封 ----
-        private void SendDailyEconomyLetter(int totalPaid, int totalRent)
+        private void SendDailyEconomyLetter(long totalPaid, long totalRent)
         {
             try
             {
@@ -580,7 +692,7 @@ namespace RimDigitalLife_RimPay
                 }
 
                 // 借贷概览
-                int playerLent = 0, playerBorrowed = 0;
+                long playerLent = 0, playerBorrowed = 0;
                 foreach (LoanRecord lr in loans)
                 {
                     if (lr.amount <= 0) continue;
@@ -639,9 +751,9 @@ namespace RimDigitalLife_RimPay
         {
             if (day < 1) return null;
 
-            int income = 0, expense = 0;
-            Dictionary<string, int> incomeByReason = new Dictionary<string, int>();
-            Dictionary<string, int> expenseByReason = new Dictionary<string, int>();
+            long income = 0, expense = 0;
+            Dictionary<string, long> incomeByReason = new Dictionary<string, long>();
+            Dictionary<string, long> expenseByReason = new Dictionary<string, long>();
 
             foreach (TreasuryLogEntry e in treasuryLogs)
             {
@@ -751,7 +863,16 @@ namespace RimDigitalLife_RimPay
             return salary;
         }
 
+        // 数字国库余额（int 兼容层：RimTuber / Rim Pawnshop / QuantumNet 反射
+        // 会检查 `val is int`，此属性必须保持 int —— 超 21 亿时截断显示为 int.MaxValue，
+        // 本模组内部与需要全精度的地方改用 CloudTreasuryBalanceLong）
         public int CloudTreasuryBalance
+        {
+            get { return cloudTreasuryBalance > int.MaxValue ? int.MaxValue : (int)cloudTreasuryBalance; }
+        }
+
+        // 数字国库余额（long 全精度，本模组内部 UI 与大额逻辑使用）
+        public long CloudTreasuryBalanceLong
         {
             get { return cloudTreasuryBalance; }
         }
@@ -783,13 +904,29 @@ namespace RimDigitalLife_RimPay
         // 修改数字国库余额
         public void ModifyTreasury(int amount)
         {
-            ModifyTreasury(amount, null);
+            ModifyTreasuryCore(amount, null);
         }
 
         // 修改数字国库余额（带流水原因，供“昨日国库收支”统计）
+        // 注意：int 签名被 RimTuber / Rim Pawnshop / QuantumNet 反射锁定，必须保留
         public void ModifyTreasury(int amount, string reason)
         {
-            cloudTreasuryBalance += amount;
+            ModifyTreasuryCore(amount, reason);
+        }
+
+        // long 重载（仅本模组内部大额操作使用；外部 GetMethod 按显式类型查找，不会产生歧义）
+        public void ModifyTreasury(long amount, string reason = "")
+        {
+            ModifyTreasuryCore(amount, reason);
+        }
+
+        // 内部统一入口：long 存储 + clamp 护栏到 [0, long.MaxValue]
+        private void ModifyTreasuryCore(long amount, string reason)
+        {
+            long sum = cloudTreasuryBalance + amount;
+            // 正向溢出饱和（余额恒 >= 0，负向不会下溢 long，仅需防 <0 归零）
+            if (amount > 0 && sum < cloudTreasuryBalance) sum = long.MaxValue;
+            cloudTreasuryBalance = sum;
             if (cloudTreasuryBalance < 0) cloudTreasuryBalance = 0;
 
             if (!string.IsNullOrEmpty(reason) && amount != 0)
@@ -851,12 +988,12 @@ namespace RimDigitalLife_RimPay
         {
             public int day = 0;
             public int year = 0;
-            public int amount = 0;
+            public long amount = 0;
             public string reason = "";
 
             public TreasuryLogEntry() { }
 
-            public TreasuryLogEntry(int day, int year, int amount, string reason)
+            public TreasuryLogEntry(int day, int year, long amount, string reason)
             {
                 this.day = day;
                 this.year = year;
@@ -868,14 +1005,14 @@ namespace RimDigitalLife_RimPay
             {
                 Scribe_Values.Look(ref day, "day", 0);
                 Scribe_Values.Look(ref year, "year", 0);
-                Scribe_Values.Look(ref amount, "amount", 0);
+                Scribe_Values.Look(ref amount, "amount", 0L);
                 Scribe_Values.Look(ref reason, "reason", "");
             }
         }
 
         private List<TreasuryLogEntry> treasuryLogs = new List<TreasuryLogEntry>();
 
-        private void RecordTreasuryLog(int amount, string reason)
+        private void RecordTreasuryLog(long amount, string reason)
         {
             Map map = Find.AnyPlayerHomeMap;
             if (map == null) return;
@@ -890,8 +1027,15 @@ namespace RimDigitalLife_RimPay
             }
         }
 
-        // 获取小人个人余额
+        // 获取小人个人余额（int 兼容层：Rim Pawnshop 强转 (int)，保持返回类型；
+        // 余额超 21 亿时截断为 int.MaxValue，全精度请用 GetBalanceLong）
         public int GetBalance(Pawn pawn)
+        {
+            return (int)System.Math.Min(GetBalanceLong(pawn), int.MaxValue);
+        }
+
+        // 获取小人个人余额（long 全精度）
+        public long GetBalanceLong(Pawn pawn)
         {
             if (pawn == null) return 0;
             string key = pawn.ThingID;
@@ -905,11 +1049,24 @@ namespace RimDigitalLife_RimPay
         // 修改小人个人余额（不记流水 - 低层调用）
         public void ModifyBalance(Pawn pawn, int amount)
         {
-            ModifyBalance(pawn, amount, null);
+            ModifyBalanceCore(pawn, amount, null);
         }
 
         // 修改小人个人余额（带流水记录）
+        // 注意：int 签名 (Pawn, int, string) 被 RimTuber / Rim Pawnshop / QuantumNet 反射锁定，必须保留
         public void ModifyBalance(Pawn pawn, int amount, string reason)
+        {
+            ModifyBalanceCore(pawn, amount, reason);
+        }
+
+        // long 重载（仅本模组内部大额操作使用）
+        public void ModifyBalance(Pawn pawn, long amount, string reason = "")
+        {
+            ModifyBalanceCore(pawn, amount, reason);
+        }
+
+        // 内部统一入口：long 存储 + clamp 护栏到 [0, long.MaxValue]
+        private void ModifyBalanceCore(Pawn pawn, long amount, string reason)
         {
             if (pawn == null) return;
             string key = pawn.ThingID;
@@ -919,7 +1076,9 @@ namespace RimDigitalLife_RimPay
                 personalWallets[key] = 0;
             }
 
-            personalWallets[key] += amount;
+            long sum = personalWallets[key] + amount;
+            if (amount > 0 && sum < personalWallets[key]) sum = long.MaxValue; // 正向溢出饱和护栏
+            personalWallets[key] = sum;
             if (personalWallets[key] < 0) personalWallets[key] = 0;
 
             // 记录流水
@@ -930,7 +1089,7 @@ namespace RimDigitalLife_RimPay
         }
 
         // 仅记一条支出流水（余额已由调用方先行调整，供联动"预垫付-对账"两段式记账用）
-        public void RecordWalletExpense(Pawn pawn, int amount, string reason)
+        public void RecordWalletExpense(Pawn pawn, long amount, string reason)
         {
             if (pawn == null || amount <= 0 || string.IsNullOrEmpty(reason)) return;
             RecordTransaction(pawn, -amount, reason);
@@ -949,7 +1108,7 @@ namespace RimDigitalLife_RimPay
         }
 
         // 记录一条交易（有界存储，最多 MaxTransactionPerPawn 条）
-        private void RecordTransaction(Pawn pawn, int amount, string reason)
+        private void RecordTransaction(Pawn pawn, long amount, string reason)
         {
             if (pawn == null) return;
             string key = pawn.ThingID;
@@ -994,9 +1153,9 @@ namespace RimDigitalLife_RimPay
         }
 
         // ======== 借贷系统 ========
-        public int GetNetFactionDebt(int factionLoadID)
+        public long GetNetFactionDebt(int factionLoadID)
         {
-            int net = 0;
+            long net = 0;
             foreach (LoanRecord lr in loans)
             {
                 if (lr.factionKey == factionLoadID && lr.amount > 0)
@@ -1028,6 +1187,7 @@ namespace RimDigitalLife_RimPay
             int day = GenLocalDate.DayOfYear(dateMap);
             int year = GenLocalDate.Year(dateMap);
             loans.Add(new LoanRecord(faction.Name, faction.loadID, amount, rate, day + period, year, false));
+            NotifyFirstLoan();
         }
 
         public List<LoanRecord> GetActiveLoans()
@@ -1048,7 +1208,7 @@ namespace RimDigitalLife_RimPay
                 if (lr.amount <= 0) continue;
                 if (currentYear > lr.dueYear || (currentYear == lr.dueYear && currentDay >= lr.dueDay))
                 {
-                    int interest = (int)(lr.amount * lr.rate);
+                    long interest = (long)(lr.amount * lr.rate);
                     if (lr.isFromPlayer)
                     {
                         // 放贷 → 收到利息
@@ -1078,6 +1238,232 @@ namespace RimDigitalLife_RimPay
                 }
             }
             foreach (LoanRecord lr in toRemove) loans.Remove(lr);
+        }
+
+        // ======== 定期存单 ========
+        public enum DepositOpenResult { Ok, InvalidAmount, InvalidTerm, InsufficientFunds, LimitReached }
+
+        // 存期 → 年化利率
+        private static double GetDepositRate(int termDays)
+        {
+            switch (termDays)
+            {
+                case 15: return 0.02;
+                case 30: return 0.05;
+                case 60: return 0.12;
+                default: return 0;
+            }
+        }
+
+        public int DepositCount
+        {
+            get { return deposits == null ? 0 : deposits.Count; }
+        }
+
+        public List<DepositRecord> GetDeposits()
+        {
+            return deposits;
+        }
+
+        public DepositRecord GetDeposit(int index)
+        {
+            if (deposits == null || index < 0 || index >= deposits.Count) return null;
+            return deposits[index];
+        }
+
+        // 锁定在存单中的总额（不计利息）
+        public long DepositsLocked
+        {
+            get
+            {
+                if (deposits == null) return 0;
+                long sum = 0;
+                foreach (DepositRecord d in deposits) sum += d.amount;
+                return sum;
+            }
+        }
+
+        public DepositOpenResult OpenDeposit(long amount, int termDays)
+        {
+            if (amount <= 0) return DepositOpenResult.InvalidAmount;
+            if (deposits != null && deposits.Count >= MaxDeposits) return DepositOpenResult.LimitReached;
+            double rate = GetDepositRate(termDays);
+            if (rate <= 0) return DepositOpenResult.InvalidTerm;
+            if (amount > cloudTreasuryBalance) return DepositOpenResult.InsufficientFunds;
+
+            ModifyTreasuryCore(-amount, "RP_Reason_DepositOpen");
+            deposits.Add(new DepositRecord(amount, rate, termDays));
+            return DepositOpenResult.Ok;
+        }
+
+        public bool WithdrawDepositEarly(int index)
+        {
+            DepositRecord d = GetDeposit(index);
+            if (d == null) return false;
+            ModifyTreasuryCore(d.amount, "RP_Reason_DepositEarly");
+            deposits.Remove(d);
+            Messages.Message("RP_Deposit_EarlyMsg".Translate(d.amount), MessageTypeDefOf.NegativeEvent, false);
+            return true;
+        }
+
+        private void ProcessDeposits()
+        {
+            if (deposits == null || deposits.Count == 0) return;
+            List<DepositRecord> matured = new List<DepositRecord>();
+            foreach (DepositRecord d in deposits)
+            {
+                d.daysLeft--;
+                if (d.daysLeft <= 0) matured.Add(d);
+            }
+            foreach (DepositRecord d in matured)
+            {
+                long interest = (long)(d.amount * d.rate);
+                deposits.Remove(d);
+                ModifyTreasuryCore(d.amount, "RP_Reason_DepositRepay");
+                if (interest > 0) ModifyTreasuryCore(interest, "RP_Reason_DepositInterest");
+                Messages.Message("RP_Deposit_Matured".Translate(d.amount, interest), MessageTypeDefOf.PositiveEvent, false);
+            }
+        }
+
+
+        // ======== 国库里程碑 ========
+        private static readonly long[] MilestoneThresholds = { 100000L, 1000000L, 10000000L, 100000000L, 1000000000L, 10000000000L };
+
+        private void CheckTreasuryMilestones()
+        {
+            if (achievedMilestones == null) achievedMilestones = new List<string>();
+            if (cloudTreasuryBalance <= 0) return;
+            for (int i = 0; i < MilestoneThresholds.Length; i++)
+            {
+                if (cloudTreasuryBalance >= MilestoneThresholds[i] && !achievedMilestones.Contains(i.ToString()))
+                {
+                    achievedMilestones.Add(i.ToString());
+                    string amt = MilestoneThresholds[i].ToString("N0");
+                    Find.LetterStack.ReceiveLetter("RP_Milestone_LetterTitle".Translate(amt), "RP_Milestone_LetterBody".Translate(amt), LetterDefOf.PositiveEvent, (LookTargets)null);
+                    TryPostRimTuberFinanceFeed("RP_Milestone_FeedTitle".Translate(amt), "RP_Milestone_FeedBody".Translate(amt), "RP_Milestone_FeedTag");
+                }
+            }
+        }
+
+        // ======== 财政危机（国库空置 3 天以上） ========
+        private void ProcessFiscalCrisis(Map map)
+        {
+            if (cloudTreasuryBalance <= 0)
+            {
+                fiscalCrisisDays++;
+                if (fiscalCrisisDays >= 3)
+                {
+                    bool firstLetter = !fiscalCrisisActive;
+                    fiscalCrisisActive = true;
+                    if (map != null && (firstLetter || (fiscalCrisisDays - 3) % 3 == 0))
+                    {
+                        Find.LetterStack.ReceiveLetter("RP_Crisis_LetterTitle".Translate(), "RP_Crisis_LetterBody".Translate(fiscalCrisisDays), LetterDefOf.ThreatBig, (LookTargets)null);
+                    }
+                    if (firstLetter)
+                    {
+                        TryPostRimTuberFinanceFeed("RP_Crisis_FeedTitle".Translate(), "RP_Crisis_FeedBody".Translate(fiscalCrisisDays), "RP_Crisis_FeedTag");
+                    }
+                    foreach (Pawn pawn in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_Colonists)
+                    {
+                        if (pawn == null || pawn.Dead || pawn.Suspended || pawn.IsQuestLodger()) continue;
+                        var crisisThought = DefDatabase<ThoughtDef>.GetNamedSilentFail("RimDigital_FiscalCrisis");
+                        if (crisisThought != null)
+                            pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(crisisThought);
+                    }
+                }
+            }
+            else
+            {
+                if (fiscalCrisisActive)
+                {
+                    fiscalCrisisActive = false;
+                    if (map != null)
+                    {
+                        foreach (Pawn pawn in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_Colonists)
+                        {
+                            if (pawn == null || pawn.Dead || pawn.Suspended || pawn.IsQuestLodger()) continue;
+                            var reliefThought = DefDatabase<ThoughtDef>.GetNamedSilentFail("RimDigital_CrisisRelief");
+                            if (reliefThought != null)
+                                pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(reliefThought);
+                        }
+                        Find.LetterStack.ReceiveLetter("RP_Crisis_RecoveryTitle".Translate(), "RP_Crisis_RecoveryBody".Translate(), LetterDefOf.PositiveEvent, (LookTargets)null);
+                    }
+                }
+                fiscalCrisisDays = 0;
+            }
+        }
+
+        // ======== 边缘银联免费交付信标（第3天自动空投） ========
+
+        // 免费信标送达时刻：第3天开始（每个殖民地日 = 60000 tick）
+        public const int StarterBeaconDelayTicks = GenDate.TicksPerDay * 2;
+
+        public bool StarterKitDelivered
+        {
+            get { return starterDelivered; }
+        }
+
+        private void ProcessStarterMission(Map map)
+        {
+            if (starterDelivered) return;
+            if (map == null) return;
+            ThingDef beaconDef = DefDatabase<ThingDef>.GetNamed("RimPayBeacon", false);
+            if (beaconDef == null) return;
+
+            // 边缘银联免费交付：不设任务门槛，第3天自动空投
+            if (Find.TickManager == null || Find.TickManager.TicksGame < StarterBeaconDelayTicks) return;
+
+            // 已有信标则无需空投（老档兼容），任务视为直接完成
+            if (map.listerThings.ThingsOfDef(beaconDef).Count > 0)
+            {
+                starterDelivered = true;
+                return;
+            }
+
+            // 空投迷你形态的信标，玩家需拾取并安装到任意位置
+            Thing beacon = ThingMaker.MakeThing(beaconDef);
+            Thing dropThing = beacon;
+            if (beaconDef.minifiedDef != null)
+            {
+                var minified = (MinifiedThing)ThingMaker.MakeThing(beaconDef.minifiedDef);
+                minified.InnerThing = beacon;
+                dropThing = minified;
+            }
+            IntVec3 pos = DropCellFinder.TradeDropSpot(map);
+            bool placed = GenPlace.TryPlaceThing(dropThing, pos, map, ThingPlaceMode.Near);
+            if (!placed) Verse.Log.Warning("[RimPay] Starter beacon airdrop failed to place.");
+
+            starterDelivered = true;
+            Find.LetterStack.ReceiveLetter("RP_Starter_DeliveredTitle".Translate(),
+                "RP_Starter_DeliveredBody".Translate(), LetterDefOf.PositiveEvent, new LookTargets(dropThing));
+            TryPostRimTuberFinanceFeed("RP_Starter_FeedTitle".Translate(), "RP_Starter_FeedBody".Translate(), "RP_Starter_FeedTag");
+        }
+
+        // 引导链钩子：首次存款
+        public void NotifyFirstTreasuryDeposit()
+        {
+            if (guideDepositHintSent) return;
+            guideDepositHintSent = true;
+            Find.LetterStack.ReceiveLetter("RP_Guide_DepositTitle".Translate(),
+                "RP_Guide_DepositBody".Translate(), LetterDefOf.PositiveEvent, (LookTargets)null);
+        }
+
+        // 引导链钩子：首次成功发薪
+        public void NotifyFirstPayday()
+        {
+            if (guidePaydayHintSent) return;
+            guidePaydayHintSent = true;
+            Find.LetterStack.ReceiveLetter("RP_Guide_PaydayTitle".Translate(),
+                "RP_Guide_PaydayBody".Translate(), LetterDefOf.PositiveEvent, (LookTargets)null);
+        }
+
+        // 引导链钩子：首次借贷
+        public void NotifyFirstLoan()
+        {
+            if (guideLoanHintSent) return;
+            guideLoanHintSent = true;
+            Find.LetterStack.ReceiveLetter("RP_Guide_LoanTitle".Translate(),
+                "RP_Guide_LoanBody".Translate(), LetterDefOf.PositiveEvent, (LookTargets)null);
         }
 
         // ======== 股票系统（全行业板块 + 动态派系 + 现实/气候/科研/直播事件驱动） ========
@@ -1180,6 +1566,7 @@ namespace RimDigitalLife_RimPay
                 {
                     if (string.IsNullOrEmpty(existing.category)) existing.category = t.category;
                     if (string.IsNullOrEmpty(existing.desc)) existing.desc = t.desc;
+                    if (existing.dividendYield <= 0) existing.dividendYield = GetDividendYieldForCategory(existing.category);
                 }
             }
 
@@ -1197,6 +1584,7 @@ namespace RimDigitalLife_RimPay
                     {
                         if (string.IsNullOrEmpty(existing.category)) existing.category = t.category;
                         if (string.IsNullOrEmpty(existing.desc)) existing.desc = t.desc;
+                        if (existing.dividendYield <= 0) existing.dividendYield = GetDividendYieldForCategory(existing.category);
                     }
                 }
             }
@@ -1224,10 +1612,36 @@ namespace RimDigitalLife_RimPay
             }
         }
 
+        private static readonly Dictionary<string, double> DividendYieldByCategory = new Dictionary<string, double>
+        {
+            // 每期股息率，均低于存单利率(15天2%)，保持无风险收益上限
+            { "Finance", 0.008 },
+            { "Food", 0.008 },
+            { "Agri", 0.008 },
+            { "Mining", 0.008 },
+            { "Media", 0.005 },
+            { "Sports", 0.005 },
+            { "ECom", 0.005 },
+            { "Entertainment", 0.005 },
+            { "Tech", 0.003 },
+            { "Arms", 0.003 },
+            { "Medical", 0.003 },
+            { "Ranch", 0.003 }
+            // Quantum 和 Faction 默认 0，纯成长股不分红
+        };
+
+        private static double GetDividendYieldForCategory(string category)
+        {
+            double yield;
+            return DividendYieldByCategory.TryGetValue(category ?? "", out yield) ? yield : 0.0;
+        }
+
         // 创建股票并预生成一段初始历史价格 (蜡烛K线图)
         private static StockData CreateStock(string code, string name, double basePrice, double volatility, string category = "Tech", int factionLoadID = -1, string desc = "")
         {
             StockData s = new StockData(code, name, basePrice, volatility, category, factionLoadID, desc);
+            s.dividendYield = GetDividendYieldForCategory(category);
+            s.dividendDaysLeft = 15;
             float prevClose = (float)basePrice;
             int genDays = RimPayMod.settings?.stockHistoryDays > 0 ? RimPayMod.settings.stockHistoryDays : 15;
             for (int i = 0; i < genDays; i++)
@@ -1246,6 +1660,7 @@ namespace RimDigitalLife_RimPay
             s.price = s.priceHistory[s.priceHistory.Count - 1].close;
             return s;
         }
+
 
         public List<StockData> GetStockPrices()
         {
@@ -1750,12 +2165,12 @@ namespace RimDigitalLife_RimPay
         }
 
         // 国库持仓
-        public int GetStockHeld(string code)
+        public long GetStockHeld(string code)
         {
             return treasuryStockHoldings.ContainsKey(code) ? treasuryStockHoldings[code] : 0;
         }
 
-        public void BuyStock(string code, int shares, double price)
+        public void BuyStock(string code, long shares, double price)
         {
             if (!treasuryStockHoldings.ContainsKey(code)) treasuryStockHoldings[code] = 0;
             treasuryStockHoldings[code] += shares;
@@ -1763,10 +2178,10 @@ namespace RimDigitalLife_RimPay
             treasuryStockCost[code] += shares * price;
         }
 
-        public void SellStock(string code, int shares, double price)
+        public void SellStock(string code, long shares, double price)
         {
             if (!treasuryStockHoldings.ContainsKey(code)) treasuryStockHoldings[code] = 0;
-            int heldBefore = treasuryStockHoldings[code];
+            long heldBefore = treasuryStockHoldings[code];
             treasuryStockHoldings[code] -= shares;
             if (treasuryStockHoldings[code] < 0) treasuryStockHoldings[code] = 0;
 
@@ -1774,22 +2189,65 @@ namespace RimDigitalLife_RimPay
             if (!treasuryStockCost.ContainsKey(code)) treasuryStockCost[code] = 0.0;
             if (heldBefore > 0)
             {
-                double ratio = (double)Mathf.Min(shares, heldBefore) / heldBefore;
+                double ratio = (double)System.Math.Min(shares, heldBefore) / heldBefore;
                 treasuryStockCost[code] -= treasuryStockCost[code] * ratio;
                 if (treasuryStockCost[code] < 0) treasuryStockCost[code] = 0.0;
             }
         }
 
         // 国库某支股票的持仓盈亏（正=盈利，负=亏损）
-        public int GetStockProfit(string code)
+        public long GetStockProfit(string code)
         {
-            int held = GetStockHeld(code);
+            long held = GetStockHeld(code);
             if (held <= 0) return 0;
             StockData s = stocks?.FirstOrDefault(x => x.code == code);
             if (s == null) return 0;
             double marketValue = held * s.price;
             double cost = treasuryStockCost.ContainsKey(code) ? treasuryStockCost[code] : 0.0;
-            return Mathf.RoundToInt((float)(marketValue - cost));
+            double dividends = treasuryStockDividends.ContainsKey(code) ? treasuryStockDividends[code] : 0.0;
+            // 含累计股息：避免除息日股价下调被误认为亏损
+            return (long)(marketValue + dividends - cost);
+        }
+
+// ======== 股票股息（除息制） ========
+        public void ProcessStockDividends()
+        {
+            if (stocks == null || stocks.Count == 0) return;
+            foreach (StockData s in stocks)
+            {
+                if (s.dividendYield <= 0) continue;
+                if (s.dividendDaysLeft > 0) { s.dividendDaysLeft--; continue; }
+
+                long held = GetStockHeld(s.code);
+                if (held > 0)
+                {
+                    long total = (long)System.Math.Round(held * s.price * s.dividendYield);
+                    if (total > 0)
+                    {
+                        if (!treasuryStockDividends.ContainsKey(s.code)) treasuryStockDividends[s.code] = 0;
+                        treasuryStockDividends[s.code] += total;
+                        ModifyTreasuryCore(total, "RP_Reason_StockDividend");
+                    }
+                }
+
+                float perShare = (float)(s.price * s.dividendYield);
+                if (perShare > 0f && s.priceHistory != null && s.priceHistory.Count > 0)
+                {
+                    StockBar last = s.priceHistory[s.priceHistory.Count - 1];
+                    float newClose = Mathf.Max(0.01f, last.close - perShare);
+                    float newHigh = Mathf.Max(Mathf.Max(last.open, newClose), last.high - perShare);
+                    float newLow = Mathf.Max(0.01f, Mathf.Min(Mathf.Min(last.open, newClose), last.low - perShare));
+                    s.priceHistory[s.priceHistory.Count - 1] = new StockBar(last.open, newHigh, newLow, newClose);
+                }
+                s.price = System.Math.Max(0.01, s.price - perShare);
+                s.dividendDaysLeft = 15;
+            }
+        }
+
+        // 国库某支股票累计已收股息
+        public long GetStockDividend(string code)
+        {
+            return treasuryStockDividends.ContainsKey(code) ? treasuryStockDividends[code] : 0;
         }
 
         // 小人自动炒股
@@ -1852,7 +2310,9 @@ namespace RimDigitalLife_RimPay
                 {
                     // 赚钱
                     ModifyBalance(pawn, totalProfit, "RP_Reason_TradeProfit");
-                    pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(DefDatabase<ThoughtDef>.GetNamed("RimDigital_Profit"));
+                    var profitThought = DefDatabase<ThoughtDef>.GetNamedSilentFail("RimDigital_Profit");
+                    if (profitThought != null)
+                        pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(profitThought);
                     if (totalProfit > S_trade.pawnTradeRimTalkThreshold && RimTalkBridge.IsRimTalkAvailable)
                     {
                         string msg = $"嗨！我买的 {target.code} ({target.name.Translate()}) 今天涨了，赚了 {totalProfit} @银！运气不错！";
@@ -1870,7 +2330,9 @@ namespace RimDigitalLife_RimPay
                     // 亏钱
                     int loss = -totalProfit;
                     ModifyBalance(pawn, -loss, "RP_Reason_TradeLoss");
-                    pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(DefDatabase<ThoughtDef>.GetNamed("RimDigital_Loss"));
+                    var lossThought = DefDatabase<ThoughtDef>.GetNamedSilentFail("RimDigital_Loss");
+                    if (lossThought != null)
+                        pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(lossThought);
                     if (loss > S_trade.pawnTradeRimTalkThreshold && RimTalkBridge.IsRimTalkAvailable)
                     {
                         string msg = $"唉...买的 {target.code} ({target.name.Translate()}) 跌了，亏了 {loss} @银...再也不信了！";
@@ -1890,9 +2352,9 @@ namespace RimDigitalLife_RimPay
         public string GetDailyTreasurySummary(int day, int year)
         {
             // 从国库流水账汇总（真实记录国库每一笔收支）
-            int income = 0, expense = 0;
-            Dictionary<string, int> incomeByReason = new Dictionary<string, int>();
-            Dictionary<string, int> expenseByReason = new Dictionary<string, int>();
+            long income = 0, expense = 0;
+            Dictionary<string, long> incomeByReason = new Dictionary<string, long>();
+            Dictionary<string, long> expenseByReason = new Dictionary<string, long>();
 
             foreach (TreasuryLogEntry e in treasuryLogs)
             {
@@ -1920,7 +2382,7 @@ namespace RimDigitalLife_RimPay
         public override void ExposeData()
         {
             base.ExposeData();
-            Scribe_Values.Look(ref cloudTreasuryBalance, "cloudTreasuryBalance", 0);
+            Scribe_Values.Look(ref cloudTreasuryBalance, "cloudTreasuryBalance", 0L);
             Scribe_Values.Look(ref lastPaydayTick, "lastPaydayTick", 0);
             Scribe_Values.Look(ref lastPaydayDayOfYear, "lastPaydayDayOfYear", -1);
             Scribe_Values.Look(ref lastPaydayYear, "lastPaydayYear", -1);
@@ -1933,39 +2395,44 @@ namespace RimDigitalLife_RimPay
             Scribe_Collections.Look(ref stocks, "stocks", LookMode.Deep);
             Scribe_Collections.Look(ref treasuryStockHoldings, "treasuryStockHoldings", LookMode.Value, LookMode.Value);
             Scribe_Collections.Look(ref treasuryStockCost, "treasuryStockCost", LookMode.Value, LookMode.Value);
+            Scribe_Collections.Look(ref treasuryStockDividends, "treasuryStockDividends", LookMode.Value, LookMode.Value);
             Scribe_Collections.Look(ref treasuryLogs, "treasuryLogs", LookMode.Deep);
             Scribe_Values.Look(ref activeMacroEvent, "activeMacroEvent", "");
             Scribe_Values.Look(ref macroEventDaysLeft, "macroEventDaysLeft", 0);
             Scribe_Values.Look(ref macroEventLabel, "macroEventLabel", "");
             Scribe_Values.Look(ref macroEventDesc, "macroEventDesc", "");
+            Scribe_Values.Look(ref introLetterSent, "introLetterSent", false);
+            Scribe_Values.Look(ref starterMissionSent, "starterMissionSent", false);
+            Scribe_Values.Look(ref starterDelivered, "starterDelivered", false);
+            Scribe_Values.Look(ref guideDepositHintSent, "guideDepositHintSent", false);
+            Scribe_Values.Look(ref guidePaydayHintSent, "guidePaydayHintSent", false);
+            Scribe_Values.Look(ref guideLoanHintSent, "guideLoanHintSent", false);
             Scribe_Values.Look(ref storeSalesToday, "storeSalesToday", 0);
             Scribe_Values.Look(ref storeSalesAccumulated, "storeSalesAccumulated", 0);
             Scribe_Values.Look(ref storeSalesDayStamp, "storeSalesDayStamp", -1);
             Scribe_Collections.Look(ref recentResearchTags, "recentResearchTags", LookMode.Value);
             Scribe_Collections.Look(ref recentRaidFactionIDs, "recentRaidFactionIDs", LookMode.Value);
             Scribe_Collections.Look(ref recentBigTradeFactions, "recentBigTradeFactions", LookMode.Value, LookMode.Value);
+            Scribe_Collections.Look(ref deposits, "deposits", LookMode.Deep);
+            Scribe_Collections.Look(ref achievedMilestones, "achievedMilestones", LookMode.Value);
 
             // NPC 钱包开户记录（防花光后重复开户刷钱）
             NpcWalletGenerator.ExposeData();
             
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
-                if (personalWallets == null) personalWallets = new Dictionary<string, int>();
+                if (personalWallets == null) personalWallets = new Dictionary<string, long>();
                 if (transactionLogs == null) transactionLogs = new Dictionary<string, List<TransactionRecord>>();
                 if (pawnCustomTypes == null) pawnCustomTypes = new Dictionary<string, string>();
-                if (loans == null) loans = new List<LoanRecord>();
-                if (stocks == null || stocks.Count == 0)
-                {
-                    stocks = new List<StockData>();
-                    stocksInitialized = false;
-                    InitializeStocks();
-                }
-                if (treasuryStockHoldings == null) treasuryStockHoldings = new Dictionary<string, int>();
+                if (treasuryStockHoldings == null) treasuryStockHoldings = new Dictionary<string, long>();
                 if (treasuryStockCost == null) treasuryStockCost = new Dictionary<string, double>();
+                if (treasuryStockDividends == null) treasuryStockDividends = new Dictionary<string, long>();
                 if (treasuryLogs == null) treasuryLogs = new List<TreasuryLogEntry>();
                 if (recentResearchTags == null) recentResearchTags = new List<string>();
                 if (recentRaidFactionIDs == null) recentRaidFactionIDs = new List<int>();
-                if (recentBigTradeFactions == null) recentBigTradeFactions = new Dictionary<int, int>();
+                if (recentBigTradeFactions == null) recentBigTradeFactions = new Dictionary<int, long>();
+                if (deposits == null) deposits = new List<DepositRecord>();
+                if (achievedMilestones == null) achievedMilestones = new List<string>();
 
                 // 旧档迁移：有持仓但无成本记录（成本追踪上线前的购买），
                 // 按当前股价回填成本，使盈亏从 0 起步、之后随价格真实浮动。

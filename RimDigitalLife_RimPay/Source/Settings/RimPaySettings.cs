@@ -118,6 +118,9 @@ namespace RimDigitalLife_RimPay
 
         // ======== RimStock 边缘股市联动 ========
         public bool enableRimStockIntegration = true;    // 券商入金可用数字国库资金 (未安装自动休眠)
+
+        // ======== 数字支付 / RimPay 信标 ========
+        public bool enableDigitalTradePayment = true;    // 数字支付：交易时启用"物理白银 + 数字国库"组合支付 (信标 gizmo 与此同步)
         // AI 返回的 JSON 模板 (玩家可查阅/修改，可一键还原默认)
         public string economyJsonTemplate = DefaultEconomyJson;
 
@@ -165,6 +168,8 @@ namespace RimDigitalLife_RimPay
             Scribe_Values.Look(ref enableHospitalityIntegration, "enableHospitalityIntegration", true);
             // RimStock 股市联动
             Scribe_Values.Look(ref enableRimStockIntegration, "enableRimStockIntegration", true);
+            // 数字支付 / RimPay 信标
+            Scribe_Values.Look(ref enableDigitalTradePayment, "enableDigitalTradePayment", true);
 
             // ======== 经济参数（此前遗漏，导致重启后滑块全部回默认） ========
             // 薪资

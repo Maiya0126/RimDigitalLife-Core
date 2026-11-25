@@ -9,10 +9,13 @@ namespace RimDigitalLife_RimPay
 {
     public class Window_TreasuryTerminal : Window
     {
-        private int depositAmount = 1000;
-        private int withdrawAmount = 1000;
+        private long depositAmount = 1000;
+        private long withdrawAmount = 1000;
         private string depositBuffer = "1000";
         private string withdrawBuffer = "1000";
+        private int depositTerm = 15;
+        private long depositNewAmount = 1000;
+        private string depositNewBuffer = "1000";
         private Vector2 rosterScroll = Vector2.zero;
         private Vector2 loanScroll = Vector2.zero;
         private Vector2 stockScroll = Vector2.zero;
@@ -48,6 +51,7 @@ namespace RimDigitalLife_RimPay
             tabs.Add(new TabRecord("RP_W_Treasury_Tab".Translate(), delegate { currentTab = 0; }, currentTab == 0));
             tabs.Add(new TabRecord("RP_W_Loan_Tab".Translate(), delegate { currentTab = 1; }, currentTab == 1));
             tabs.Add(new TabRecord("RP_W_Stock_Tab".Translate(), delegate { currentTab = 2; }, currentTab == 2));
+            tabs.Add(new TabRecord("RP_Deposit_Tab".Translate(), delegate { currentTab = 3; }, currentTab == 3));
 
             Rect contentRect = new Rect(inRect.x, inRect.y + 40f, inRect.width, inRect.height - 40f);
 
@@ -60,6 +64,8 @@ namespace RimDigitalLife_RimPay
                 DrawLoanTab(contentRect, comp);
             else if (currentTab == 2)
                 DrawStockTab(contentRect, comp);
+            else if (currentTab == 3)
+                DrawDepositTab(contentRect, comp);
         }
 
         // ================================================================
@@ -76,10 +82,10 @@ namespace RimDigitalLife_RimPay
             outer.GapLine();
 
             int physicalSilver = map.resourceCounter.GetCount(ThingDefOf.Silver);
-            int treasury = comp.CloudTreasuryBalance;
+            long treasury = comp.CloudTreasuryBalanceLong;
             float escrowedBuilding = comp.GetNationalBuildingWealth(map);
             float escrowedEquipment = comp.GetEscrowedPawnEquipmentWealth(map);
-            int total = physicalSilver + treasury;
+            long total = (long)physicalSilver + treasury;
 
             // 第一行：流动资产三件套
             Rect assetBar = outer.GetRect(44f);
@@ -120,11 +126,12 @@ namespace RimDigitalLife_RimPay
             outer.Gap(8f);
 
             // 全区收支汇总
-            int totalPayroll = 0, totalBalance = 0;
+            int totalPayroll = 0;
+            long totalBalance = 0;
             foreach (Pawn p in map.mapPawns.FreeColonists.Where(p => !p.Dead))
             {
                 totalPayroll += GetSalary(comp, p);
-                totalBalance += comp.GetBalance(p);
+                totalBalance += comp.GetBalanceLong(p);
             }
 
             Rect summaryRect = outer.GetRect(48f);
@@ -168,7 +175,7 @@ namespace RimDigitalLife_RimPay
             Text.Font = GameFont.Small;
             outer.GapLine();
 
-            outer.Label("RP_W_Treasury_Balance".Translate(comp.CloudTreasuryBalance));
+            outer.Label("RP_W_Treasury_Balance".Translate(comp.CloudTreasuryBalanceLong));
             outer.Gap(6f);
 
             outer.Label("RP_W_Loan_ListHeader".Translate());
@@ -228,7 +235,7 @@ namespace RimDigitalLife_RimPay
                     else if (goodwill < 0) { fColor = Color.red; relationLabel = "RP_W_Loan_Cold".Translate(); }
 
                     // 当前借贷总账
-                    int netDebt = comp.GetNetFactionDebt(f.loadID);
+                    long netDebt = comp.GetNetFactionDebt(f.loadID);
                     string debtStr = netDebt == 0 ? (string)"RP_W_Loan_NoDebt".Translate() : (netDebt > 0 ? $"+{netDebt}" : $"{netDebt}");
                     Color debtColor = netDebt == 0 ? Color.white : (netDebt > 0 ? Color.green : Color.red);
 
@@ -353,7 +360,7 @@ namespace RimDigitalLife_RimPay
             Text.Font = GameFont.Small;
             outer.GapLine();
 
-            outer.Label("RP_W_Stock_BalanceHint".Translate(comp.CloudTreasuryBalance));
+            outer.Label("RP_W_Stock_BalanceHint".Translate(comp.CloudTreasuryBalanceLong));
             outer.Gap(6f);
 
             // 1. 绘制表头 (在外部，保持固定不滚动)
@@ -395,9 +402,9 @@ namespace RimDigitalLife_RimPay
                     string changeStr = s.changePercent >= 0 ? $"+{s.changePercent:F1}%" : $"{s.changePercent:F1}%";
                     Color changeColor = s.changePercent >= 0 ? new Color(0.3f, 0.9f, 0.3f) : new Color(0.9f, 0.3f, 0.3f);
 
-                    int held = comp.GetStockHeld(s.code);
-                    int marketValue = Mathf.RoundToInt((float)(held * s.price));
-                    int profit = comp.GetStockProfit(s.code);
+                    long held = comp.GetStockHeld(s.code);
+                    long marketValue = (long)System.Math.Round(held * s.price);
+                    long profit = comp.GetStockProfit(s.code);
 
                     // 悬浮提示：显示板块、背景、最新异动成因与持仓分析
                     if (Mouse.IsOver(row))
@@ -419,9 +426,34 @@ namespace RimDigitalLife_RimPay
                         }
                         sbTip.AppendLine();
                         sbTip.AppendLine("RP_W_Stock_TipPrice".Translate(s.price.ToString("F2"), changeStr));
+                        sbTip.AppendLine("RP_W_Stock_TipPrice".Translate(s.price.ToString("F2"), changeStr));
+                        if (s.dividendYield > 0)
+                        {
+                            long divAccum = comp.GetStockDividend(s.code);
+                            sbTip.AppendLine("RP_Stock_DivYield".Translate((s.dividendYield * 100f).ToString("F1")));
+                            sbTip.AppendLine("RP_Stock_DivNext".Translate(s.dividendDaysLeft));
+                            if (divAccum > 0)
+                            {
+                                sbTip.AppendLine("RP_Stock_DivAccum".Translate(divAccum));
+                            }
+                        }
                         if (held > 0)
                         {
                             sbTip.AppendLine("RP_W_Stock_TipHeld".Translate(held, marketValue, (profit >= 0 ? "+" : "") + profit));
+                        }
+                        if (s.dividendYield > 0)
+                        {
+                            long divAccum = comp.GetStockDividend(s.code);
+                            sbTip.AppendLine("RP_Stock_DivYield".Translate((s.dividendYield * 100f).ToString("F1")));
+                            sbTip.AppendLine("RP_Stock_DivNext".Translate(s.dividendDaysLeft));
+                            if (divAccum > 0)
+                            {
+                                sbTip.AppendLine("RP_Stock_DivAccum".Translate(divAccum));
+                            }
+                        }
+                        else
+                        {
+                            sbTip.AppendLine("RP_Stock_DivNone".Translate());
                         }
                         if (!string.IsNullOrEmpty(s.lastHeadline))
                         {
@@ -540,35 +572,36 @@ namespace RimDigitalLife_RimPay
                 if (depositAmount > 0 && depositAmount <= physicalSilver)
                 {
                     int removed = RemovePhysicalSilver(map, depositAmount);
-                    if (removed > 0) { comp.ModifyTreasury(removed, "RP_Reason_SilverDeposit"); Messages.Message("RP_W_Treasury_DepositDone".Translate(removed), MessageTypeDefOf.PositiveEvent); depositAmount = 0; depositBuffer = "0"; }
+                    if (removed > 0) { comp.ModifyTreasury(removed, "RP_Reason_SilverDeposit"); comp.NotifyFirstTreasuryDeposit(); Messages.Message("RP_W_Treasury_DepositDone".Translate(removed), MessageTypeDefOf.PositiveEvent); depositAmount = 0; depositBuffer = "0"; }
                 }
             }
             list.Gap(10f);
             list.Label("RP_W_Treasury_WithdrawLabel".Translate());
             Rect withRow = list.GetRect(30f);
             Rect withInput = new Rect(withRow.x, withRow.y, withRow.width - 125f, withRow.height);
-            Widgets.TextFieldNumeric(withInput, ref withdrawAmount, ref withdrawBuffer, 0, comp.CloudTreasuryBalance);
+            Widgets.TextFieldNumeric(withInput, ref withdrawAmount, ref withdrawBuffer, 0, comp.CloudTreasuryBalanceLong);
             Rect withAllBtn = new Rect(withInput.xMax + 5f, withRow.y, 55f, withRow.height);
             if (Widgets.ButtonText(withAllBtn, "RP_W_Treasury_All".Translate()))
             {
-                withdrawAmount = comp.CloudTreasuryBalance; withdrawBuffer = withdrawAmount.ToString();
+                withdrawAmount = comp.CloudTreasuryBalanceLong; withdrawBuffer = withdrawAmount.ToString();
             }
             Rect withBtn = new Rect(withAllBtn.xMax + 5f, withRow.y, 60f, withRow.height);
             if (ColoredButton(withBtn, "RP_W_Treasury_WithdrawBtn".Translate(), new Color(0.55f, 0.15f, 0.15f)))
             {
-                if (withdrawAmount > 0 && withdrawAmount <= comp.CloudTreasuryBalance)
+                if (withdrawAmount > 0 && withdrawAmount <= comp.CloudTreasuryBalanceLong)
                 {
                     comp.ModifyTreasury(-withdrawAmount, "RP_Reason_SilverWithdraw");
                     Thing silver = ThingMaker.MakeThing(ThingDefOf.Silver);
-                    silver.stackCount = withdrawAmount;
-                    IntVec3 pos = GetCommsConsolePos(map) ?? DropCellFinder.TradeDropSpot(map);
+                    silver.stackCount = withdrawAmount > int.MaxValue ? int.MaxValue : (int)withdrawAmount;
+                    // 取款实体白银落点优先级：RimPay信标 > 通讯台 > 轨道贸易投送点
+                    IntVec3 pos = GetWithdrawDropPos(map) ?? DropCellFinder.TradeDropSpot(map);
                     GenPlace.TryPlaceThing(silver, pos, map, ThingPlaceMode.Near);
                     Messages.Message("RP_W_Treasury_WithdrawDone".Translate(withdrawAmount), MessageTypeDefOf.PositiveEvent);
                     withdrawAmount = 0; withdrawBuffer = "0";
                 }
             }
             list.Gap(10f);
-            list.Label("RP_W_Treasury_DepositAvail".Translate(physicalSilver, comp.CloudTreasuryBalance));
+            list.Label("RP_W_Treasury_DepositAvail".Translate(physicalSilver, comp.CloudTreasuryBalanceLong));
             list.End();
         }
 
@@ -615,7 +648,7 @@ namespace RimDigitalLife_RimPay
                 {
                     Rect row = new Rect(viewRect.x, rowY, viewRect.width, 24f);
                     Widgets.DrawBoxSolid(row, new Color(0.15f, 0.15f, 0.15f, 0.3f));
-                    int bal = comp.GetBalance(p);
+                    long bal = comp.GetBalanceLong(p);
                     int salary = GetSalary(comp, p);
                     string tier = GetSalaryTier(p, comp, out Color tierColor);
 
@@ -723,6 +756,80 @@ namespace RimDigitalLife_RimPay
             }
         }
 
+        private void DrawDepositTab(Rect rect, GameComponent_RimPay comp)
+        {
+            Listing_Standard outer = new Listing_Standard();
+            outer.Begin(rect);
+            Text.Font = GameFont.Medium;
+            outer.Label("RP_Deposit_Title".Translate());
+            Text.Font = GameFont.Small;
+            outer.GapLine();
+
+            outer.Label("RP_Deposit_Locked".Translate(comp.DepositsLocked, comp.CloudTreasuryBalanceLong, comp.DepositCount, GameComponent_RimPay.MaxDeposits));
+            outer.Gap(6f);
+
+            if (comp.DepositCount == 0)
+            {
+                outer.Label("RP_Deposit_None".Translate());
+            }
+            else
+            {
+                for (int i = 0; i < comp.DepositCount; i++)
+                {
+                    DepositRecord d = comp.GetDeposit(i);
+                    if (d == null) continue;
+                    Rect row = outer.GetRect(26f);
+                    Widgets.DrawBoxSolid(row, new Color(0.15f, 0.15f, 0.15f, 0.3f));
+                    Widgets.Label(new Rect(row.x + 6f, row.y, row.width - 88f, row.height),
+                        "RP_Deposit_Row".Translate(d.amount, (int)(d.rate * 100f), d.termDays, d.daysLeft));
+                    Rect btnRect = new Rect(row.xMax - 78f, row.y + 2f, 72f, 22f);
+                    if (Widgets.ButtonText(btnRect, "RP_Deposit_EarlyBtn".Translate()))
+                    {
+                        comp.WithdrawDepositEarly(i);
+                    }
+                    outer.Gap(4f);
+                }
+            }
+
+            outer.Gap(10f);
+            Text.Font = GameFont.Medium;
+            outer.Label("RP_Deposit_TermHead".Translate());
+            Text.Font = GameFont.Small;
+            outer.Gap(4f);
+
+            if (outer.RadioButton("RP_Deposit_Term15".Translate(), depositTerm == 15)) depositTerm = 15;
+            if (outer.RadioButton("RP_Deposit_Term30".Translate(), depositTerm == 30)) depositTerm = 30;
+            if (outer.RadioButton("RP_Deposit_Term60".Translate(), depositTerm == 60)) depositTerm = 60;
+
+            outer.Gap(8f);
+            outer.Label("RP_Deposit_NewHead".Translate());
+            Rect inputRow = outer.GetRect(30f);
+            Rect inputRect = new Rect(inputRow.x, inputRow.y, inputRow.width - 130f, inputRow.height);
+            Widgets.TextFieldNumeric(inputRect, ref depositNewAmount, ref depositNewBuffer, 0f, 1e18f);
+            Rect openBtn = new Rect(inputRect.xMax + 6f, inputRow.y, 118f, inputRow.height);
+
+            if (Widgets.ButtonText(openBtn, "RP_Deposit_OpenBtn".Translate()))
+            {
+                if (comp.DepositCount >= GameComponent_RimPay.MaxDeposits)
+                {
+                    Messages.Message("RP_Deposit_Full".Translate(), MessageTypeDefOf.RejectInput, false);
+                }
+                else if (depositNewAmount <= 0 || depositNewAmount > comp.CloudTreasuryBalanceLong)
+                {
+                    Messages.Message("RP_Deposit_Insufficient".Translate(), MessageTypeDefOf.RejectInput, false);
+                }
+                else if (comp.OpenDeposit(depositNewAmount, depositTerm) == GameComponent_RimPay.DepositOpenResult.Ok)
+                {
+                    Messages.Message("RP_Deposit_Opened".Translate(depositNewAmount, depositTerm), MessageTypeDefOf.PositiveEvent, false);
+                    depositNewAmount = 0; depositNewBuffer = "0";
+                }
+            }
+
+            outer.Gap(8f);
+            outer.Label("RP_Deposit_Info".Translate());
+            outer.End();
+        }
+
         private static bool ColoredButton(Rect rect, string label, Color bgColor)
         {
             bool hovered = Mouse.IsOver(rect);
@@ -738,19 +845,19 @@ namespace RimDigitalLife_RimPay
             return false;
         }
 
-        private static int RemovePhysicalSilver(Map map, int totalToRemove)
+        private static int RemovePhysicalSilver(Map map, long totalToRemove)
         {
-            int remaining = totalToRemove;
+            long remaining = totalToRemove;
             foreach (Thing silver in map.listerThings.ThingsOfDef(ThingDefOf.Silver).ToList())
             {
                 if (remaining <= 0) break;
                 if (!silver.Spawned) continue;
-                int take = Mathf.Min(silver.stackCount, remaining);
+                int take = (int)System.Math.Min(silver.stackCount, remaining);
                 Thing taken = silver.SplitOff(take);
                 if (taken != null) { taken.Destroy(); remaining -= take; }
             }
             map.resourceCounter.UpdateResourceCounts();
-            return totalToRemove - remaining;
+            return (int)(totalToRemove - remaining);
         }
 
         private static IntVec3? GetCommsConsolePos(Map map)
@@ -758,6 +865,16 @@ namespace RimDigitalLife_RimPay
             foreach (Building b in map.listerBuildings.allBuildingsColonist)
                 if (b is Building_CommsConsole) return b.Position;
             return null;
+        }
+
+        // 取款实体白银落点优先级：RimPay信标 > 通讯台 > 轨道贸易投送点
+        private static IntVec3? GetWithdrawDropPos(Map map)
+        {
+            ThingDef beaconDef = DefDatabase<ThingDef>.GetNamed("RimPayBeacon", false);
+            if (beaconDef != null)
+                foreach (Thing b in map.listerThings.ThingsOfDef(beaconDef))
+                    if (b.Spawned) return b.Position;
+            return GetCommsConsolePos(map);
         }
     }
 }

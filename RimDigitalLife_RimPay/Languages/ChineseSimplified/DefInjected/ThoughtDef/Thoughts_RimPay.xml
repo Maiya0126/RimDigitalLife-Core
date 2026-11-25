@@ -12,4 +12,8 @@
 	<RimDigital_Profit.description>今天买的股票涨了，赚了不少数字白银！感觉我就是股神！</RimDigital_Profit.description>
 	<RimDigital_Loss.label>炒股亏损</RimDigital_Loss.label>
 	<RimDigital_Loss.description>买的股票跌了...亏了不少数字白银，再也不碰了！（下次一定）</RimDigital_Loss.description>
+	<RimDigital_FiscalCrisis.label>财政危机</RimDigital_FiscalCrisis.label>
+	<RimDigital_FiscalCrisis.description>国库空了，听说长官连工资都发不出来了。这殖民地该不会要完吧？我攒的钱还取得出来吗？</RimDigital_FiscalCrisis.description>
+	<RimDigital_CrisisRelief.label>危机解除</RimDigital_CrisisRelief.label>
+	<RimDigital_CrisisRelief.description>国库又有钱了，工资照发，房租照收。虽然只是数字，但心里踏实多了。</RimDigital_CrisisRelief.description>
 </LanguageData>

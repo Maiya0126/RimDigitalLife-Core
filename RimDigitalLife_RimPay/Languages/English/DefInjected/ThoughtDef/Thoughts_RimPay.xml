@@ -12,4 +12,8 @@
 	<RimDigital_Profit.description>The stocks I bought went up today. Made quite a bit of digital silver! I'm basically the stock god!</RimDigital_Profit.description>
 	<RimDigital_Loss.label>stock loss</RimDigital_Loss.label>
 	<RimDigital_Loss.description>The stocks I bought dropped... lost quite a bit of digital silver. Never touching those again! (Next time for sure)</RimDigital_Loss.description>
+	<RimDigital_FiscalCrisis.label>fiscal crisis</RimDigital_FiscalCrisis.label>
+	<RimDigital_FiscalCrisis.description>The colony treasury is empty. Word has it pay can't be issued anymore. Is this place finished? Will my savings still be there?</RimDigital_FiscalCrisis.description>
+	<RimDigital_CrisisRelief.label>crisis over</RimDigital_CrisisRelief.label>
+	<RimDigital_CrisisRelief.description>The treasury has money again. Wages will be paid and rent collected as usual. It's just numbers, but it feels reassuring.</RimDigital_CrisisRelief.description>
 </LanguageData>

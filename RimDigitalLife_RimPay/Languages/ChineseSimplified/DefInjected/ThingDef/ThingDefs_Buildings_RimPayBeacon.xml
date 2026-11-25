@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- RimPay 信标 -->
+  <RimPayBeacon.label>RimPay 信标</RimPayBeacon.label>
+  <RimPayBeacon.description>紧凑的 RimPay 数字金融信标，内置微聚变电池，无需电力网络即可运行。提供数字国库终端与殖民地财报，并可兼作轨道贸易信标（安装量子网络拓展后支持全图贸易）。无需研究即可建造。</RimPayBeacon.description>
+
+</LanguageData>

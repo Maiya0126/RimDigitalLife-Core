@@ -587,7 +587,12 @@
   <RP_W_Stock_TipSectors>Sector: {0}  |  Base volatility: {1}%</RP_W_Stock_TipSectors>
   <RP_W_Stock_TipFaction>Bound faction: {0} (goodwill: {1} / {2})</RP_W_Stock_TipFaction>
   <RP_W_Stock_TipPrice>Current price: {0} @silver  |  Today's change: {1}</RP_W_Stock_TipPrice>
-  <RP_W_Stock_TipHeld>Treasury holdings: {0} shares  |  Market value: {1} @silver  |  Position P/L: {2} @silver</RP_W_Stock_TipHeld>
+  <RP_Stock_DivYield>Dividend yield: {0}% per period</RP_Stock_DivYield>
+  <RP_Stock_DivNext>Next dividend in {0} days</RP_Stock_DivNext>
+  <RP_Stock_DivEst>Estimated payout: {0} @silver</RP_Stock_DivEst>
+  <RP_Stock_DivAccum>Dividends received: {0} @silver</RP_Stock_DivAccum>
+  <RP_Stock_DivNone>No dividend paid</RP_Stock_DivNone>
+  <RP_Reason_StockDividend>Stock dividend</RP_Reason_StockDividend>
   <RP_W_Stock_TipHeadline>&lt;b&gt;[Latest Move Explained]&lt;/b&gt;\n{0}</RP_W_Stock_TipHeadline>
   <RP_W_Stock_TipNoEvent>&lt;i&gt;[Recent News] Trading proceeds normally; no sudden events.&lt;/i&gt;</RP_W_Stock_TipNoEvent>
   <RP_W_Stock_Detail>Details</RP_W_Stock_Detail>
@@ -650,4 +655,73 @@
   <RP_W_Finance_NoColonists>No colonists.</RP_W_Finance_NoColonists>
   <RP_W_Finance_RosterLine>  {0}  —  Balance: {1} @silver  |  Est. daily wage: {2} @silver</RP_W_Finance_RosterLine>
   <RP_W_Finance_Footnote>&lt;i&gt;Tip: select a colonist and click the wallet icon on the bottom bar to view their transaction history.&lt;/i&gt;</RP_W_Finance_Footnote>
+  <!-- ==================== RimPay Beacon / Digital Payment / Intro Letter ==================== -->
+  <RP_Beacon_Finance_Label>Colony finance report</RP_Beacon_Finance_Label>
+  <RP_Beacon_Finance_Desc>Open the colony finance report: total assets and colonist finance roster.</RP_Beacon_Finance_Desc>
+  <RP_Beacon_MapTrade_Label>Map-wide trade</RP_Beacon_MapTrade_Label>
+  <RP_Beacon_MapTrade_Desc>Toggle map-wide trade: when on, any powered trade beacon (including this one) makes ALL items on the map available for orbital trade and pod launches, no hauling to the beacon radius.</RP_Beacon_MapTrade_Desc>
+  <RP_Beacon_MapTrade_On>Map-wide trade ON: all map items are available for orbital trade and pod launches.</RP_Beacon_MapTrade_On>
+  <RP_Beacon_MapTrade_Off>Map-wide trade OFF: orbital trade only covers items within beacon range.</RP_Beacon_MapTrade_Off>
+  <RP_Set_DigitalPay_Title>Digital Trade Payment</RP_Set_DigitalPay_Title>
+  <RP_Set_DigitalPay_Desc>When on, trade window funds = all map silver + digital treasury. Synced with the toggle on the RimPay beacon.</RP_Set_DigitalPay_Desc>
+  <RP_Set_DigitalPay_Enable>Enable digital payment</RP_Set_DigitalPay_Enable>
+  <RP_Set_DigitalPay_EnableDesc>Trades consume physical silver first, and the digital treasury covers shortfalls seamlessly.</RP_Set_DigitalPay_EnableDesc>
+  <RP_Intro_LetterTitle>Welcome to the digital economy - RimPay</RP_Intro_LetterTitle>
+  <RP_Intro_LetterBody>Your colony's financial system is now connected to the RimPay digital economy!
+
+Quick start in 3 steps:
+1. Open the Architect menu (Misc category) and build a RimPay beacon (no research needed, 50 steel + 30 silver, built-in micro fusion cell). It doubles as an orbital trade beacon.
+2. Select the beacon and click "Treasury" to deposit map silver into the cloud: silver outside the map wealth count means smaller raids.
+3. Trade funds = all map silver + digital treasury (toggle in mod settings), no more hauling silver around. With the QuantumNet expansion, the "Map-wide trade" toggle on the beacon makes all map items available for orbital trade.
+
+Colonists draw daily wages, meals and lodging are charged automatically, and savings earn daily interest - the whole RimPay digital economy runs itself. Also, the RimPay Union offers a welcome gift for newly connected colonies: even if you don't build a beacon yourself, a free one will be airdropped on day 3 (colonies that already have one are skipped automatically). Enjoy!</RP_Intro_LetterBody>
+
+  <RP_Deposit_Tab>Deposits</RP_Deposit_Tab>
+  <RP_Deposit_Title>Fixed Deposits</RP_Deposit_Title>
+  <RP_Deposit_Locked>Locked: {0} @silver | Free treasury: {1} @silver | Deposits: {2}/{3}</RP_Deposit_Locked>
+  <RP_Deposit_None>No active deposits.</RP_Deposit_None>
+  <RP_Deposit_Row>{0} @silver, {1}% rate, {2}-day term, {3} days left</RP_Deposit_Row>
+  <RP_Deposit_EarlyBtn>Withdraw</RP_Deposit_EarlyBtn>
+  <RP_Deposit_TermHead>Choose a term:</RP_Deposit_TermHead>
+  <RP_Deposit_Term15>15 days, 2%</RP_Deposit_Term15>
+  <RP_Deposit_Term30>30 days, 5%</RP_Deposit_Term30>
+  <RP_Deposit_Term60>60 days, 12%</RP_Deposit_Term60>
+  <RP_Deposit_NewHead>Amount to deposit:</RP_Deposit_NewHead>
+  <RP_Deposit_OpenBtn>Open deposit</RP_Deposit_OpenBtn>
+  <RP_Deposit_Full>Deposit limit reached (10).</RP_Deposit_Full>
+  <RP_Deposit_Insufficient>Insufficient treasury balance.</RP_Deposit_Insufficient>
+  <RP_Deposit_Opened>Fixed deposit opened: {0} @silver locked for {1} days.</RP_Deposit_Opened>
+  <RP_Deposit_Matured>Deposit matured: {0} @silver returned to treasury, interest earned {1} @silver.</RP_Deposit_Matured>
+  <RP_Deposit_EarlyMsg>Early withdrawal: {0} @silver principal returned, interest forfeited.</RP_Deposit_EarlyMsg>
+  <RP_Deposit_Info>Interest is generated by the Interstellar Bank at maturity. Early withdrawal returns principal only.</RP_Deposit_Info>
+  <RP_Reason_DepositOpen>Fixed deposit opened</RP_Reason_DepositOpen>
+  <RP_Reason_DepositMature>Deposit matured</RP_Reason_DepositMature>
+  <RP_Reason_DepositEarly>Deposit withdrawn early</RP_Reason_DepositEarly>
+  <RP_Reason_DepositRepay>Deposit principal returned</RP_Reason_DepositRepay>
+  <RP_Reason_DepositInterest>Deposit interest</RP_Reason_DepositInterest>
+  <RP_Milestone_LetterTitle>Treasury Milestone: {0} silver</RP_Milestone_LetterTitle>
+  <RP_Milestone_LetterBody>The treasury has crossed {0} silver! The colony's wealth is now the talk of the Rim.</RP_Milestone_LetterBody>
+  <RP_Milestone_FeedTitle>Breaking: treasury hits {0}</RP_Milestone_FeedTitle>
+  <RP_Milestone_FeedBody>Anonymous insider: colony treasury now holds {0} silver. Analysts stunned.</RP_Milestone_FeedBody>
+  <RP_Milestone_FeedTag>Milestone</RP_Milestone_FeedTag>
+  <RP_Crisis_LetterTitle>Fiscal Crisis</RP_Crisis_LetterTitle>
+  <RP_Crisis_LetterBody>The treasury has been empty for {0} days. Wages cannot be paid and the colonists are worried. Refill the treasury!</RP_Crisis_LetterBody>
+  <RP_Crisis_FeedTitle>Breaking: colony treasury empty</RP_Crisis_FeedTitle>
+  <RP_Crisis_FeedBody>The colony treasury has been empty for {0} days. Will there be a mutiny?</RP_Crisis_FeedBody>
+  <RP_Crisis_FeedTag>Fiscal crisis</RP_Crisis_FeedTag>
+  <RP_Crisis_RecoveryTitle>Crisis Over</RP_Crisis_RecoveryTitle>
+  <RP_Crisis_RecoveryBody>The treasury has funds again. Payroll will resume, and the colonists can breathe easy.</RP_Crisis_RecoveryBody>
+  <RP_Guide_DepositTitle>First deposit made</RP_Guide_DepositTitle>
+  <RP_Guide_DepositBody>Good. Silver in the cloud treasury is invisible to raiders and doesn't count toward map wealth, which means smaller raids. Keep saving.</RP_Guide_DepositBody>
+  <RP_Guide_PaydayTitle>First payroll complete</RP_Guide_PaydayTitle>
+  <RP_Guide_PaydayBody>Wages were paid automatically to your colonists today from the treasury. Keep the treasury funded so no one misses a payday.</RP_Guide_PaydayBody>
+  <RP_Guide_LoanTitle>First loan recorded</RP_Guide_LoanTitle>
+  <RP_Guide_LoanBody>The loan has been recorded with the Interstellar Fund. Repayment of principal plus interest is due every 15 days at settlement; miss it and relations suffer.</RP_Guide_LoanBody>
+  <RP_Starter_FeedTitle>Breaking: new colony joins digital economy</RP_Starter_FeedTitle>
+  <RP_Starter_FeedBody>A starter beacon was airdropped to a young colony. Analysts expect rapid growth.</RP_Starter_FeedBody>
+  <RP_Starter_FeedTag>Starter kit</RP_Starter_FeedTag>
+  <RP_Starter_MissionTitle>RimPay Union: Digital Services Activated</RP_Starter_MissionTitle>
+  <RP_Starter_MissionBody>Dear customer: welcome to the RimPay Union digital economy network! As a welcome gift, we will airdrop a free RimPay service beacon on the 3rd day of your colony (no materials or research needed, please watch for and install it). Once installed, you can open the Treasury Terminal on the beacon and use: cloud treasury deposits (not counted as map wealth, reducing raid size); daily automatic payroll; fixed deposits (15/30/60-day terms with different rates); interstellar loans (repay on schedule); global stock market investment. RimPay Union, making every piece of silver work for you.</RP_Starter_MissionBody>
+  <RP_Starter_DeliveredTitle>RimPay Union: Beacon Delivered</RP_Starter_DeliveredTitle>
+  <RP_Starter_DeliveredBody>Your free RimPay service beacon has been airdropped by the RimPay Union! Pick it up and install it. Then open the Treasury Terminal: 1. deposit silver into the cloud treasury; 2. daily automatic payroll, rent collection and interest once the treasury has funds; 3. open fixed deposits; 4. take faction loans and repay them on schedule; 5. invest in the global stock market.</RP_Starter_DeliveredBody>
 </LanguageData>

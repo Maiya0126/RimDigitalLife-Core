@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- RimPay beacon -->
+  <RimPayBeacon.label>RimPay beacon</RimPayBeacon.label>
+  <RimPayBeacon.description>A compact RimPay financial terminal beacon. Self-powered with a built-in micro fusion cell. Provides the colony treasury terminal, colony finance report, and works as an orbital trade beacon (full-map trade when QuantumNet is installed). No research required.</RimPayBeacon.description>
+
+</LanguageData>

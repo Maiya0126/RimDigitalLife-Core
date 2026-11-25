@@ -278,6 +278,14 @@ namespace RimDigitalLife_RimPay
                 "RP_Set_RimStock_EnableDesc".Translate());
             listing.Gap(10f);
 
+            // ============ 数字支付 / RimPay 信标 ============
+            listing.Label("<b>" + "RP_Set_DigitalPay_Title".Translate() + "</b>");
+            listing.GapLine();
+            listing.Label("<i>" + "RP_Set_DigitalPay_Desc".Translate() + "</i>");
+            listing.CheckboxLabeled("RP_Set_DigitalPay_Enable".Translate(), ref settings.enableDigitalTradePayment,
+                "RP_Set_DigitalPay_EnableDesc".Translate());
+            listing.Gap(10f);
+
             listing.Gap(6f);
             listing.Label("<b>" + "RP_Set_Version".Translate("v1.1.0") + "</b>");
 

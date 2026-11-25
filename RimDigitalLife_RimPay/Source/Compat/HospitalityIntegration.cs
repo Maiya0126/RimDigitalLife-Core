@@ -199,7 +199,7 @@ namespace RimDigitalLife_RimPay
                 if (!Enabled || inSettle) return;
                 var comp = PayComp();
                 if (comp == null) return;
-                __result += comp.GetBalance(pawn);
+                __result = (int)System.Math.Min((long)__result + comp.GetBalanceLong(pawn), (long)int.MaxValue);
             }
             catch { }
         }
@@ -331,7 +331,7 @@ namespace RimDigitalLife_RimPay
                 if (!Enabled || inSettle) return;
                 var comp = PayComp();
                 if (comp == null) return;
-                __result += comp.GetBalance(pawn);
+                __result = (int)System.Math.Min((long)__result + comp.GetBalanceLong(pawn), (long)int.MaxValue);
             }
             catch (Exception ex)
             {

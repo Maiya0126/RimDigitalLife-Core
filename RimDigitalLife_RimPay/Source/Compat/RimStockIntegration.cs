@@ -101,7 +101,7 @@ namespace RimDigitalLife_RimPay
                 if (!Enabled || inDepositFlow) return; // 防自嵌套：prefix 内部调用时返回原始值
                 var comp = PayComp();
                 if (comp == null) return;
-                long total = (long)__result + comp.CloudTreasuryBalance;
+                long total = (long)__result + comp.CloudTreasuryBalanceLong;
                 __result = (int)Math.Min(total, int.MaxValue);
             }
             catch (Exception ex)

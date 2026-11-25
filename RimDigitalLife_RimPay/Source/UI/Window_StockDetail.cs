@@ -39,11 +39,31 @@ namespace RimDigitalLife_RimPay
             listing.Label("RP_W_Stock_DetailTitle".Translate(stock.code, stock.name.Translate()));
             Text.Font = GameFont.Small;
 
-            int heldStock = comp.GetStockHeld(stock.code);
-            int stockProfit = comp.GetStockProfit(stock.code);
+            long heldStock = comp.GetStockHeld(stock.code);
+            long stockProfit = comp.GetStockProfit(stock.code);
             string profitStr = stockProfit >= 0 ? $"+{stockProfit}" : $"{stockProfit}";
             Color profitColor = stockProfit >= 0 ? Color.green : Color.red;
             listing.Label("RP_W_Stock_DetailInfo".Translate(stock.price.ToString("F2"), changeStr.Colorize(changeColor), heldStock, profitStr.Colorize(profitColor)));
+
+            // 股息信息行 (Tiny 灰字)
+            Text.Font = GameFont.Tiny;
+            GUI.color = new Color(0.75f, 0.75f, 0.75f);
+            if (stock.dividendYield > 0)
+            {
+                long divAccum = comp.GetStockDividend(stock.code);
+                long divEst = (long)System.Math.Round(heldStock * stock.price * stock.dividendYield);
+                string divText = "RP_Stock_DivYield".Translate((stock.dividendYield * 100f).ToString("F1")).ToString()
+                    + "  " + "RP_Stock_DivNext".Translate(stock.dividendDaysLeft).ToString()
+                    + (heldStock > 0 ? "  " + "RP_Stock_DivEst".Translate(divEst).ToString() : "")
+                    + (divAccum > 0 ? "  " + "RP_Stock_DivAccum".Translate(divAccum).ToString() : "");
+                listing.Label(divText);
+            }
+            else
+            {
+                listing.Label("RP_Stock_DivNone".Translate().ToString());
+            }
+            GUI.color = Color.white;
+            Text.Font = GameFont.Small;
 
             if (!string.IsNullOrEmpty(stock.desc))
             {
@@ -71,7 +91,7 @@ namespace RimDigitalLife_RimPay
             listing.Gap(12f);
 
             // 交易操作区
-            listing.Label("RP_W_Stock_TradeTitle".Translate(comp.CloudTreasuryBalance));
+            listing.Label("RP_W_Stock_TradeTitle".Translate(comp.CloudTreasuryBalanceLong));
             Rect tradeRow = listing.GetRect(30f);
             Rect inputRect = new Rect(tradeRow.x, tradeRow.y, 140f, tradeRow.height);
             Widgets.TextFieldNumeric(inputRect, ref tradeAmount, ref tradeBuffer, 1, 10000);
@@ -86,10 +106,10 @@ namespace RimDigitalLife_RimPay
 
             // 买入按钮 (绿)
             Rect buyBtn = new Rect(q3.xMax + 20f, tradeRow.y, 75f, tradeRow.height);
-            int totalBuyCost = Mathf.RoundToInt((float)(tradeAmount * stock.price));
+            long totalBuyCost = (long)System.Math.Round(tradeAmount * stock.price);
             if (ColoredButton(buyBtn, "RP_W_Stock_Buy".Translate(), new Color(0.15f, 0.55f, 0.2f)))
             {
-                if (comp.CloudTreasuryBalance >= totalBuyCost)
+                if (comp.CloudTreasuryBalanceLong >= totalBuyCost)
                 {
                     comp.BuyStock(stock.code, tradeAmount, stock.price);
                     comp.ModifyTreasury(-totalBuyCost, "RP_Reason_StockBuy");
@@ -103,8 +123,8 @@ namespace RimDigitalLife_RimPay
 
             // 卖出按钮 (红)
             Rect sellBtn = new Rect(buyBtn.xMax + 8f, tradeRow.y, 75f, tradeRow.height);
-            int held = comp.GetStockHeld(stock.code);
-            int totalSellRevenue = Mathf.RoundToInt((float)(tradeAmount * stock.price));
+            long held = comp.GetStockHeld(stock.code);
+            long totalSellRevenue = (long)System.Math.Round(tradeAmount * stock.price);
             if (ColoredButton(sellBtn, "RP_W_Stock_Sell".Translate(), new Color(0.55f, 0.15f, 0.15f)))
             {
                 if (held >= tradeAmount)

@@ -17,6 +17,10 @@ namespace RimDigitalLife_RimPay
         [HarmonyPostfix]
         public static void Postfix(Tradeable __instance, Transactor trans, ref int __result)
         {
+            // 数字支付总开关关闭时不虚增资金（信标 gizmo / mod 设置可切换）
+            var S = RimPayMod.settings;
+            if (S == null || !S.enableDigitalTradePayment) return;
+
             // 只有当查询玩家（Colony）的资金，并且当前物品是货币（白银）时才介入
             if (trans == Transactor.Colony && __instance.IsCurrency && __instance.ThingDef == ThingDefOf.Silver)
             {
@@ -24,7 +28,7 @@ namespace RimDigitalLife_RimPay
                 if (comp != null)
                 {
                     // 让系统认为玩家拥有的总资金加上了数字国库里的余额
-                    __result += comp.CloudTreasuryBalance;
+                    __result = (int)System.Math.Min((long)__result + comp.CloudTreasuryBalanceLong, (long)int.MaxValue);
                 }
             }
         }
@@ -38,6 +42,10 @@ namespace RimDigitalLife_RimPay
     {        [HarmonyPrefix]
         public static bool Prefix(Tradeable __instance)
         {
+            // 数字支付总开关关闭时不接管结算（信标 gizmo / mod 设置可切换）
+            var S0 = RimPayMod.settings;
+            if (S0 == null || !S0.enableDigitalTradePayment) return true;
+
             // 如果不是玩家付款，或者物品不是白银，走原版逻辑
             if (__instance.ActionToDo != TradeAction.PlayerSells || !__instance.IsCurrency || __instance.ThingDef != ThingDefOf.Silver)
             {

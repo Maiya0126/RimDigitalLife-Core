@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ============================================================ -->
+  <!-- RimPay 信标：数字金融终端 + 自发电 + 全图贸易信标             -->
+  <!-- 继承原版轨道贸易信标类（Building_OrbitalTradeBeacon），        -->
+  <!-- 通电即被 QuantumNet 全图贸易判定识别（AllBuildingsColonist     -->
+  <!-- OfClass<Building_OrbitalTradeBeacon>）。                      -->
+  <!-- 开局可造：无研究前置。造价 50 钢 + 30 白银。自发电 1 瓦。      -->
+  <!-- 贴图：金色数字金融信标（128x128 透明底），整体偏小以弱化细节粗糙感 -->
+  <!-- ============================================================ -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>RimPayBeacon</defName>
+    <label>RimPay beacon</label>
+    <thingClass>RimDigitalLife_RimPay.Building_RimPayBeacon</thingClass>
+    <graphicData>
+      <texPath>Things/Building/RimPayBeacon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shadowData>
+        <volume>(0.3, 0.2, 0.3)</volume>
+        <offset>(0,0,-0.1)</offset>
+      </shadowData>
+      <damageData>
+        <rect>(0.2, 0.2, 0.6, 0.6)</rect>
+      </damageData>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToBuild>600</WorkToBuild>
+      <Flammability>0.4</Flammability>
+      <Mass>4</Mass>
+    </statBases>
+    <description>A compact RimPay financial terminal beacon. Self-powered with a built-in micro fusion cell. Provides the colony treasury terminal, colony finance report, digital trade payment toggle, and works as an orbital trade beacon (full-map trade when QuantumNet is installed). No research required.</description>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <fillPercent>0.15</fillPercent>
+    <costList>
+      <Steel>50</Steel>
+      <Silver>30</Silver>
+    </costList>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Small</destroySound>
+    </building>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>-1</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable"/>
+    </comps>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <pathCost>14</pathCost>
+    <designationCategory>Misc</designationCategory>
+    <uiOrder>2099</uiOrder>
+    <rotatable>false</rotatable>
+    <selectable>true</selectable>
+  </ThingDef>
+
+</Defs>
