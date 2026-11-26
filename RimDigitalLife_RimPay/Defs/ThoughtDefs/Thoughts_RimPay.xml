@@ -83,6 +83,8 @@
 				<baseMoodEffect>-6</baseMoodEffect>
 			</li>
 		</stages>
+	</ThoughtDef>
+
 	<ThoughtDef>
 		<defName>RimDigital_FiscalCrisis</defName>
 		<durationDays>1</durationDays>
