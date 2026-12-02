@@ -358,13 +358,11 @@ namespace RimDigitalLife_RimPay
             if (map == null) return;
 
             // 0. AI 经济：若开启，请求今日 AI 倍率（失败自动回退 1.0）
-            float aiSalaryMult = 1f;
             float aiRentMult = 1f;
             float aiInterestDelta = 0f;
             if (RimPayMod.settings?.enableEconomyAI ?? false)
             {
                 RimPayAIProvider.RequestDailyEconomyIfNeeded();
-                aiSalaryMult = RimPayAIProvider.salaryMultiplier;
                 aiRentMult = RimPayAIProvider.rentMultiplier;
                 aiInterestDelta = RimPayAIProvider.interestRateDelta;
             }
@@ -384,8 +382,8 @@ namespace RimDigitalLife_RimPay
                 if (pawn == null || pawn.Dead || pawn.Suspended || pawn.IsQuestLodger()) continue;
                 totalColonists++;
 
-                // 1. 发放工资
-                int dailySalary = Mathf.RoundToInt(CalculateDailySalary(pawn) * aiSalaryMult);
+                // 1. 发放工资（与名册显示同一出口：手动档位 + AI 倍率）
+                int dailySalary = GetDailySalary(pawn);
                 if (dailySalary > 0)
                 {
                     if (cloudTreasuryBalance >= dailySalary)
@@ -831,6 +829,16 @@ namespace RimDigitalLife_RimPay
             var S = RimPayMod.settings;
             if (S == null || !S.enableSalary) return 0;
 
+            // 第零层：国库终端名册手动指定的档位（优先于自动判定，扣款与显示一致）
+            string custom = GetPawnCustomType(pawn);
+            if (custom == "Child") return S.childSalary;
+            if (custom == "Slave") return S.slaveSalary;
+            if (custom == "Expert") return S.baseSalary + S.expertBonus;
+            if (custom == "Skilled") return S.baseSalary + S.skilledBonus;
+            if (custom == "Basic") return S.baseSalary + S.basicBonus;
+            if (custom == "Novice") return S.baseSalary;
+            // custom == null 或未知值 → 落回下面的自动判定
+
             // 第一层：基础零花钱/保底
             int salary = S.baseSalary;
 
@@ -861,6 +869,14 @@ namespace RimDigitalLife_RimPay
             else if (bestSkill >= 6) salary += S.basicBonus;  // 普通工人
 
             return salary;
+        }
+
+        // 当前实际日薪（手动档位/自动判定 × AI 工资倍率）——
+        // 发薪扣款、终端名册、财经日报统一使用此出口，保证显示与扣款一致
+        public int GetDailySalary(Pawn pawn)
+        {
+            float mult = (RimPayMod.settings?.enableEconomyAI ?? false) ? RimPayAIProvider.salaryMultiplier : 1f;
+            return Mathf.RoundToInt(CalculateDailySalary(pawn) * mult);
         }
 
         // 数字国库余额（int 兼容层：RimTuber / Rim Pawnshop / QuantumNet 反射

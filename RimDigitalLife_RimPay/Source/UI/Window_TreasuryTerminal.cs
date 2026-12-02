@@ -130,7 +130,7 @@ namespace RimDigitalLife_RimPay
             long totalBalance = 0;
             foreach (Pawn p in map.mapPawns.FreeColonists.Where(p => !p.Dead))
             {
-                totalPayroll += GetSalary(comp, p);
+                totalPayroll += comp.GetDailySalary(p);
                 totalBalance += comp.GetBalanceLong(p);
             }
 
@@ -609,7 +609,7 @@ namespace RimDigitalLife_RimPay
         {
             List<Pawn> colonists = map.mapPawns.FreeColonists.Where(p => !p.Dead).OrderByDescending(p => comp.GetBalance(p)).ToList();
             int totalDailyPayroll = 0;
-            foreach (Pawn p in colonists) totalDailyPayroll += GetSalary(comp, p);
+            foreach (Pawn p in colonists) totalDailyPayroll += comp.GetDailySalary(p);
             float supportDays = totalDailyPayroll > 0 ? (float)comp.CloudTreasuryBalance / totalDailyPayroll : 0f;
 
             Text.Font = GameFont.Medium;
@@ -649,7 +649,7 @@ namespace RimDigitalLife_RimPay
                     Rect row = new Rect(viewRect.x, rowY, viewRect.width, 24f);
                     Widgets.DrawBoxSolid(row, new Color(0.15f, 0.15f, 0.15f, 0.3f));
                     long bal = comp.GetBalanceLong(p);
-                    int salary = GetSalary(comp, p);
+                    int salary = comp.GetDailySalary(p);
                     string tier = GetSalaryTier(p, comp, out Color tierColor);
 
                     Text.Anchor = TextAnchor.MiddleLeft;
@@ -710,28 +710,6 @@ namespace RimDigitalLife_RimPay
             if (bestSkill >= 10) { color = new Color(0.3f, 0.6f, 1f); return "RP_W_Treasury_Tier_Skilled"; }
             if (bestSkill >= 6) { color = Color.white; return "RP_W_Treasury_Tier_Basic"; }
             color = new Color(0.5f, 0.5f, 0.5f); return "RP_W_Treasury_Tier_Novice";
-        }
-
-        private int GetSalary(GameComponent_RimPay comp, Pawn pawn)
-        {
-            string custom = comp.GetPawnCustomType(pawn);
-            if (custom == "Expert") return 50;
-            if (custom == "Skilled") return 30;
-            if (custom == "Basic") return 20;
-            if (custom == "Novice") return 10;
-            if (custom == "Child") return 5;
-            if (custom == "Slave") return 2;
-
-            int salary = 10;
-            if (pawn.DevelopmentalStage == DevelopmentalStage.Baby || pawn.DevelopmentalStage == DevelopmentalStage.Child) return 5;
-            if (pawn.IsSlaveOfColony) return 2;
-            int bestSkill = 0;
-            if (pawn.skills != null)
-                foreach (var s in pawn.skills.skills) if (s.Level > bestSkill) bestSkill = s.Level;
-            if (bestSkill >= 15) salary += 40;
-            else if (bestSkill >= 10) salary += 20;
-            else if (bestSkill >= 6) salary += 10;
-            return salary;
         }
 
         private static string GetCategoryLabel(string cat)

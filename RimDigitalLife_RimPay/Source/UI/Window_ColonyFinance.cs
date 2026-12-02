@@ -65,7 +65,7 @@ namespace RimDigitalLife_RimPay
                 foreach (Pawn p in colonists)
                 {
                     long bal = comp.GetBalanceLong(p);
-                    int salary = GetSalary(comp, p);
+                    int salary = comp.GetDailySalary(p);
                     // 显示姓名、余额、预估日薪
                     inner.Label("RP_W_Finance_RosterLine".Translate(p.LabelShort, bal, salary));
                     inner.Gap(3f);
@@ -83,24 +83,5 @@ namespace RimDigitalLife_RimPay
             listing.End();
         }
 
-        private int GetSalary(GameComponent_RimPay comp, Pawn pawn)
-        {
-            // 与薪资计算保持一致
-            int salary = 10;
-            if (pawn.DevelopmentalStage == DevelopmentalStage.Baby || pawn.DevelopmentalStage == DevelopmentalStage.Child) return 5;
-            if (pawn.IsSlaveOfColony) return 2;
-            int bestSkill = 0;
-            if (pawn.skills != null)
-            {
-                foreach (var skill in pawn.skills.skills)
-                {
-                    if (skill.Level > bestSkill) bestSkill = skill.Level;
-                }
-            }
-            if (bestSkill >= 15) salary += 40;
-            else if (bestSkill >= 10) salary += 20;
-            else if (bestSkill >= 6) salary += 10;
-            return salary;
-        }
     }
 }
