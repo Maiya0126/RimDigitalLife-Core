@@ -121,8 +121,8 @@ namespace RimDigitalLife_RimPay
                     if (sellThing != null)
                     {
                         CompatPatchHelper.Patch(harmony, sellThing,
-                            CompatPatchHelper.GetPostfix(typeof(HospitalityIntegration), nameof(AdamasPayPrefix)),
-                            CompatPatchHelper.GetPostfix(typeof(HospitalityIntegration), nameof(AdamasPayPostfix)));
+                            CompatPatchHelper.GetPostfix(typeof(HospitalityIntegration), nameof(AdamasSellPrefix)),
+                            CompatPatchHelper.GetPostfix(typeof(HospitalityIntegration), nameof(AdamasSellPostfix)));
                     }
                 }
 
@@ -147,8 +147,8 @@ namespace RimDigitalLife_RimPay
                 if (insertCoin != null)
                 {
                     CompatPatchHelper.Patch(harmony, insertCoin,
-                        CompatPatchHelper.GetPostfix(typeof(HospitalityIntegration), nameof(AdamasPayPrefix)),
-                        CompatPatchHelper.GetPostfix(typeof(HospitalityIntegration), nameof(AdamasPayPostfix)));
+                        CompatPatchHelper.GetPostfix(typeof(HospitalityIntegration), nameof(AdamasVendingPrefix)),
+                        CompatPatchHelper.GetPostfix(typeof(HospitalityIntegration), nameof(AdamasVendingPostfix)));
                 }
                 if (countSilver != null)
                 {
@@ -162,32 +162,48 @@ namespace RimDigitalLife_RimPay
             }
         }
 
-        // ======== Adamas 子模组通用垫付/对账（InsertCoin 与 SellThing 共用） ========
-        // InsertCoin(Pawn pawn, Thing vendingMachineParent) / SellThing(Pawn salesperson, Pawn customer, ...)
-        // 两个方法第一参数或第二参数取 Pawn：InsertCoin 取 0 号参，SellThing 取 1 号参（customer）
-        private static void AdamasPayPrefix(object p0, object p1)
+        // ======== Adamas 子模组通用垫付/对账 ========
+        // InsertCoin(Pawn pawn, Thing vendingMachineParent)：付款人在 0 号参；
+        // SellThing(Pawn salesperson, Pawn customer, ...)：购买顾客在 1 号参。
+        // patch 参数一律用 __0/__1 位置索引：Harmony 对业务参数按"原名匹配"，
+        // 名字对不上会直接抛 "Parameter not found" 并中断整个 patch（异常被
+        // InitAdamasVending 的 catch 吃掉，联动静默失效，只留一条 Warning）。
+        private static void AdamasVendingPrefix(object __0) => AdamasPayAction(__0 as Pawn, true);
+
+        private static void AdamasVendingPostfix(object __0) => AdamasPayAction(__0 as Pawn, false);
+
+        private static void AdamasSellPrefix(object __0, object __1) => AdamasPayAction(AdamasBuyer(__0 as Pawn, __1 as Pawn), true);
+
+        private static void AdamasSellPostfix(object __0, object __1) => AdamasPayAction(AdamasBuyer(__0 as Pawn, __1 as Pawn), false);
+
+        // 购买者 = 非玩家派系一方（访客顾客）；无法区分时取第二参（customer）
+        private static Pawn AdamasBuyer(Pawn first, Pawn second)
         {
-            try
-            {
-                if (!Enabled) return;
-                Pawn pawn = p0 as Pawn ?? p1 as Pawn;
-                if (pawn == null) return;
-                AdvanceWallet(pawn, "RP_Reason_GuestSpending".Translate());
-            }
-            catch { }
+            if (first == null || second == null) return first ?? second;
+            bool firstLocal = first.Faction == Faction.OfPlayer;
+            bool secondLocal = second.Faction == Faction.OfPlayer;
+            if (firstLocal != secondLocal) return firstLocal ? second : first;
+            return second;
         }
 
-        private static void AdamasPayPostfix(object p0, object p1)
+        private static void AdamasPayAction(Pawn pawn, bool isPrefix)
         {
             try
             {
-                Pawn pawn = p0 as Pawn ?? p1 as Pawn;
                 if (pawn == null) return;
-                SettleAdvance(pawn, "RP_Reason_GuestSpending".Translate());
+                if (isPrefix)
+                {
+                    if (!Enabled) return;
+                    AdvanceWallet(pawn, "RP_Reason_GuestSpending".Translate());
+                }
+                else
+                {
+                    SettleAdvance(pawn, "RP_Reason_GuestSpending".Translate());
+                }
             }
-            catch (Exception ex)
+            catch
             {
-                Verse.Log.Warning($"[RimPay] Adamas spending integration exception: {ex.Message}");
+                // 垫付侧异常吞掉；对账失败可能是原方法行为异常，不放大
             }
         }
 

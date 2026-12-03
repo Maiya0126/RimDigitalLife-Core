@@ -109,10 +109,13 @@ namespace RimDigitalLife_RimPay
 
         // ======== 挂点1：可用余额 = 物理白银 + 数字钱包 ========
         // 资格判定（IsCustomer 的 SilverOf>=5）、GuestBuy/Sell 挑商品与买几件都读它
-        private static void SilverOfPostfix(Pawn p, ref int __result)
+        // patch 参数一律用 __N 位置索引（Harmony 按原名匹配业务参数，对不上会中断 patch）；
+        // 目标源码不可得，真实参数名无法核对，位置索引与签名无关最稳。
+        private static void SilverOfPostfix(object __0, ref int __result)
         {
             try
             {
+                Pawn p = __0 as Pawn;
                 if (!WalletUsable(p)) return;
                 var comp = PayComp();
                 if (comp == null) return;
@@ -128,10 +131,14 @@ namespace RimDigitalLife_RimPay
         // prefix：钱包优先——先从数字钱包扣 min(amount, 余额)，扣到的部分直接给
         // 收款方（驮兽/商人库存）生成等量白银（物理守恒）；注入参数 amount 减去
         // 已付部分，剩余交给原逻辑从随身白银转移。
-        private static bool TransferSilverPrefix(Pawn from, ThingOwner to, ref int amount, ref int __result)
+        // __0 = from（付款人）、__1 = to（收款容器）、__2 = 金额（ref 写回）
+        private static bool TransferSilverPrefix(object __0, object __1, ref int __2, ref int __result)
         {
             try
             {
+                Pawn from = __0 as Pawn;
+                ThingOwner to = __1 as ThingOwner;
+                int amount = __2;
                 pendingTransferWallet = 0; // 防上次异常残留
                 if (inWalletPayment || amount <= 0) return true;
                 if (!WalletUsable(from) || to == null) return true;
@@ -170,6 +177,7 @@ namespace RimDigitalLife_RimPay
                     return false;
                 }
                 pendingTransferWallet = walletPay; // 原方法返回实体转移量并覆盖 __result，postfix 再补回钱包部分
+                __2 = amount; // 写回：原逻辑只收剩余差额
                 return true;
             }
             catch (Exception ex)
@@ -181,7 +189,8 @@ namespace RimDigitalLife_RimPay
 
         // postfix：原方法返回的是"实体白银转移量"（会覆盖 __result），
         // 把 prefix 的钱包已付额加回来 = 本单总支付
-        private static void TransferSilverPostfix(Pawn from, ThingOwner to, int amount, ref int __result)
+        // postfix 只读 __result = 实体白银转移量，业务参数无需注入
+        private static void TransferSilverPostfix(ref int __result)
         {
             try
             {
@@ -200,11 +209,14 @@ namespace RimDigitalLife_RimPay
         // ======== 挂点3：ColonyStalls.Sell / InnUtility.Charge 付款（TakePayment 路径） ========
         // prefix：钱包优先——付款人列表中第一个有余额的小人先数字扣款，
         // 注入参数 amount 减去已付部分，剩余交给原逻辑收实体白银。
-        private static bool TakePaymentPrefix(object pawns, ref int amount, bool takeGoods)
+        // __0 = pawns（付款人清单）、__1 = 金额（ref 写回）；takeGoods 不参与逻辑无需注入
+        private static bool TakePaymentPrefix(object __0, ref int __1)
         {
             try
             {
                 pendingTakeWallet = 0; // 防上次异常残留
+                object pawns = __0;
+                int amount = __1;
                 if (inWalletPayment || amount <= 0) return true;
                 var payers = pawns as List<Pawn>;
                 if (payers == null || payers.Count == 0) return true;
@@ -232,6 +244,7 @@ namespace RimDigitalLife_RimPay
                     pendingTakeWallet += walletPay;
                     amount -= walletPay; // 原逻辑只收剩余差额
                 }
+                __1 = amount; // 写回：原逻辑只收剩余实体白银
                 return true; // 原逻辑继续收剩余实体白银（可能为 0，返回空清单也正确）
             }
             catch (Exception ex)
@@ -243,7 +256,8 @@ namespace RimDigitalLife_RimPay
 
         // postfix：把钱包支付额以白银 Thing 追加进返回清单，
         // 调用方（TakeAndPlacePayment/Charge）会把清单物品放置到收银格/地面（物理守恒）
-        private static void TakePaymentPostfix(object pawns, int amount, bool takeGoods, object __result)
+        // postfix 只读 __result = 已收物品清单，业务参数无需注入
+        private static void TakePaymentPostfix(object __result)
         {
             try
             {

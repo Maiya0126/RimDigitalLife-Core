@@ -120,11 +120,15 @@ namespace RimDigitalLife_RimPay
         // （白银不足时原方法会 return InsufficientFunds）……
         // ——最终采用：prefix 注入 amount = 白银可覆盖部分（若白银 >= 全额则不动），
         // 国库差额在 postfix 里通过反射调用 c.Broker.Deposit(treasuryPart) 补记账。
-        private static bool TryDepositPrefix(object c, ref int amount, ref object __result)
+        // patch 参数用 __1 位置索引：原方法参数名（c/amount）未经真实源码核对，
+        // 名字匹配失败会让 Harmony 抛异常并中断整个 patch（联动静默失效）。
+        // __1 = 存入金额（ref 写回缩减为白银可覆盖部分），__result = RejectReason 枚举
+        private static bool TryDepositPrefix(ref int __1, ref object __result)
         {
             try
             {
                 treasuryPart = 0;
+                int amount = __1;
                 if (!Enabled || amount <= 0) return true;
                 var comp = PayComp();
                 if (comp == null) return true;
@@ -156,7 +160,8 @@ namespace RimDigitalLife_RimPay
                     __result = Enum.Parse(CompatPatchHelper.FindType("RimStocks.Core.Broker.RejectReason"), "None");
                     return false;
                 }
-                return true; // 白银部分交给原方法（销毁 + Deposit 白银额）
+                __1 = amount; // 写回：原方法只销毁白银部分
+                return true;  // 白银部分交给原方法（销毁 + Deposit 白银额）
             }
             catch (Exception ex)
             {
@@ -166,8 +171,10 @@ namespace RimDigitalLife_RimPay
         }
 
         // postfix：国库差额补记账（反射 c.Broker.Deposit(treasuryPart)）+ 国库扣款
-        // 仅当原方法（或 prefix 跳过分支）成功时执行
-        private static void TryDepositPostfix(object c, int amount, ref object __result)
+        // 仅当原方法（或 prefix 跳过分支）成功时执行。
+        // __0 = StocksGameComponent；补记账方法先定位、后扣款，找不到就整体放弃，
+        // 绝不允许"国库扣了钱、券商账上没记"。
+        private static void TryDepositPostfix(object __0, ref object __result)
         {
             try
             {
@@ -182,6 +189,28 @@ namespace RimDigitalLife_RimPay
 
                 var comp = PayComp();
                 if (comp == null) return;
+                object c = __0;
+
+                // 自适应定位 Broker.Deposit（int 或 long 单参数）
+                object broker = c?.GetType().GetProperty("Broker")?.GetValue(c, null)
+                                ?? c?.GetType().GetField("Broker")?.GetValue(c);
+                MethodInfo deposit = null;
+                if (broker != null)
+                {
+                    foreach (var m in broker.GetType().GetMethods(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance))
+                    {
+                        if (m.Name != "Deposit") continue;
+                        var ps = m.GetParameters();
+                        if (ps.Length != 1 || (ps[0].ParameterType != typeof(int) && ps[0].ParameterType != typeof(long))) continue;
+                        deposit = m;
+                        break;
+                    }
+                }
+                if (deposit == null)
+                {
+                    Verse.Log.Warning("[RimPay] RimStock deposit: Broker.Deposit(int/long) not found, treasury part not charged.");
+                    return;
+                }
 
                 // 国库扣款（虚拟对虚拟）
                 if (!comp.TryPayFromTreasury(part, "RP_Reason_EarthStockDeposit".Translate()))
@@ -191,21 +220,13 @@ namespace RimDigitalLife_RimPay
                     return;
                 }
 
-                // 券商账户补记账：c.Broker.Deposit(part)
+                // 券商账户补记账：参数类型随方法签名自适应
                 try
                 {
-                    object broker = c?.GetType().GetProperty("Broker")?.GetValue(c, null)
-                                    ?? c?.GetType().GetField("Broker")?.GetValue(c);
-                    if (broker == null)
-                    {
-                        // 属性名可能不同：反射找 Broker 成员
-                        foreach (var pi in c.GetType().GetProperties())
-                        {
-                            if (pi.Name == "Broker") { broker = pi.GetValue(c, null); break; }
-                        }
-                    }
-                    MethodInfo deposit = broker?.GetType().GetMethod("Deposit", new[] { typeof(long) });
-                    deposit?.Invoke(broker, new object[] { (long)part });
+                    object arg = deposit.GetParameters()[0].ParameterType == typeof(long)
+                        ? (object)(long)part
+                        : (object)part;
+                    deposit.Invoke(broker, new[] { arg });
                 }
                 catch (Exception ex)
                 {

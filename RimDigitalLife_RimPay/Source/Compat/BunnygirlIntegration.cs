@@ -124,8 +124,9 @@ namespace RimDigitalLife_RimPay
             {
                 if (!Enabled || syncing) return;
 
-                ThingWithComps parent = __instance as ThingWithComps;
-                Pawn pawn = parent as Pawn;
+                // __instance 是 CompPocketMoney（ThingComp 子类），宿主 Pawn 走 ThingComp.parent，
+                // 直接 as ThingWithComps 恒为 null，会导致整个对账同步变成死代码
+                Pawn pawn = (__instance as ThingComp)?.parent as Pawn;
                 if (pawn == null || pawn.Dead || !pawn.RaceProps.Humanlike) return;
 
                 var comp = PayComp();
