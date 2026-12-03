@@ -548,6 +548,22 @@ namespace RimDigitalLife_RimPay
             Text.Anchor = TextAnchor.UpperLeft;
         }
 
+        // long 版数字输入框：原版 Widgets.TextFieldNumeric<T> 是运行时注入的泛型实现，
+        // 只为 int/float 等常用类型准备了实例化，T=long 会在运行时直接报错。
+        // 行为对齐原版：buffer 始终跟随输入；val 仅在成功解析为整数后更新并夹到 [min,max]。
+        private static void LongTextFieldNumeric(Rect rect, ref long val, ref string buffer, long min, long max)
+        {
+            string text = Widgets.TextField(rect, buffer);
+            if (text == buffer) return;
+            buffer = text;
+            if (long.TryParse(text.Trim(), System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out long parsed))
+            {
+                if (parsed < min) parsed = min;
+                if (parsed > max) parsed = max;
+                val = parsed;
+            }
+        }
+
         private void DrawDepositWithdraw(Rect rect, GameComponent_RimPay comp)
         {
             Listing_Standard list = new Listing_Standard();
@@ -560,7 +576,7 @@ namespace RimDigitalLife_RimPay
             list.Label("RP_W_Treasury_DepositLabel".Translate());
             Rect depRow = list.GetRect(30f);
             Rect depInput = new Rect(depRow.x, depRow.y, depRow.width - 125f, depRow.height);
-            Widgets.TextFieldNumeric(depInput, ref depositAmount, ref depositBuffer, 0, physicalSilver);
+            LongTextFieldNumeric(depInput, ref depositAmount, ref depositBuffer, 0L, physicalSilver);
             Rect depAllBtn = new Rect(depInput.xMax + 5f, depRow.y, 55f, depRow.height);
             if (Widgets.ButtonText(depAllBtn, "RP_W_Treasury_All".Translate()))
             {
@@ -579,7 +595,7 @@ namespace RimDigitalLife_RimPay
             list.Label("RP_W_Treasury_WithdrawLabel".Translate());
             Rect withRow = list.GetRect(30f);
             Rect withInput = new Rect(withRow.x, withRow.y, withRow.width - 125f, withRow.height);
-            Widgets.TextFieldNumeric(withInput, ref withdrawAmount, ref withdrawBuffer, 0, comp.CloudTreasuryBalanceLong);
+            LongTextFieldNumeric(withInput, ref withdrawAmount, ref withdrawBuffer, 0L, comp.CloudTreasuryBalanceLong);
             Rect withAllBtn = new Rect(withInput.xMax + 5f, withRow.y, 55f, withRow.height);
             if (Widgets.ButtonText(withAllBtn, "RP_W_Treasury_All".Translate()))
             {
@@ -783,7 +799,7 @@ namespace RimDigitalLife_RimPay
             outer.Label("RP_Deposit_NewHead".Translate());
             Rect inputRow = outer.GetRect(30f);
             Rect inputRect = new Rect(inputRow.x, inputRow.y, inputRow.width - 130f, inputRow.height);
-            Widgets.TextFieldNumeric(inputRect, ref depositNewAmount, ref depositNewBuffer, 0f, 1e18f);
+            LongTextFieldNumeric(inputRect, ref depositNewAmount, ref depositNewBuffer, 0L, long.MaxValue);
             Rect openBtn = new Rect(inputRect.xMax + 6f, inputRow.y, 118f, inputRow.height);
 
             if (Widgets.ButtonText(openBtn, "RP_Deposit_OpenBtn".Translate()))
