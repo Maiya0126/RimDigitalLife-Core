@@ -114,12 +114,6 @@
   <RP_Set_NpcWallet_EnableDesc>At each daily settlement, visiting pawns on the map receive a one-time randomized starting balance; pawns that already have funds are skipped.</RP_Set_NpcWallet_EnableDesc>
   <RP_Set_NpcWallet_Multiplier>Wallet amount multiplier: {0}x</RP_Set_NpcWallet_Multiplier>
 
-  <!-- ==================== Settings: Bunnygirl Integration ==================== -->
-  <RP_Set_Bunny_Title>Bunnygirl Race Casino Integration</RP_Set_Bunny_Title>
-  <RP_Set_Bunny_Desc>Requires Bunnygirl Race. If not installed, the features below sleep automatically (regardless of mod load order).</RP_Set_Bunny_Desc>
-  <RP_Set_Bunny_Enable>Enable casino wallet integration</RP_Set_Bunny_Enable>
-  <RP_Set_Bunny_EnableDesc>Bunnygirl pocket money and casino wins/losses are tracked in their digital wallet, preventing double counting.</RP_Set_Bunny_EnableDesc>
-
   <!-- ==================== Settings: Hospitality Integration ==================== -->
   <RP_Set_Hospitality_Title>Hospitality Guest Integration</RP_Set_Hospitality_Title>
   <RP_Set_Hospitality_Desc>Requires Hospitality. If not installed, the features below sleep automatically (regardless of mod load order).</RP_Set_Hospitality_Desc>
@@ -425,9 +419,6 @@
   <RP_Reason_ModPayment>Mod payment</RP_Reason_ModPayment>
   <RP_Reason_TradeProfit>Trading profit</RP_Reason_TradeProfit>
   <RP_Reason_TradeLoss>Trading loss</RP_Reason_TradeLoss>
-  <RP_Reason_PocketMoneyTransfer>Pocket money transfer</RP_Reason_PocketMoneyTransfer>
-  <RP_Reason_CasinoSpending>Casino spending</RP_Reason_CasinoSpending>
-  <RP_Reason_CasinoWinnings>Casino winnings</RP_Reason_CasinoWinnings>
   <RP_Reason_GuestSpending>Guest spending</RP_Reason_GuestSpending>
   <RP_Reason_GuestFood>Guest dining</RP_Reason_GuestFood>
   <RP_Reason_GuestShopping>Guest shopping</RP_Reason_GuestShopping>

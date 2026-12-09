@@ -34,16 +34,6 @@ namespace RimDigitalLife_RimPay
                 Log.Warning($"[RimPay] RimMarket integration init failed: {ex.Message}");
             }
 
-            // Bunnygirl Race 赌场联动（未安装自动休眠）
-            try
-            {
-                BunnygirlIntegration.TryInit(harmony);
-            }
-            catch (System.Exception ex)
-            {
-                Log.Warning($"[RimPay] Bunnygirl integration init failed: {ex.Message}");
-            }
-
             // Hospitality 访客联动（未安装自动休眠）
             try
             {

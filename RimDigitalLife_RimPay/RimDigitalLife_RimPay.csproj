@@ -115,7 +115,6 @@
     <Compile Include="Source\Comps\Patch_RaidStock.cs" />
     <Compile Include="Source\Compat\RimSimIntegration.cs" />
     <Compile Include="Source\Compat\RimMarketIntegration.cs" />
-    <Compile Include="Source\Compat\BunnygirlIntegration.cs" />
     <Compile Include="Source\Compat\HospitalityIntegration.cs" />
     <Compile Include="Source\Compat\RimStockIntegration.cs" />
     <Compile Include="Source\Compat\CompatPatchHelper.cs" />

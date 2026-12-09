@@ -114,12 +114,6 @@
   <RP_Set_NpcWallet_EnableDesc>每日结算时为当前地图上的外来访客类小人一次性开户发放随机初始金额，已有余额的小人不重复发放。</RP_Set_NpcWallet_EnableDesc>
   <RP_Set_NpcWallet_Multiplier>钱包金额倍率: {0}×</RP_Set_NpcWallet_Multiplier>
 
-  <!-- ==================== 设置页：Bunnygirl 联动 ==================== -->
-  <RP_Set_Bunny_Title>Bunnygirl Race 赌场联动</RP_Set_Bunny_Title>
-  <RP_Set_Bunny_Desc>需安装 Bunnygirl Race。未安装时以下功能自动休眠（与模组加载顺序无关）。</RP_Set_Bunny_Desc>
-  <RP_Set_Bunny_Enable>启用赌场数字钱包联动</RP_Set_Bunny_Enable>
-  <RP_Set_Bunny_EnableDesc>兔娘小人的零花钱与赌场输赢改为记录到数字钱包，防止重复计资。</RP_Set_Bunny_EnableDesc>
-
   <!-- ==================== 设置页：Hospitality 联动 ==================== -->
   <RP_Set_Hospitality_Title>Hospitality 访客联动</RP_Set_Hospitality_Title>
   <RP_Set_Hospitality_Desc>需安装 Hospitality 访客模组。未安装时以下功能自动休眠（与模组加载顺序无关）。</RP_Set_Hospitality_Desc>
@@ -425,9 +419,6 @@
   <RP_Reason_ModPayment>模组扣款</RP_Reason_ModPayment>
   <RP_Reason_TradeProfit>炒股收益</RP_Reason_TradeProfit>
   <RP_Reason_TradeLoss>炒股亏损</RP_Reason_TradeLoss>
-  <RP_Reason_PocketMoneyTransfer>零花钱转入</RP_Reason_PocketMoneyTransfer>
-  <RP_Reason_CasinoSpending>赌场消费</RP_Reason_CasinoSpending>
-  <RP_Reason_CasinoWinnings>赌场赢钱</RP_Reason_CasinoWinnings>
   <RP_Reason_GuestSpending>访客消费</RP_Reason_GuestSpending>
   <RP_Reason_GuestFood>访客餐饮</RP_Reason_GuestFood>
   <RP_Reason_GuestShopping>访客购物</RP_Reason_GuestShopping>

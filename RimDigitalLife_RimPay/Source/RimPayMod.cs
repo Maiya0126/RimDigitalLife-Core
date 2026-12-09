@@ -254,14 +254,6 @@ namespace RimDigitalLife_RimPay
             settings.npcWalletMultiplier = listing.Slider(settings.npcWalletMultiplier, 0.1f, 3f);
             listing.Gap(10f);
 
-            // ============ Bunnygirl Race 赌场联动 ============
-            listing.Label("<b>" + "RP_Set_Bunny_Title".Translate() + "</b>");
-            listing.GapLine();
-            listing.Label("<i>" + "RP_Set_Bunny_Desc".Translate() + "</i>");
-            listing.CheckboxLabeled("RP_Set_Bunny_Enable".Translate(), ref settings.enableBunnygirlIntegration,
-                "RP_Set_Bunny_EnableDesc".Translate());
-            listing.Gap(10f);
-
             // ============ Hospitality 访客联动 ============
             listing.Label("<b>" + "RP_Set_Hospitality_Title".Translate() + "</b>");
             listing.GapLine();

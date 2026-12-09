@@ -110,9 +110,6 @@ namespace RimDigitalLife_RimPay
         public bool enableNpcWallets = true;            // 按科技档给访客/商队小人随机开户（一次性）
         public float npcWalletMultiplier = 1f;          // NPC 开户金额倍率 (1 = 默认档位)
 
-        // ======== Bunnygirl Race 赌场联动 ========
-        public bool enableBunnygirlIntegration = true;  // 停用每日零花钱 + 钱包对账同步 (未安装自动休眠)
-
         // ======== Hospitality 访客联动 ========
         public bool enableHospitalityIntegration = true; // 访客住宿/购物/餐饮优先数字钱包 (未安装自动休眠)
 
@@ -163,8 +160,7 @@ namespace RimDigitalLife_RimPay
             // NPC 数字钱包
             Scribe_Values.Look(ref enableNpcWallets, "enableNpcWallets", true);
             Scribe_Values.Look(ref npcWalletMultiplier, "npcWalletMultiplier", 1f);
-            // Bunnygirl / Hospitality 联动
-            Scribe_Values.Look(ref enableBunnygirlIntegration, "enableBunnygirlIntegration", true);
+            // Hospitality 联动
             Scribe_Values.Look(ref enableHospitalityIntegration, "enableHospitalityIntegration", true);
             // RimStock 股市联动
             Scribe_Values.Look(ref enableRimStockIntegration, "enableRimStockIntegration", true);
