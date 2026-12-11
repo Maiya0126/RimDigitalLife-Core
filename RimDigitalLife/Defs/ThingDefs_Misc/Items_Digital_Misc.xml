@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <Defs>
 
 	<ThingDef ParentName="ApparelMakeableBase">
@@ -34,7 +34,7 @@
 			<tags>
 				<li>DigitalStorage_TerminalAccess</li>
 			</tags>
-			<developmentalStageFilter>Adult,Teen,Child</developmentalStageFilter>
+			<developmentalStageFilter>Adult,Child</developmentalStageFilter>
 			<defaultOutfitTags>
 				<li>Worker</li>
 			</defaultOutfitTags>

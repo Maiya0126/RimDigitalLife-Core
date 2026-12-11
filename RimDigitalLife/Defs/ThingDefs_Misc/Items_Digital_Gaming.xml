@@ -23,7 +23,7 @@
 			<tags>
 				<li>DigitalStorage_TerminalAccess</li>
 			</tags>
-			<developmentalStageFilter>Adult,Teen,Child</developmentalStageFilter>
+			<developmentalStageFilter>Adult,Child</developmentalStageFilter>
 			<defaultOutfitTags>
 				<li>DigitalStorage_TerminalAccess</li>
 			</defaultOutfitTags>

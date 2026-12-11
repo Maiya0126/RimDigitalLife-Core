@@ -19,7 +19,7 @@
 				<li>RimPhone_Communication</li>
 				<li>DigitalStorage_TerminalAccess</li>
 			</tags>
-			<developmentalStageFilter>Adult,Teen,Child</developmentalStageFilter>
+			<developmentalStageFilter>Adult,Child</developmentalStageFilter>
 			<defaultOutfitTags>
 				<li>Worker</li>
 			</defaultOutfitTags>
@@ -73,7 +73,7 @@
 			<layers>
 				<li>RimPhoneLayer</li>
 			</layers>
-			<developmentalStageFilter>Adult,Teen,Child</developmentalStageFilter>
+			<developmentalStageFilter>Adult,Child</developmentalStageFilter>
 			<defaultOutfitTags>
 				<li>Worker</li>
 			</defaultOutfitTags>
@@ -109,7 +109,7 @@
 			<layers>
 				<li>RimPhoneLayer</li>
 			</layers>
-			<developmentalStageFilter>Adult,Teen,Child</developmentalStageFilter>
+			<developmentalStageFilter>Adult,Child</developmentalStageFilter>
 			<defaultOutfitTags>
 				<li>Worker</li>
 			</defaultOutfitTags>
@@ -151,7 +151,7 @@
 			<layers>
 				<li>RimPadLayer</li>
 			</layers>
-			<developmentalStageFilter>Adult,Teen,Child</developmentalStageFilter>
+			<developmentalStageFilter>Adult,Child</developmentalStageFilter>
 			<defaultOutfitTags>
 				<li>Worker</li>
 			</defaultOutfitTags>
@@ -187,7 +187,7 @@
 			<tags>
 				<li>RimDigital_WatchDevice</li>
 			</tags>
-			<developmentalStageFilter>Adult,Teen,Child</developmentalStageFilter>
+			<developmentalStageFilter>Adult,Child</developmentalStageFilter>
 			<defaultOutfitTags>
 				<li>Worker</li>
 			</defaultOutfitTags>
