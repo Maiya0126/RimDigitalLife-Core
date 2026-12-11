@@ -19,6 +19,10 @@
 				<li>RimPhone_Communication</li>
 				<li>DigitalStorage_TerminalAccess</li>
 			</tags>
+			<developmentalStageFilter>Adult,Teen,Child</developmentalStageFilter>
+			<defaultOutfitTags>
+				<li>Worker</li>
+			</defaultOutfitTags>
 		</apparel>
 		<tradeTags>
 			<li>ExoticMisc</li>
@@ -69,6 +73,10 @@
 			<layers>
 				<li>RimPhoneLayer</li>
 			</layers>
+			<developmentalStageFilter>Adult,Teen,Child</developmentalStageFilter>
+			<defaultOutfitTags>
+				<li>Worker</li>
+			</defaultOutfitTags>
 		</apparel>
 		<costList>
 			<Steel>30</Steel>
@@ -101,6 +109,10 @@
 			<layers>
 				<li>RimPhoneLayer</li>
 			</layers>
+			<developmentalStageFilter>Adult,Teen,Child</developmentalStageFilter>
+			<defaultOutfitTags>
+				<li>Worker</li>
+			</defaultOutfitTags>
 		</apparel>
 		<equippedStatOffsets>
 			<SocialImpact>0.20</SocialImpact>
@@ -139,6 +151,10 @@
 			<layers>
 				<li>RimPadLayer</li>
 			</layers>
+			<developmentalStageFilter>Adult,Teen,Child</developmentalStageFilter>
+			<defaultOutfitTags>
+				<li>Worker</li>
+			</defaultOutfitTags>
 		</apparel>
 		<equippedStatOffsets>
 			<ResearchSpeed>0.10</ResearchSpeed>
@@ -171,6 +187,10 @@
 			<tags>
 				<li>RimDigital_WatchDevice</li>
 			</tags>
+			<developmentalStageFilter>Adult,Teen,Child</developmentalStageFilter>
+			<defaultOutfitTags>
+				<li>Worker</li>
+			</defaultOutfitTags>
 		</apparel>
 		<statBases>
 			<MaxHitPoints>100</MaxHitPoints>

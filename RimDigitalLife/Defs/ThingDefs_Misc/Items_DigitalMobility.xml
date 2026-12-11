@@ -31,8 +31,8 @@
 				<li>IndustrialAdvanced</li>
 				<li>RimDigital_MobilityItem</li>
 			</tags>
- <defaultOutfitTags>
-				<li>Worker</li>
+			<developmentalStageFilter>Adult,Teen,Child</developmentalStageFilter>
+			<defaultOutfitTags>
 			</defaultOutfitTags>
 		</apparel>
 		<comps>
@@ -96,6 +96,7 @@
 				<li>Spacer</li>
 				<li>RimDigital_MobilityItem</li>
 			</tags>
+			<developmentalStageFilter>Adult,Teen,Child</developmentalStageFilter>
 			<defaultOutfitTags>
 				<li>Worker</li>
 			</defaultOutfitTags>
@@ -162,6 +163,7 @@
 			<tags>
 				<li>Spacer</li>
 			</tags>
+			<developmentalStageFilter>Adult,Teen,Child</developmentalStageFilter>
 			<defaultOutfitTags>
 				<li>Worker</li>
 			</defaultOutfitTags>
