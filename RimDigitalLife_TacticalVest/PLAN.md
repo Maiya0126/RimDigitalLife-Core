@@ -97,7 +97,7 @@
 8. T0 设备协同（三档 stage 切档）
 9. 本地化（中英）
 10. **新生儿包被 `TV_Swaddle_Newborn`**：婴儿（新生儿/婴儿，含阶段标记缺失的外星种族）专用，各种族可用，单槽，只接受 care 类套件；与战术背心同用自定义层，靠 Harmony 前缀补丁统一接管穿戴校验
-11. **护理类打样 2 件**（gearCategory=care）：婴儿安抚套件（维持 Play 需求）、婴儿喂食套件（维持 Food 需求），靠 `HediffComp_TVNeedSoother` 抬升需求比例
+11. **护理类打样 1 件**（gearCategory=care）：悬浮护理套件 `TV_Equip_CareKit`（安抚与喂食合一，靠 `HediffComp_TVNeedSoother` 同时维持 Play 与 Food 需求，对所有发育阶段生效）
 
 **验收**：穿背心→hediff+8槽按钮；背包装备/卸下正确；存读档槽位与耐久完整还原；脱背心自动回收；倒下/死亡无穿模无悬空 hediff；日志无红字；儿童可穿、婴儿不可穿；包被只有婴儿可穿且只收 care 类；Dev Mode 刷物品测试（P1 无配方）。
 
@@ -124,84 +124,80 @@
 
 **验收**：全流程无红字长测；贴图全自产；工坊发布。
 
-## 4.1 悬浮装备类型总表（候选池）
+## 4.1 悬浮装备类型总表（已收敛）
 
 分类字段 `gearCategory` 决定槽位能装什么：战术背心不限制分类，新生儿包被只放行 `care`。
-表中 statOffsets 通道均已按 1.7 反编译核实（不存在的名字见文末黑名单）。
+本表已于 2026-12-16 按「随身悬浮辅助」的定位收敛，砍掉的候选连同理由列在表后，避免日后重复讨论。
+表中 statOffsets 通道均已按 1.7 反编译与游戏原版 XML 核实（黑名单见文末）。
 
-### combat 战斗
+### combat 战斗（3）
+
 | 装备 | 机制 | 通道 | 阶段 |
 | --- | --- | --- | --- |
-| 斩击臂 | 近战悬浮臂 | 近战攻击（Harmony 或生成原版近战 verb） | P1 已打样 |
-| 磁轨手枪 | 远程悬浮枪 | 原版 Verb_LaunchProjectile / 原版 projectile | P1 已打样 |
-| 眩晕臂 | 近战命中附加眩晕 | 攻击附 stunTicks | P2-P3 |
-| EMP 脉冲臂 | 对机械族/护盾干扰 | `DamageDefOf.EMP` | P3 |
-| 高爆轰炸件 | 抛射爆炸物 | 原版 projectile + explosion | P3 |
-| 毒气发生器 | 释放毒气 | 1.5+ GasType 体系 | P3 |
-| 诱饵嘲讽 | 强制改选靶 | 需改 AI 选靶逻辑 | P4 或砍 |
+| 悬浮斩击臂 | 悬浮近战臂 | 近战攻击 | P1 已打样 |
+| 悬浮磁轨手枪 | 悬浮远程枪 | 原版投射物 | P1 已打样 |
+| 悬浮电磁打击臂 | 近战命中附带眩晕，对机械族额外 EMP（原眩晕臂与原 EMP 脉冲臂合并） | 攻击附 stunTicks 加 `DamageDefOf.EMP` | P2 |
 
-### defense 防御
+### defense 防御（2）
+
 | 装备 | 机制 | 通道 | 阶段 |
 | --- | --- | --- | --- |
-| 力场投射器 | 悬浮拦截护盾 | 已打样（P2 接原版拦截器 `_building` 形态） | P1 已打样 |
-| 护甲挂件 | 纯数值 | `ArmorRating_Sharp/Blunt/Heat`、`IncomingDamageFactor` | P3（零代码） |
-| EMP 抗性挂件 | 减 EMP 时长 | `StaggerDurationFactor` + 抗性字段 | P3 |
-| 热抗/毒抗挂件 | 环境抗性 | `Flammability`、`ToxicResistance`、`ToxicEnvironmentResistance`、`VacuumResistance` | P3 |
-| 镜面护盾 | 反弹投射物 | 原版拦截器无反射字段 | P4 或砍 |
+| 悬浮力场投射器 | 悬浮拦截护盾（ARMIR 同名装备） | P1 已打样，P2 接原版拦截器落地形态 | P1 已打样 |
+| 悬浮护甲挂件 | 纯数值：锐钝热护甲、受伤系数、毒抗与环境毒抗 | `ArmorRating_Sharp` `ArmorRating_Blunt` `ArmorRating_Heat` `IncomingDamageFactor` `ToxicResistance` `ToxicEnvironmentResistance` | P3（零代码） |
 
-### mobility 移动
+### mobility 移动（1）
+
 | 装备 | 机制 | 通道 | 阶段 |
 | --- | --- | --- | --- |
-| 飞行单元 | 滞空 | `MaxFlightTime` + `MoveSpeed`（P1 已通） | P1 已打样 |
-| 冲刺腿甲 | 移速 | `MoveSpeed` | P3 |
-| 滑翔翼 | 爬行与坠落 | `CrawlSpeed` | P3 |
-| 跳跃背包 | 跳跃 ability | 原版 jump ability（需核实 AbilityDef 组件） | P3（待核实） |
+| 悬浮飞行单元 | 滞空与移速 | `MaxFlightTime` 加 `MoveSpeed` | P1 已打样 |
 
-### work 生产
+### work 生产（4，由原 9 件合并）
+
 | 装备 | 机制 | 通道 | 阶段 |
 | --- | --- | --- | --- |
-| 研究套件 | 研究提速（三档设备协同） | `ResearchSpeed` | P1 已打样 |
-| 耕作臂 | 种植与产量 | `PlantWorkSpeed`、`PlantHarvestYield` | P3 |
-| 挖掘臂 | 采矿 | `MiningSpeed`、`DeepDrillingSpeed` | P3 |
-| 建造臂 | 建造 | `ConstructionSpeed`、`ConstructSuccessChance` | P3 |
-| 清洁臂 | 打扫 | `CleaningSpeed`、`CleaningTimeFactor` | P3 |
-| 制造/熔炼臂 | 制作类工作台 | `RecipeDef.workSpeedStat`（候选 `WorkSpeedGlobal` / `GeneralLaborSpeed`） | P3（待核实） |
-| 渔具 | 捕鱼 | `FishingSpeed`、`FishingYield` | P3 |
-| 屠宰/烹饪辅助 | 屠宰量与进食 | `MeatAmount`、`EatingSpeed` | P3 |
-| 医疗器械臂 | 治疗与手术 | `MedicalTendSpeed`、`MedicalTendQuality`、`SurgerySuccessChanceFactor` | P3 |
+| 悬浮研究套件 | 研究提速（三档设备协同） | `ResearchSpeed` | P1 已打样 |
+| 悬浮农业套件 | 种植、采收与捕捞 | `PlantWorkSpeed` `PlantHarvestYield` `FishingSpeed` `FishingYield`（渔业需 Odyssey） | P3 |
+| 悬浮工业套件 | 挖矿、建造与制作台 | `MiningSpeed` `DeepDrillingSpeed` `MiningYield` `ConstructionSpeed` `ConstructSuccessChance` `GeneralLaborSpeed` | P3 |
+| 悬浮杂务套件 | 打扫、医疗与屠宰烹饪 | `CleaningSpeed` `CleaningTimeFactor` `MedicalTendSpeed` `MedicalTendQuality` `MedicalSurgerySuccessChance` `MeatAmount` `EatingSpeed` | P3 |
 
-### care 护理（P1 本次新增）
+### care 护理（2）
+
 | 装备 | 机制 | 通道 | 阶段 |
 | --- | --- | --- | --- |
-| 安抚套件 | 维持婴儿玩耍需求 | `BabyPlayGainFactor` + Need `Play` 抬升 | P1 已打样 |
-| 喂食套件 | 维持婴儿食物需求 | `EatingSpeed` + Need `Food` 抬升 | P1 已打样 |
-| 儿童启蒙套件 | 学习更快 | `GlobalLearningFactor`、`LearningRateFactor` + Need `Learning` | P2 |
-| 病患护理套件 | 康复更快 | `ImmunityGainSpeedFactor`、`InjuryHealingFactor`、`BedRestEffectiveness`、`Comfort` | P2 |
-| 老年保健套件 | 减缓疲劳与衰老 | `RestFallRateFactor`、`RestRateMultiplier`、`LifespanFactor` | P2 |
+| 悬浮护理套件 | 安抚与喂食合一，维持玩耍与食物需求，对所有发育阶段生效 | `BabyPlayGainFactor` `EatingSpeed` 加 Need `Play`、`Food` 抬升 | P1 已打样 |
+| 悬浮康复套件 | 病患与老年合一，加速免疫、愈合与休息 | `ImmunityGainSpeedFactor` `InjuryHealingFactor` `BedRestEffectiveness` `RestFallRateFactor` `RestRateMultiplier` | P2 |
 
-### 心情与状态
+### 心情与状态（1）
+
 | 装备 | 机制 | 通道 | 阶段 |
 | --- | --- | --- | --- |
-| 娱乐套件 | 娱乐收益 | `JoyGainFactor`、`JoyFallRateFactor` | P3 |
-| 心态稳定器 | 降低精神崩溃概率 | `MentalBreakThreshold`（负偏移） | P3 |
-| 奴隶抑制器 | 抑制奴隶反抗 | `SlaveSuppressionFallRate`、`ActivitySuppressionRate` | P3 |
-| 囚犯安抚 | 降低越狱 | `ContainmentUtility` 曲线 | P4 或砍 |
+| 悬浮压制套件 | 奴隶抑制与囚犯降抵抗降意志合一 | `SlaveSuppressionFallRate` `SuppressionPower`（需 Ideology），加定期降低 `Pawn_GuestTracker.resistance` 与 `will` | P2（囚犯部分需写 comp） |
 
-### 感知与特殊
+### 后勤（1）
+
 | 装备 | 机制 | 通道 | 阶段 |
 | --- | --- | --- | --- |
-| 心灵增幅器 | 灵能相关 | `PsychicSensitivity`、`PsychicEntropyMax`、`PsychicEntropyRecoveryRate` | P3 |
-| 社交插件 | 社交与交易 | `SocialImpact`、`NegotiationAbility`、`TradePriceImprovement` | P3 |
-| 驯兽套件 | 驯服与训练 | `TameAnimalChance`、`TrainAnimalChance`、`AnimalsLearningFactor` | P3 |
-| 夜视件 | 夜间命中 | **1.7 无对应 StatDef**，需另找机制 | P4 待研究 |
+| 悬浮载重背架 | 提高负重 | `CarryingCapacity` | P3 |
 
-### 后勤
-| 装备 | 机制 | 通道 | 阶段 |
-| --- | --- | --- | --- |
-| 载重背架 | 提高负重 | `CarryingCapacity` | P3 |
-| 移动终端 | Core T2 联动 | 终端信号范围判定 | P3 |
+**已砍掉的候选（连同理由，勿重复讨论）**
 
-**1.7 StatDef 黑名单（已核实不存在，禁止使用）**：CraftingSpeed、SmeltingSpeed、SmithingSpeed、DrugProductionSpeed、SculptingSpeed、StonecuttingSpeed、MedicalOperationSpeed、DodgeChance、NightVisionEfficiency、HungerRateMultiplier、ForagedFoodAmount、PainFactor、DigestionSpeed、RepairSpeed、WoolAmount、MilkQuantity、EggLayingRate、MeleeWeapon_ArmorPenetration、SuppressionResistance。意识/移动/操作类（Consciousness/Moving/Manipulation）属 CapacityDef，不是 StatDef。
+- 高爆轰炸件：与磁轨手枪定位重复，往自己脚边丢炸弹不符合随身定位
+- 毒气发生器：需 1.5+ GasType 体系，毒气不分敌我会先伤到自己人
+- 诱饵嘲讽：要改 AI 选靶逻辑，成本最高、反馈最弱
+- 镜面护盾：原版拦截器只能拦下、没有反弹字段，与力场投射器机制完全相同
+- EMP 抗性件：原版 EMP 只眩晕机械族与炮塔，对玩家小人无效（`EMPResistance` 仅减少 EMP 眩晕时长）
+- 跳跃背包：原版 Royalty 已有跳跃背包与跳跃能力
+- 冲刺腿甲：本质是移速加成，与飞行单元自带的 `MoveSpeed` 重复
+- 滑翔翼：爬行速度与坠落减伤价值低
+- 儿童启蒙套件：孩子靠大人教导与观察学习，悬浮件逻辑不通
+- 娱乐套件、心态稳定器：必要性不足
+- 社交插件：悬浮件提升谈判能力逻辑不通
+- 夜视件：1.7 无夜视属性，黑暗只影响命中，带灯即可解决
+- 移动终端：等 Core 终端机制定稿后再议
+
+**品质规则（与 ARMIR 一致，已实现）**：品质只影响耐久上限，不影响效果强度。耐久上限 = 基础耐久 × 品质倍率（0.8 / 0.9 / 1.0 / 1.1 / 1.2 / 1.45 / 1.65）× 材料倍率。
+
+**1.7 StatDef 黑名单（已核实不存在，禁止使用）**：CraftingSpeed、SmeltingSpeed、SmithingSpeed、DrugProductionSpeed、SculptingSpeed、StonecuttingSpeed、MedicalOperationSpeed、DodgeChance、NightVisionEfficiency、HungerRateMultiplier、ForagedFoodAmount、PainFactor、DigestionSpeed、RepairSpeed、WoolAmount、MilkQuantity、EggLayingRate、MeleeWeapon_ArmorPenetration、SuppressionResistance。意识、移动、操作类（Consciousness、Moving、Manipulation）属 CapacityDef，不是 StatDef。EMPResistance 存在但只对机械族有意义。
 
 ## 5. 已拍板结论（2026-12-15）
 
@@ -231,3 +227,4 @@
 | 2026-12-15 | P1 | 骨架+背心+槽位系统+gizmo+5件打样+悬浮渲染+自动回收+T0协同+中英本地化 落地并部署 |
 | 2026-12-15 | P1修 | DefInjected 短键名修正、外星种族穿戴放行、gizmo 只显示装备名、健康状态补耐久与协同数值 |
 | 2026-12-16 | P1 | 新增新生儿包被（婴儿专用单槽、限 care 类）与护理打样 2 件（安抚/喂食，维持 Play/Food 需求）；新增 gearCategory 分类白名单机制；新增 4.1 悬浮装备类型总表 |
+| 2026-12-16 | 设计 | 4.1 表按定位收敛：安抚与喂食合并为悬浮护理套件；砍掉高爆、毒气、嘲讽、镜面护盾、EMP 抗性、跳跃背包、冲刺腿甲、滑翔翼、儿童启蒙、娱乐、心态稳定、社交、夜视、移动终端；生产类由 9 件并为 4 件；品质确认只影响耐久 |
