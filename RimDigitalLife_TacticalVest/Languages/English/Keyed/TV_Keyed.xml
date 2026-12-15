@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TV_Command_EquipSlot>Equip floating gear {0}</TV_Command_EquipSlot>
+  <TV_Command_EquipSlotDesc>Choose a floating gear item from the inventory for this slot.</TV_Command_EquipSlotDesc>
+  <TV_Command_UnequipSlot>Unequip floating gear {0}</TV_Command_UnequipSlot>
+  <TV_Command_UnequipSlotDesc>Return the gear in this slot to the inventory. Drops on the ground if the inventory is full.</TV_Command_UnequipSlotDesc>
+  <TV_NoEquipInInventory>No floating gear in the inventory.</TV_NoEquipInInventory>
+</LanguageData>

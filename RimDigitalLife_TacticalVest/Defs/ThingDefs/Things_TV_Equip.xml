@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThingDef Name="TV_GearItemBase" ParentName="ResourceBase" Abstract="True">
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <thingCategories>
+      <li>ResourcesRaw</li>
+    </thingCategories>
+    <stackLimit>1</stackLimit>
+    <useHitPoints>true</useHitPoints>
+    <selectable>true</selectable>
+    <rotatable>false</rotatable>
+    <orderedTakeGroup>TV_GearEquip</orderedTakeGroup>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Mass>2</Mass>
+      <MarketValue>200</MarketValue>
+      <Flammability>0</Flammability>
+    </statBases>
+    <comps>
+      <li>
+        <compClass>CompQuality</compClass>
+      </li>
+    </comps>
+    <tradeability>None</tradeability>
+    <generateAllowChance>0</generateAllowChance>
+    <generateCommonality>0</generateCommonality>
+  </ThingDef>
+
+  <ThingDef Name="TV_GearHeldBase" ParentName="ResourceBase" Abstract="True">
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <thingCategories>
+      <li>ResourcesRaw</li>
+    </thingCategories>
+    <stackLimit>1</stackLimit>
+    <selectable>false</selectable>
+    <rotatable>false</rotatable>
+    <statBases>
+      <Mass>0.01</Mass>
+      <MarketValue>0</MarketValue>
+      <Flammability>0</Flammability>
+    </statBases>
+    <tradeability>None</tradeability>
+    <generateAllowChance>0</generateAllowChance>
+    <generateCommonality>0</generateCommonality>
+  </ThingDef>
+
+  <!-- ============ 力场投射器（防御） ============ -->
+  <ThingDef ParentName="TV_GearItemBase">
+    <defName>TV_Equip_FieldProjector</defName>
+    <label>floating field projector</label>
+    <description>A floating projector that deploys a defensive energy field around its wearer.</description>
+    <graphicData>
+      <texPath>TV/TV_Equip_FieldProjector</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.0</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="TV_GearHeldBase">
+    <defName>TV_Equip_FieldProjector_Held</defName>
+    <label>floating field projector</label>
+    <graphicData>
+      <texPath>TV/TV_Equip_FieldProjector_Held</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <!-- ============ 斩击臂（近战） ============ -->
+  <ThingDef ParentName="TV_GearItemBase">
+    <defName>TV_Equip_BladeArm</defName>
+    <label>floating blade arm</label>
+    <description>A floating mechanical arm fitted with a monomolecular blade.</description>
+    <graphicData>
+      <texPath>TV/TV_Equip_BladeArm</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.0</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="TV_GearHeldBase">
+    <defName>TV_Equip_BladeArm_Held</defName>
+    <label>floating blade arm</label>
+    <graphicData>
+      <texPath>TV/TV_Equip_BladeArm_Held</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <!-- ============ 磁轨手枪（远程） ============ -->
+  <ThingDef ParentName="TV_GearItemBase">
+    <defName>TV_Equip_RailPistol</defName>
+    <label>floating rail pistol</label>
+    <description>A floating sidearm that accelerates slugs along a magnetic rail.</description>
+    <graphicData>
+      <texPath>TV/TV_Equip_RailPistol</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.0</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="TV_GearHeldBase">
+    <defName>TV_Equip_RailPistol_Held</defName>
+    <label>floating rail pistol</label>
+    <graphicData>
+      <texPath>TV/TV_Equip_RailPistol_Held</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <!-- ============ 悬浮飞行单元 ============ -->
+  <ThingDef ParentName="TV_GearItemBase">
+    <defName>TV_Equip_FlightUnit</defName>
+    <label>floating flight unit</label>
+    <description>A floating thruster pack that lets its wearer stay airborne.</description>
+    <graphicData>
+      <texPath>TV/TV_Equip_FlightUnit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.0</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="TV_GearHeldBase">
+    <defName>TV_Equip_FlightUnit_Held</defName>
+    <label>floating flight unit</label>
+    <graphicData>
+      <texPath>TV/TV_Equip_FlightUnit_Held</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <!-- ============ 研究套件（工作套件） ============ -->
+  <ThingDef ParentName="TV_GearItemBase">
+    <defName>TV_Equip_ResearchSuite</defName>
+    <label>floating research suite</label>
+    <description>A floating assistant module that speeds up research. Its bonus grows when more digital devices are worn.</description>
+    <graphicData>
+      <texPath>TV/TV_Equip_ResearchSuite</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.0</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="TV_GearHeldBase">
+    <defName>TV_Equip_ResearchSuite_Held</defName>
+    <label>floating research suite</label>
+    <graphicData>
+      <texPath>TV/TV_Equip_ResearchSuite_Held</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+  </ThingDef>
+
+</Defs>

@@ -1,0 +1,207 @@
+using System.Collections.Generic;
+using System.Linq;
+using RimWorld;
+using Verse;
+
+namespace RimDigitalLife.TacticalVest
+{
+    /// <summary>
+    /// 数码战术背心的槽位容器。挂在小人身上的隐形 Hediff 上，背心穿脱时挂载和移除。
+    /// </summary>
+    public class HediffComp_GearSlots : HediffComp
+    {
+        public List<GearSlot> slots = new List<GearSlot>();
+
+        /// <summary>由背心 ThingComp 写入的槽位数量，优先于 Def 默认值。</summary>
+        public int slotCount;
+
+        private int checkAccum;
+
+        public HediffCompProperties_GearSlots Props => (HediffCompProperties_GearSlots)props;
+
+        public Pawn GearPawn => parent != null ? parent.pawn : null;
+
+        public int SlotCount
+        {
+            get
+            {
+                if (slotCount > 0) return slotCount;
+                if (Props != null && Props.slotCount > 0) return Props.slotCount;
+                return 4;
+            }
+        }
+
+        public void EnsureSlots()
+        {
+            if (slots == null) slots = new List<GearSlot>();
+            int want = SlotCount;
+            while (slots.Count < want) slots.Add(new GearSlot());
+            while (slots.Count > want)
+            {
+                GearSlot last = slots[slots.Count - 1];
+                if (last != null && !last.IsEmpty) GearEquipUtility.Unequip(GearPawn, last, true);
+                slots.RemoveAt(slots.Count - 1);
+            }
+        }
+
+        public override void CompExposeData()
+        {
+            base.CompExposeData();
+            Scribe_Collections.Look(ref slots, "TV_gearSlots", LookMode.Deep);
+            Scribe_Values.Look(ref slotCount, "TV_gearSlotCount", 0);
+
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                EnsureSlots();
+                RebindHediffs();
+                CleanupDangling();
+            }
+        }
+
+        private void RebindHediffs()
+        {
+            Pawn pawn = GearPawn;
+            if (pawn == null || pawn.health == null || pawn.health.hediffSet == null || slots == null) return;
+            List<Hediff> hediffs = pawn.health.hediffSet.hediffs;
+            for (int i = 0; i < slots.Count; i++)
+            {
+                GearSlot slot = slots[i];
+                if (slot == null || slot.EquipHediff != null) continue;
+                if (slot.equipHediffLoadId < 0) continue;
+                for (int j = 0; j < hediffs.Count; j++)
+                {
+                    if (hediffs[j].loadID == slot.equipHediffLoadId)
+                    {
+                        slot.SetEquip(hediffs[j]);
+                        break;
+                    }
+                }
+            }
+        }
+
+        private void CleanupDangling()
+        {
+            Pawn pawn = GearPawn;
+            if (pawn == null || pawn.health == null || pawn.health.hediffSet == null || slots == null) return;
+            List<Hediff> hediffs = pawn.health.hediffSet.hediffs;
+
+            for (int i = 0; i < slots.Count; i++)
+            {
+                GearSlot slot = slots[i];
+                if (slot != null && slot.EquipHediff != null && !hediffs.Contains(slot.EquipHediff))
+                {
+                    slot.ClearEquip();
+                }
+            }
+
+            // 清理不属于任何槽位的孤儿装备 Hediff，避免读档残影
+            List<Hediff> orphans = null;
+            for (int i = 0; i < hediffs.Count; i++)
+            {
+                Hediff hediff = hediffs[i];
+                if (!TVGearRegistry.IsGearHediff(hediff.def)) continue;
+                bool referenced = false;
+                for (int j = 0; j < slots.Count; j++)
+                {
+                    if (slots[j] != null && slots[j].EquipHediff == hediff)
+                    {
+                        referenced = true;
+                        break;
+                    }
+                }
+                if (referenced) continue;
+                if (orphans == null) orphans = new List<Hediff>();
+                orphans.Add(hediff);
+            }
+            if (orphans == null) return;
+            for (int i = 0; i < orphans.Count; i++) pawn.health.RemoveHediff(orphans[i]);
+        }
+
+        public void RecoverAllEquips(bool preferInventory)
+        {
+            if (slots == null) return;
+            Pawn pawn = GearPawn;
+            for (int i = 0; i < slots.Count; i++)
+            {
+                GearSlot slot = slots[i];
+                if (slot != null && !slot.IsEmpty) GearEquipUtility.Unequip(pawn, slot, preferInventory);
+            }
+        }
+
+        public override void CompPostTick(ref float severityAdjustment)
+        {
+            base.CompPostTick(ref severityAdjustment);
+            if (slots == null) return;
+            Pawn pawn = GearPawn;
+            if (pawn == null) return;
+
+            checkAccum++;
+            if (checkAccum < 30) return;
+            checkAccum = 0;
+
+            if (pawn.Dead || pawn.Downed) RecoverAllEquips(true);
+        }
+
+        public override IEnumerable<Gizmo> CompGetGizmos()
+        {
+            Pawn pawn = GearPawn;
+            if (pawn == null || pawn.Dead || slots == null) yield break;
+            if (pawn.Faction != Faction.OfPlayer) yield break;
+
+            for (int i = 0; i < slots.Count; i++)
+            {
+                int index = i;
+                GearSlot slot = slots[i];
+                if (slot == null) continue;
+
+                if (slot.IsEmpty)
+                {
+                    yield return new Command_Action
+                    {
+                        defaultLabel = "TV_Command_EquipSlot".Translate((index + 1).ToString()),
+                        defaultDesc = "TV_Command_EquipSlotDesc".Translate(),
+                        icon = TexCommand.Attack,
+                        action = delegate { OpenEquipMenu(index); }
+                    };
+                }
+                else
+                {
+                    Hediff equipped = slot.EquipHediff;
+                    string label = "TV_Command_UnequipSlot".Translate((index + 1).ToString());
+                    if (equipped != null) label = label + "\n" + equipped.LabelCap;
+                    yield return new Command_Action
+                    {
+                        defaultLabel = label,
+                        defaultDesc = "TV_Command_UnequipSlotDesc".Translate(),
+                        icon = TexCommand.DropCarriedPawn,
+                        action = delegate { GearEquipUtility.Unequip(pawn, slot, true); }
+                    };
+                }
+            }
+        }
+
+        private void OpenEquipMenu(int index)
+        {
+            Pawn pawn = GearPawn;
+            if (pawn == null || pawn.inventory == null || pawn.inventory.innerContainer == null) return;
+            if (slots == null || index < 0 || index >= slots.Count) return;
+
+            GearSlot target = slots[index];
+            List<FloatMenuOption> options = new List<FloatMenuOption>();
+            foreach (KeyValuePair<ThingDef, HediffDef> pair in TVGearRegistry.ItemToHediff)
+            {
+                ThingDef itemDef = pair.Key;
+                if (itemDef == null) continue;
+                if (!pawn.inventory.innerContainer.Any((Thing t) => t.def == itemDef)) continue;
+                ThingDef captured = itemDef;
+                options.Add(new FloatMenuOption(captured.LabelCap, delegate { GearEquipUtility.EquipFromInventory(pawn, target, captured); }));
+            }
+
+            if (options.Count == 0)
+            {
+                options.Add(new FloatMenuOption("TV_NoEquipInInventory".Translate(), null));
+            }
+            Find.WindowStack.Add(new FloatMenu(options));
+        }
+    }
+}

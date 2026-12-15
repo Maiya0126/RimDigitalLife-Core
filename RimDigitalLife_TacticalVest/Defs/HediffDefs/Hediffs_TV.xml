@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 隐形槽位载体 Hediff -->
+  <HediffDef>
+    <defName>TV_Hediff_GearSlots</defName>
+    <label>digital gear slots</label>
+    <description>Invisible slot carrier for floating tactical gear.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>1</initialSeverity>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <tendable>false</tendable>
+    <stages>
+      <li />
+    </stages>
+    <comps>
+      <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_GearSlots">
+        <slotCount>4</slotCount>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <!-- 力场投射器 -->
+  <HediffDef>
+    <defName>TV_Hediff_FieldProjector</defName>
+    <label>field projector</label>
+    <description>Floating defensive field projector.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>10</initialSeverity>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <tendable>false</tendable>
+    <stages>
+      <li />
+    </stages>
+    <modExtensions>
+      <li Class="RimDigitalLife.TacticalVest.TVGearItemExtension">
+        <itemDef>TV_Equip_FieldProjector</itemDef>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_TVGearQuality">
+        <baseDurability>4800</baseDurability>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <!-- 斩击臂 -->
+  <HediffDef>
+    <defName>TV_Hediff_BladeArm</defName>
+    <label>blade arm</label>
+    <description>Floating melee blade arm.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>10</initialSeverity>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <tendable>false</tendable>
+    <stages>
+      <li />
+    </stages>
+    <modExtensions>
+      <li Class="RimDigitalLife.TacticalVest.TVGearItemExtension">
+        <itemDef>TV_Equip_BladeArm</itemDef>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_TVGearQuality">
+        <baseDurability>1200</baseDurability>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <!-- 磁轨手枪 -->
+  <HediffDef>
+    <defName>TV_Hediff_RailPistol</defName>
+    <label>rail pistol</label>
+    <description>Floating ranged rail pistol.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>10</initialSeverity>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <tendable>false</tendable>
+    <stages>
+      <li />
+    </stages>
+    <modExtensions>
+      <li Class="RimDigitalLife.TacticalVest.TVGearItemExtension">
+        <itemDef>TV_Equip_RailPistol</itemDef>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_TVGearQuality">
+        <baseDurability>2400</baseDurability>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <!-- 悬浮飞行单元 -->
+  <HediffDef>
+    <defName>TV_Hediff_FlightUnit</defName>
+    <label>flight unit</label>
+    <description>Floating thruster pack. Grants flight time and a small movement bonus.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>10</initialSeverity>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <tendable>false</tendable>
+    <stages>
+      <li>
+        <statOffsets>
+          <MoveSpeed>0.5</MoveSpeed>
+          <MaxFlightTime>999</MaxFlightTime>
+        </statOffsets>
+      </li>
+    </stages>
+    <modExtensions>
+      <li Class="RimDigitalLife.TacticalVest.TVGearItemExtension">
+        <itemDef>TV_Equip_FlightUnit</itemDef>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_TVGearQuality">
+        <baseDurability>600</baseDurability>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <!-- 研究套件（三档设备协同） -->
+  <HediffDef>
+    <defName>TV_Hediff_SuiteResearch</defName>
+    <label>research suite</label>
+    <description>Floating research assistant. Wearing more digital devices strengthens the bonus.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>1</initialSeverity>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <tendable>false</tendable>
+    <stages>
+      <li>
+        <minSeverity>1</minSeverity>
+      </li>
+      <li>
+        <minSeverity>2</minSeverity>
+        <statOffsets>
+          <ResearchSpeed>0.10</ResearchSpeed>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>3</minSeverity>
+        <statOffsets>
+          <ResearchSpeed>0.20</ResearchSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+    <modExtensions>
+      <li Class="RimDigitalLife.TacticalVest.TVGearItemExtension">
+        <itemDef>TV_Equip_ResearchSuite</itemDef>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_TVGearQuality">
+        <baseDurability>100</baseDurability>
+      </li>
+      <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_TVGearDeviceSync">
+        <checkIntervalTicks>200</checkIntervalTicks>
+        <deviceTags>
+          <li>DigitalStorage_TerminalAccess</li>
+          <li>RimPhone_Communication</li>
+          <li>RimDigital_WatchDevice</li>
+        </deviceTags>
+      </li>
+    </comps>
+  </HediffDef>
+
+</Defs>

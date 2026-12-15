@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ApparelLayerDef>
+    <defName>TV_GearVestLayer</defName>
+    <label>digital gear vest layer</label>
+    <drawOrder>50</drawOrder>
+  </ApparelLayerDef>
+
+  <ThingDef ParentName="ApparelNoQualityBase">
+    <defName>TV_GearVest_Basic</defName>
+    <label>digital tactical vest (basic)</label>
+    <description>A slim digital vest with four floating gear slots. Does not occupy normal clothing layers, so it can be worn together with full-body apparel.</description>
+    <graphicData>
+      <texPath>TV/TV_GearVest_Basic</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.0</drawSize>
+    </graphicData>
+    <thingCategories>
+      <li>ApparelMisc</li>
+    </thingCategories>
+    <tickerType>Normal</tickerType>
+    <statBases>
+      <MarketValue>120</MarketValue>
+      <Mass>1.2</Mass>
+      <MaxHitPoints>150</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+      </bodyPartGroups>
+      <layers>
+        <li>TV_GearVestLayer</li>
+      </layers>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <careIfWornByCorpse>false</careIfWornByCorpse>
+      <careIfDamaged>false</careIfDamaged>
+      <wearPerDay>0</wearPerDay>
+      <developmentalStageFilter>Adult, Child</developmentalStageFilter>
+    </apparel>
+    <comps>
+      <li Class="RimDigitalLife.TacticalVest.ThingCompProperties_GearVest">
+        <slotCount>4</slotCount>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelNoQualityBase">
+    <defName>TV_GearVest_Advanced</defName>
+    <label>digital tactical vest (advanced)</label>
+    <description>A reinforced digital vest with eight floating gear slots. Does not occupy normal clothing layers, so it can be worn together with full-body apparel.</description>
+    <graphicData>
+      <texPath>TV/TV_GearVest_Advanced</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.0</drawSize>
+    </graphicData>
+    <thingCategories>
+      <li>ApparelMisc</li>
+    </thingCategories>
+    <tickerType>Normal</tickerType>
+    <statBases>
+      <MarketValue>260</MarketValue>
+      <Mass>1.6</Mass>
+      <MaxHitPoints>180</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+      </bodyPartGroups>
+      <layers>
+        <li>TV_GearVestLayer</li>
+      </layers>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <careIfWornByCorpse>false</careIfWornByCorpse>
+      <careIfDamaged>false</careIfDamaged>
+      <wearPerDay>0</wearPerDay>
+      <developmentalStageFilter>Adult, Child</developmentalStageFilter>
+    </apparel>
+    <comps>
+      <li Class="RimDigitalLife.TacticalVest.ThingCompProperties_GearVest">
+        <slotCount>8</slotCount>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

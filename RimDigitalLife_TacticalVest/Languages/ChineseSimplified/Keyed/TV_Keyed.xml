@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TV_Command_EquipSlot>装备悬浮装备 {0}</TV_Command_EquipSlot>
+  <TV_Command_EquipSlotDesc>从背包里选一件悬浮装备装到该槽位。</TV_Command_EquipSlotDesc>
+  <TV_Command_UnequipSlot>卸下悬浮装备 {0}</TV_Command_UnequipSlot>
+  <TV_Command_UnequipSlotDesc>把该槽位的悬浮装备收回背包，背包满时落在脚边。</TV_Command_UnequipSlotDesc>
+  <TV_NoEquipInInventory>背包里没有可装备的悬浮装备。</TV_NoEquipInInventory>
+</LanguageData>

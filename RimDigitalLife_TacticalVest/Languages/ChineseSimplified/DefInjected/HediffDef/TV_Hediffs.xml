@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HediffDef.TV_Hediff_GearSlots.label>数码装备槽位</HediffDef.TV_Hediff_GearSlots.label>
+  <HediffDef.TV_Hediff_GearSlots.description>悬浮战术装备的隐形槽位载体。</HediffDef.TV_Hediff_GearSlots.description>
+  <HediffDef.TV_Hediff_FieldProjector.label>力场投射器</HediffDef.TV_Hediff_FieldProjector.label>
+  <HediffDef.TV_Hediff_FieldProjector.description>悬浮防御力场投射器。</HediffDef.TV_Hediff_FieldProjector.description>
+  <HediffDef.TV_Hediff_BladeArm.label>斩击臂</HediffDef.TV_Hediff_BladeArm.label>
+  <HediffDef.TV_Hediff_BladeArm.description>悬浮近战斩击臂。</HediffDef.TV_Hediff_BladeArm.description>
+  <HediffDef.TV_Hediff_RailPistol.label>磁轨手枪</HediffDef.TV_Hediff_RailPistol.label>
+  <HediffDef.TV_Hediff_RailPistol.description>悬浮远程磁轨手枪。</HediffDef.TV_Hediff_RailPistol.description>
+  <HediffDef.TV_Hediff_FlightUnit.label>飞行单元</HediffDef.TV_Hediff_FlightUnit.label>
+  <HediffDef.TV_Hediff_FlightUnit.description>悬浮推进单元，提供滞空时间与少量移动加成。</HediffDef.TV_Hediff_FlightUnit.description>
+  <HediffDef.TV_Hediff_SuiteResearch.label>研究套件</HediffDef.TV_Hediff_SuiteResearch.label>
+  <HediffDef.TV_Hediff_SuiteResearch.description>悬浮研究辅助模块。穿戴的数码设备越多，加成越高。</HediffDef.TV_Hediff_SuiteResearch.description>
+</LanguageData>

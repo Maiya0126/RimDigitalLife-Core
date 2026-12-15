@@ -1,0 +1,45 @@
+using Verse;
+
+namespace RimDigitalLife.TacticalVest
+{
+    public enum GearSlotState
+    {
+        Empty,
+        Equipped
+    }
+
+    /// <summary>
+    /// 单个悬浮装备槽的状态。装备本体是 Pawn 身上的 Hediff，槽位只负责持有引用与存档同步。
+    /// </summary>
+    public class GearSlot : IExposable
+    {
+        public GearSlotState state = GearSlotState.Empty;
+        public int equipHediffLoadId = -1;
+
+        private Hediff equipHediff;
+
+        public Hediff EquipHediff => equipHediff;
+
+        public bool IsEmpty => equipHediff == null;
+
+        public void SetEquip(Hediff hediff)
+        {
+            equipHediff = hediff;
+            equipHediffLoadId = hediff != null ? hediff.loadID : -1;
+            state = hediff != null ? GearSlotState.Equipped : GearSlotState.Empty;
+        }
+
+        public void ClearEquip()
+        {
+            equipHediff = null;
+            equipHediffLoadId = -1;
+            state = GearSlotState.Empty;
+        }
+
+        public void ExposeData()
+        {
+            Scribe_Values.Look(ref state, "TV_slotState", GearSlotState.Empty);
+            Scribe_Values.Look(ref equipHediffLoadId, "TV_slotHediffLoadId", -1);
+        }
+    }
+}

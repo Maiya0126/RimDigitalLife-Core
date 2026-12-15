@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <OrderedTakeGroupDef>
+    <defName>TV_GearEquip</defName>
+    <label>tactical gear</label>
+    <max>4</max>
+  </OrderedTakeGroupDef>
+</Defs>

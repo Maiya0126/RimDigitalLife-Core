@@ -1,0 +1,47 @@
+using RimWorld;
+using Verse;
+
+namespace RimDigitalLife.TacticalVest
+{
+    public class HediffCompProperties_TVGearQuality : HediffCompProperties
+    {
+        public float baseDurability = 100f;
+
+        public HediffCompProperties_TVGearQuality()
+        {
+            compClass = typeof(HediffComp_TVGearQuality);
+        }
+    }
+
+    /// <summary>
+    /// 记录悬浮装备的品质与材质，并据此推导耐久上限。severity 即当前耐久。
+    /// </summary>
+    public class HediffComp_TVGearQuality : HediffComp
+    {
+        public QualityCategory quality = QualityCategory.Normal;
+        public ThingDef stuff;
+
+        public HediffCompProperties_TVGearQuality Props => (HediffCompProperties_TVGearQuality)props;
+
+        public float Ceiling => GearDurability.CeilingOf(parent.def, quality, stuff);
+
+        public string QualityLabel => QualityUtility.GetLabel(quality);
+
+        public override void CompExposeData()
+        {
+            base.CompExposeData();
+            Scribe_Values.Look(ref quality, "TV_gearQuality", QualityCategory.Normal);
+            Scribe_Defs.Look(ref stuff, "TV_gearStuff");
+        }
+
+        public override string CompLabelInBracketsExtra
+        {
+            get
+            {
+                string text = QualityLabel;
+                if (stuff != null) text = stuff.LabelCap + " " + text;
+                return text;
+            }
+        }
+    }
+}
