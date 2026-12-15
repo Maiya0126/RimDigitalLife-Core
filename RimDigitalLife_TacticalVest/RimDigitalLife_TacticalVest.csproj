@@ -117,6 +117,8 @@
     <Compile Include="Source\ThingComp_GearVest.cs" />
     <Compile Include="Source\TV_GearSlotLayer.cs" />
     <Compile Include="Source\TVHarmonyPatches.cs" />
+    <Compile Include="Source\TVPawnUtility.cs" />
+    <Compile Include="Source\HediffComp_TVNeedSoother.cs" />
     <Compile Include="Source\TVDebugActions.cs" />
   </ItemGroup>
   <ItemGroup>

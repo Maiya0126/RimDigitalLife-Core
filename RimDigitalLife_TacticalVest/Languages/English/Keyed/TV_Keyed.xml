@@ -7,4 +7,5 @@
   <TV_NoEquipInInventory>No floating gear in the inventory.</TV_NoEquipInInventory>
   <TV_Tip_Durability>Durability: {0} / {1}</TV_Tip_Durability>
   <TV_Tip_DeviceSync>Digital devices worn: {0}, research speed +{1}%</TV_Tip_DeviceSync>
+  <TV_Tip_NeedSoother>Keeping needs topped up: {0}</TV_Tip_NeedSoother>
 </LanguageData>

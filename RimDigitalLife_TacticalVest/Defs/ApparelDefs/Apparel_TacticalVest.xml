@@ -87,4 +87,48 @@
     </comps>
   </ThingDef>
 
+  <!-- ============ 新生儿包被（婴儿专用，单槽，只装护理类） ============ -->
+  <ThingDef ParentName="ApparelNoQualityBase">
+    <defName>TV_Swaddle_Newborn</defName>
+    <label>newborn swaddle</label>
+    <description>A soft digital swaddle for infants of any species. Holds a single care module, so babies can be kept soothed or fed without a nurse standing by.</description>
+    <graphicData>
+      <texPath>TV/TV_Swaddle_Newborn</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.0</drawSize>
+    </graphicData>
+    <thingCategories>
+      <li>ApparelMisc</li>
+    </thingCategories>
+    <tickerType>Normal</tickerType>
+    <smeltable>false</smeltable>
+    <statBases>
+      <MarketValue>90</MarketValue>
+      <Mass>0.6</Mass>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+      </bodyPartGroups>
+      <layers>
+        <li>TV_GearVestLayer</li>
+      </layers>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <careIfWornByCorpse>false</careIfWornByCorpse>
+      <careIfDamaged>false</careIfDamaged>
+      <wearPerDay>0</wearPerDay>
+      <developmentalStageFilter>Newborn, Baby</developmentalStageFilter>
+    </apparel>
+    <comps>
+      <li Class="RimDigitalLife.TacticalVest.ThingCompProperties_GearVest">
+        <slotCount>1</slotCount>
+        <allowedCategories>
+          <li>care</li>
+        </allowedCategories>
+      </li>
+    </comps>
+  </ThingDef>
+
 </Defs>

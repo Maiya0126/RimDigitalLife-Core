@@ -37,6 +37,7 @@
     <modExtensions>
       <li Class="RimDigitalLife.TacticalVest.TVGearItemExtension">
         <itemDef>TV_Equip_FieldProjector</itemDef>
+        <gearCategory>defense</gearCategory>
       </li>
     </modExtensions>
     <comps>
@@ -62,6 +63,7 @@
     <modExtensions>
       <li Class="RimDigitalLife.TacticalVest.TVGearItemExtension">
         <itemDef>TV_Equip_BladeArm</itemDef>
+        <gearCategory>combat</gearCategory>
       </li>
     </modExtensions>
     <comps>
@@ -87,6 +89,7 @@
     <modExtensions>
       <li Class="RimDigitalLife.TacticalVest.TVGearItemExtension">
         <itemDef>TV_Equip_RailPistol</itemDef>
+        <gearCategory>combat</gearCategory>
       </li>
     </modExtensions>
     <comps>
@@ -117,6 +120,7 @@
     <modExtensions>
       <li Class="RimDigitalLife.TacticalVest.TVGearItemExtension">
         <itemDef>TV_Equip_FlightUnit</itemDef>
+        <gearCategory>mobility</gearCategory>
       </li>
     </modExtensions>
     <comps>
@@ -156,6 +160,7 @@
     <modExtensions>
       <li Class="RimDigitalLife.TacticalVest.TVGearItemExtension">
         <itemDef>TV_Equip_ResearchSuite</itemDef>
+        <gearCategory>work</gearCategory>
       </li>
     </modExtensions>
     <comps>
@@ -169,6 +174,84 @@
           <li>RimPhone_Communication</li>
           <li>RimDigital_WatchDevice</li>
         </deviceTags>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <!-- 婴儿安抚套件（护理） -->
+  <HediffDef>
+    <defName>TV_Hediff_SoothKit</defName>
+    <label>sooth kit</label>
+    <description>Floating care module. Keeps an infant's play need topped up. Only fits into a newborn swaddle.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>10</initialSeverity>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <tendable>false</tendable>
+    <stages>
+      <li>
+        <statOffsets>
+          <BabyPlayGainFactor>0.5</BabyPlayGainFactor>
+        </statOffsets>
+      </li>
+    </stages>
+    <modExtensions>
+      <li Class="RimDigitalLife.TacticalVest.TVGearItemExtension">
+        <itemDef>TV_Equip_SoothKit</itemDef>
+        <gearCategory>care</gearCategory>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_TVGearQuality">
+        <baseDurability>100</baseDurability>
+      </li>
+      <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_TVNeedSoother">
+        <needDefNames>
+          <li>Play</li>
+        </needDefNames>
+        <floorLevel>0.85</floorLevel>
+        <raisePerInterval>0.08</raisePerInterval>
+        <checkIntervalTicks>250</checkIntervalTicks>
+        <babyStagesOnly>true</babyStagesOnly>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <!-- 婴儿喂食套件（护理） -->
+  <HediffDef>
+    <defName>TV_Hediff_FeedKit</defName>
+    <label>feed kit</label>
+    <description>Floating care module. Keeps an infant fed. Only fits into a newborn swaddle.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>10</initialSeverity>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <tendable>false</tendable>
+    <stages>
+      <li>
+        <statOffsets>
+          <EatingSpeed>0.3</EatingSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+    <modExtensions>
+      <li Class="RimDigitalLife.TacticalVest.TVGearItemExtension">
+        <itemDef>TV_Equip_FeedKit</itemDef>
+        <gearCategory>care</gearCategory>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_TVGearQuality">
+        <baseDurability>100</baseDurability>
+      </li>
+      <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_TVNeedSoother">
+        <needDefNames>
+          <li>Food</li>
+        </needDefNames>
+        <floorLevel>0.7</floorLevel>
+        <raisePerInterval>0.08</raisePerInterval>
+        <checkIntervalTicks>250</checkIntervalTicks>
+        <babyStagesOnly>true</babyStagesOnly>
       </li>
     </comps>
   </HediffDef>

@@ -8,12 +8,14 @@ namespace RimDigitalLife.TacticalVest
     {
         private static Dictionary<ThingDef, HediffDef> itemToHediff;
         private static Dictionary<HediffDef, ThingDef> hediffToItem;
+        private static Dictionary<HediffDef, string> hediffToCategory;
 
         private static void Build()
         {
             if (itemToHediff != null) return;
             itemToHediff = new Dictionary<ThingDef, HediffDef>();
             hediffToItem = new Dictionary<HediffDef, ThingDef>();
+            hediffToCategory = new Dictionary<HediffDef, string>();
 
             List<HediffDef> all = DefDatabase<HediffDef>.AllDefsListForReading;
             for (int i = 0; i < all.Count; i++)
@@ -23,6 +25,7 @@ namespace RimDigitalLife.TacticalVest
                 if (ext == null || ext.itemDef == null) continue;
                 itemToHediff[ext.itemDef] = def;
                 hediffToItem[def] = ext.itemDef;
+                hediffToCategory[def] = ext.gearCategory;
             }
         }
 
@@ -31,6 +34,16 @@ namespace RimDigitalLife.TacticalVest
         {
             itemToHediff = null;
             hediffToItem = null;
+            hediffToCategory = null;
+        }
+
+        /// <summary>装备分类，未标注时返回 null。</summary>
+        public static string CategoryOf(HediffDef hediffDef)
+        {
+            Build();
+            if (hediffDef == null) return null;
+            string result;
+            return hediffToCategory.TryGetValue(hediffDef, out result) ? result : null;
         }
 
         public static Dictionary<ThingDef, HediffDef> ItemToHediff

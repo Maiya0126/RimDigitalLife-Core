@@ -8,6 +8,9 @@ namespace RimDigitalLife.TacticalVest
     {
         public int slotCount = 4;
 
+        /// <summary>允许装入的装备分类，留空表示不限制。新生儿包被只允许 care。</summary>
+        public List<string> allowedCategories = new List<string>();
+
         public ThingCompProperties_GearVest()
         {
             compClass = typeof(ThingComp_GearVest);
@@ -48,7 +51,17 @@ namespace RimDigitalLife.TacticalVest
             HediffComp_GearSlots comp = HediffUtility.TryGetComp<HediffComp_GearSlots>(hediff);
             if (comp == null) return;
             comp.slotCount = Props.slotCount;
+            ApplyCategories(comp);
             comp.EnsureSlots();
+        }
+
+        /// <summary>把背心的分类白名单写进槽位容器，穿另一件背心时以当前这件为准。</summary>
+        private void ApplyCategories(HediffComp_GearSlots comp)
+        {
+            if (comp == null) return;
+            if (comp.allowedCategories == null) comp.allowedCategories = new List<string>();
+            comp.allowedCategories.Clear();
+            if (Props != null && Props.allowedCategories != null) comp.allowedCategories.AddRange(Props.allowedCategories);
         }
 
         private void DetachSlots(Pawn pawn)
@@ -67,6 +80,7 @@ namespace RimDigitalLife.TacticalVest
                 if (comp != null)
                 {
                     comp.slotCount = other.Props.slotCount;
+                    ApplyCategories(comp);
                     comp.EnsureSlots();
                 }
                 return;

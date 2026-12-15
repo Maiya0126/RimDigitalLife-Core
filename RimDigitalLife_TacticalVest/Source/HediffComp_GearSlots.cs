@@ -15,6 +15,9 @@ namespace RimDigitalLife.TacticalVest
         /// <summary>由背心 ThingComp 写入的槽位数量，优先于 Def 默认值。</summary>
         public int slotCount;
 
+        /// <summary>由背心 ThingComp 写入的可装分类白名单，留空表示不限制。</summary>
+        public List<string> allowedCategories = new List<string>();
+
         private int checkAccum;
 
         public HediffCompProperties_GearSlots Props => (HediffCompProperties_GearSlots)props;
@@ -49,9 +52,15 @@ namespace RimDigitalLife.TacticalVest
             base.CompExposeData();
             Scribe_Collections.Look(ref slots, "TV_gearSlots", LookMode.Deep);
             Scribe_Values.Look(ref slotCount, "TV_gearSlotCount", 0);
+            Scribe_Collections.Look(ref allowedCategories, "TV_gearAllowedCategories", LookMode.Value);
 
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
+                if (allowedCategories == null) allowedCategories = new List<string>();
+                if (allowedCategories.Count == 0 && Props != null && Props.allowedCategories != null)
+                {
+                    allowedCategories.AddRange(Props.allowedCategories);
+                }
                 EnsureSlots();
                 RebindHediffs();
                 CleanupDangling();
@@ -193,6 +202,7 @@ namespace RimDigitalLife.TacticalVest
             {
                 ThingDef itemDef = pair.Key;
                 if (itemDef == null) continue;
+                if (!CategoryAllowed(pair.Value)) continue;
                 if (!pawn.inventory.innerContainer.Any((Thing t) => t.def == itemDef)) continue;
                 ThingDef captured = itemDef;
                 options.Add(new FloatMenuOption(captured.LabelCap, delegate { GearEquipUtility.EquipFromInventory(pawn, target, captured); }));
@@ -203,6 +213,14 @@ namespace RimDigitalLife.TacticalVest
                 options.Add(new FloatMenuOption("TV_NoEquipInInventory".Translate(), null));
             }
             Find.WindowStack.Add(new FloatMenu(options));
+        }
+
+        /// <summary>该装备分类是否允许装进本容器，白名单为空表示全放行。</summary>
+        public bool CategoryAllowed(HediffDef hediffDef)
+        {
+            if (allowedCategories == null || allowedCategories.Count == 0) return true;
+            string category = TVGearRegistry.CategoryOf(hediffDef);
+            return category != null && allowedCategories.Contains(category);
         }
     }
 }

@@ -7,4 +7,5 @@
   <TV_NoEquipInInventory>背包里没有可装备的悬浮装备。</TV_NoEquipInInventory>
   <TV_Tip_Durability>耐久：{0} / {1}</TV_Tip_Durability>
   <TV_Tip_DeviceSync>已穿戴数码设备：{0} 件，研究速度 +{1}%</TV_Tip_DeviceSync>
+  <TV_Tip_NeedSoother>持续维持需求：{0}</TV_Tip_NeedSoother>
 </LanguageData>

@@ -96,8 +96,10 @@
 7. 背心脱卸/小人倒下/死亡/编队四时机自动回收装备（背包优先，溢出落地）
 8. T0 设备协同（三档 stage 切档）
 9. 本地化（中英）
+10. **新生儿包被 `TV_Swaddle_Newborn`**：婴儿（新生儿/婴儿，含阶段标记缺失的外星种族）专用，各种族可用，单槽，只接受 care 类套件；与战术背心同用自定义层，靠 Harmony 前缀补丁统一接管穿戴校验
+11. **护理类打样 2 件**（gearCategory=care）：婴儿安抚套件（维持 Play 需求）、婴儿喂食套件（维持 Food 需求），靠 `HediffComp_TVNeedSoother` 抬升需求比例
 
-**验收**：穿背心→hediff+8槽按钮；背包装备/卸下正确；存读档槽位与耐久完整还原；脱背心自动回收；倒下/死亡无穿模无悬空 hediff；日志无红字；儿童可穿、婴儿不可穿；Dev Mode 刷物品测试（P1 无配方）。
+**验收**：穿背心→hediff+8槽按钮；背包装备/卸下正确；存读档槽位与耐久完整还原；脱背心自动回收；倒下/死亡无穿模无悬空 hediff；日志无红字；儿童可穿、婴儿不可穿；包被只有婴儿可穿且只收 care 类；Dev Mode 刷物品测试（P1 无配方）。
 
 ### P2 投掷/回收 + 部署 + 配方
 - handThrow/handRecall 等价实现（AbilityDef+gizmo+三段动画）
@@ -109,7 +111,7 @@
 
 ### P3 效果铺量 + 掌机入槽
 - 其余战斗件（眩晕控场/诱饵嘲讽/高伤轰炸等）
-- 工作套件全家桶：制作（CraftingSpeed）/种植（PlantWorkSpeed）/采集/建造（开工反编译核实确切 StatDef 名）
+- 工作套件全家桶：种植（PlantWorkSpeed）、采集（MiningSpeed/DeepDrillingSpeed）、建造（ConstructionSpeed）、清洁（CleaningSpeed）；**制作类没有独立 StatDef**，走 `RecipeDef.workSpeedStat`，候选 `WorkSpeedGlobal` / `GeneralLaborSpeed`，开工照 4.1 表核实
 - T1 掌机入槽（边走边玩）；T3 移动 combo
 
 **验收**：各件效果符合设计数值；掌机入槽 joy 正常且移动不中断。
@@ -121,6 +123,85 @@
 - 工坊页文案（BBCode，标题≤30字规则不适用此模组但工坊描述规范适用；禁 AI 声明标注）
 
 **验收**：全流程无红字长测；贴图全自产；工坊发布。
+
+## 4.1 悬浮装备类型总表（候选池）
+
+分类字段 `gearCategory` 决定槽位能装什么：战术背心不限制分类，新生儿包被只放行 `care`。
+表中 statOffsets 通道均已按 1.7 反编译核实（不存在的名字见文末黑名单）。
+
+### combat 战斗
+| 装备 | 机制 | 通道 | 阶段 |
+| --- | --- | --- | --- |
+| 斩击臂 | 近战悬浮臂 | 近战攻击（Harmony 或生成原版近战 verb） | P1 已打样 |
+| 磁轨手枪 | 远程悬浮枪 | 原版 Verb_LaunchProjectile / 原版 projectile | P1 已打样 |
+| 眩晕臂 | 近战命中附加眩晕 | 攻击附 stunTicks | P2-P3 |
+| EMP 脉冲臂 | 对机械族/护盾干扰 | `DamageDefOf.EMP` | P3 |
+| 高爆轰炸件 | 抛射爆炸物 | 原版 projectile + explosion | P3 |
+| 毒气发生器 | 释放毒气 | 1.5+ GasType 体系 | P3 |
+| 诱饵嘲讽 | 强制改选靶 | 需改 AI 选靶逻辑 | P4 或砍 |
+
+### defense 防御
+| 装备 | 机制 | 通道 | 阶段 |
+| --- | --- | --- | --- |
+| 力场投射器 | 悬浮拦截护盾 | 已打样（P2 接原版拦截器 `_building` 形态） | P1 已打样 |
+| 护甲挂件 | 纯数值 | `ArmorRating_Sharp/Blunt/Heat`、`IncomingDamageFactor` | P3（零代码） |
+| EMP 抗性挂件 | 减 EMP 时长 | `StaggerDurationFactor` + 抗性字段 | P3 |
+| 热抗/毒抗挂件 | 环境抗性 | `Flammability`、`ToxicResistance`、`ToxicEnvironmentResistance`、`VacuumResistance` | P3 |
+| 镜面护盾 | 反弹投射物 | 原版拦截器无反射字段 | P4 或砍 |
+
+### mobility 移动
+| 装备 | 机制 | 通道 | 阶段 |
+| --- | --- | --- | --- |
+| 飞行单元 | 滞空 | `MaxFlightTime` + `MoveSpeed`（P1 已通） | P1 已打样 |
+| 冲刺腿甲 | 移速 | `MoveSpeed` | P3 |
+| 滑翔翼 | 爬行与坠落 | `CrawlSpeed` | P3 |
+| 跳跃背包 | 跳跃 ability | 原版 jump ability（需核实 AbilityDef 组件） | P3（待核实） |
+
+### work 生产
+| 装备 | 机制 | 通道 | 阶段 |
+| --- | --- | --- | --- |
+| 研究套件 | 研究提速（三档设备协同） | `ResearchSpeed` | P1 已打样 |
+| 耕作臂 | 种植与产量 | `PlantWorkSpeed`、`PlantHarvestYield` | P3 |
+| 挖掘臂 | 采矿 | `MiningSpeed`、`DeepDrillingSpeed` | P3 |
+| 建造臂 | 建造 | `ConstructionSpeed`、`ConstructSuccessChance` | P3 |
+| 清洁臂 | 打扫 | `CleaningSpeed`、`CleaningTimeFactor` | P3 |
+| 制造/熔炼臂 | 制作类工作台 | `RecipeDef.workSpeedStat`（候选 `WorkSpeedGlobal` / `GeneralLaborSpeed`） | P3（待核实） |
+| 渔具 | 捕鱼 | `FishingSpeed`、`FishingYield` | P3 |
+| 屠宰/烹饪辅助 | 屠宰量与进食 | `MeatAmount`、`EatingSpeed` | P3 |
+| 医疗器械臂 | 治疗与手术 | `MedicalTendSpeed`、`MedicalTendQuality`、`SurgerySuccessChanceFactor` | P3 |
+
+### care 护理（P1 本次新增）
+| 装备 | 机制 | 通道 | 阶段 |
+| --- | --- | --- | --- |
+| 安抚套件 | 维持婴儿玩耍需求 | `BabyPlayGainFactor` + Need `Play` 抬升 | P1 已打样 |
+| 喂食套件 | 维持婴儿食物需求 | `EatingSpeed` + Need `Food` 抬升 | P1 已打样 |
+| 儿童启蒙套件 | 学习更快 | `GlobalLearningFactor`、`LearningRateFactor` + Need `Learning` | P2 |
+| 病患护理套件 | 康复更快 | `ImmunityGainSpeedFactor`、`InjuryHealingFactor`、`BedRestEffectiveness`、`Comfort` | P2 |
+| 老年保健套件 | 减缓疲劳与衰老 | `RestFallRateFactor`、`RestRateMultiplier`、`LifespanFactor` | P2 |
+
+### 心情与状态
+| 装备 | 机制 | 通道 | 阶段 |
+| --- | --- | --- | --- |
+| 娱乐套件 | 娱乐收益 | `JoyGainFactor`、`JoyFallRateFactor` | P3 |
+| 心态稳定器 | 降低精神崩溃概率 | `MentalBreakThreshold`（负偏移） | P3 |
+| 奴隶抑制器 | 抑制奴隶反抗 | `SlaveSuppressionFallRate`、`ActivitySuppressionRate` | P3 |
+| 囚犯安抚 | 降低越狱 | `ContainmentUtility` 曲线 | P4 或砍 |
+
+### 感知与特殊
+| 装备 | 机制 | 通道 | 阶段 |
+| --- | --- | --- | --- |
+| 心灵增幅器 | 灵能相关 | `PsychicSensitivity`、`PsychicEntropyMax`、`PsychicEntropyRecoveryRate` | P3 |
+| 社交插件 | 社交与交易 | `SocialImpact`、`NegotiationAbility`、`TradePriceImprovement` | P3 |
+| 驯兽套件 | 驯服与训练 | `TameAnimalChance`、`TrainAnimalChance`、`AnimalsLearningFactor` | P3 |
+| 夜视件 | 夜间命中 | **1.7 无对应 StatDef**，需另找机制 | P4 待研究 |
+
+### 后勤
+| 装备 | 机制 | 通道 | 阶段 |
+| --- | --- | --- | --- |
+| 载重背架 | 提高负重 | `CarryingCapacity` | P3 |
+| 移动终端 | Core T2 联动 | 终端信号范围判定 | P3 |
+
+**1.7 StatDef 黑名单（已核实不存在，禁止使用）**：CraftingSpeed、SmeltingSpeed、SmithingSpeed、DrugProductionSpeed、SculptingSpeed、StonecuttingSpeed、MedicalOperationSpeed、DodgeChance、NightVisionEfficiency、HungerRateMultiplier、ForagedFoodAmount、PainFactor、DigestionSpeed、RepairSpeed、WoolAmount、MilkQuantity、EggLayingRate、MeleeWeapon_ArmorPenetration、SuppressionResistance。意识/移动/操作类（Consciousness/Moving/Manipulation）属 CapacityDef，不是 StatDef。
 
 ## 5. 已拍板结论（2026-12-15）
 
@@ -147,3 +228,6 @@
 |---|---|---|
 | 2026-12-15 | 计划 | v1.0 定稿，待开工 P1 |
 | 2026-12-15 | 决策 | 第5节拍板：名称/数值基准/仅1.7/P1范围，P1 开工 |
+| 2026-12-15 | P1 | 骨架+背心+槽位系统+gizmo+5件打样+悬浮渲染+自动回收+T0协同+中英本地化 落地并部署 |
+| 2026-12-15 | P1修 | DefInjected 短键名修正、外星种族穿戴放行、gizmo 只显示装备名、健康状态补耐久与协同数值 |
+| 2026-12-16 | P1 | 新增新生儿包被（婴儿专用单槽、限 care 类）与护理打样 2 件（安抚/喂食，维持 Play/Food 需求）；新增 gearCategory 分类白名单机制；新增 4.1 悬浮装备类型总表 |

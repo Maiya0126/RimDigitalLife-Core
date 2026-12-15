@@ -43,23 +43,31 @@ namespace RimDigitalLife.TacticalVest
     }
 
     /// <summary>
-    /// 让数码战术背心对所有种族都可穿。原版按 pawn.DevelopmentalStage 过滤，
-    /// 部分外星种族的生命阶段没有对应标记，会被判为不可穿，这里对 TV_ 背心放行；
-    /// 但仍保留「新生儿与婴儿不可穿」的原意。
+    /// 背心与新生儿包被的穿戴放行规则。原版按 pawn.DevelopmentalStage 过滤，
+    /// 部分外星种族的生命阶段没有对应标记，会被误判为不可穿，所以这里统一接管：
+    /// TV_GearVest 系列（战术背心）儿童与成人可穿，婴儿与新生儿不可穿；
+    /// TV_Swaddle 系列（新生儿包被）只有婴儿与新生儿可穿。
     /// </summary>
     [HarmonyPatch(typeof(Apparel), nameof(Apparel.PawnCanWear))]
     public static class Patch_Apparel_PawnCanWear
     {
-        private const DevelopmentalStage BabyStages = DevelopmentalStage.Newborn | DevelopmentalStage.Baby;
-
         [HarmonyPrefix]
         public static bool Prefix(Apparel __instance, Pawn pawn, ref bool __result)
         {
             ThingDef def = __instance != null ? __instance.def : null;
-            if (def == null || def.defName == null) return true;
-            if (!def.defName.StartsWith("TV_GearVest")) return true;
-            __result = pawn == null || (pawn.DevelopmentalStage & BabyStages) == 0;
-            return false;
+            if (def == null || def.defName == null || pawn == null) return true;
+
+            if (def.defName.StartsWith("TV_GearVest"))
+            {
+                __result = !TVPawnUtility.IsBabyStage(pawn);
+                return false;
+            }
+            if (def.defName.StartsWith("TV_Swaddle"))
+            {
+                __result = TVPawnUtility.IsBabyStage(pawn);
+                return false;
+            }
+            return true;
         }
     }
 }

@@ -20,6 +20,12 @@ namespace RimDigitalLife.TacticalVest
             WearVest("TV_GearVest_Advanced");
         }
 
+        [DebugAction("Rim Digital Life", "穿上新生儿包被 (Wear Newborn Swaddle)", false, false, false, false, false, 100, false)]
+        public static void WearNewbornSwaddle()
+        {
+            WearVest("TV_Swaddle_Newborn");
+        }
+
         [DebugAction("Rim Digital Life", "发全部悬浮装备到背包 (Give All Gear)", false, false, false, false, false, 100, false)]
         public static void GiveAllGear()
         {
