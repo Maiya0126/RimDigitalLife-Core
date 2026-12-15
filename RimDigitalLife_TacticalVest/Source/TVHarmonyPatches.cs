@@ -44,18 +44,21 @@ namespace RimDigitalLife.TacticalVest
 
     /// <summary>
     /// 让数码战术背心对所有种族都可穿。原版按 pawn.DevelopmentalStage 过滤，
-    /// 部分外星种族的生命阶段没有对应标记，会被判为不可穿，这里对 TV_ 背心直接放行。
+    /// 部分外星种族的生命阶段没有对应标记，会被判为不可穿，这里对 TV_ 背心放行；
+    /// 但仍保留「新生儿与婴儿不可穿」的原意。
     /// </summary>
     [HarmonyPatch(typeof(Apparel), nameof(Apparel.PawnCanWear))]
     public static class Patch_Apparel_PawnCanWear
     {
+        private const DevelopmentalStage BabyStages = DevelopmentalStage.Newborn | DevelopmentalStage.Baby;
+
         [HarmonyPrefix]
-        public static bool Prefix(Apparel __instance, ref bool __result)
+        public static bool Prefix(Apparel __instance, Pawn pawn, ref bool __result)
         {
             ThingDef def = __instance != null ? __instance.def : null;
             if (def == null || def.defName == null) return true;
             if (!def.defName.StartsWith("TV_GearVest")) return true;
-            __result = true;
+            __result = pawn == null || (pawn.DevelopmentalStage & BabyStages) == 0;
             return false;
         }
     }
