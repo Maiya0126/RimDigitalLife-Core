@@ -252,7 +252,7 @@
   <HediffDef>
     <defName>TV_Hediff_Suppression</defName>
     <label>suppressed</label>
-    <description>Kept subdued by a control garment. Prisoners slowly lose the will to resist recruitment, and slaves slowly lose the will to rebel.</description>
+    <description>Kept subdued by a control garment. Like a slave collar it keeps slaves suppressed, while a prisoner's resistance to recruitment slowly erodes.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <initialSeverity>1</initialSeverity>
     <isBad>false</isBad>
@@ -265,7 +265,6 @@
       <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_TVSuppression">
         <checkIntervalTicks>2500</checkIntervalTicks>
         <resistancePerCheck>0.02</resistancePerCheck>
-        <willPerCheck>0.02</willPerCheck>
       </li>
     </comps>
   </HediffDef>

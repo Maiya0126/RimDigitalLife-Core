@@ -11,5 +11,4 @@
   <TV_Command_DeployCover>部署数码掩体</TV_Command_DeployCover>
   <TV_Command_DeployCoverDesc>选一个位置投射一道临时数码掩体。投射器使用后即毁。</TV_Command_DeployCoverDesc>
   <TV_Tip_Resistance>招募抵抗：{0}</TV_Tip_Resistance>
-  <TV_Tip_Will>反抗意志：{0}</TV_Tip_Will>
 </LanguageData>

@@ -17,5 +17,5 @@
   <TV_Hediff_CoverProjector.label>掩体投射器</TV_Hediff_CoverProjector.label>
   <TV_Hediff_CoverProjector.description>可部署一次数码掩体的一次性悬浮投射器。</TV_Hediff_CoverProjector.description>
   <TV_Hediff_Suppression.label>被压制</TV_Hediff_Suppression.label>
-  <TV_Hediff_Suppression.description>正被悬浮抑制背心持续压制，抵抗与反抗意志被缓慢消磨。</TV_Hediff_Suppression.description>
+  <TV_Hediff_Suppression.description>正被悬浮抑制背心持续压制。佩戴者为囚犯时，招募抵抗会缓慢下降。</TV_Hediff_Suppression.description>
 </LanguageData>

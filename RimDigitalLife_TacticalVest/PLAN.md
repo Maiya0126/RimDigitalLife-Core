@@ -171,7 +171,7 @@
 
 | 装备 | 机制 | 通道 | 阶段 |
 | --- | --- | --- | --- |
-| 悬浮抑制背心 | 专用管控服，纯管控不带槽，穿戴自动挂压制 Hediff，周期性降低囚犯 resistance 与奴隶 will | `SlaveSuppressionOffset 0.15` 加 `HediffComp_TVSuppression` 直接改 `Pawn_GuestTracker.resistance` 与 `will` | P2 |
+| 悬浮抑制背心 | 专用管控服，纯管控不带槽，穿戴自动挂压制 Hediff，奴隶侧同原版项圈维持抑制，囚犯侧缓慢降低 resistance | `SlaveSuppressionOffset 0.15` 加 `HediffComp_TVSuppression` 直接改 `Pawn_GuestTracker.resistance` | P2 |
 
 ### 后勤（1）
 
@@ -232,3 +232,4 @@
 | 2026-12-16 | 设计 | 4.1 表按定位收敛：安抚与喂食合并为悬浮护理套件；砍掉高爆、毒气、嘲讽、镜面护盾、EMP 抗性、跳跃背包、冲刺腿甲、滑翔翼、儿童启蒙、娱乐、心态稳定、社交、夜视、移动终端；生产类由 9 件并为 4 件；品质确认只影响耐久 |
 | 2026-12-16 | 设计 | 护甲挂件改为悬浮掩体投射器（一次性部署半掩体、约40秒消散）；压制功能改为专用悬浮抑制背心（纯管控不带槽、穿戴自动压制、降低囚犯抵抗与奴隶意志） |
 | 2026-12-16 | 平衡 | 抑制背心削减节奏放慢至与原版叛乱检查同节拍（2500 tick 一次、每次 0.02，约 0.48 每天），SlaveSuppressionOffset 0.15 与原版奴隶项圈一致 |
+| 2026-12-16 | 平衡 | 抑制背心奴隶侧改为只靠 SlaveSuppressionOffset（与项圈一致），移除无实际读取点的 will 削减；仅保留囚犯 resistance 缓慢下降 |

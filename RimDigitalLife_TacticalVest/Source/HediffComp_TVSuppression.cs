@@ -7,7 +7,6 @@ namespace RimDigitalLife.TacticalVest
     {
         public int checkIntervalTicks = 2500;
         public float resistancePerCheck = 0.02f;
-        public float willPerCheck = 0.02f;
 
         public HediffCompProperties_TVSuppression()
         {
@@ -15,7 +14,7 @@ namespace RimDigitalLife.TacticalVest
         }
     }
 
-    /// <summary>压制：周期性降低囚犯的招募抵抗与奴隶的反抗意志。</summary>
+    /// <summary>压制：周期性降低囚犯的招募抵抗。奴隶侧只靠 SlaveSuppressionOffset 维持抑制，与原版奴隶项圈一致。</summary>
     public class HediffComp_TVSuppression : HediffComp
     {
         private int accum;
@@ -37,10 +36,6 @@ namespace RimDigitalLife.TacticalVest
             {
                 pawn.guest.resistance = Mathf.Max(0f, pawn.guest.resistance - Props.resistancePerCheck);
             }
-            if (pawn.guest.IsSlave && pawn.guest.will > 0f)
-            {
-                pawn.guest.will = Mathf.Max(0f, pawn.guest.will - Props.willPerCheck);
-            }
         }
 
         public override string CompTipStringExtra
@@ -52,10 +47,6 @@ namespace RimDigitalLife.TacticalVest
                 if (pawn.guest.IsPrisoner)
                 {
                     return "TV_Tip_Resistance".Translate(pawn.guest.resistance.ToString("F2"));
-                }
-                if (pawn.guest.IsSlave)
-                {
-                    return "TV_Tip_Will".Translate(pawn.guest.will.ToString("F2"));
                 }
                 return null;
             }

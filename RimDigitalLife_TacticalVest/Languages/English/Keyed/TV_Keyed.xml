@@ -11,5 +11,4 @@
   <TV_Command_DeployCover>Deploy digital cover</TV_Command_DeployCover>
   <TV_Command_DeployCoverDesc>Pick a spot to project a temporary digital barricade. The projector is destroyed after use.</TV_Command_DeployCoverDesc>
   <TV_Tip_Resistance>Recruit resistance: {0}</TV_Tip_Resistance>
-  <TV_Tip_Will>Will: {0}</TV_Tip_Will>
 </LanguageData>

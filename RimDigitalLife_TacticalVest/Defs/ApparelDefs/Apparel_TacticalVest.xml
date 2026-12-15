@@ -135,7 +135,7 @@
   <ThingDef ParentName="ApparelNoQualityBase">
     <defName>TV_SuppressVest</defName>
     <label>suppression vest</label>
-    <description>A control garment issued to slaves and prisoners. It keeps wearers subdued, and slowly wears down a prisoner's will to resist recruitment and a slave's will to rebel.</description>
+    <description>A control garment issued to slaves and prisoners. Like a slave collar, it keeps wearers suppressed, and it slowly wears down a prisoner's resistance to recruitment.</description>
     <graphicData>
       <texPath>TV/TV_SuppressVest</texPath>
       <graphicClass>Graphic_Single</graphicClass>
