@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using HarmonyLib;
+using RimWorld;
 using Verse;
 
 namespace RimDigitalLife.TacticalVest
@@ -38,6 +39,24 @@ namespace RimDigitalLife.TacticalVest
         public static void Prefix(Pawn __instance)
         {
             TVGearRecovery.RecoverAll(__instance, true);
+        }
+    }
+
+    /// <summary>
+    /// 让数码战术背心对所有种族都可穿。原版按 pawn.DevelopmentalStage 过滤，
+    /// 部分外星种族的生命阶段没有对应标记，会被判为不可穿，这里对 TV_ 背心直接放行。
+    /// </summary>
+    [HarmonyPatch(typeof(Apparel), nameof(Apparel.PawnCanWear))]
+    public static class Patch_Apparel_PawnCanWear
+    {
+        [HarmonyPrefix]
+        public static bool Prefix(Apparel __instance, ref bool __result)
+        {
+            ThingDef def = __instance != null ? __instance.def : null;
+            if (def == null || def.defName == null) return true;
+            if (!def.defName.StartsWith("TV_GearVest")) return true;
+            __result = true;
+            return false;
         }
     }
 }

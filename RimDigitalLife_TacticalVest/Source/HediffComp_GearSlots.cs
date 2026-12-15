@@ -167,8 +167,9 @@ namespace RimDigitalLife.TacticalVest
                 else
                 {
                     Hediff equipped = slot.EquipHediff;
-                    string label = "TV_Command_UnequipSlot".Translate((index + 1).ToString());
-                    if (equipped != null) label = label + "\n" + equipped.LabelCap;
+                    string label;
+                    if (equipped != null) label = equipped.LabelCap.ToString();
+                    else label = "TV_Command_UnequipSlot".Translate((index + 1).ToString());
                     yield return new Command_Action
                     {
                         defaultLabel = label,

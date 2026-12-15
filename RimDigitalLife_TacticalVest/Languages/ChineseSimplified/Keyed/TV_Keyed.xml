@@ -5,4 +5,6 @@
   <TV_Command_UnequipSlot>卸下悬浮装备 {0}</TV_Command_UnequipSlot>
   <TV_Command_UnequipSlotDesc>把该槽位的悬浮装备收回背包，背包满时落在脚边。</TV_Command_UnequipSlotDesc>
   <TV_NoEquipInInventory>背包里没有可装备的悬浮装备。</TV_NoEquipInInventory>
+  <TV_Tip_Durability>耐久：{0} / {1}</TV_Tip_Durability>
+  <TV_Tip_DeviceSync>已穿戴数码设备：{0} 件，研究速度 +{1}%</TV_Tip_DeviceSync>
 </LanguageData>

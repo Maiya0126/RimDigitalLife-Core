@@ -5,4 +5,6 @@
   <TV_Command_UnequipSlot>Unequip floating gear {0}</TV_Command_UnequipSlot>
   <TV_Command_UnequipSlotDesc>Return the gear in this slot to the inventory. Drops on the ground if the inventory is full.</TV_Command_UnequipSlotDesc>
   <TV_NoEquipInInventory>No floating gear in the inventory.</TV_NoEquipInInventory>
+  <TV_Tip_Durability>Durability: {0} / {1}</TV_Tip_Durability>
+  <TV_Tip_DeviceSync>Digital devices worn: {0}, research speed +{1}%</TV_Tip_DeviceSync>
 </LanguageData>

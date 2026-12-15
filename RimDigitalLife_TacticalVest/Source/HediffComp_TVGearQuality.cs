@@ -43,5 +43,14 @@ namespace RimDigitalLife.TacticalVest
                 return text;
             }
         }
+
+        public override string CompTipStringExtra
+        {
+            get
+            {
+                float current = parent != null ? parent.Severity : 0f;
+                return "TV_Tip_Durability".Translate(current.ToString("F0"), Ceiling.ToString("F0"));
+            }
+        }
     }
 }

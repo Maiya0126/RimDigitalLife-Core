@@ -42,8 +42,8 @@ namespace RimDigitalLife.TacticalVest
             if (!Mathf.Approximately(parent.Severity, want)) parent.Severity = want;
         }
 
-        /// <summary>返回 0 / 1 / 2 三档索引：0 件、1-2 件、3 件及以上。</summary>
-        private int CountDeviceTier(Pawn pawn)
+        /// <summary>穿戴的数码设备件数。</summary>
+        private int CountDevices(Pawn pawn)
         {
             if (pawn.apparel == null || Props == null || Props.deviceTags == null) return 0;
             List<Apparel> worn = pawn.apparel.WornApparel;
@@ -65,10 +65,29 @@ namespace RimDigitalLife.TacticalVest
                     }
                 }
             }
+            return count;
+        }
 
+        /// <summary>返回 0 / 1 / 2 三档索引：0 件、1-2 件、3 件及以上。</summary>
+        private int CountDeviceTier(Pawn pawn)
+        {
+            int count = CountDevices(pawn);
             if (count <= 0) return 0;
             if (count < 3) return 1;
             return 2;
+        }
+
+        /// <summary>健康状态提示里显示当前协同件数与研究速度加成，让玩家一眼看到三档效果。</summary>
+        public override string CompTipStringExtra
+        {
+            get
+            {
+                Pawn pawn = parent != null ? parent.pawn : null;
+                if (pawn == null) return null;
+                int tier = CountDeviceTier(pawn);
+                int percent = tier == 0 ? 0 : (tier == 1 ? 10 : 20);
+                return "TV_Tip_DeviceSync".Translate(CountDevices(pawn).ToString(), percent.ToString());
+            }
         }
     }
 }

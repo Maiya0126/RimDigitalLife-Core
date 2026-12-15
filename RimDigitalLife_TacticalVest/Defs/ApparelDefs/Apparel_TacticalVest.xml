@@ -20,6 +20,7 @@
       <li>ApparelMisc</li>
     </thingCategories>
     <tickerType>Normal</tickerType>
+    <smeltable>false</smeltable>
     <statBases>
       <MarketValue>120</MarketValue>
       <Mass>1.2</Mass>
@@ -59,6 +60,7 @@
       <li>ApparelMisc</li>
     </thingCategories>
     <tickerType>Normal</tickerType>
+    <smeltable>false</smeltable>
     <statBases>
       <MarketValue>260</MarketValue>
       <Mass>1.6</Mass>

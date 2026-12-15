@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <ThingDef.TV_GearVest_Basic.label>数码战术背心（基础）</ThingDef.TV_GearVest_Basic.label>
-  <ThingDef.TV_GearVest_Basic.description>轻量数码战术背心，提供四个悬浮装备槽位。不占用原版服装层，可以与全身服装同穿。</ThingDef.TV_GearVest_Basic.description>
-  <ThingDef.TV_GearVest_Advanced.label>数码战术背心（进阶）</ThingDef.TV_GearVest_Advanced.label>
-  <ThingDef.TV_GearVest_Advanced.description>强化型数码战术背心，提供八个悬浮装备槽位。不占用原版服装层，可以与全身服装同穿。</ThingDef.TV_GearVest_Advanced.description>
-  <ThingDef.TV_Equip_FieldProjector.label>悬浮力场投射器</ThingDef.TV_Equip_FieldProjector.label>
-  <ThingDef.TV_Equip_FieldProjector.description>悬浮在穿戴者身旁的防御力场投射器。</ThingDef.TV_Equip_FieldProjector.description>
-  <ThingDef.TV_Equip_BladeArm.label>悬浮斩击臂</ThingDef.TV_Equip_BladeArm.label>
-  <ThingDef.TV_Equip_BladeArm.description>装有单分子刀刃的悬浮机械臂。</ThingDef.TV_Equip_BladeArm.description>
-  <ThingDef.TV_Equip_RailPistol.label>悬浮磁轨手枪</ThingDef.TV_Equip_RailPistol.label>
-  <ThingDef.TV_Equip_RailPistol.description>沿磁轨加速弹丸的悬浮手枪。</ThingDef.TV_Equip_RailPistol.description>
-  <ThingDef.TV_Equip_FlightUnit.label>悬浮飞行单元</ThingDef.TV_Equip_FlightUnit.label>
-  <ThingDef.TV_Equip_FlightUnit.description>让穿戴者可以持续滞空的悬浮推进单元。</ThingDef.TV_Equip_FlightUnit.description>
-  <ThingDef.TV_Equip_ResearchSuite.label>悬浮研究套件</ThingDef.TV_Equip_ResearchSuite.label>
-  <ThingDef.TV_Equip_ResearchSuite.description>提升研究速度的悬浮辅助模块。穿戴的数码设备越多，加成越高。</ThingDef.TV_Equip_ResearchSuite.description>
+  <TV_GearVest_Basic.label>数码战术背心（基础）</TV_GearVest_Basic.label>
+  <TV_GearVest_Basic.description>轻量数码战术背心，提供四个悬浮装备槽位。不占用原版服装层，可以与全身服装同穿。</TV_GearVest_Basic.description>
+  <TV_GearVest_Advanced.label>数码战术背心（进阶）</TV_GearVest_Advanced.label>
+  <TV_GearVest_Advanced.description>强化型数码战术背心，提供八个悬浮装备槽位。不占用原版服装层，可以与全身服装同穿。</TV_GearVest_Advanced.description>
+  <TV_Equip_FieldProjector.label>悬浮力场投射器</TV_Equip_FieldProjector.label>
+  <TV_Equip_FieldProjector.description>悬浮在穿戴者身旁的防御力场投射器。</TV_Equip_FieldProjector.description>
+  <TV_Equip_BladeArm.label>悬浮斩击臂</TV_Equip_BladeArm.label>
+  <TV_Equip_BladeArm.description>装有单分子刀刃的悬浮机械臂。</TV_Equip_BladeArm.description>
+  <TV_Equip_RailPistol.label>悬浮磁轨手枪</TV_Equip_RailPistol.label>
+  <TV_Equip_RailPistol.description>沿磁轨加速弹丸的悬浮手枪。</TV_Equip_RailPistol.description>
+  <TV_Equip_FlightUnit.label>悬浮飞行单元</TV_Equip_FlightUnit.label>
+  <TV_Equip_FlightUnit.description>让穿戴者可以持续滞空的悬浮推进单元。</TV_Equip_FlightUnit.description>
+  <TV_Equip_ResearchSuite.label>悬浮研究套件</TV_Equip_ResearchSuite.label>
+  <TV_Equip_ResearchSuite.description>提升研究速度的悬浮辅助模块。穿戴的数码设备越多，加成越高。</TV_Equip_ResearchSuite.description>
 </LanguageData>
