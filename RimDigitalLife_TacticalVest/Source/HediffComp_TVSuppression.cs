@@ -5,9 +5,9 @@ namespace RimDigitalLife.TacticalVest
 {
     public class HediffCompProperties_TVSuppression : HediffCompProperties
     {
-        public int checkIntervalTicks = 600;
-        public float resistancePerCheck = 0.15f;
-        public float willPerCheck = 0.1f;
+        public int checkIntervalTicks = 2500;
+        public float resistancePerCheck = 0.02f;
+        public float willPerCheck = 0.02f;
 
         public HediffCompProperties_TVSuppression()
         {
@@ -25,7 +25,7 @@ namespace RimDigitalLife.TacticalVest
         public override void CompPostTick(ref float severityAdjustment)
         {
             base.CompPostTick(ref severityAdjustment);
-            int interval = Props != null && Props.checkIntervalTicks > 0 ? Props.checkIntervalTicks : 600;
+            int interval = Props != null && Props.checkIntervalTicks > 0 ? Props.checkIntervalTicks : 2500;
             accum++;
             if (accum < interval) return;
             accum = 0;

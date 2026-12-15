@@ -263,9 +263,9 @@
     </stages>
     <comps>
       <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_TVSuppression">
-        <checkIntervalTicks>600</checkIntervalTicks>
-        <resistancePerCheck>0.15</resistancePerCheck>
-        <willPerCheck>0.1</willPerCheck>
+        <checkIntervalTicks>2500</checkIntervalTicks>
+        <resistancePerCheck>0.02</resistancePerCheck>
+        <willPerCheck>0.02</willPerCheck>
       </li>
     </comps>
   </HediffDef>
