@@ -14,4 +14,8 @@
   <TV_Hediff_SuiteResearch.description>悬浮研究辅助模块。穿戴的数码设备越多，加成越高。</TV_Hediff_SuiteResearch.description>
   <TV_Hediff_CareKit.label>护理套件</TV_Hediff_CareKit.label>
   <TV_Hediff_CareKit.description>悬浮护理模块，持续维持佩戴者的玩耍与食物需求。</TV_Hediff_CareKit.description>
+  <TV_Hediff_CoverProjector.label>掩体投射器</TV_Hediff_CoverProjector.label>
+  <TV_Hediff_CoverProjector.description>可部署一次数码掩体的一次性悬浮投射器。</TV_Hediff_CoverProjector.description>
+  <TV_Hediff_Suppression.label>被压制</TV_Hediff_Suppression.label>
+  <TV_Hediff_Suppression.description>正被悬浮抑制背心持续压制，抵抗与反抗意志被缓慢消磨。</TV_Hediff_Suppression.description>
 </LanguageData>

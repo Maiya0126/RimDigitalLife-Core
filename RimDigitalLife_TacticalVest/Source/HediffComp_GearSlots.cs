@@ -215,6 +215,28 @@ namespace RimDigitalLife.TacticalVest
             Find.WindowStack.Add(new FloatMenu(options));
         }
 
+        /// <summary>查找持有该装备 Hediff 的槽位，找不到返回 null。</summary>
+        public GearSlot SlotContaining(Hediff hediff)
+        {
+            if (hediff == null || slots == null) return null;
+            for (int i = 0; i < slots.Count; i++)
+            {
+                GearSlot slot = slots[i];
+                if (slot != null && slot.EquipHediff == hediff) return slot;
+            }
+            return null;
+        }
+
+        /// <summary>消耗掉槽内装备：清空槽位并移除 Hediff，不返还物品。</summary>
+        public void ConsumeEquip(Hediff hediff)
+        {
+            if (hediff == null) return;
+            GearSlot slot = SlotContaining(hediff);
+            if (slot != null) slot.ClearEquip();
+            Pawn p = GearPawn;
+            if (p != null && p.health != null) p.health.RemoveHediff(hediff);
+        }
+
         /// <summary>该装备分类是否允许装进本容器，白名单为空表示全放行。</summary>
         public bool CategoryAllowed(HediffDef hediffDef)
         {

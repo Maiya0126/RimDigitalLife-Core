@@ -119,6 +119,10 @@
     <Compile Include="Source\TVHarmonyPatches.cs" />
     <Compile Include="Source\TVPawnUtility.cs" />
     <Compile Include="Source\HediffComp_TVNeedSoother.cs" />
+    <Compile Include="Source\ThingComp_TVLimitedLife.cs" />
+    <Compile Include="Source\HediffComp_CoverProjector.cs" />
+    <Compile Include="Source\ThingComp_SuppressionVest.cs" />
+    <Compile Include="Source\HediffComp_TVSuppression.cs" />
     <Compile Include="Source\TVDebugActions.cs" />
   </ItemGroup>
   <ItemGroup>

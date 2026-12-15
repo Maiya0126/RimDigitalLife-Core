@@ -179,4 +179,26 @@
     </graphicData>
   </ThingDef>
 
+  <!-- ============ 悬浮掩体投射器（防御，一次性消耗，落地生成掩体） ============ -->
+  <ThingDef ParentName="TV_GearItemBase">
+    <defName>TV_Equip_CoverProjector</defName>
+    <label>floating cover projector</label>
+    <description>A one-shot floating projector that materializes a hard-light barricade at a chosen spot. Consumed after use.</description>
+    <graphicData>
+      <texPath>TV/TV_Equip_CoverProjector</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.0</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="TV_GearHeldBase">
+    <defName>TV_Equip_CoverProjector_Held</defName>
+    <label>floating cover projector</label>
+    <graphicData>
+      <texPath>TV/TV_Equip_CoverProjector_Held</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+  </ThingDef>
+
 </Defs>

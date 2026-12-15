@@ -218,4 +218,56 @@
     </comps>
   </HediffDef>
 
+  <!-- 悬浮掩体投射器（防御，一次性消耗） -->
+  <HediffDef>
+    <defName>TV_Hediff_CoverProjector</defName>
+    <label>cover projector</label>
+    <description>Floating one-shot projector. Deploy a temporary hard-light barricade at a chosen spot.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>10</initialSeverity>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <tendable>false</tendable>
+    <stages>
+      <li />
+    </stages>
+    <modExtensions>
+      <li Class="RimDigitalLife.TacticalVest.TVGearItemExtension">
+        <itemDef>TV_Equip_CoverProjector</itemDef>
+        <gearCategory>defense</gearCategory>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_TVGearQuality">
+        <baseDurability>100</baseDurability>
+      </li>
+      <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_CoverProjector">
+        <coverDef>TV_CoverProjectorCover</coverDef>
+        <range>8</range>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <!-- 悬浮抑制背心附带的压制 Hediff（专用服装，不进悬浮装备注册表） -->
+  <HediffDef>
+    <defName>TV_Hediff_Suppression</defName>
+    <label>suppressed</label>
+    <description>Kept subdued by a control garment. Prisoners slowly lose the will to resist recruitment, and slaves slowly lose the will to rebel.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>1</initialSeverity>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <tendable>false</tendable>
+    <stages>
+      <li />
+    </stages>
+    <comps>
+      <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_TVSuppression">
+        <checkIntervalTicks>600</checkIntervalTicks>
+        <resistancePerCheck>0.15</resistancePerCheck>
+        <willPerCheck>0.1</willPerCheck>
+      </li>
+    </comps>
+  </HediffDef>
+
 </Defs>

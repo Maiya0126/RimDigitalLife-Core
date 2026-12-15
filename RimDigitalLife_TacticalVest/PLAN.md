@@ -143,7 +143,7 @@
 | 装备 | 机制 | 通道 | 阶段 |
 | --- | --- | --- | --- |
 | 悬浮力场投射器 | 悬浮拦截护盾（ARMIR 同名装备） | P1 已打样，P2 接原版拦截器落地形态 | P1 已打样 |
-| 悬浮护甲挂件 | 纯数值：锐钝热护甲、受伤系数、毒抗与环境毒抗 | `ArmorRating_Sharp` `ArmorRating_Blunt` `ArmorRating_Heat` `IncomingDamageFactor` `ToxicResistance` `ToxicEnvironmentResistance` | P3（零代码） |
+| 悬浮掩体投射器 | 一次性消耗，在指定位置生成半掩体，约40秒后自动消散 | `GenSpawn.Spawn` + `Find.Targeter.BeginTargeting`，投掷 mote 加 `SoundDefOf.Interact_ConstructDirt` | P2 |
 
 ### mobility 移动（1）
 
@@ -171,7 +171,7 @@
 
 | 装备 | 机制 | 通道 | 阶段 |
 | --- | --- | --- | --- |
-| 悬浮压制套件 | 奴隶抑制与囚犯降抵抗降意志合一 | `SlaveSuppressionFallRate` `SuppressionPower`（需 Ideology），加定期降低 `Pawn_GuestTracker.resistance` 与 `will` | P2（囚犯部分需写 comp） |
+| 悬浮抑制背心 | 专用管控服，纯管控不带槽，穿戴自动挂压制 Hediff，周期性降低囚犯 resistance 与奴隶 will | `SlaveSuppressionOffset 0.15` 加 `HediffComp_TVSuppression` 直接改 `Pawn_GuestTracker.resistance` 与 `will` | P2 |
 
 ### 后勤（1）
 
@@ -194,6 +194,8 @@
 - 社交插件：悬浮件提升谈判能力逻辑不通
 - 夜视件：1.7 无夜视属性，黑暗只影响命中，带灯即可解决
 - 移动终端：等 Core 终端机制定稿后再议
+- 护甲挂件：悬浮在体外的挂件提供锐钝热护甲不合逻辑，已改为悬浮掩体投射器（见 defense 表）
+- 悬浮压制套件：囚犯的 Faction 不是玩家派系、浮动装备 gizmo 对囚犯不显示，已改为专用悬浮抑制背心（见心情与状态表）
 
 **品质规则（与 ARMIR 一致，已实现）**：品质只影响耐久上限，不影响效果强度。耐久上限 = 基础耐久 × 品质倍率（0.8 / 0.9 / 1.0 / 1.1 / 1.2 / 1.45 / 1.65）× 材料倍率。
 
@@ -228,3 +230,4 @@
 | 2026-12-15 | P1修 | DefInjected 短键名修正、外星种族穿戴放行、gizmo 只显示装备名、健康状态补耐久与协同数值 |
 | 2026-12-16 | P1 | 新增新生儿包被（婴儿专用单槽、限 care 类）与护理打样 2 件（安抚/喂食，维持 Play/Food 需求）；新增 gearCategory 分类白名单机制；新增 4.1 悬浮装备类型总表 |
 | 2026-12-16 | 设计 | 4.1 表按定位收敛：安抚与喂食合并为悬浮护理套件；砍掉高爆、毒气、嘲讽、镜面护盾、EMP 抗性、跳跃背包、冲刺腿甲、滑翔翼、儿童启蒙、娱乐、心态稳定、社交、夜视、移动终端；生产类由 9 件并为 4 件；品质确认只影响耐久 |
+| 2026-12-16 | 设计 | 护甲挂件改为悬浮掩体投射器（一次性部署半掩体、约40秒消散）；压制功能改为专用悬浮抑制背心（纯管控不带槽、穿戴自动压制、降低囚犯抵抗与奴隶意志） |

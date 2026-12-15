@@ -131,4 +131,48 @@
     </comps>
   </ThingDef>
 
+  <!-- ============ 悬浮抑制背心（专用服装，纯管控不带槽） ============ -->
+  <ThingDef ParentName="ApparelNoQualityBase">
+    <defName>TV_SuppressVest</defName>
+    <label>suppression vest</label>
+    <description>A control garment issued to slaves and prisoners. It keeps wearers subdued, and slowly wears down a prisoner's will to resist recruitment and a slave's will to rebel.</description>
+    <graphicData>
+      <texPath>TV/TV_SuppressVest</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.0</drawSize>
+    </graphicData>
+    <thingCategories>
+      <li>ApparelMisc</li>
+    </thingCategories>
+    <tickerType>Normal</tickerType>
+    <smeltable>false</smeltable>
+    <equippedStatOffsets>
+      <SlaveSuppressionOffset>0.15</SlaveSuppressionOffset>
+    </equippedStatOffsets>
+    <statBases>
+      <MarketValue>140</MarketValue>
+      <Mass>1.0</Mass>
+      <MaxHitPoints>140</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+      </bodyPartGroups>
+      <layers>
+        <li>TV_GearVestLayer</li>
+      </layers>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <careIfWornByCorpse>false</careIfWornByCorpse>
+      <careIfDamaged>false</careIfDamaged>
+      <wearPerDay>0</wearPerDay>
+      <developmentalStageFilter>Adult, Child</developmentalStageFilter>
+    </apparel>
+    <comps>
+      <li Class="RimDigitalLife.TacticalVest.ThingCompProperties_SuppressionVest">
+        <hediffDef>TV_Hediff_Suppression</hediffDef>
+      </li>
+    </comps>
+  </ThingDef>
+
 </Defs>

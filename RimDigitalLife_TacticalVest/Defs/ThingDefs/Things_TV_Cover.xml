@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 掩体投射器生成的数码掩体：半掩体，可穿越，限时后自动消散 -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>TV_CoverProjectorCover</defName>
+    <label>digital cover</label>
+    <description>A temporary hard-light barricade projected onto the ground. It blocks part of incoming fire but can be walked through, and dissolves on its own after a while.</description>
+    <graphicData>
+      <texPath>TV/TV_CoverProjectorCover</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.0</drawSize>
+    </graphicData>
+    <tickerType>Normal</tickerType>
+    <castEdgeShadows>true</castEdgeShadows>
+    <fillPercent>0.55</fillPercent>
+    <neverMultiSelect>true</neverMultiSelect>
+    <uiOrder>0</uiOrder>
+    <selectable>true</selectable>
+    <rotatable>false</rotatable>
+    <passability>PassThroughOnly</passability>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <statBases>
+      <MaxHitPoints>400</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>-8</Beauty>
+    </statBases>
+    <building>
+      <isInert>true</isInert>
+    </building>
+    <comps>
+      <li Class="RimDigitalLife.TacticalVest.ThingCompProperties_TVLimitedLife">
+        <despawnAfterTicks>2400</despawnAfterTicks>
+        <playDespawnEffect>true</playDespawnEffect>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

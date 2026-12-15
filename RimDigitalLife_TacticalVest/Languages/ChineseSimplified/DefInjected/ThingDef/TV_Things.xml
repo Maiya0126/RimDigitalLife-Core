@@ -15,7 +15,13 @@
   <TV_Equip_ResearchSuite.label>悬浮研究套件</TV_Equip_ResearchSuite.label>
   <TV_Equip_ResearchSuite.description>提升研究速度的悬浮辅助模块。穿戴的数码设备越多，加成越高。</TV_Equip_ResearchSuite.description>
   <TV_Swaddle_Newborn.label>新生儿包被</TV_Swaddle_Newborn.label>
-  <TV_Swaddle_Newborn.description>各种族婴儿都能用的柔软数码包被，只有一个槽位，可装入安抚或喂食套件，让婴儿不必时刻有人照看。</TV_Swaddle_Newborn.description>
+  <TV_Swaddle_Newborn.description>各种族婴儿都能用的柔软数码包被，只有一个槽位，可装入护理类套件，让婴儿不必时刻有人照看。</TV_Swaddle_Newborn.description>
   <TV_Equip_CareKit.label>悬浮护理套件</TV_Equip_CareKit.label>
   <TV_Equip_CareKit.description>维持佩戴者玩耍与食物需求的护理模块，适合婴儿、儿童以及需要照顾的人佩戴。</TV_Equip_CareKit.description>
+  <TV_Equip_CoverProjector.label>悬浮掩体投射器</TV_Equip_CoverProjector.label>
+  <TV_Equip_CoverProjector.description>一次性消耗的悬浮投射器，在指定位置生成一道数码掩体，用完即毁。</TV_Equip_CoverProjector.description>
+  <TV_CoverProjectorCover.label>数码掩体</TV_CoverProjectorCover.label>
+  <TV_CoverProjectorCover.description>投射到地面的临时硬光掩体，能挡下部分来袭火力，可以穿越，一段时间后自动消散。</TV_CoverProjectorCover.description>
+  <TV_SuppressVest.label>悬浮抑制背心</TV_SuppressVest.label>
+  <TV_SuppressVest.description>发给奴隶与囚犯的管控服。穿戴后持续压制佩戴者，并缓慢消磨囚犯的招募抵抗与奴隶的反抗意志。</TV_SuppressVest.description>
 </LanguageData>
