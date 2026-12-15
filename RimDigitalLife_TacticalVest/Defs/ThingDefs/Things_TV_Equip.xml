@@ -157,45 +157,23 @@
     </graphicData>
   </ThingDef>
 
-  <!-- ============ 婴儿安抚套件（护理） ============ -->
+  <!-- ============ 悬浮护理套件（护理，安抚与喂食合一） ============ -->
   <ThingDef ParentName="TV_GearItemBase">
-    <defName>TV_Equip_SoothKit</defName>
-    <label>floating sooth kit</label>
-    <description>A floating care module that keeps an infant calm and content. Only fits into a newborn swaddle.</description>
+    <defName>TV_Equip_CareKit</defName>
+    <label>floating care kit</label>
+    <description>A floating care module that keeps the wearer's play and food needs topped up. Useful for infants, children and anyone who needs looking after.</description>
     <graphicData>
-      <texPath>TV/TV_Equip_SoothKit</texPath>
+      <texPath>TV/TV_Equip_CareKit</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>1.0</drawSize>
     </graphicData>
   </ThingDef>
 
   <ThingDef ParentName="TV_GearHeldBase">
-    <defName>TV_Equip_SoothKit_Held</defName>
-    <label>floating sooth kit</label>
+    <defName>TV_Equip_CareKit_Held</defName>
+    <label>floating care kit</label>
     <graphicData>
-      <texPath>TV/TV_Equip_SoothKit_Held</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>0.8</drawSize>
-    </graphicData>
-  </ThingDef>
-
-  <!-- ============ 婴儿喂食套件（护理） ============ -->
-  <ThingDef ParentName="TV_GearItemBase">
-    <defName>TV_Equip_FeedKit</defName>
-    <label>floating feed kit</label>
-    <description>A floating care module that keeps an infant fed. Only fits into a newborn swaddle.</description>
-    <graphicData>
-      <texPath>TV/TV_Equip_FeedKit</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.0</drawSize>
-    </graphicData>
-  </ThingDef>
-
-  <ThingDef ParentName="TV_GearHeldBase">
-    <defName>TV_Equip_FeedKit_Held</defName>
-    <label>floating feed kit</label>
-    <graphicData>
-      <texPath>TV/TV_Equip_FeedKit_Held</texPath>
+      <texPath>TV/TV_Equip_CareKit_Held</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>0.8</drawSize>
     </graphicData>

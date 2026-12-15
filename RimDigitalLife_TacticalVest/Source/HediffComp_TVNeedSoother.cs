@@ -18,9 +18,6 @@ namespace RimDigitalLife.TacticalVest
 
         public int checkIntervalTicks = 250;
 
-        /// <summary>只对婴儿期生效（婴儿安抚、喂食套件用）。</summary>
-        public bool babyStagesOnly;
-
         public HediffCompProperties_TVNeedSoother()
         {
             compClass = typeof(HediffComp_TVNeedSoother);
@@ -48,7 +45,6 @@ namespace RimDigitalLife.TacticalVest
 
             Pawn pawn = parent != null ? parent.pawn : null;
             if (pawn == null || pawn.needs == null) return;
-            if (Props.babyStagesOnly && !TVPawnUtility.IsBabyStage(pawn)) return;
 
             for (int i = 0; i < Props.needDefNames.Count; i++)
             {

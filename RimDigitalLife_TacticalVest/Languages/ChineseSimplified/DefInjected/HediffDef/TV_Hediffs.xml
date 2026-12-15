@@ -12,8 +12,6 @@
   <TV_Hediff_FlightUnit.description>悬浮推进单元，提供滞空时间与少量移动加成。</TV_Hediff_FlightUnit.description>
   <TV_Hediff_SuiteResearch.label>研究套件</TV_Hediff_SuiteResearch.label>
   <TV_Hediff_SuiteResearch.description>悬浮研究辅助模块。穿戴的数码设备越多，加成越高。</TV_Hediff_SuiteResearch.description>
-  <TV_Hediff_SoothKit.label>安抚套件</TV_Hediff_SoothKit.label>
-  <TV_Hediff_SoothKit.description>悬浮护理模块，持续维持婴儿的玩耍需求。</TV_Hediff_SoothKit.description>
-  <TV_Hediff_FeedKit.label>喂食套件</TV_Hediff_FeedKit.label>
-  <TV_Hediff_FeedKit.description>悬浮护理模块，持续维持婴儿的食物需求。</TV_Hediff_FeedKit.description>
+  <TV_Hediff_CareKit.label>护理套件</TV_Hediff_CareKit.label>
+  <TV_Hediff_CareKit.description>悬浮护理模块，持续维持佩戴者的玩耍与食物需求。</TV_Hediff_CareKit.description>
 </LanguageData>

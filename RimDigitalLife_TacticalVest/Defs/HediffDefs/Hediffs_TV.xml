@@ -178,11 +178,11 @@
     </comps>
   </HediffDef>
 
-  <!-- 婴儿安抚套件（护理） -->
+  <!-- 悬浮护理套件（护理，安抚与喂食合一） -->
   <HediffDef>
-    <defName>TV_Hediff_SoothKit</defName>
-    <label>sooth kit</label>
-    <description>Floating care module. Keeps an infant's play need topped up. Only fits into a newborn swaddle.</description>
+    <defName>TV_Hediff_CareKit</defName>
+    <label>care kit</label>
+    <description>Floating care module. Keeps the wearer's play and food needs topped up.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <initialSeverity>10</initialSeverity>
     <isBad>false</isBad>
@@ -192,12 +192,13 @@
       <li>
         <statOffsets>
           <BabyPlayGainFactor>0.5</BabyPlayGainFactor>
+          <EatingSpeed>0.3</EatingSpeed>
         </statOffsets>
       </li>
     </stages>
     <modExtensions>
       <li Class="RimDigitalLife.TacticalVest.TVGearItemExtension">
-        <itemDef>TV_Equip_SoothKit</itemDef>
+        <itemDef>TV_Equip_CareKit</itemDef>
         <gearCategory>care</gearCategory>
       </li>
     </modExtensions>
@@ -208,50 +209,11 @@
       <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_TVNeedSoother">
         <needDefNames>
           <li>Play</li>
+          <li>Food</li>
         </needDefNames>
         <floorLevel>0.85</floorLevel>
         <raisePerInterval>0.08</raisePerInterval>
         <checkIntervalTicks>250</checkIntervalTicks>
-        <babyStagesOnly>true</babyStagesOnly>
-      </li>
-    </comps>
-  </HediffDef>
-
-  <!-- 婴儿喂食套件（护理） -->
-  <HediffDef>
-    <defName>TV_Hediff_FeedKit</defName>
-    <label>feed kit</label>
-    <description>Floating care module. Keeps an infant fed. Only fits into a newborn swaddle.</description>
-    <hediffClass>HediffWithComps</hediffClass>
-    <initialSeverity>10</initialSeverity>
-    <isBad>false</isBad>
-    <everCurableByItem>false</everCurableByItem>
-    <tendable>false</tendable>
-    <stages>
-      <li>
-        <statOffsets>
-          <EatingSpeed>0.3</EatingSpeed>
-        </statOffsets>
-      </li>
-    </stages>
-    <modExtensions>
-      <li Class="RimDigitalLife.TacticalVest.TVGearItemExtension">
-        <itemDef>TV_Equip_FeedKit</itemDef>
-        <gearCategory>care</gearCategory>
-      </li>
-    </modExtensions>
-    <comps>
-      <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_TVGearQuality">
-        <baseDurability>100</baseDurability>
-      </li>
-      <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_TVNeedSoother">
-        <needDefNames>
-          <li>Food</li>
-        </needDefNames>
-        <floorLevel>0.7</floorLevel>
-        <raisePerInterval>0.08</raisePerInterval>
-        <checkIntervalTicks>250</checkIntervalTicks>
-        <babyStagesOnly>true</babyStagesOnly>
       </li>
     </comps>
   </HediffDef>
