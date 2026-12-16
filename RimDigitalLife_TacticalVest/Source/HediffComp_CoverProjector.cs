@@ -33,7 +33,8 @@ namespace RimDigitalLife.TacticalVest
             Command_Action cmd = new Command_Action();
             cmd.defaultLabel = "TV_Command_DeployCover".Translate();
             cmd.defaultDesc = "TV_Command_DeployCoverDesc".Translate();
-            cmd.icon = TexCommand.Attack;
+            Texture2D icon = ContentFinder<Texture2D>.Get("TV/TV_Equip_CoverProjector", false);
+            cmd.icon = icon != null ? icon : TexCommand.Attack;
             cmd.action = delegate { BeginDeploy(pawn); };
             yield return cmd;
         }
@@ -90,7 +91,7 @@ namespace RimDigitalLife.TacticalVest
                 FleckMaker.ThrowDustPuff(pos, map, 0.9f);
             }
             FleckMaker.ThrowDustPuffThick(end, map, 2.2f, new Color(0.60f, 0.66f, 0.74f));
-            SoundDefOf.Interact_ConstructDirt.PlayOneShotOnCamera(map);
+            SoundDefOf.Building_Complete.PlayOneShot(new TargetInfo(cell, map));
 
             ConsumeSelf(pawn);
         }

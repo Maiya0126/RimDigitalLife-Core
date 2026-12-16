@@ -10,5 +10,7 @@
   <TV_Tip_NeedSoother>持续维持需求：{0}</TV_Tip_NeedSoother>
   <TV_Command_DeployCover>部署数码掩体</TV_Command_DeployCover>
   <TV_Command_DeployCoverDesc>选一个位置投射一道临时数码掩体。投射器使用后即毁。</TV_Command_DeployCoverDesc>
+  <TV_Command_FlightJump>悬浮跳跃</TV_Command_FlightJump>
+  <TV_Command_FlightJumpDesc>跃过障碍跳到 {0} 格内的指定位置。每次跳跃消耗耐久。</TV_Command_FlightJumpDesc>
   <TV_Tip_Resistance>招募抵抗：{0}</TV_Tip_Resistance>
 </LanguageData>

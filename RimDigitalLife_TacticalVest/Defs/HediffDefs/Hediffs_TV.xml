@@ -103,7 +103,7 @@
   <HediffDef>
     <defName>TV_Hediff_FlightUnit</defName>
     <label>flight unit</label>
-    <description>Floating thruster pack. Grants flight time and a small movement bonus.</description>
+    <description>Floating thruster pack. Lets its wearer leap over obstacles to a chosen spot. Each jump drains durability.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <initialSeverity>10</initialSeverity>
     <isBad>false</isBad>
@@ -113,7 +113,6 @@
       <li>
         <statOffsets>
           <MoveSpeed>0.5</MoveSpeed>
-          <MaxFlightTime>999</MaxFlightTime>
         </statOffsets>
       </li>
     </stages>
@@ -126,6 +125,11 @@
     <comps>
       <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_TVGearQuality">
         <baseDurability>600</baseDurability>
+      </li>
+      <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_FlightUnit">
+        <range>12</range>
+        <durabilityPerJump>60</durabilityPerJump>
+        <cooldownTicks>90</cooldownTicks>
       </li>
     </comps>
   </HediffDef>

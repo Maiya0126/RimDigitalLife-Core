@@ -21,6 +21,9 @@
     </thingCategories>
     <tickerType>Normal</tickerType>
     <smeltable>false</smeltable>
+    <equippedStatOffsets>
+      <CarryingCapacity>12</CarryingCapacity>
+    </equippedStatOffsets>
     <statBases>
       <MarketValue>120</MarketValue>
       <Mass>1.2</Mass>
@@ -61,6 +64,9 @@
     </thingCategories>
     <tickerType>Normal</tickerType>
     <smeltable>false</smeltable>
+    <equippedStatOffsets>
+      <CarryingCapacity>20</CarryingCapacity>
+    </equippedStatOffsets>
     <statBases>
       <MarketValue>260</MarketValue>
       <Mass>1.6</Mass>

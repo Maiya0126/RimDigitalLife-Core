@@ -9,7 +9,7 @@
   <TV_Hediff_RailPistol.label>磁轨手枪</TV_Hediff_RailPistol.label>
   <TV_Hediff_RailPistol.description>悬浮远程磁轨手枪。</TV_Hediff_RailPistol.description>
   <TV_Hediff_FlightUnit.label>飞行单元</TV_Hediff_FlightUnit.label>
-  <TV_Hediff_FlightUnit.description>悬浮推进单元，提供滞空时间与少量移动加成。</TV_Hediff_FlightUnit.description>
+  <TV_Hediff_FlightUnit.description>悬浮推进单元，可让佩戴者跃过障碍跳到指定位置，每次跳跃消耗耐久。</TV_Hediff_FlightUnit.description>
   <TV_Hediff_SuiteResearch.label>研究套件</TV_Hediff_SuiteResearch.label>
   <TV_Hediff_SuiteResearch.description>悬浮研究辅助模块。穿戴的数码设备越多，加成越高。</TV_Hediff_SuiteResearch.description>
   <TV_Hediff_CareKit.label>护理套件</TV_Hediff_CareKit.label>

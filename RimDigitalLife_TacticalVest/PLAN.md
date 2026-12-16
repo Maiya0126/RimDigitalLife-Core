@@ -143,13 +143,13 @@
 | 装备 | 机制 | 通道 | 阶段 |
 | --- | --- | --- | --- |
 | 悬浮力场投射器 | 悬浮拦截护盾（ARMIR 同名装备） | P1 已打样，P2 接原版拦截器落地形态 | P1 已打样 |
-| 悬浮掩体投射器 | 一次性消耗，在指定位置生成半掩体，约40秒后自动消散 | `GenSpawn.Spawn` + `Find.Targeter.BeginTargeting`，投掷 mote 加 `SoundDefOf.Interact_ConstructDirt` | P2 |
+| 悬浮掩体投射器 | 一次性消耗，在指定位置生成半掩体，约40秒后自动消散 | `GenSpawn.Spawn` + `Find.Targeter.BeginTargeting`，投掷 mote 加 `SoundDefOf.Building_Complete` | P2 |
 
 ### mobility 移动（1）
 
 | 装备 | 机制 | 通道 | 阶段 |
 | --- | --- | --- | --- |
-| 悬浮飞行单元 | 滞空与移速 | `MaxFlightTime` 加 `MoveSpeed` | P1 已打样 |
+| 悬浮飞行单元 | 点选跃迁（跃过障碍跳到指定位置，消耗耐久），被动小幅提移速 | gizmo 直调 `JumpUtility.DoJump`（原版跳包飞行器）加 `MoveSpeed` | P1 已打样 |
 
 ### work 生产（4，由原 9 件合并）
 
@@ -233,3 +233,6 @@
 | 2026-12-16 | 设计 | 护甲挂件改为悬浮掩体投射器（一次性部署半掩体、约40秒消散）；压制功能改为专用悬浮抑制背心（纯管控不带槽、穿戴自动压制、降低囚犯抵抗与奴隶意志） |
 | 2026-12-16 | 平衡 | 抑制背心削减节奏放慢至与原版叛乱检查同节拍（2500 tick 一次、每次 0.02，约 0.48 每天），SlaveSuppressionOffset 0.15 与原版奴隶项圈一致 |
 | 2026-12-16 | 平衡 | 抑制背心奴隶侧改为只靠 SlaveSuppressionOffset（与项圈一致），移除无实际读取点的 will 削减；仅保留囚犯 resistance 缓慢下降 |
+| 2026-12-16 | 修复 | 掩体投射器部署红字修复（Interact_ConstructDirt 是持续音，改为 Building_Complete 一次性音效）；部署按钮图标改用本件贴图 |
+| 2026-12-16 | 重做 | 飞行单元改用原版跳包飞行器：移除对人类无效的 MaxFlightTime，改 gizmo 直调 JumpUtility.DoJump 点选跃迁并消耗耐久，保留 MoveSpeed 被动 |
+| 2026-12-16 | 平衡 | 基础/进阶背心加 CarryingCapacity 12/20，抵消悬浮装备收回背包后的负重（对齐 ARMIR 跳包给 25 的做法） |
