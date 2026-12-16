@@ -74,7 +74,7 @@ namespace RimDigitalLife.TacticalVest
 
         public static float StuffMultiplier(ThingDef stuff)
         {
-            // P1 装备不带材质，保留接口
+            // 装备物品现为材料制作（Metallic/Fabric/Leathery），材质影响耐久上限
             if (stuff == null) return 1f;
             float hp = stuff.GetStatValueAbstract(StatDefOf.MaxHitPoints, null);
             return hp > 0f ? Mathf.Clamp(hp / 100f, 0.5f, 2f) : 1f;
