@@ -60,7 +60,7 @@ namespace RimDigitalLife.TacticalVest
                 Command_Action cmd = new Command_Action();
                 cmd.defaultLabel = "TV_Command_RecallGear".Translate();
                 cmd.defaultDesc = "TV_Command_RecallGearDesc".Translate();
-                cmd.icon = TexCommand.DropCarriedPawn;
+                cmd.icon = TVIcons.Recall;
                 cmd.action = BeginRecall;
                 yield return cmd;
             }

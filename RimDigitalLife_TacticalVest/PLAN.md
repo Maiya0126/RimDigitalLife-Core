@@ -255,3 +255,5 @@
 | 2026-12-16 | P2 | 投掷/回收落地：槽位 gizmo「部署装备」掷出飞行件 → 落地成 `TV_DeployedGear` 部署态建筑（继承耐久/品质/材质）；部署件 gizmo「回收」飞回最近有空槽的佩戴者并塞回空槽；新建 `TV_DeployedGear.cs`、重写 `TV_FlyingDeployer.cs` 支持三种载荷 |
 | 2026-12-16 | P2 | T2 终端约束落地：新建 `ThingComp_TVTerminalLink.cs` 与 `Defs\ThingDefs\Things_TV_Deployed.xml`；部署件在终端信号范围内维持、范围外每 250 tick 流失耐久直至消散；终端来源（Core 数码建筑名 + `DigitalStorage_TerminalAccess` 标签）本模组侧定义，缺 Core 静默降级 |
 | 2026-12-16 | 平衡 | 新生儿包被零部件 2 → 1 |
+| 2026-12-17 | 平衡 | 进阶背心材料改为 2× 高级零部件（`ComponentSpacer`） |
+| 2026-12-17 | 美术 | 首轮自产素材 18 张：7 件装备主图、4 件服装、数码掩体、部署件、飞行投影舱、4 个 gizmo 图标（TV_Gizmo_Equip/Unequip/Deploy/Recall）；走 sakiko.dev 的 GPT Image 2.5 文生图 + 黑底抠图转透明底，成品 128×128；新增 `TVIcons.cs` 统一图标入口（缺图回退原版命令图标），装备/部署/回收按钮全部接入自有图标；`TV_DeployedGear` 与 `TV_FlyingDeployerPod` 的 texPath 由占位图改为各自新素材 |

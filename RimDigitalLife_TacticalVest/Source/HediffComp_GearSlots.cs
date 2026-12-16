@@ -183,7 +183,7 @@ namespace RimDigitalLife.TacticalVest
                     {
                         defaultLabel = "TV_Command_EquipSlot".Translate((index + 1).ToString()),
                         defaultDesc = "TV_Command_EquipSlotDesc".Translate(),
-                        icon = TexCommand.Attack,
+                        icon = TVIcons.Equip,
                         action = delegate { OpenEquipMenu(index); }
                     };
                 }
@@ -197,7 +197,7 @@ namespace RimDigitalLife.TacticalVest
                     {
                         defaultLabel = label,
                         defaultDesc = "TV_Command_UnequipSlotDesc".Translate(),
-                        icon = TexCommand.DropCarriedPawn,
+                        icon = TVIcons.Unequip,
                         action = delegate { GearEquipUtility.Unequip(pawn, slot, true); }
                     };
                     if (equipped != null)
@@ -206,7 +206,7 @@ namespace RimDigitalLife.TacticalVest
                         {
                             defaultLabel = "TV_Command_ThrowSlot".Translate((index + 1).ToString()),
                             defaultDesc = "TV_Command_ThrowSlotDesc".Translate(),
-                            icon = TexCommand.Attack,
+                            icon = TVIcons.Deploy,
                             action = delegate { GearEquipUtility.BeginThrow(pawn, slot); }
                         };
                     }

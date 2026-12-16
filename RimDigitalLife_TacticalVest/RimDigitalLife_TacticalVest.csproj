@@ -129,6 +129,7 @@
     <Compile Include="Source\ThingComp_SuppressionVest.cs" />
     <Compile Include="Source\HediffComp_TVSuppression.cs" />
     <Compile Include="Source\TVDebugActions.cs" />
+    <Compile Include="Source\TVIcons.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="About\About.xml" />

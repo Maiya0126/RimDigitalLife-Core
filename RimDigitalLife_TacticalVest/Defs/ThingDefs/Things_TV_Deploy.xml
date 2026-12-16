@@ -14,7 +14,7 @@
     <neverMultiSelect>true</neverMultiSelect>
     <drawGUIOverlay>false</drawGUIOverlay>
     <graphicData>
-      <texPath>TV/TV_CoverProjectorCover</texPath>
+      <texPath>TV/TV_FlyingDeployerPod</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>0.7</drawSize>
       <shaderType>Transparent</shaderType>

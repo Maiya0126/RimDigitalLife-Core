@@ -96,7 +96,7 @@
     </stuffCategories>
     <costStuffCount>60</costStuffCount>
     <costList>
-      <ComponentIndustrial>3</ComponentIndustrial>
+      <ComponentSpacer>2</ComponentSpacer>
     </costList>
     <recipeMaker>
       <workAmount>6000</workAmount>
