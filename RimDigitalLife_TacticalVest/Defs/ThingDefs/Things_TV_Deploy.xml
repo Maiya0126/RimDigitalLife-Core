@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 掩体投射器掷出的飞行投影舱：从佩戴者飞向落点，落地后生成数码掩体 -->
+  <ThingDef>
+    <defName>TV_FlyingDeployerPod</defName>
+    <label>projected pod</label>
+    <thingClass>RimDigitalLife.TacticalVest.TV_FlyingDeployer</thingClass>
+    <category>Projectile</category>
+    <tickerType>Normal</tickerType>
+    <altitudeLayer>Projectile</altitudeLayer>
+    <useHitPoints>false</useHitPoints>
+    <selectable>false</selectable>
+    <neverMultiSelect>true</neverMultiSelect>
+    <drawGUIOverlay>false</drawGUIOverlay>
+    <graphicData>
+      <texPath>TV/TV_CoverProjectorCover</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+      <shaderType>Transparent</shaderType>
+    </graphicData>
+  </ThingDef>
+
+</Defs>

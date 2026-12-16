@@ -159,6 +159,9 @@
       <li>Leathery</li>
     </stuffCategories>
     <costStuffCount>25</costStuffCount>
+    <costList>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
     <recipeMaker>
       <workAmount>1800</workAmount>
       <workSpeedStat>GeneralLaborSpeed</workSpeedStat>

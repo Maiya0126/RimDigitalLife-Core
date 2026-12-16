@@ -103,7 +103,7 @@
 
 ### P2 投掷/回收 + 部署 + 配方
 - handThrow/handRecall 等价实现（AbilityDef+gizmo+三段动画）
-- `_building` 落地形态（含防御拦截器参数照抄）
+- `_building` 落地形态（**掩体部分已实现 2026-12-16**：部署掩体不再瞬时生成，而是掷出一个飞行投影舱从佩戴者飞向落点（正弦弧高、40 tick），落地后才生成掩体并配音效与尘雾；防御拦截器参数照抄仍待办）
 - 配方（**已实现 2026-12-16**：走 ThingDef 的 `<recipeMaker>`，由 `RecipeDefGenerator.CreateRecipeDefFromMaker` 自动生成 `Make_TV_*` 配方；`SetIngredients` 在 `MadeFromStuff` 时自动把材料 ingredient 放第一位并置 `productHasIngredientStuff=true`、`fixedIngredientFilter` 全放行，故「材料三坑」天然规避；`workSkill=Crafting` 已设，品质走 `CompQuality`）
 - T2 终端约束
 
@@ -111,11 +111,11 @@
 
 | 物品 | 工作台 | 研究前置 | 制作技能 | 材料 |
 |---|---|---|---|---|
-| 基础背心 | 电子/手工缝纫台 | MicroelectronicsBasics | 制作 4 | Fabric/Leathery ×40 + 工业组件 1 |
-| 进阶背心 | 机械加工台 | Fabrication | 制作 6 | Metallic ×60 + 工业组件 3 |
-| 新生儿包被 | 电子/手工缝纫台 | 无 | 制作 3 | Fabric/Leathery ×25 |
-| 抑制背心 | 电子/手工缝纫台 | MicroelectronicsBasics | 制作 4 | Fabric/Leathery ×40 + 工业组件 1 |
-| 7 件悬浮装备 | 装配台 | Fabrication | 制作 5 | Metallic ×20 + 工业组件 2 |
+| 基础背心 | 电子/手工缝纫台 | MicroelectronicsBasics | 制作 4 | Fabric/Leathery ×40 + 零部件 1 |
+| 进阶背心 | 机械加工台 | Fabrication | 制作 6 | Metallic ×60 + 零部件 3 |
+| 新生儿包被 | 电子/手工缝纫台 | 无 | 制作 3 | Fabric/Leathery ×25 + 零部件 2 |
+| 抑制背心 | 电子/手工缝纫台 | MicroelectronicsBasics | 制作 4 | Fabric/Leathery ×40 + 零部件 1 |
+| 7 件悬浮装备 | 装配台 | Fabrication | 制作 5 | Metallic ×20 + 零部件 2 |
 
 说明：装备物品由 `TV_GearItemBase` 统一承载 `recipeMaker`（7 件同配方参数）；背心类各自带 `recipeMaker`。物品改为 `MadeFromStuff`（装备 Metallic、背心/包被 Fabric+Leathery），因此品质×材料倍率的耐久换算（`GearDurability.StuffMultiplier`）从 P2 起真正生效，物品也会被材料颜色着色。数值（材料量/工时/技能）为初版，待平衡。
 
@@ -249,3 +249,6 @@
 | 2026-12-16 | 重做 | 飞行单元改用原版跳包飞行器：移除对人类无效的 MaxFlightTime，改 gizmo 直调 JumpUtility.DoJump 点选跃迁并消耗耐久，保留 MoveSpeed 被动 |
 | 2026-12-16 | 平衡 | 基础/进阶背心加 CarryingCapacity 12/20，抵消悬浮装备收回背包后的负重（对齐 ARMIR 跳包给 25 的做法） |
 | 2026-12-16 | P2 | 配方落地：4 件服装 + 7 件悬浮装备全部接入原版工作台配方（ThingDef recipeMaker 自动生成 Make_TV_*），物品改 MadeFromStuff 使材料倍率生效；背心获取方式拍板，P2 首项完成 |
+| 2026-12-16 | P2 | 掩体落地形态：部署时掷出飞行投影舱 `TV_FlyingDeployerPod`（`TV_FlyingDeployer`，正弦弧高 40 tick）从佩戴者飞向落点，落地才生成掩体并配音效与尘雾；掩体素材按「专做数码素材」先沿用占位图 |
+| 2026-12-16 | 新增 | 飞行单元穿戴时悬浮视觉：Harmony 补 `Pawn.get_DrawPos` 抬升身体（正弦悬浮）并在 `PawnRenderer.DrawShadowInternal` 抵消位移使影子留地面，纯视觉不影响逻辑；定名「悬浮飞行单元」 |
+| 2026-12-16 | 修正 | 配方材料名更正：`ComponentIndustrial` 游戏中正确中文名是「零部件」（非「工业组件」）；新生儿包被加 2× 零部件 使数码定位合理 |

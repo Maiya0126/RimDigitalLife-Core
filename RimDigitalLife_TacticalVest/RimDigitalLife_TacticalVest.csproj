@@ -122,6 +122,8 @@
     <Compile Include="Source\ThingComp_TVLimitedLife.cs" />
     <Compile Include="Source\HediffComp_CoverProjector.cs" />
     <Compile Include="Source\HediffComp_FlightUnit.cs" />
+    <Compile Include="Source\TV_FlyingDeployer.cs" />
+    <Compile Include="Source\TVHoverPatches.cs" />
     <Compile Include="Source\ThingComp_SuppressionVest.cs" />
     <Compile Include="Source\HediffComp_TVSuppression.cs" />
     <Compile Include="Source\TVDebugActions.cs" />

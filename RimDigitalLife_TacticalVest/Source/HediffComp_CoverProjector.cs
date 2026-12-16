@@ -79,20 +79,12 @@ namespace RimDigitalLife.TacticalVest
 
         private void Deploy(Pawn pawn, Map map, IntVec3 cell)
         {
-            GenSpawn.Spawn(Props.coverDef, cell, map, WipeMode.Vanish);
-
-            Vector3 start = pawn.DrawPos;
-            Vector3 end = cell.ToVector3Shifted();
-            for (int i = 0; i < 10; i++)
+            // 生成飞行投影舱，由它从佩戴者飞向落点，落地后自己生成掩体
+            TV_FlyingDeployer pod = GenSpawn.Spawn(TVDefOf.TV_FlyingDeployerPod, cell, map, WipeMode.Vanish) as TV_FlyingDeployer;
+            if (pod != null)
             {
-                float t = i / 10f;
-                Vector3 pos = Vector3.Lerp(start, end, t);
-                pos.y += Mathf.Sin(t * Mathf.PI) * 1.2f;
-                FleckMaker.ThrowDustPuff(pos, map, 0.9f);
+                pod.Launch(cell, pawn.DrawPos, Props.coverDef, 40);
             }
-            FleckMaker.ThrowDustPuffThick(end, map, 2.2f, new Color(0.60f, 0.66f, 0.74f));
-            SoundDefOf.Building_Complete.PlayOneShot(new TargetInfo(cell, map));
-
             ConsumeSelf(pawn);
         }
 
