@@ -34,6 +34,20 @@ namespace RimDigitalLife.TacticalVest
             }
         }
 
+        /// <summary>是否存在空槽位（需先 EnsureSlots）。</summary>
+        public bool HasFreeSlot
+        {
+            get
+            {
+                if (slots == null) return false;
+                for (int i = 0; i < slots.Count; i++)
+                {
+                    if (slots[i] != null && slots[i].IsEmpty) return true;
+                }
+                return false;
+            }
+        }
+
         public void EnsureSlots()
         {
             if (slots == null) slots = new List<GearSlot>();
@@ -186,6 +200,16 @@ namespace RimDigitalLife.TacticalVest
                         icon = TexCommand.DropCarriedPawn,
                         action = delegate { GearEquipUtility.Unequip(pawn, slot, true); }
                     };
+                    if (equipped != null)
+                    {
+                        yield return new Command_Action
+                        {
+                            defaultLabel = "TV_Command_ThrowSlot".Translate((index + 1).ToString()),
+                            defaultDesc = "TV_Command_ThrowSlotDesc".Translate(),
+                            icon = TexCommand.Attack,
+                            action = delegate { GearEquipUtility.BeginThrow(pawn, slot); }
+                        };
+                    }
                 }
             }
         }
@@ -235,6 +259,39 @@ namespace RimDigitalLife.TacticalVest
             if (slot != null) slot.ClearEquip();
             Pawn p = GearPawn;
             if (p != null && p.health != null) p.health.RemoveHediff(hediff);
+        }
+
+        /// <summary>直接塞入一件装备（用于回收落地件）：找到第一个空槽并重建 Hediff，无空槽返回 false。</summary>
+        public bool TryAddGear(HediffDef hediffDef, QualityCategory quality, ThingDef stuff, float severity)
+        {
+            if (hediffDef == null) return false;
+            Pawn pawn = GearPawn;
+            if (pawn == null || pawn.health == null || pawn.health.hediffSet == null) return false;
+            if (!CategoryAllowed(hediffDef)) return false;
+
+            EnsureSlots();
+            GearSlot free = null;
+            for (int i = 0; i < slots.Count; i++)
+            {
+                if (slots[i] != null && slots[i].IsEmpty)
+                {
+                    free = slots[i];
+                    break;
+                }
+            }
+            if (free == null) return false;
+
+            Hediff hediff = HediffMaker.MakeHediff(hediffDef, pawn, null);
+            HediffComp_TVGearQuality qualityComp = HediffUtility.TryGetComp<HediffComp_TVGearQuality>(hediff);
+            if (qualityComp != null)
+            {
+                qualityComp.quality = quality;
+                qualityComp.stuff = stuff;
+            }
+            hediff.Severity = severity;
+            pawn.health.AddHediff(hediff, null, null, null);
+            free.SetEquip(hediff);
+            return true;
         }
 
         /// <summary>该装备分类是否允许装进本容器，白名单为空表示全放行。</summary>

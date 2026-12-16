@@ -123,6 +123,8 @@
     <Compile Include="Source\HediffComp_CoverProjector.cs" />
     <Compile Include="Source\HediffComp_FlightUnit.cs" />
     <Compile Include="Source\TV_FlyingDeployer.cs" />
+    <Compile Include="Source\TV_DeployedGear.cs" />
+    <Compile Include="Source\ThingComp_TVTerminalLink.cs" />
     <Compile Include="Source\TVHoverPatches.cs" />
     <Compile Include="Source\ThingComp_SuppressionVest.cs" />
     <Compile Include="Source\HediffComp_TVSuppression.cs" />

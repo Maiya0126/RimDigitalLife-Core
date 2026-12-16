@@ -9,6 +9,7 @@ namespace RimDigitalLife.TacticalVest
         public static HediffDef TV_Hediff_GearSlots;
         public static HediffDef TV_Hediff_FlightUnit;
         public static ThingDef TV_FlyingDeployerPod;
+        public static ThingDef TV_DeployedGear;
 
         static TVDefOf()
         {

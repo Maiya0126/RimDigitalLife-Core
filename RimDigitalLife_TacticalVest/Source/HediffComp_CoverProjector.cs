@@ -83,7 +83,7 @@ namespace RimDigitalLife.TacticalVest
             TV_FlyingDeployer pod = GenSpawn.Spawn(TVDefOf.TV_FlyingDeployerPod, cell, map, WipeMode.Vanish) as TV_FlyingDeployer;
             if (pod != null)
             {
-                pod.Launch(cell, pawn.DrawPos, Props.coverDef, 40);
+                pod.LaunchToCell(cell, pawn.DrawPos, Props.coverDef, 40);
             }
             ConsumeSelf(pawn);
         }

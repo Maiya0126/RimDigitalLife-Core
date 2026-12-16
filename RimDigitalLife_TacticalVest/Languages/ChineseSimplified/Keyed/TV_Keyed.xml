@@ -13,4 +13,9 @@
   <TV_Command_FlightJump>悬浮跳跃</TV_Command_FlightJump>
   <TV_Command_FlightJumpDesc>跃过障碍跳到 {0} 格内的指定位置。每次跳跃消耗耐久。</TV_Command_FlightJumpDesc>
   <TV_Tip_Resistance>招募抵抗：{0}</TV_Tip_Resistance>
+  <TV_Command_ThrowSlot>部署装备 {0}</TV_Command_ThrowSlot>
+  <TV_Command_ThrowSlotDesc>把这件悬浮装备掷到附近的指定位置并部署。部署后仅在数码终端信号范围内才能维持，之后可以回收。</TV_Command_ThrowSlotDesc>
+  <TV_Command_RecallGear>回收</TV_Command_RecallGear>
+  <TV_Command_RecallGearDesc>把这件部署中的装备召回给附近有空槽的佩戴者。</TV_Command_RecallGearDesc>
+  <TV_RecallNoWearer>附近没有带空槽的佩戴者。</TV_RecallNoWearer>
 </LanguageData>

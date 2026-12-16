@@ -102,10 +102,10 @@
 **验收**：穿背心→hediff+8槽按钮；背包装备/卸下正确；存读档槽位与耐久完整还原；脱背心自动回收；倒下/死亡无穿模无悬空 hediff；日志无红字；儿童可穿、婴儿不可穿；包被只有婴儿可穿且只收 care 类；Dev Mode 刷物品测试（P1 无配方）。
 
 ### P2 投掷/回收 + 部署 + 配方
-- handThrow/handRecall 等价实现（AbilityDef+gizmo+三段动画）
+- handThrow/handRecall 等价实现（**已实现 2026-12-16**：槽位 gizmo「部署装备」点选落点，掷出飞行件后落地成 `TV_DeployedGear` 部署态建筑，保留原有耐久、品质与材质；部署件 gizmo「回收」飞回最近有空槽且分类允许的佩戴者并塞回空槽，无空槽则退回地面物品。未走 AbilityDef，改用 gizmo+TargetingParameters，三段动画由飞行件自身绘制承担）
 - `_building` 落地形态（**掩体部分已实现 2026-12-16**：部署掩体不再瞬时生成，而是掷出一个飞行投影舱从佩戴者飞向落点（正弦弧高、40 tick），落地后才生成掩体并配音效与尘雾；防御拦截器参数照抄仍待办）
 - 配方（**已实现 2026-12-16**：走 ThingDef 的 `<recipeMaker>`，由 `RecipeDefGenerator.CreateRecipeDefFromMaker` 自动生成 `Make_TV_*` 配方；`SetIngredients` 在 `MadeFromStuff` 时自动把材料 ingredient 放第一位并置 `productHasIngredientStuff=true`、`fixedIngredientFilter` 全放行，故「材料三坑」天然规避；`workSkill=Crafting` 已设，品质走 `CompQuality`）
-- T2 终端约束
+- T2 终端约束（**已实现 2026-12-16**：部署件挂 `ThingComp_TVTerminalLink`，每 250 tick 检测半径 12 内的终端建筑（Core 数码建筑名）或佩戴 `DigitalStorage_TerminalAccess` 标签装备的己方小人；范围内维持，范围外每 250 tick 流失 0.05 耐久直至消散。注意：Core 模组当前没有现成的「终端信号范围」机制，故终端来源由本模组侧定义，建筑名用字符串在 C# 里静默解析，缺 Core 时不报错）
 
 **配方与获取方式（2026-12-16 定的，P2 首项已落地）**
 
@@ -113,7 +113,7 @@
 |---|---|---|---|---|
 | 基础背心 | 电子/手工缝纫台 | MicroelectronicsBasics | 制作 4 | Fabric/Leathery ×40 + 零部件 1 |
 | 进阶背心 | 机械加工台 | Fabrication | 制作 6 | Metallic ×60 + 零部件 3 |
-| 新生儿包被 | 电子/手工缝纫台 | 无 | 制作 3 | Fabric/Leathery ×25 + 零部件 2 |
+| 新生儿包被 | 电子/手工缝纫台 | 无 | 制作 3 | Fabric/Leathery ×25 + 零部件 1 |
 | 抑制背心 | 电子/手工缝纫台 | MicroelectronicsBasics | 制作 4 | Fabric/Leathery ×40 + 零部件 1 |
 | 7 件悬浮装备 | 装配台 | Fabrication | 制作 5 | Metallic ×20 + 零部件 2 |
 
@@ -252,3 +252,6 @@
 | 2026-12-16 | P2 | 掩体落地形态：部署时掷出飞行投影舱 `TV_FlyingDeployerPod`（`TV_FlyingDeployer`，正弦弧高 40 tick）从佩戴者飞向落点，落地才生成掩体并配音效与尘雾；掩体素材按「专做数码素材」先沿用占位图 |
 | 2026-12-16 | 新增 | 飞行单元穿戴时悬浮视觉：Harmony 补 `Pawn.get_DrawPos` 抬升身体（正弦悬浮）并在 `PawnRenderer.DrawShadowInternal` 抵消位移使影子留地面，纯视觉不影响逻辑；定名「悬浮飞行单元」 |
 | 2026-12-16 | 修正 | 配方材料名更正：`ComponentIndustrial` 游戏中正确中文名是「零部件」（非「工业组件」）；新生儿包被加 2× 零部件 使数码定位合理 |
+| 2026-12-16 | P2 | 投掷/回收落地：槽位 gizmo「部署装备」掷出飞行件 → 落地成 `TV_DeployedGear` 部署态建筑（继承耐久/品质/材质）；部署件 gizmo「回收」飞回最近有空槽的佩戴者并塞回空槽；新建 `TV_DeployedGear.cs`、重写 `TV_FlyingDeployer.cs` 支持三种载荷 |
+| 2026-12-16 | P2 | T2 终端约束落地：新建 `ThingComp_TVTerminalLink.cs` 与 `Defs\ThingDefs\Things_TV_Deployed.xml`；部署件在终端信号范围内维持、范围外每 250 tick 流失耐久直至消散；终端来源（Core 数码建筑名 + `DigitalStorage_TerminalAccess` 标签）本模组侧定义，缺 Core 静默降级 |
+| 2026-12-16 | 平衡 | 新生儿包被零部件 2 → 1 |

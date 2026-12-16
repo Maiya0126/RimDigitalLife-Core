@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 掷出后落地的部署态悬浮装备。靠数码终端范围内的信号维持，范围外缓慢流失耐久直至消散。 -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>TV_DeployedGear</defName>
+    <label>deployed floating gear</label>
+    <description>A piece of floating gear deployed on the ground. It stays powered only while a digital terminal is in range.</description>
+    <thingClass>RimDigitalLife.TacticalVest.TV_DeployedGear</thingClass>
+    <graphicData>
+      <texPath>TV/TV_CoverProjectorCover</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.85</drawSize>
+    </graphicData>
+    <tickerType>Normal</tickerType>
+    <castEdgeShadows>true</castEdgeShadows>
+    <selectable>true</selectable>
+    <rotatable>false</rotatable>
+    <passability>PassThroughOnly</passability>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <neverMultiSelect>true</neverMultiSelect>
+    <statBases>
+      <MaxHitPoints>400</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>-3</Beauty>
+    </statBases>
+    <building>
+      <isInert>true</isInert>
+    </building>
+    <comps>
+      <li Class="RimDigitalLife.TacticalVest.ThingCompProperties_TVTerminalLink">
+        <radius>12</radius>
+        <checkIntervalTicks>250</checkIntervalTicks>
+        <decayPerCheck>0.05</decayPerCheck>
+        <terminalDefNames>
+          <li>Building_Macrosoft_360Console</li>
+          <li>Building_Macrosoft_SeriesX</li>
+          <li>Building_RONY_Station</li>
+          <li>Building_RONY_StationPro</li>
+          <li>Building_Rimtendo_Dock</li>
+        </terminalDefNames>
+        <terminalTags>
+          <li>DigitalStorage_TerminalAccess</li>
+        </terminalTags>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

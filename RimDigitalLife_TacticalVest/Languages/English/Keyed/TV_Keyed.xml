@@ -13,4 +13,9 @@
   <TV_Command_FlightJump>Jet jump</TV_Command_FlightJump>
   <TV_Command_FlightJumpDesc>Leap over obstacles to a spot within {0} tiles. Each jump drains durability.</TV_Command_FlightJumpDesc>
   <TV_Tip_Resistance>Recruit resistance: {0}</TV_Tip_Resistance>
+  <TV_Command_ThrowSlot>Deploy gear {0}</TV_Command_ThrowSlot>
+  <TV_Command_ThrowSlotDesc>Throw this floating gear onto a nearby spot and deploy it there. Deployed gear stays powered only while a digital terminal is in range, and can be recalled later.</TV_Command_ThrowSlotDesc>
+  <TV_Command_RecallGear>Recall</TV_Command_RecallGear>
+  <TV_Command_RecallGearDesc>Fly this deployed gear back to the nearest wearer with a free slot.</TV_Command_RecallGearDesc>
+  <TV_RecallNoWearer>No wearer with a free slot nearby.</TV_RecallNoWearer>
 </LanguageData>
