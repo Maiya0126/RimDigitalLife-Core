@@ -104,8 +104,20 @@
 ### P2 投掷/回收 + 部署 + 配方
 - handThrow/handRecall 等价实现（AbilityDef+gizmo+三段动画）
 - `_building` 落地形态（含防御拦截器参数照抄）
-- 配方（独立 RecipeDef，材料三坑全避开，品质 workSkill 必填）
+- 配方（**已实现 2026-12-16**：走 ThingDef 的 `<recipeMaker>`，由 `RecipeDefGenerator.CreateRecipeDefFromMaker` 自动生成 `Make_TV_*` 配方；`SetIngredients` 在 `MadeFromStuff` 时自动把材料 ingredient 放第一位并置 `productHasIngredientStuff=true`、`fixedIngredientFilter` 全放行，故「材料三坑」天然规避；`workSkill=Crafting` 已设，品质走 `CompQuality`）
 - T2 终端约束
+
+**配方与获取方式（2026-12-16 定的，P2 首项已落地）**
+
+| 物品 | 工作台 | 研究前置 | 制作技能 | 材料 |
+|---|---|---|---|---|
+| 基础背心 | 电子/手工缝纫台 | MicroelectronicsBasics | 制作 4 | Fabric/Leathery ×40 + 工业组件 1 |
+| 进阶背心 | 机械加工台 | Fabrication | 制作 6 | Metallic ×60 + 工业组件 3 |
+| 新生儿包被 | 电子/手工缝纫台 | 无 | 制作 3 | Fabric/Leathery ×25 |
+| 抑制背心 | 电子/手工缝纫台 | MicroelectronicsBasics | 制作 4 | Fabric/Leathery ×40 + 工业组件 1 |
+| 7 件悬浮装备 | 装配台 | Fabrication | 制作 5 | Metallic ×20 + 工业组件 2 |
+
+说明：装备物品由 `TV_GearItemBase` 统一承载 `recipeMaker`（7 件同配方参数）；背心类各自带 `recipeMaker`。物品改为 `MadeFromStuff`（装备 Metallic、背心/包被 Fabric+Leathery），因此品质×材料倍率的耐久换算（`GearDurability.StuffMultiplier`）从 P2 起真正生效，物品也会被材料颜色着色。数值（材料量/工时/技能）为初版，待平衡。
 
 **验收**：投掷/回收全程动画+音效；落地件耐久继承；配方产出带品质且材料加成生效；终端范围内满效率。
 
@@ -207,7 +219,7 @@
 |---|---|---|
 | 1 | 装备清单明细 | **延后**，P3 前定；P1 只做 PLAN 指定的 5 件打样 |
 | 2 | 数值基准 | **先对齐 ARMIR 原值**，机制跑通后再平衡 |
-| 3 | 背心获取方式 | **延后**，P2 配方期定 |
+| 3 | 背心获取方式 | **已定**（2026-12-16）：走原版工作台配方，见 P2 节配方表；基础/抑制背心、包被在缝纫台，进阶背心与悬浮装备在机械加工台/装配台 |
 | 4 | 模组正式名称 | **Rim Digital Life - Tactical Vest 边缘数码生活：数码战术背心**；packageId `maiya.RimDigitalLife.TacticalVest` |
 | 5 | 1.6 双版本 | **P1 只做 1.7**，1.6 延后到 P4 再评估；csproj 保留 GameVer 机制不保证 1.6 编译 |
 
@@ -236,3 +248,4 @@
 | 2026-12-16 | 修复 | 掩体投射器部署红字修复（Interact_ConstructDirt 是持续音，改为 Building_Complete 一次性音效）；部署按钮图标改用本件贴图 |
 | 2026-12-16 | 重做 | 飞行单元改用原版跳包飞行器：移除对人类无效的 MaxFlightTime，改 gizmo 直调 JumpUtility.DoJump 点选跃迁并消耗耐久，保留 MoveSpeed 被动 |
 | 2026-12-16 | 平衡 | 基础/进阶背心加 CarryingCapacity 12/20，抵消悬浮装备收回背包后的负重（对齐 ARMIR 跳包给 25 的做法） |
+| 2026-12-16 | P2 | 配方落地：4 件服装 + 7 件悬浮装备全部接入原版工作台配方（ThingDef recipeMaker 自动生成 Make_TV_*），物品改 MadeFromStuff 使材料倍率生效；背心获取方式拍板，P2 首项完成 |
