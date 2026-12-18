@@ -229,7 +229,8 @@
   <RP_T_Err400> — Bad request: most likely a wrong model name, please double-check it</RP_T_Err400>
   <RP_T_Err401> — Authentication failed: API key invalid or expired</RP_T_Err401>
   <RP_T_Err403> — Access denied: API key lacks permission or the account is restricted</RP_T_Err403>
-  <RP_T_Err404> — Endpoint not found: the endpoint URL may be wrong</RP_T_Err404>
+  <RP_T_Err404> — Not found: the endpoint path or model name may be wrong (the full path is auto-completed; verify the model name and gateway URL if this persists)</RP_T_Err404>
+  <RP_T_Err405> — Method not allowed: only a base URL was given; the full path has been auto-completed, please retry</RP_T_Err405>
   <RP_T_Err429> — Rate limited: too many requests, try again later</RP_T_Err429>
   <RP_T_Err5xx> — Server error: the API provider is temporarily down, try again later</RP_T_Err5xx>
   <RP_T_ServerResponse>Server response: {0}</RP_T_ServerResponse>

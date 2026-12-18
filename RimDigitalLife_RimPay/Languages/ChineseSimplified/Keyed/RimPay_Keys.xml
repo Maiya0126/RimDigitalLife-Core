@@ -229,7 +229,8 @@
   <RP_T_Err400> — 请求格式错误：很可能是模型名称不对，请核对模型名</RP_T_Err400>
   <RP_T_Err401> — 认证失败：API Key 无效或已过期</RP_T_Err401>
   <RP_T_Err403> — 访问被拒绝：API Key 无权限或账户受限</RP_T_Err403>
-  <RP_T_Err404> — 端点不存在：端点 URL 可能写错</RP_T_Err404>
+  <RP_T_Err404> — 资源不存在：端点路径或模型名称可能写错（已自动补全完整路径，仍报错请核对模型名与网关地址）</RP_T_Err404>
+  <RP_T_Err405> — 该地址不接受 POST：可能只填了域名或版本目录，已自动补全完整路径，请重试</RP_T_Err405>
   <RP_T_Err429> — 请求过频被限流，请稍后再试</RP_T_Err429>
   <RP_T_Err5xx> — 服务器错误：API 供应商暂时故障，稍后再试</RP_T_Err5xx>
   <RP_T_ServerResponse>服务器返回: {0}</RP_T_ServerResponse>

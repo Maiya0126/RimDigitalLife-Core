@@ -587,10 +587,14 @@ namespace RimDigitalLife_RimPay
                     string label = provider.GetLabel();
                     var opt = new FloatMenuOption(label, () =>
                     {
+                        // 与切换前的旧供应商默认值比较，避免旧供应商地址/模型残留到新供应商
+                        var oldProvider = cfg.provider;
+                        string oldDefaultEndpoint = oldProvider.GetEndpointUrl() ?? "";
+                        string oldDefaultModel = oldProvider.GetDefaultModel() ?? "";
                         cfg.provider = provider;
-                        if (string.IsNullOrEmpty(cfg.endpointUrl) || cfg.endpointUrl == cfg.provider.GetEndpointUrl())
+                        if (string.IsNullOrEmpty(cfg.endpointUrl) || cfg.endpointUrl == oldDefaultEndpoint)
                             cfg.endpointUrl = provider.GetEndpointUrl() ?? "";
-                        if (string.IsNullOrEmpty(cfg.model) || cfg.model == cfg.provider.GetDefaultModel())
+                        if (string.IsNullOrEmpty(cfg.model) || cfg.model == oldDefaultModel)
                             cfg.model = provider.GetDefaultModel() ?? "";
                     });
                     options.Add(opt);

@@ -283,10 +283,23 @@ namespace RimDigitalLife_RimPay
                         long code = request.responseCode;
                         string detail;
                         if (code == 401) detail = "API key invalid";
-                        else if (code == 404) detail = "endpoint or model not found";
+                        else if (code == 404) detail = "endpoint path or model not found";
+                        else if (code == 405) detail = "method not allowed (endpoint may be a base URL only)";
                         else if (code == 429) detail = "rate limited";
                         else if (code == 402) detail = "insufficient quota";
                         else detail = $"HTTP {code}";
+                        // 诊断增强：带上实际请求地址与服务器响应体摘要，便于区分路径错误还是模型名错误
+                        string errorBody = request.downloadHandler?.text ?? "";
+                        if (!string.IsNullOrEmpty(errorBody))
+                        {
+                            errorBody = errorBody.Replace("\n", " ").Replace("\r", " ").Trim();
+                            if (errorBody.Length > 200) errorBody = errorBody.Substring(0, 200) + "...";
+                            detail += $" @ {endpoint} | server: {errorBody}";
+                        }
+                        else
+                        {
+                            detail += $" @ {endpoint}";
+                        }
                         lastHttpErrorDetail = detail;
                         return null;
                     }
@@ -370,6 +383,7 @@ namespace RimDigitalLife_RimPay
                         else if (code == 401) detail = " — " + "RP_T_Err401".Translate();
                         else if (code == 403) detail = " — " + "RP_T_Err403".Translate();
                         else if (code == 404) detail = " — " + "RP_T_Err404".Translate();
+                        else if (code == 405) detail = " — " + "RP_T_Err405".Translate();
                         else if (code == 429) detail = " — " + "RP_T_Err429".Translate();
                         else if (code >= 500) detail = " — " + "RP_T_Err5xx".Translate();
 
@@ -377,7 +391,7 @@ namespace RimDigitalLife_RimPay
                         if (!string.IsNullOrEmpty(errorBody) && errorBody.Length < 200)
                             errorHint = "\n" + "RP_T_ServerResponse".Translate(errorBody);
 
-                        return $"[FAIL] HTTP {code}{detail}{errorHint}";
+                        return $"[FAIL] HTTP {code}{detail}\nPOST {endpoint}{errorHint}";
                     }
 
                     string response = ParseResponse(request.downloadHandler.text);
