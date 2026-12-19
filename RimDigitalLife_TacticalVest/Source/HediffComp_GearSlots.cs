@@ -171,50 +171,34 @@ namespace RimDigitalLife.TacticalVest
             if (pawn == null || pawn.Dead || slots == null) yield break;
             if (pawn.Faction != Faction.OfPlayer) yield break;
 
+            yield return new Command_Action
+            {
+                defaultLabel = "TV_Command_GearSlots".Translate(),
+                defaultDesc = "TV_Command_GearSlotsDesc".Translate(),
+                icon = TVIcons.Equip,
+                action = delegate { Find.WindowStack.Add(new Window_TVGearSlots(pawn, this)); }
+            };
+
+            EnsureSlots();
             for (int i = 0; i < slots.Count; i++)
             {
-                int index = i;
                 GearSlot slot = slots[i];
-                if (slot == null) continue;
-
-                if (slot.IsEmpty)
+                if (slot == null || slot.IsEmpty) continue;
+                Hediff equipped = slot.EquipHediff;
+                if (equipped == null || !IsDeployable(equipped.def)) continue;
+                int index = i;
+                yield return new Command_Action
                 {
-                    yield return new Command_Action
-                    {
-                        defaultLabel = "TV_Command_EquipSlot".Translate((index + 1).ToString()),
-                        defaultDesc = "TV_Command_EquipSlotDesc".Translate(),
-                        icon = TVIcons.Equip,
-                        action = delegate { OpenEquipMenu(index); }
-                    };
-                }
-                else
-                {
-                    Hediff equipped = slot.EquipHediff;
-                    string label;
-                    if (equipped != null) label = equipped.LabelCap.ToString();
-                    else label = "TV_Command_UnequipSlot".Translate((index + 1).ToString());
-                    yield return new Command_Action
-                    {
-                        defaultLabel = label,
-                        defaultDesc = "TV_Command_UnequipSlotDesc".Translate(),
-                        icon = TVIcons.Unequip,
-                        action = delegate { GearEquipUtility.Unequip(pawn, slot, true); }
-                    };
-                    if (equipped != null && IsDeployable(equipped.def))
-                    {
-                        yield return new Command_Action
-                        {
-                            defaultLabel = "TV_Command_ThrowSlot".Translate((index + 1).ToString()),
-                            defaultDesc = "TV_Command_ThrowSlotDesc".Translate(),
-                            icon = TVIcons.Deploy,
-                            action = delegate { GearEquipUtility.BeginThrow(pawn, slot); }
-                        };
-                    }
-                }
+                    defaultLabel = "TV_Command_ThrowSlot".Translate(equipped.LabelCap.ToString()),
+                    defaultDesc = "TV_Command_ThrowSlotDesc".Translate(),
+                    icon = TVIcons.Deploy,
+                    action = delegate { GearEquipUtility.BeginThrow(pawn, slots[index]); }
+                };
             }
         }
 
-        private void OpenEquipMenu(int index)
+        /// <summary>打开槽位装备选择菜单（管理窗口复用）。</summary>
+        public void OpenEquipMenu(int index)
         {
             Pawn pawn = GearPawn;
             if (pawn == null || pawn.inventory == null || pawn.inventory.innerContainer == null) return;

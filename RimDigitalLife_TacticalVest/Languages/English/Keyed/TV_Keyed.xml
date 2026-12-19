@@ -20,4 +20,16 @@
   <TV_RecallNoWearer>No wearer with a free slot nearby.</TV_RecallNoWearer>
   <TV_CoverCountdown>Cover: {0}s</TV_CoverCountdown>
   <TV_FootGearAlreadyEquipped>Another foot-mounted floating gear is already equipped.</TV_FootGearAlreadyEquipped>
+  <TV_Command_GearSlots>Floating gear</TV_Command_GearSlots>
+  <TV_Command_GearSlotsDesc>Open the floating gear window to view and change the gear in each slot.</TV_Command_GearSlotsDesc>
+  <TV_Window_GearSlots_Title>Floating Gear</TV_Window_GearSlots_Title>
+  <TV_Window_GearSlots_Subtitle>{0}, {1} vest slots</TV_Window_GearSlots_Subtitle>
+  <TV_Window_GearSlots_Slot>Slot {0}</TV_Window_GearSlots_Slot>
+  <TV_Window_GearSlots_Empty>Empty slot</TV_Window_GearSlots_Empty>
+  <TV_Window_GearSlots_EmptyHint>Click the button to choose floating gear from the inventory.</TV_Window_GearSlots_EmptyHint>
+  <TV_Window_GearSlots_Equip>Equip</TV_Window_GearSlots_Equip>
+  <TV_Window_GearSlots_Unequip>Unequip</TV_Window_GearSlots_Unequip>
+  <TV_Window_GearSlots_Quality>Quality: {0}</TV_Window_GearSlots_Quality>
+  <TV_Window_GearSlots_Hint>Equip or unequip floating gear for each slot here. Deploy and special ability buttons stay in the pawn command bar.</TV_Window_GearSlots_Hint>
+  <TV_Window_GearSlots_Close>Close</TV_Window_GearSlots_Close>
 </LanguageData>

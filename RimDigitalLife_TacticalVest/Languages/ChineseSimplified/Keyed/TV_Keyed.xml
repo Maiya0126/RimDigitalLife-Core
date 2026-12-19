@@ -20,4 +20,16 @@
   <TV_RecallNoWearer>附近没有带空槽的佩戴者。</TV_RecallNoWearer>
   <TV_CoverCountdown>掩体：{0}秒</TV_CoverCountdown>
   <TV_FootGearAlreadyEquipped>已经装备了一件脚下悬浮套件，不能再装第二件。</TV_FootGearAlreadyEquipped>
+  <TV_Command_GearSlots>悬浮装备</TV_Command_GearSlots>
+  <TV_Command_GearSlotsDesc>打开悬浮装备管理窗口，查看并更换各槽位的悬浮装备。</TV_Command_GearSlotsDesc>
+  <TV_Window_GearSlots_Title>悬浮装备管理</TV_Window_GearSlots_Title>
+  <TV_Window_GearSlots_Subtitle>{0}的背心槽位，共{1}个</TV_Window_GearSlots_Subtitle>
+  <TV_Window_GearSlots_Slot>槽位{0}</TV_Window_GearSlots_Slot>
+  <TV_Window_GearSlots_Empty>空槽位</TV_Window_GearSlots_Empty>
+  <TV_Window_GearSlots_EmptyHint>点击右侧按钮选择背包中的悬浮装备</TV_Window_GearSlots_EmptyHint>
+  <TV_Window_GearSlots_Equip>装备</TV_Window_GearSlots_Equip>
+  <TV_Window_GearSlots_Unequip>卸下</TV_Window_GearSlots_Unequip>
+  <TV_Window_GearSlots_Quality>品质：{0}</TV_Window_GearSlots_Quality>
+  <TV_Window_GearSlots_Hint>在窗口中可装备或卸下各槽位的悬浮装备。部署装备与特殊功能按钮仍单独显示在角色指令栏。</TV_Window_GearSlots_Hint>
+  <TV_Window_GearSlots_Close>关闭</TV_Window_GearSlots_Close>
 </LanguageData>

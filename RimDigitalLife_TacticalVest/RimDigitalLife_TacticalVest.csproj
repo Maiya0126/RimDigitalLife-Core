@@ -131,6 +131,7 @@
     <Compile Include="Source\TVDebugActions.cs" />
     <Compile Include="Source\TVIcons.cs" />
     <Compile Include="Source\TVLabelColor.cs" />
+    <Compile Include="Source\Window_TVGearSlots.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="About\About.xml" />

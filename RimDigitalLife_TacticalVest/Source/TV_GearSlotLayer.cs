@@ -13,7 +13,9 @@ namespace RimDigitalLife.TacticalVest
         private const float BaseHeight = 1.35f;
         private const float FootHeight = 0.4f;
         private const float BobAmplitude = 0.03f;
+        private const float SwayAmplitude = 0.035f;
         private const int BobPeriodTicks = 150;
+        private const int SwayPeriodTicks = 210;
 
         public TV_GearSlotLayer(Map map) : base(map)
         {
@@ -65,6 +67,8 @@ namespace RimDigitalLife.TacticalVest
             int count = comp.slots.Count;
             if (count <= 0) return;
 
+            float ticks = GenTicks.TicksAbs;
+
             // 先画脚下位装备
             for (int i = 0; i < count; i++)
             {
@@ -74,7 +78,10 @@ namespace RimDigitalLife.TacticalVest
                 if (equipped == null || !HediffComp_GearSlots.IsFootOnly(equipped.def)) continue;
                 ThingDef itemDef = TVGearRegistry.ItemFor(equipped.def);
                 if (itemDef == null || itemDef.graphic == null) continue;
-                itemDef.graphic.DrawFromDef(new Vector3(basePos.x, FootHeight, basePos.z), Rot4.North, itemDef, 0f);
+                float phase = i * 1.7f;
+                float bob = Bob(ticks, phase);
+                Vector3 pos = new Vector3(basePos.x + SwayX(ticks, phase), FootHeight + bob, basePos.z + SwayZ(ticks, phase));
+                itemDef.graphic.DrawFromDef(pos, Rot4.North, itemDef, 0f);
             }
 
             List<int> order = null;
@@ -89,9 +96,7 @@ namespace RimDigitalLife.TacticalVest
             }
             if (order == null) return;
 
-            float bob = Mathf.Sin((float)(GenTicks.TicksAbs % BobPeriodTicks) / BobPeriodTicks * Mathf.PI * 2f) * BobAmplitude;
             float radius = count >= 7 ? 0.95f : 0.85f;
-            float height = BaseHeight + bob;
 
             // 按环上前后位置排序，靠后的先画
             order.Sort(delegate (int a, int b) { return SlotDepth(a, count).CompareTo(SlotDepth(b, count)); });
@@ -107,9 +112,28 @@ namespace RimDigitalLife.TacticalVest
 
                 float angle = 360f / count * index - 90f;
                 float rad = angle * Mathf.Deg2Rad;
-                Vector3 pos = new Vector3(basePos.x + Mathf.Cos(rad) * radius, height, basePos.z + Mathf.Sin(rad) * radius);
+                float phase = index * 1.7f;
+                Vector3 pos = new Vector3(
+                    basePos.x + Mathf.Cos(rad) * radius + SwayX(ticks, phase),
+                    BaseHeight + Bob(ticks, phase),
+                    basePos.z + Mathf.Sin(rad) * radius + SwayZ(ticks, phase));
                 itemDef.graphic.DrawFromDef(pos, Rot4.North, itemDef, 0f);
             }
+        }
+
+        private static float Bob(float ticks, float phase)
+        {
+            return Mathf.Sin(ticks / BobPeriodTicks * Mathf.PI * 2f + phase) * BobAmplitude;
+        }
+
+        private static float SwayX(float ticks, float phase)
+        {
+            return Mathf.Cos(ticks / SwayPeriodTicks * Mathf.PI * 2f + phase * 1.3f) * SwayAmplitude;
+        }
+
+        private static float SwayZ(float ticks, float phase)
+        {
+            return Mathf.Sin(ticks / SwayPeriodTicks * Mathf.PI * 2f + phase * 0.8f) * SwayAmplitude;
         }
 
         private static float SlotDepth(int index, int count)

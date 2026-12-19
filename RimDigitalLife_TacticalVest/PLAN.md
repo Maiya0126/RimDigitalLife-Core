@@ -260,3 +260,4 @@
 | 2026-12-19 | 修复 | 修复 MakeThing 空材质报错（卸下、回收失败退回、调试发装备与发服装统一回退 GenStuff.DefaultStuffFor）；槽位「部署装备」按钮改为仅 TVGearItemExtension.deployable=true 的装备（当前力场投射器）显示；悬浮装备绘制层补画 PawnFlyer 飞行中的佩戴者，跳跃时不再消失 |
 | 2026-12-19 | UI | 悬浮装备绘制改为固定正角度不随槽位旋转；新增 footOnly 标记（飞行单元），固定绘制在脚下且同一小人只能装一件；悬浮掩体加头顶倒计时（ThingComp_TVLimitedLife.DrawGUIOverlay + ThingDef drawGUIOverlay） |
 | 2026-12-19 | UI | 装备名称按分类配色：物品（含 _Held/部署态）经 ThingComp_TVLabelColor 富文本着色，HediffDef 用 defaultLabelColor 同步；色表 combat 红橙 FF7A59、defense 青蓝 4FC3F7、mobility 明黄 FFD54F、work 翠绿 66BB6A、care 粉紫 E08CE8 |
+| 2026-12-19 | UI | 悬浮装备改为单入口管理窗口（Window_TVGearSlots，gizmo 固定一个，窗口内逐槽装备/卸下并显示品质耐久），槽位部署 gizmo 仅保留 deployable 装备；悬浮装备加入独立相位的上下浮动与左右摆动（TV_GearSlotLayer，固定正角度） |
