@@ -32,6 +32,7 @@
   <TV_Window_GearSlots_Quality>品质：{0}</TV_Window_GearSlots_Quality>
   <TV_Window_GearSlots_Hint>鼠标悬停槽位查看详情。点击空槽位装备，选中已装备槽位后在右侧卸下。部署与特殊功能按钮仍显示在角色指令栏。</TV_Window_GearSlots_Hint>
   <TV_Window_GearSlots_Close>关闭</TV_Window_GearSlots_Close>
+  <TV_Window_GearSlots_DragHint>按住顶栏拖动窗口</TV_Window_GearSlots_DragHint>
   <TV_Window_GearSlots_Detail>槽位详情</TV_Window_GearSlots_Detail>
   <TV_Window_GearSlots_EmptyDesc>这个槽位还没有装备悬浮装备。</TV_Window_GearSlots_EmptyDesc>
   <TV_Window_GearSlots_EmptyTip>空槽位，可装备{0}。点击打开装备选择。</TV_Window_GearSlots_EmptyTip>

@@ -32,6 +32,7 @@
   <TV_Window_GearSlots_Quality>Quality: {0}</TV_Window_GearSlots_Quality>
   <TV_Window_GearSlots_Hint>Hover a slot for details. Click an empty slot to equip gear, or select an equipped slot and unequip it on the right. Deploy and special ability buttons stay in the pawn command bar.</TV_Window_GearSlots_Hint>
   <TV_Window_GearSlots_Close>Close</TV_Window_GearSlots_Close>
+  <TV_Window_GearSlots_DragHint>Drag top bar to move</TV_Window_GearSlots_DragHint>
   <TV_Window_GearSlots_Detail>Slot details</TV_Window_GearSlots_Detail>
   <TV_Window_GearSlots_EmptyDesc>This slot has no floating gear equipped.</TV_Window_GearSlots_EmptyDesc>
   <TV_Window_GearSlots_EmptyTip>Empty slot. Can equip: {0}. Click to choose gear.</TV_Window_GearSlots_EmptyTip>

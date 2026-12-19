@@ -32,6 +32,7 @@ namespace RimDigitalLife.TacticalVest
         private readonly HediffComp_GearSlots comp;
         private int selectedIndex;
         private int hoverIndex = -1;
+        private bool draggingWindow;
 
         public Window_TVGearSlots(Pawn pawn, HediffComp_GearSlots comp)
         {
@@ -45,7 +46,7 @@ namespace RimDigitalLife.TacticalVest
             doWindowBackground = false;
             doCloseX = false;
             doCloseButton = false;
-            draggable = true;
+            draggable = false;
             forcePause = true;
             absorbInputAroundWindow = true;
             closeOnClickedOutside = false;
@@ -84,6 +85,7 @@ namespace RimDigitalLife.TacticalVest
             Rect panel = new Rect(body.x + 542f, body.y, body.width - 542f, body.height);
             DrawInfoPanel(panel, slots);
             DrawFooter(inRect);
+            HandleWindowDrag(inRect);
 
             Text.Font = GameFont.Small;
             Text.Anchor = TextAnchor.UpperLeft;
@@ -174,10 +176,45 @@ namespace RimDigitalLife.TacticalVest
             float y = inRect.yMax - 40f;
             Text.Font = GameFont.Tiny;
             GUI.color = TextMuted;
-            Widgets.Label(new Rect(inRect.x + 28f, y, inRect.width - 56f, 24f), "TV_Window_GearSlots_Hint".Translate());
+            Widgets.Label(new Rect(inRect.x + 28f, y, inRect.width - 300f, 24f), "TV_Window_GearSlots_Hint".Translate());
+            GUI.color = new Color(Cyan.r, Cyan.g, Cyan.b, 0.75f);
+            Text.Anchor = TextAnchor.UpperRight;
+            Widgets.Label(new Rect(inRect.xMax - 260f, y, 232f, 24f), "TV_Window_GearSlots_DragHint".Translate());
             GUI.color = Color.white;
             Text.Font = GameFont.Small;
             Text.Anchor = TextAnchor.UpperLeft;
+        }
+
+        /// <summary>按住顶栏拖动窗口，避开右上角关闭按钮。</summary>
+        private void HandleWindowDrag(Rect inRect)
+        {
+            Rect dragArea = new Rect(inRect.x, inRect.y, inRect.width, 86f);
+            Rect closeArea = new Rect(inRect.xMax - 54f, inRect.y, 54f, 54f);
+            Event evt = Event.current;
+            if (evt == null) return;
+
+            if (evt.type == EventType.MouseDown && evt.button == 0 && dragArea.Contains(evt.mousePosition) && !closeArea.Contains(evt.mousePosition))
+            {
+                draggingWindow = true;
+                evt.Use();
+            }
+            if (draggingWindow)
+            {
+                if (evt.type == EventType.MouseDrag)
+                {
+                    windowRect.x += evt.delta.x;
+                    windowRect.y += evt.delta.y;
+                    float maxX = Mathf.Max(0f, Screen.width - 160f);
+                    float maxY = Mathf.Max(0f, Screen.height - 80f);
+                    windowRect.x = Mathf.Clamp(windowRect.x, 160f - windowRect.width, maxX);
+                    windowRect.y = Mathf.Clamp(windowRect.y, 0f, maxY);
+                    evt.Use();
+                }
+                else if (evt.type == EventType.MouseUp || evt.type == EventType.Ignore)
+                {
+                    draggingWindow = false;
+                }
+            }
         }
 
         // ------------------------------------------------------------------
