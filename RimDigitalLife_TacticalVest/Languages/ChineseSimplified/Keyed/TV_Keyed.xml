@@ -18,4 +18,6 @@
   <TV_Command_RecallGear>回收</TV_Command_RecallGear>
   <TV_Command_RecallGearDesc>把这件部署中的装备召回给附近有空槽的佩戴者。</TV_Command_RecallGearDesc>
   <TV_RecallNoWearer>附近没有带空槽的佩戴者。</TV_RecallNoWearer>
+  <TV_CoverCountdown>掩体：{0}秒</TV_CoverCountdown>
+  <TV_FootGearAlreadyEquipped>已经装备了一件脚下悬浮套件，不能再装第二件。</TV_FootGearAlreadyEquipped>
 </LanguageData>

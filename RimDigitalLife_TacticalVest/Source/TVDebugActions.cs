@@ -40,7 +40,7 @@ namespace RimDigitalLife.TacticalVest
             TVGearRegistry.Reset();
             foreach (KeyValuePair<ThingDef, HediffDef> pair in TVGearRegistry.ItemToHediff)
             {
-                Thing thing = ThingMaker.MakeThing(pair.Key, null);
+                Thing thing = ThingMaker.MakeThing(pair.Key, GenStuff.DefaultStuffFor(pair.Key));
                 if (thing == null) continue;
                 if (!pawn.inventory.innerContainer.TryAdd(thing, false))
                 {
@@ -68,7 +68,7 @@ namespace RimDigitalLife.TacticalVest
             if (pawn == null || pawn.apparel == null) return;
             ThingDef def = ThingDef.Named(defName);
             if (def == null) return;
-            Apparel apparel = ThingMaker.MakeThing(def, null) as Apparel;
+            Apparel apparel = ThingMaker.MakeThing(def, GenStuff.DefaultStuffFor(def)) as Apparel;
             if (apparel == null) return;
             pawn.apparel.Wear(apparel, true, false);
         }

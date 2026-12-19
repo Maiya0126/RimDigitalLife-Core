@@ -12,5 +12,11 @@ namespace RimDigitalLife.TacticalVest
 
         /// <summary>装备分类：combat / defense / mobility / work / care。</summary>
         public string gearCategory;
+
+        /// <summary>是否允许通过槽位的部署按钮掷到地面部署。</summary>
+        public bool deployable;
+
+        /// <summary>是否为脚下位装备：固定绘制在小人脚下，且同一个人身上只允许装备一件。</summary>
+        public bool footOnly;
     }
 }

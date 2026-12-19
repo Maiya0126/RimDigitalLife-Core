@@ -163,7 +163,9 @@ namespace RimDigitalLife.TacticalVest
                 ThingDef itemDef = TVGearRegistry.ItemFor(hediff);
                 if (itemDef != null)
                 {
-                    Thing thing = ThingMaker.MakeThing(itemDef, null);
+                    ThingDef useStuff = stuff;
+                    if (itemDef.MadeFromStuff && useStuff == null) useStuff = GenStuff.DefaultStuffFor(itemDef);
+                    Thing thing = ThingMaker.MakeThing(itemDef, useStuff);
                     if (thing != null)
                     {
                         CompQuality compQuality = thing.TryGetComp<CompQuality>();

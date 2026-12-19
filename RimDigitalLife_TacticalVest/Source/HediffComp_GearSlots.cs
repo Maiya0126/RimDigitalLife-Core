@@ -200,7 +200,7 @@ namespace RimDigitalLife.TacticalVest
                         icon = TVIcons.Unequip,
                         action = delegate { GearEquipUtility.Unequip(pawn, slot, true); }
                     };
-                    if (equipped != null)
+                    if (equipped != null && IsDeployable(equipped.def))
                     {
                         yield return new Command_Action
                         {
@@ -227,6 +227,7 @@ namespace RimDigitalLife.TacticalVest
                 ThingDef itemDef = pair.Key;
                 if (itemDef == null) continue;
                 if (!CategoryAllowed(pair.Value)) continue;
+                if (IsFootOnly(pair.Value) && HasFootOnlyGear()) continue;
                 if (!pawn.inventory.innerContainer.Any((Thing t) => t.def == itemDef)) continue;
                 ThingDef captured = itemDef;
                 options.Add(new FloatMenuOption(captured.LabelCap, delegate { GearEquipUtility.EquipFromInventory(pawn, target, captured); }));
@@ -268,6 +269,7 @@ namespace RimDigitalLife.TacticalVest
             Pawn pawn = GearPawn;
             if (pawn == null || pawn.health == null || pawn.health.hediffSet == null) return false;
             if (!CategoryAllowed(hediffDef)) return false;
+            if (IsFootOnly(hediffDef) && HasFootOnlyGear()) return false;
 
             EnsureSlots();
             GearSlot free = null;
@@ -300,6 +302,32 @@ namespace RimDigitalLife.TacticalVest
             if (allowedCategories == null || allowedCategories.Count == 0) return true;
             string category = TVGearRegistry.CategoryOf(hediffDef);
             return category != null && allowedCategories.Contains(category);
+        }
+
+        /// <summary>当前是否已装备一件脚下位装备。</summary>
+        public bool HasFootOnlyGear()
+        {
+            if (slots == null) return false;
+            for (int i = 0; i < slots.Count; i++)
+            {
+                GearSlot slot = slots[i];
+                if (slot == null || slot.IsEmpty) continue;
+                Hediff equipped = slot.EquipHediff;
+                if (equipped != null && IsFootOnly(equipped.def)) return true;
+            }
+            return false;
+        }
+
+        public static bool IsFootOnly(HediffDef hediffDef)
+        {
+            TVGearItemExtension ext = hediffDef != null ? hediffDef.GetModExtension<TVGearItemExtension>() : null;
+            return ext != null && ext.footOnly;
+        }
+
+        public static bool IsDeployable(HediffDef hediffDef)
+        {
+            TVGearItemExtension ext = hediffDef != null ? hediffDef.GetModExtension<TVGearItemExtension>() : null;
+            return ext != null && ext.deployable;
         }
     }
 }

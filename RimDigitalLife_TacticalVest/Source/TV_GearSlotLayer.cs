@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using RimWorld;
 using UnityEngine;
 using Verse;
 
@@ -10,6 +11,7 @@ namespace RimDigitalLife.TacticalVest
     public class TV_GearSlotLayer : MapDrawLayer
     {
         private const float BaseHeight = 1.35f;
+        private const float FootHeight = 0.4f;
         private const float BobAmplitude = 0.03f;
         private const int BobPeriodTicks = 150;
 
@@ -27,11 +29,26 @@ namespace RimDigitalLife.TacticalVest
             if (Find.CurrentMap != Map) return;
 
             IReadOnlyList<Pawn> pawns = Map.mapPawns.AllPawnsSpawned;
-            if (pawns == null) return;
-            for (int i = 0; i < pawns.Count; i++) DrawPawnGear(pawns[i]);
+            if (pawns != null)
+            {
+                for (int i = 0; i < pawns.Count; i++) DrawPawnGear(pawns[i], pawns[i].DrawPos);
+            }
+
+            // 飞行器内的 pawn 已不在 AllPawnsSpawned 中，这里补画以保持落地前后连续
+            List<Thing> flyers = Map.listerThings.ThingsOfDef(ThingDefOf.PawnFlyer);
+            if (flyers != null)
+            {
+                for (int i = 0; i < flyers.Count; i++)
+                {
+                    PawnFlyer flyer = flyers[i] as PawnFlyer;
+                    Pawn flyingPawn = flyer != null ? flyer.FlyingPawn : null;
+                    if (flyingPawn == null || flyingPawn.Spawned) continue;
+                    DrawPawnGear(flyingPawn, flyer.DrawPos);
+                }
+            }
         }
 
-        private static void DrawPawnGear(Pawn pawn)
+        private static void DrawPawnGear(Pawn pawn, Vector3 basePos)
         {
             if (pawn == null || pawn.health == null || pawn.health.hediffSet == null) return;
 
@@ -48,17 +65,30 @@ namespace RimDigitalLife.TacticalVest
             int count = comp.slots.Count;
             if (count <= 0) return;
 
+            // 先画脚下位装备
+            for (int i = 0; i < count; i++)
+            {
+                GearSlot slot = comp.slots[i];
+                if (slot == null || slot.IsEmpty) continue;
+                Hediff equipped = slot.EquipHediff;
+                if (equipped == null || !HediffComp_GearSlots.IsFootOnly(equipped.def)) continue;
+                ThingDef itemDef = TVGearRegistry.ItemFor(equipped.def);
+                if (itemDef == null || itemDef.graphic == null) continue;
+                itemDef.graphic.DrawFromDef(new Vector3(basePos.x, FootHeight, basePos.z), Rot4.North, itemDef, 0f);
+            }
+
             List<int> order = null;
             for (int i = 0; i < count; i++)
             {
                 GearSlot slot = comp.slots[i];
                 if (slot == null || slot.IsEmpty) continue;
+                Hediff equipped = slot.EquipHediff;
+                if (equipped != null && HediffComp_GearSlots.IsFootOnly(equipped.def)) continue;
                 if (order == null) order = new List<int>();
                 order.Add(i);
             }
             if (order == null) return;
 
-            Vector3 basePos = pawn.DrawPos;
             float bob = Mathf.Sin((float)(GenTicks.TicksAbs % BobPeriodTicks) / BobPeriodTicks * Mathf.PI * 2f) * BobAmplitude;
             float radius = count >= 7 ? 0.95f : 0.85f;
             float height = BaseHeight + bob;
@@ -78,7 +108,7 @@ namespace RimDigitalLife.TacticalVest
                 float angle = 360f / count * index - 90f;
                 float rad = angle * Mathf.Deg2Rad;
                 Vector3 pos = new Vector3(basePos.x + Mathf.Cos(rad) * radius, height, basePos.z + Mathf.Sin(rad) * radius);
-                itemDef.graphic.DrawFromDef(pos, Rot4.North, itemDef, angle + 90f);
+                itemDef.graphic.DrawFromDef(pos, Rot4.North, itemDef, 0f);
             }
         }
 

@@ -38,6 +38,7 @@
       <li Class="RimDigitalLife.TacticalVest.TVGearItemExtension">
         <itemDef>TV_Equip_FieldProjector</itemDef>
         <gearCategory>defense</gearCategory>
+        <deployable>true</deployable>
       </li>
     </modExtensions>
     <comps>
@@ -120,6 +121,7 @@
       <li Class="RimDigitalLife.TacticalVest.TVGearItemExtension">
         <itemDef>TV_Equip_FlightUnit</itemDef>
         <gearCategory>mobility</gearCategory>
+        <footOnly>true</footOnly>
       </li>
     </modExtensions>
     <comps>

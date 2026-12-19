@@ -28,6 +28,17 @@ namespace RimDigitalLife.TacticalVest
             Scribe_Values.Look(ref elapsed, "TV_lifeElapsed", 0);
         }
 
+        /// <summary>头顶倒计时：在物体上方绘制剩余秒数。</summary>
+        public override void DrawGUIOverlay()
+        {
+            if (parent == null || parent.Map == null) return;
+            int limit = Props != null && Props.despawnAfterTicks > 0 ? Props.despawnAfterTicks : 2400;
+            int remain = limit - elapsed;
+            if (remain <= 0) return;
+            int seconds = Mathf.CeilToInt(remain / 60f);
+            GenMapUI.DrawThingLabel(parent, "TV_CoverCountdown".Translate(seconds), new Color(0.78f, 0.92f, 1f));
+        }
+
         public override void CompTick()
         {
             base.CompTick();

@@ -17,6 +17,7 @@
     <neverMultiSelect>true</neverMultiSelect>
     <uiOrder>0</uiOrder>
     <selectable>true</selectable>
+    <drawGUIOverlay>true</drawGUIOverlay>
     <rotatable>false</rotatable>
     <passability>PassThroughOnly</passability>
     <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
