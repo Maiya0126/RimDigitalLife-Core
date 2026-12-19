@@ -130,6 +130,7 @@
     <Compile Include="Source\HediffComp_TVSuppression.cs" />
     <Compile Include="Source\TVDebugActions.cs" />
     <Compile Include="Source\TVIcons.cs" />
+    <Compile Include="Source\TVLabelColor.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="About\About.xml" />

@@ -259,3 +259,4 @@
 | 2026-12-17 | 美术 | 首轮自产素材 18 张：7 件装备主图、4 件服装、数码掩体、部署件、飞行投影舱、4 个 gizmo 图标（TV_Gizmo_Equip/Unequip/Deploy/Recall）；走 sakiko.dev 的 GPT Image 2.5 文生图 + 黑底抠图转透明底，成品 128×128；新增 `TVIcons.cs` 统一图标入口（缺图回退原版命令图标），装备/部署/回收按钮全部接入自有图标；`TV_DeployedGear` 与 `TV_FlyingDeployerPod` 的 texPath 由占位图改为各自新素材 |
 | 2026-12-19 | 修复 | 修复 MakeThing 空材质报错（卸下、回收失败退回、调试发装备与发服装统一回退 GenStuff.DefaultStuffFor）；槽位「部署装备」按钮改为仅 TVGearItemExtension.deployable=true 的装备（当前力场投射器）显示；悬浮装备绘制层补画 PawnFlyer 飞行中的佩戴者，跳跃时不再消失 |
 | 2026-12-19 | UI | 悬浮装备绘制改为固定正角度不随槽位旋转；新增 footOnly 标记（飞行单元），固定绘制在脚下且同一小人只能装一件；悬浮掩体加头顶倒计时（ThingComp_TVLimitedLife.DrawGUIOverlay + ThingDef drawGUIOverlay） |
+| 2026-12-19 | UI | 装备名称按分类配色：物品（含 _Held/部署态）经 ThingComp_TVLabelColor 富文本着色，HediffDef 用 defaultLabelColor 同步；色表 combat 红橙 FF7A59、defense 青蓝 4FC3F7、mobility 明黄 FFD54F、work 翠绿 66BB6A、care 粉紫 E08CE8 |

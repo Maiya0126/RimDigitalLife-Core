@@ -21,6 +21,18 @@ namespace RimDigitalLife.TacticalVest
         public ThingDef StuffDef => stuffDef;
         public float Durability => durability;
 
+        public override string LabelNoCount
+        {
+            get
+            {
+                string text = base.LabelNoCount;
+                if (gearHediff == null) return text;
+                string hex = TVGearColors.HexFor(TVGearRegistry.CategoryOf(gearHediff));
+                if (hex == null) return text;
+                return "<color=#" + hex + ">" + text + "</color>";
+            }
+        }
+
         public void Configure(HediffDef hediff, QualityCategory q, ThingDef stuff, float dur)
         {
             gearHediff = hediff;

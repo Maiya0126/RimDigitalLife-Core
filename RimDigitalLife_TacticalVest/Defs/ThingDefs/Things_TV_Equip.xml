@@ -44,6 +44,7 @@
       <li>
         <compClass>CompQuality</compClass>
       </li>
+      <li Class="RimDigitalLife.TacticalVest.ThingCompProperties_TVLabelColor" />
     </comps>
     <tradeability>None</tradeability>
     <generateAllowChance>0</generateAllowChance>
@@ -64,6 +65,9 @@
       <MarketValue>0</MarketValue>
       <Flammability>0</Flammability>
     </statBases>
+    <comps>
+      <li Class="RimDigitalLife.TacticalVest.ThingCompProperties_TVLabelColor" />
+    </comps>
     <tradeability>None</tradeability>
     <generateAllowChance>0</generateAllowChance>
     <generateCommonality>0</generateCommonality>
