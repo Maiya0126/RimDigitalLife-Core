@@ -23,13 +23,24 @@
   <TV_Command_GearSlots>Floating gear</TV_Command_GearSlots>
   <TV_Command_GearSlotsDesc>Open the floating gear window to view and change the gear in each slot.</TV_Command_GearSlotsDesc>
   <TV_Window_GearSlots_Title>Floating Gear</TV_Window_GearSlots_Title>
-  <TV_Window_GearSlots_Subtitle>{0}, {1} vest slots</TV_Window_GearSlots_Subtitle>
+  <TV_Window_GearSlots_Subtitle>{0} · {1} · {2} slots</TV_Window_GearSlots_Subtitle>
   <TV_Window_GearSlots_Slot>Slot {0}</TV_Window_GearSlots_Slot>
   <TV_Window_GearSlots_Empty>Empty slot</TV_Window_GearSlots_Empty>
-  <TV_Window_GearSlots_EmptyHint>Click the button to choose floating gear from the inventory.</TV_Window_GearSlots_EmptyHint>
+  <TV_Window_GearSlots_EmptyHint>Click the button below to choose floating gear from the inventory.</TV_Window_GearSlots_EmptyHint>
   <TV_Window_GearSlots_Equip>Equip</TV_Window_GearSlots_Equip>
   <TV_Window_GearSlots_Unequip>Unequip</TV_Window_GearSlots_Unequip>
   <TV_Window_GearSlots_Quality>Quality: {0}</TV_Window_GearSlots_Quality>
-  <TV_Window_GearSlots_Hint>Equip or unequip floating gear for each slot here. Deploy and special ability buttons stay in the pawn command bar.</TV_Window_GearSlots_Hint>
+  <TV_Window_GearSlots_Hint>Hover a slot for details. Click an empty slot to equip gear, or select an equipped slot and unequip it on the right. Deploy and special ability buttons stay in the pawn command bar.</TV_Window_GearSlots_Hint>
   <TV_Window_GearSlots_Close>Close</TV_Window_GearSlots_Close>
+  <TV_Window_GearSlots_Detail>Slot details</TV_Window_GearSlots_Detail>
+  <TV_Window_GearSlots_EmptyDesc>This slot has no floating gear equipped.</TV_Window_GearSlots_EmptyDesc>
+  <TV_Window_GearSlots_EmptyTip>Empty slot. Can equip: {0}. Click to choose gear.</TV_Window_GearSlots_EmptyTip>
+  <TV_Window_GearSlots_TipEquipped>Click to select, then unequip on the right.</TV_Window_GearSlots_TipEquipped>
+  <TV_Window_GearSlots_CategoriesAny>any floating gear</TV_Window_GearSlots_CategoriesAny>
+  <TV_Window_GearSlots_EquipTypes>Can equip: {0}</TV_Window_GearSlots_EquipTypes>
+  <TV_Category_combat>Combat</TV_Category_combat>
+  <TV_Category_defense>Defense</TV_Category_defense>
+  <TV_Category_mobility>Mobility</TV_Category_mobility>
+  <TV_Category_work>Work</TV_Category_work>
+  <TV_Category_care>Care</TV_Category_care>
 </LanguageData>

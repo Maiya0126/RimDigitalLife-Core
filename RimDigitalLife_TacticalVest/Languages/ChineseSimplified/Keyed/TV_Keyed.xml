@@ -23,13 +23,24 @@
   <TV_Command_GearSlots>悬浮装备</TV_Command_GearSlots>
   <TV_Command_GearSlotsDesc>打开悬浮装备管理窗口，查看并更换各槽位的悬浮装备。</TV_Command_GearSlotsDesc>
   <TV_Window_GearSlots_Title>悬浮装备管理</TV_Window_GearSlots_Title>
-  <TV_Window_GearSlots_Subtitle>{0}的背心槽位，共{1}个</TV_Window_GearSlots_Subtitle>
+  <TV_Window_GearSlots_Subtitle>{0} · {1} · 共{2}个槽位</TV_Window_GearSlots_Subtitle>
   <TV_Window_GearSlots_Slot>槽位{0}</TV_Window_GearSlots_Slot>
   <TV_Window_GearSlots_Empty>空槽位</TV_Window_GearSlots_Empty>
-  <TV_Window_GearSlots_EmptyHint>点击右侧按钮选择背包中的悬浮装备</TV_Window_GearSlots_EmptyHint>
+  <TV_Window_GearSlots_EmptyHint>点击下方按钮选择背包中的悬浮装备</TV_Window_GearSlots_EmptyHint>
   <TV_Window_GearSlots_Equip>装备</TV_Window_GearSlots_Equip>
   <TV_Window_GearSlots_Unequip>卸下</TV_Window_GearSlots_Unequip>
   <TV_Window_GearSlots_Quality>品质：{0}</TV_Window_GearSlots_Quality>
-  <TV_Window_GearSlots_Hint>在窗口中可装备或卸下各槽位的悬浮装备。部署装备与特殊功能按钮仍单独显示在角色指令栏。</TV_Window_GearSlots_Hint>
+  <TV_Window_GearSlots_Hint>鼠标悬停槽位查看详情。点击空槽位装备，选中已装备槽位后在右侧卸下。部署与特殊功能按钮仍显示在角色指令栏。</TV_Window_GearSlots_Hint>
   <TV_Window_GearSlots_Close>关闭</TV_Window_GearSlots_Close>
+  <TV_Window_GearSlots_Detail>槽位详情</TV_Window_GearSlots_Detail>
+  <TV_Window_GearSlots_EmptyDesc>这个槽位还没有装备悬浮装备。</TV_Window_GearSlots_EmptyDesc>
+  <TV_Window_GearSlots_EmptyTip>空槽位，可装备{0}。点击打开装备选择。</TV_Window_GearSlots_EmptyTip>
+  <TV_Window_GearSlots_TipEquipped>点击选中，右侧可卸下。</TV_Window_GearSlots_TipEquipped>
+  <TV_Window_GearSlots_CategoriesAny>任意悬浮装备</TV_Window_GearSlots_CategoriesAny>
+  <TV_Window_GearSlots_EquipTypes>可装备：{0}</TV_Window_GearSlots_EquipTypes>
+  <TV_Category_combat>战斗类</TV_Category_combat>
+  <TV_Category_defense>防御类</TV_Category_defense>
+  <TV_Category_mobility>机动类</TV_Category_mobility>
+  <TV_Category_work>工作类</TV_Category_work>
+  <TV_Category_care>护理类</TV_Category_care>
 </LanguageData>
