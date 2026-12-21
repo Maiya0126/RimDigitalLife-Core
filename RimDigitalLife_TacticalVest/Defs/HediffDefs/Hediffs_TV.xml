@@ -261,6 +261,327 @@
     </comps>
   </HediffDef>
 
+  <!-- 悬浮电磁打击臂（战斗：近战命中眩晕，机械族额外 EMP） -->
+  <HediffDef>
+    <defName>TV_Hediff_EMPArm</defName>
+    <label>EMP strike arm</label>
+    <description>Floating electromagnetic strike arm. Melee hits stun the target; mechanoids also take EMP damage.</description>
+    <defaultLabelColor>(1, 0.48, 0.35)</defaultLabelColor>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>10</initialSeverity>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <tendable>false</tendable>
+    <stages>
+      <li />
+    </stages>
+    <modExtensions>
+      <li Class="RimDigitalLife.TacticalVest.TVGearItemExtension">
+        <itemDef>TV_Equip_EMPArm</itemDef>
+        <gearCategory>combat</gearCategory>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_TVGearQuality">
+        <baseDurability>1200</baseDurability>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <!-- 悬浮农业套件（工作） -->
+  <HediffDef>
+    <defName>TV_Hediff_SuiteFarming</defName>
+    <label>agriculture suite</label>
+    <description>Floating farm assistant. Speeds up planting and boosts harvest yield; with Odyssey installed it also improves fishing.</description>
+    <defaultLabelColor>(0.4, 0.73, 0.42)</defaultLabelColor>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>10</initialSeverity>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <tendable>false</tendable>
+    <stages>
+      <li>
+        <statOffsets>
+          <PlantWorkSpeed>0.25</PlantWorkSpeed>
+          <PlantHarvestYield>0.25</PlantHarvestYield>
+          <FishingSpeed MayRequire="Ludeon.RimWorld.Odyssey">0.25</FishingSpeed>
+          <FishingYield MayRequire="Ludeon.RimWorld.Odyssey">0.15</FishingYield>
+        </statOffsets>
+      </li>
+    </stages>
+    <modExtensions>
+      <li Class="RimDigitalLife.TacticalVest.TVGearItemExtension">
+        <itemDef>TV_Equip_SuiteFarming</itemDef>
+        <gearCategory>work</gearCategory>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_TVGearQuality">
+        <baseDurability>100</baseDurability>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <!-- 悬浮工业套件（工作） -->
+  <HediffDef>
+    <defName>TV_Hediff_SuiteIndustry</defName>
+    <label>industry suite</label>
+    <description>Floating industrial assistant. Speeds up mining, deep drilling and construction, and improves mining yield.</description>
+    <defaultLabelColor>(0.4, 0.73, 0.42)</defaultLabelColor>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>10</initialSeverity>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <tendable>false</tendable>
+    <stages>
+      <li>
+        <statOffsets>
+          <MiningSpeed>0.25</MiningSpeed>
+          <DeepDrillingSpeed>0.25</DeepDrillingSpeed>
+          <MiningYield>0.15</MiningYield>
+          <ConstructionSpeed>0.25</ConstructionSpeed>
+          <ConstructSuccessChance>0.05</ConstructSuccessChance>
+          <GeneralLaborSpeed>0.25</GeneralLaborSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+    <modExtensions>
+      <li Class="RimDigitalLife.TacticalVest.TVGearItemExtension">
+        <itemDef>TV_Equip_SuiteIndustry</itemDef>
+        <gearCategory>work</gearCategory>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_TVGearQuality">
+        <baseDurability>100</baseDurability>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <!-- 悬浮杂务套件（工作） -->
+  <HediffDef>
+    <defName>TV_Hediff_SuiteChores</defName>
+    <label>chore suite</label>
+    <description>Floating housekeeping assistant. Speeds up cleaning, medical tending, surgery and butchery.</description>
+    <defaultLabelColor>(0.4, 0.73, 0.42)</defaultLabelColor>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>10</initialSeverity>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <tendable>false</tendable>
+    <stages>
+      <li>
+        <statOffsets>
+          <CleaningSpeed>0.3</CleaningSpeed>
+          <CleaningTimeFactor>-0.15</CleaningTimeFactor>
+          <MedicalTendSpeed>0.25</MedicalTendSpeed>
+          <MedicalTendQuality>0.15</MedicalTendQuality>
+          <MedicalSurgerySuccessChance>0.05</MedicalSurgerySuccessChance>
+          <MeatAmount>0.15</MeatAmount>
+          <EatingSpeed>0.2</EatingSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+    <modExtensions>
+      <li Class="RimDigitalLife.TacticalVest.TVGearItemExtension">
+        <itemDef>TV_Equip_SuiteChores</itemDef>
+        <gearCategory>work</gearCategory>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_TVGearQuality">
+        <baseDurability>100</baseDurability>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <!-- 悬浮康复套件（护理） -->
+  <HediffDef>
+    <defName>TV_Hediff_SuiteRecovery</defName>
+    <label>recovery suite</label>
+    <description>Floating recovery assistant. Speeds up immunity gain and injury healing, and improves rest.</description>
+    <defaultLabelColor>(0.88, 0.55, 0.91)</defaultLabelColor>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>10</initialSeverity>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <tendable>false</tendable>
+    <stages>
+      <li>
+        <statOffsets>
+          <ImmunityGainSpeedFactor>0.25</ImmunityGainSpeedFactor>
+          <InjuryHealingFactor>0.25</InjuryHealingFactor>
+          <BedRestEffectiveness>0.25</BedRestEffectiveness>
+          <RestFallRateFactor>-0.2</RestFallRateFactor>
+          <RestRateMultiplier>0.2</RestRateMultiplier>
+        </statOffsets>
+      </li>
+    </stages>
+    <modExtensions>
+      <li Class="RimDigitalLife.TacticalVest.TVGearItemExtension">
+        <itemDef>TV_Equip_SuiteRecovery</itemDef>
+        <gearCategory>care</gearCategory>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_TVGearQuality">
+        <baseDurability>100</baseDurability>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <!-- 悬浮载重背架（后勤） -->
+  <HediffDef>
+    <defName>TV_Hediff_CarryRack</defName>
+    <label>carry rack</label>
+    <description>Floating load-bearing rack. Increases the wearer's carrying capacity.</description>
+    <defaultLabelColor>(0.4, 0.73, 0.42)</defaultLabelColor>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>10</initialSeverity>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <tendable>false</tendable>
+    <stages>
+      <li>
+        <statOffsets>
+          <CarryingCapacity>30</CarryingCapacity>
+        </statOffsets>
+      </li>
+    </stages>
+    <modExtensions>
+      <li Class="RimDigitalLife.TacticalVest.TVGearItemExtension">
+        <itemDef>TV_Equip_CarryRack</itemDef>
+        <gearCategory>work</gearCategory>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_TVGearQuality">
+        <baseDurability>100</baseDurability>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <!-- 掌机入槽：边走边玩（itemDef 指向 Core 掌机，卸下时还原为原物品） -->
+  <HediffDef>
+    <defName>TV_Hediff_Handheld_RiDS</defName>
+    <label>RiDS</label>
+    <description>Floating handheld console. Slotting it lets the wearer play on the move, keeping joy up even while working or traveling.</description>
+    <defaultLabelColor>(0.4, 0.73, 0.42)</defaultLabelColor>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>10</initialSeverity>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <tendable>false</tendable>
+    <stages>
+      <li />
+    </stages>
+    <modExtensions>
+      <li Class="RimDigitalLife.TacticalVest.TVGearItemExtension">
+        <itemDef>Apparel_Rimtendo_RiDS</itemDef>
+        <gearCategory>work</gearCategory>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_TVGearQuality">
+        <baseDurability>100</baseDurability>
+      </li>
+      <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_TVMobileJoy">
+        <joyPerCheck>0.02</joyPerCheck>
+        <checkIntervalTicks>250</checkIntervalTicks>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>TV_Hediff_Handheld_RSP</defName>
+    <label>RSP</label>
+    <description>Floating handheld console. Slotting it lets the wearer play on the move, keeping joy up even while working or traveling.</description>
+    <defaultLabelColor>(0.4, 0.73, 0.42)</defaultLabelColor>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>10</initialSeverity>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <tendable>false</tendable>
+    <stages>
+      <li />
+    </stages>
+    <modExtensions>
+      <li Class="RimDigitalLife.TacticalVest.TVGearItemExtension">
+        <itemDef>Apparel_RONY_RSP</itemDef>
+        <gearCategory>work</gearCategory>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_TVGearQuality">
+        <baseDurability>100</baseDurability>
+      </li>
+      <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_TVMobileJoy">
+        <joyPerCheck>0.02</joyPerCheck>
+        <checkIntervalTicks>250</checkIntervalTicks>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>TV_Hediff_Handheld_Riwitch</defName>
+    <label>Riwitch</label>
+    <description>Floating handheld console. Slotting it lets the wearer play on the move, keeping joy up even while working or traveling.</description>
+    <defaultLabelColor>(0.4, 0.73, 0.42)</defaultLabelColor>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>10</initialSeverity>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <tendable>false</tendable>
+    <stages>
+      <li />
+    </stages>
+    <modExtensions>
+      <li Class="RimDigitalLife.TacticalVest.TVGearItemExtension">
+        <itemDef>Apparel_Rimtendo_SwitchI</itemDef>
+        <gearCategory>work</gearCategory>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_TVGearQuality">
+        <baseDurability>100</baseDurability>
+      </li>
+      <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_TVMobileJoy">
+        <joyPerCheck>0.02</joyPerCheck>
+        <checkIntervalTicks>250</checkIntervalTicks>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>TV_Hediff_Handheld_Riwitch2</defName>
+    <label>Riwitch 2</label>
+    <description>Floating handheld console. Slotting it lets the wearer play on the move, keeping joy up even while working or traveling.</description>
+    <defaultLabelColor>(0.4, 0.73, 0.42)</defaultLabelColor>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>10</initialSeverity>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <tendable>false</tendable>
+    <stages>
+      <li />
+    </stages>
+    <modExtensions>
+      <li Class="RimDigitalLife.TacticalVest.TVGearItemExtension">
+        <itemDef>Apparel_Rimtendo_SwitchII</itemDef>
+        <gearCategory>work</gearCategory>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_TVGearQuality">
+        <baseDurability>100</baseDurability>
+      </li>
+      <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_TVMobileJoy">
+        <joyPerCheck>0.02</joyPerCheck>
+        <checkIntervalTicks>250</checkIntervalTicks>
+      </li>
+    </comps>
+  </HediffDef>
+
   <!-- 悬浮抑制背心附带的压制 Hediff（专用服装，不进悬浮装备注册表） -->
   <HediffDef>
     <defName>TV_Hediff_Suppression</defName>

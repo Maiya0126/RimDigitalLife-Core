@@ -163,7 +163,7 @@ namespace RimDigitalLife.TacticalVest
             }
             float durability = hediff.Severity;
 
-            const float range = 20f;
+            float range = 20f * TVMobilityUtility.RangeFactor(pawn);
             TargetingParameters tp = new TargetingParameters();
             tp.canTargetLocations = true;
             tp.canTargetPawns = false;

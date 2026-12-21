@@ -227,4 +227,136 @@
     </graphicData>
   </ThingDef>
 
+  <!-- ============ 悬浮电磁打击臂（战斗，近战命中眩晕加机械族 EMP） ============ -->
+  <ThingDef ParentName="TV_GearItemBase">
+    <defName>TV_Equip_EMPArm</defName>
+    <label>floating EMP strike arm</label>
+    <description>A floating armored arm that shocks melee targets. Hits stun the victim, and mechanoids take extra EMP damage.</description>
+    <graphicData>
+      <texPath>TV/TV_Equip_EMPArm</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.0</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="TV_GearHeldBase">
+    <defName>TV_Equip_EMPArm_Held</defName>
+    <label>floating EMP strike arm</label>
+    <graphicData>
+      <texPath>TV/TV_Equip_EMPArm_Held</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <!-- ============ 悬浮农业套件（工作） ============ -->
+  <ThingDef ParentName="TV_GearItemBase">
+    <defName>TV_Equip_SuiteFarming</defName>
+    <label>floating agriculture suite</label>
+    <description>A floating farm assistant module. Speeds up planting and boosts harvest yield; with Odyssey installed it also improves fishing.</description>
+    <graphicData>
+      <texPath>TV/TV_Equip_SuiteFarming</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.0</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="TV_GearHeldBase">
+    <defName>TV_Equip_SuiteFarming_Held</defName>
+    <label>floating agriculture suite</label>
+    <graphicData>
+      <texPath>TV/TV_Equip_SuiteFarming_Held</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <!-- ============ 悬浮工业套件（工作） ============ -->
+  <ThingDef ParentName="TV_GearItemBase">
+    <defName>TV_Equip_SuiteIndustry</defName>
+    <label>floating industry suite</label>
+    <description>A floating industrial assistant module. Speeds up mining, deep drilling and construction, and improves mining yield.</description>
+    <graphicData>
+      <texPath>TV/TV_Equip_SuiteIndustry</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.0</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="TV_GearHeldBase">
+    <defName>TV_Equip_SuiteIndustry_Held</defName>
+    <label>floating industry suite</label>
+    <graphicData>
+      <texPath>TV/TV_Equip_SuiteIndustry_Held</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <!-- ============ 悬浮杂务套件（工作） ============ -->
+  <ThingDef ParentName="TV_GearItemBase">
+    <defName>TV_Equip_SuiteChores</defName>
+    <label>floating chore suite</label>
+    <description>A floating housekeeping assistant module. Speeds up cleaning, medical tending, surgery and butchery.</description>
+    <graphicData>
+      <texPath>TV/TV_Equip_SuiteChores</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.0</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="TV_GearHeldBase">
+    <defName>TV_Equip_SuiteChores_Held</defName>
+    <label>floating chore suite</label>
+    <graphicData>
+      <texPath>TV/TV_Equip_SuiteChores_Held</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <!-- ============ 悬浮康复套件（护理） ============ -->
+  <ThingDef ParentName="TV_GearItemBase">
+    <defName>TV_Equip_SuiteRecovery</defName>
+    <label>floating recovery suite</label>
+    <description>A floating recovery module. Speeds up immunity gain and injury healing, and improves rest.</description>
+    <graphicData>
+      <texPath>TV/TV_Equip_SuiteRecovery</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.0</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="TV_GearHeldBase">
+    <defName>TV_Equip_SuiteRecovery_Held</defName>
+    <label>floating recovery suite</label>
+    <graphicData>
+      <texPath>TV/TV_Equip_SuiteRecovery_Held</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <!-- ============ 悬浮载重背架（后勤） ============ -->
+  <ThingDef ParentName="TV_GearItemBase">
+    <defName>TV_Equip_CarryRack</defName>
+    <label>floating carry rack</label>
+    <description>A floating load-bearing rack that increases the wearer's carrying capacity.</description>
+    <graphicData>
+      <texPath>TV/TV_Equip_CarryRack</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.0</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="TV_GearHeldBase">
+    <defName>TV_Equip_CarryRack_Held</defName>
+    <label>floating carry rack</label>
+    <graphicData>
+      <texPath>TV/TV_Equip_CarryRack_Held</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+  </ThingDef>
+
 </Defs>

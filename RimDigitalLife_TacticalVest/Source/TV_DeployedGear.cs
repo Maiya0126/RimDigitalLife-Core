@@ -91,7 +91,7 @@ namespace RimDigitalLife.TacticalVest
             TV_FlyingDeployer pod = ThingMaker.MakeThing(TVDefOf.TV_FlyingDeployerPod, null) as TV_FlyingDeployer;
             if (pod == null) return;
             GenSpawn.Spawn(pod, PositionHeld, map, WipeMode.Vanish);
-            pod.LaunchRecall(this, target, DrawPos, 40);
+            pod.LaunchRecall(this, target, DrawPos, TVMobilityUtility.RecallTicks(target, 40));
         }
 
         private Pawn FindRecallPawn()

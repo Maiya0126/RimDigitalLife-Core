@@ -118,7 +118,10 @@ namespace RimDigitalLife.TacticalVest
             Thing spawned = null;
             if (gearHediff != null)
             {
-                TV_DeployedGear gear = ThingMaker.MakeThing(TVDefOf.TV_DeployedGear, null) as TV_DeployedGear;
+                ThingDef deployedDef = gearHediff == TVDefOf.TV_Hediff_FieldProjector
+                    ? TVDefOf.TV_DeployedFieldProjector
+                    : TVDefOf.TV_DeployedGear;
+                TV_DeployedGear gear = ThingMaker.MakeThing(deployedDef, null) as TV_DeployedGear;
                 if (gear != null)
                 {
                     gear.Configure(gearHediff, gearQuality, gearStuff, gearDurability);

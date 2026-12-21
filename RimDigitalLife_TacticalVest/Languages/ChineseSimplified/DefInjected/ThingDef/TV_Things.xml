@@ -24,4 +24,18 @@
   <TV_CoverProjectorCover.description>投射到地面的临时硬光掩体，能挡下部分来袭火力，可以穿越，一段时间后自动消散。</TV_CoverProjectorCover.description>
   <TV_SuppressVest.label>悬浮抑制背心</TV_SuppressVest.label>
   <TV_SuppressVest.description>发给奴隶与囚犯的管控服。像奴隶项圈一样维持压制，并缓慢消磨囚犯的招募抵抗。</TV_SuppressVest.description>
+  <TV_Equip_EMPArm.label>悬浮电磁打击臂</TV_Equip_EMPArm.label>
+  <TV_Equip_EMPArm.description>带电磁脉冲发生器的悬浮机械臂。近战命中会眩晕目标，对机械族额外造成EMP伤害。</TV_Equip_EMPArm.description>
+  <TV_Equip_SuiteFarming.label>悬浮农业套件</TV_Equip_SuiteFarming.label>
+  <TV_Equip_SuiteFarming.description>提升种植速度与收获产量的悬浮农业模块。启用奥德赛时还会提升捕鱼效率与渔获。</TV_Equip_SuiteFarming.description>
+  <TV_Equip_SuiteIndustry.label>悬浮工业套件</TV_Equip_SuiteIndustry.label>
+  <TV_Equip_SuiteIndustry.description>提升采矿、深钻井、建造速度与采矿产量的悬浮工业模块。</TV_Equip_SuiteIndustry.description>
+  <TV_Equip_SuiteChores.label>悬浮杂务套件</TV_Equip_SuiteChores.label>
+  <TV_Equip_SuiteChores.description>提升清洁、医疗护理、手术与屠宰效率的悬浮杂务模块。</TV_Equip_SuiteChores.description>
+  <TV_Equip_SuiteRecovery.label>悬浮康复套件</TV_Equip_SuiteRecovery.label>
+  <TV_Equip_SuiteRecovery.description>提升免疫力增长与伤口愈合速度，并改善休息效果的悬浮康复模块。</TV_Equip_SuiteRecovery.description>
+  <TV_Equip_CarryRack.label>悬浮载重背架</TV_Equip_CarryRack.label>
+  <TV_Equip_CarryRack.description>提升穿戴者负重上限的悬浮背架。</TV_Equip_CarryRack.description>
+  <TV_DeployedFieldProjector.label>部署态力场投射器</TV_DeployedFieldProjector.label>
+  <TV_DeployedFieldProjector.description>部署在地上的悬浮力场投射器，在数码终端信号范围内持续展开拦截弹丸的临时能量护盾。</TV_DeployedFieldProjector.description>
 </LanguageData>

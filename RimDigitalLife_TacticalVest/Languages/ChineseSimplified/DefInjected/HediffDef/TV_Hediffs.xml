@@ -18,4 +18,24 @@
   <TV_Hediff_CoverProjector.description>可部署一次数码掩体的一次性悬浮投射器。</TV_Hediff_CoverProjector.description>
   <TV_Hediff_Suppression.label>被压制</TV_Hediff_Suppression.label>
   <TV_Hediff_Suppression.description>正被悬浮抑制背心持续压制。佩戴者为囚犯时，招募抵抗会缓慢下降。</TV_Hediff_Suppression.description>
+  <TV_Hediff_EMPArm.label>电磁打击臂</TV_Hediff_EMPArm.label>
+  <TV_Hediff_EMPArm.description>悬浮电磁打击臂。近战命中会眩晕目标，对机械族额外造成EMP伤害。</TV_Hediff_EMPArm.description>
+  <TV_Hediff_SuiteFarming.label>农业套件</TV_Hediff_SuiteFarming.label>
+  <TV_Hediff_SuiteFarming.description>提升种植速度与收获产量，启用奥德赛时还会提升捕鱼效率与渔获。</TV_Hediff_SuiteFarming.description>
+  <TV_Hediff_SuiteIndustry.label>工业套件</TV_Hediff_SuiteIndustry.label>
+  <TV_Hediff_SuiteIndustry.description>提升采矿、深钻井、建造速度与采矿产量。</TV_Hediff_SuiteIndustry.description>
+  <TV_Hediff_SuiteChores.label>杂务套件</TV_Hediff_SuiteChores.label>
+  <TV_Hediff_SuiteChores.description>提升清洁、医疗护理、手术与屠宰效率。</TV_Hediff_SuiteChores.description>
+  <TV_Hediff_SuiteRecovery.label>康复套件</TV_Hediff_SuiteRecovery.label>
+  <TV_Hediff_SuiteRecovery.description>提升免疫力增长与伤口愈合速度，并改善休息效果。</TV_Hediff_SuiteRecovery.description>
+  <TV_Hediff_CarryRack.label>载重背架</TV_Hediff_CarryRack.label>
+  <TV_Hediff_CarryRack.description>提升穿戴者的负重上限。</TV_Hediff_CarryRack.description>
+  <TV_Hediff_Handheld_RiDS.label>RiDS</TV_Hediff_Handheld_RiDS.label>
+  <TV_Hediff_Handheld_RiDS.description>装进槽位的悬浮掌机。边走边玩，工作和赶路时也能缓慢提升娱乐值。</TV_Hediff_Handheld_RiDS.description>
+  <TV_Hediff_Handheld_RSP.label>RSP</TV_Hediff_Handheld_RSP.label>
+  <TV_Hediff_Handheld_RSP.description>装进槽位的悬浮掌机。边走边玩，工作和赶路时也能缓慢提升娱乐值。</TV_Hediff_Handheld_RSP.description>
+  <TV_Hediff_Handheld_Riwitch.label>Riwitch</TV_Hediff_Handheld_Riwitch.label>
+  <TV_Hediff_Handheld_Riwitch.description>装进槽位的悬浮掌机。边走边玩，工作和赶路时也能缓慢提升娱乐值。</TV_Hediff_Handheld_Riwitch.description>
+  <TV_Hediff_Handheld_Riwitch2.label>Riwitch 2</TV_Hediff_Handheld_Riwitch2.label>
+  <TV_Hediff_Handheld_Riwitch2.description>装进槽位的悬浮掌机。边走边玩，工作和赶路时也能缓慢提升娱乐值。</TV_Hediff_Handheld_Riwitch2.description>
 </LanguageData>

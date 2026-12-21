@@ -264,3 +264,4 @@
 | 2026-12-19 | UI | 悬浮装备窗口改为 HUD 科技风环形布局（Window_TVGearSlots）：槽位按游戏内角度环绕当前穿戴背心/包被居中显示，槽位悬停提示可装备分类或装备描述与耐久，右侧详情面板显示图标/名称/描述/耐久条/品质并可装备或卸下，自绘青色线框、网格、扫描线、光环与动效 |
 | 2026-12-19 | UI | 悬浮装备窗口支持按住顶栏拖动（draggable=false 自管理，限制窗口不完全移出屏幕），底栏新增拖动提示 |
 | 2026-12-22 | UI | 悬浮装备绘制增加隐藏条件：小人死亡、倒地、被搬运、游泳、非站立姿态、睡着，以及当前工作含 bath/shower/wash 时隐藏悬浮环与脚下装备；新增 skill rimworld-imgui-tech-hud 总结纯IMGUI科技风HUD与窗口拖动实现 |
+| 2026-12-22 | P2/P3 | 飞行单元换滑板风素材并改为脚下贴地（抵消悬浮抬升偏移、FootHeight 0.18）；力场投射器落地形态 `TV_DeployedFieldProjector` 挂原版 `CompProperties_ProjectileInterceptor`（半径4.5、护盾200、不拦出射）；新增悬浮电磁打击臂（近战命中眩晕150 tick，机械族额外20 EMP，Harmony 挂 `Pawn_MeleeVerbs.TryMeleeAttack`）、悬浮农业/工业/杂务套件、悬浮康复套件与悬浮载重背架共6件装备及图标；Core 4台掌机可入槽边走边玩（`TV_Hediff_Handheld_*` 缓慢提升娱乐值）；T3 移动协同：穿着 `RimDigital_MobilityItem` 移动装备时投掷与掩体范围+25%、部署态装备回收提速50%；中文 DefInjected 与图标补齐，构建部署完成 |

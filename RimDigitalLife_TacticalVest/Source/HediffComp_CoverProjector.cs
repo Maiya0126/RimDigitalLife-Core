@@ -52,7 +52,7 @@ namespace RimDigitalLife.TacticalVest
             tp.canTargetCorpses = false;
 
             Map map = pawn.Map;
-            float range = Props.range > 0f ? Props.range : 8f;
+            float range = (Props.range > 0f ? Props.range : 8f) * TVMobilityUtility.RangeFactor(pawn);
 
             Action<LocalTargetInfo> action = delegate (LocalTargetInfo targ)
             {

@@ -132,6 +132,9 @@
     <Compile Include="Source\TVIcons.cs" />
     <Compile Include="Source\TVLabelColor.cs" />
     <Compile Include="Source\Window_TVGearSlots.cs" />
+    <Compile Include="Source\TVMobilityUtility.cs" />
+    <Compile Include="Source\HediffComp_TVMobileJoy.cs" />
+    <Compile Include="Source\TVEMPStrike.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="About\About.xml" />

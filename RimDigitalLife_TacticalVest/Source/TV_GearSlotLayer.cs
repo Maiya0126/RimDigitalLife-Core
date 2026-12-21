@@ -11,7 +11,7 @@ namespace RimDigitalLife.TacticalVest
     public class TV_GearSlotLayer : MapDrawLayer
     {
         private const float BaseHeight = 1.35f;
-        private const float FootHeight = 0.4f;
+        private const float FootHeight = 0.18f;
         private const float BobAmplitude = 0.03f;
         private const float SwayAmplitude = 0.035f;
         private const int BobPeriodTicks = 150;
@@ -70,6 +70,10 @@ namespace RimDigitalLife.TacticalVest
 
             float ticks = GenTicks.TicksAbs;
 
+            // 脚下位装备贴地绘制，抵消飞行单元带来的整体上浮偏移
+            Vector3 footBase = basePos;
+            if (pawn.Spawned && TVHoverUtility.IsHovering(pawn)) footBase -= TVHoverUtility.OffsetFor(pawn);
+
             // 先画脚下位装备
             for (int i = 0; i < count; i++)
             {
@@ -81,7 +85,7 @@ namespace RimDigitalLife.TacticalVest
                 if (itemDef == null || itemDef.graphic == null) continue;
                 float phase = i * 1.7f;
                 float bob = Bob(ticks, phase);
-                Vector3 pos = new Vector3(basePos.x + SwayX(ticks, phase), FootHeight + bob, basePos.z + SwayZ(ticks, phase));
+                Vector3 pos = new Vector3(footBase.x + SwayX(ticks, phase), FootHeight + bob, footBase.z + SwayZ(ticks, phase));
                 itemDef.graphic.DrawFromDef(pos, Rot4.North, itemDef, 0f);
             }
 
