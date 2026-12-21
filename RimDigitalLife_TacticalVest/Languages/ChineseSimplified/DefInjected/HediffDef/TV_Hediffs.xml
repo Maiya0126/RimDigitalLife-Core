@@ -6,8 +6,8 @@
   <TV_Hediff_FieldProjector.description>悬浮防御力场投射器。</TV_Hediff_FieldProjector.description>
   <TV_Hediff_BladeArm.label>斩击臂</TV_Hediff_BladeArm.label>
   <TV_Hediff_BladeArm.description>悬浮近战斩击臂。</TV_Hediff_BladeArm.description>
-  <TV_Hediff_RailPistol.label>磁轨手枪</TV_Hediff_RailPistol.label>
-  <TV_Hediff_RailPistol.description>悬浮远程磁轨手枪。</TV_Hediff_RailPistol.description>
+  <TV_Hediff_RailPistol.label>浮游炮套件</TV_Hediff_RailPistol.label>
+  <TV_Hediff_RailPistol.description>平时收拢成簇环绕在佩戴者身旁的浮游炮，攻击时展开三瓣飞向目标追踪齐射。</TV_Hediff_RailPistol.description>
   <TV_Hediff_FlightUnit.label>飞行单元</TV_Hediff_FlightUnit.label>
   <TV_Hediff_FlightUnit.description>悬浮推进单元，可让佩戴者跃过障碍跳到指定位置，每次跳跃消耗耐久。</TV_Hediff_FlightUnit.description>
   <TV_Hediff_SuiteResearch.label>研究套件</TV_Hediff_SuiteResearch.label>
@@ -28,8 +28,8 @@
   <TV_Hediff_SuiteChores.description>提升清洁、医疗护理、手术与屠宰效率。</TV_Hediff_SuiteChores.description>
   <TV_Hediff_SuiteRecovery.label>康复套件</TV_Hediff_SuiteRecovery.label>
   <TV_Hediff_SuiteRecovery.description>提升免疫力增长与伤口愈合速度，并改善休息效果。</TV_Hediff_SuiteRecovery.description>
-  <TV_Hediff_CarryRack.label>载重背架</TV_Hediff_CarryRack.label>
-  <TV_Hediff_CarryRack.description>提升穿戴者的负重上限。</TV_Hediff_CarryRack.description>
+  <TV_Hediff_CarryRack.label>悬浮货箱</TV_Hediff_CarryRack.label>
+  <TV_Hediff_CarryRack.description>跟随佩戴者悬浮的货箱，提升的负重上限由模组设置决定。</TV_Hediff_CarryRack.description>
   <TV_Hediff_Handheld_RiDS.label>RiDS</TV_Hediff_Handheld_RiDS.label>
   <TV_Hediff_Handheld_RiDS.description>装进槽位的悬浮掌机。边走边玩，工作和赶路时也能缓慢提升娱乐值。</TV_Hediff_Handheld_RiDS.description>
   <TV_Hediff_Handheld_RSP.label>RSP</TV_Hediff_Handheld_RSP.label>

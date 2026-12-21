@@ -76,11 +76,11 @@
     </comps>
   </HediffDef>
 
-  <!-- 磁轨手枪 -->
+  <!-- 浮游炮（保留原 defName 兼容旧存档） -->
   <HediffDef>
     <defName>TV_Hediff_RailPistol</defName>
-    <label>rail pistol</label>
-    <description>Floating ranged rail pistol.</description>
+    <label>floating funnel pod</label>
+    <description>A cluster of floating funnel pods that orbit the wearer. When ordered to attack, the pods spread out and chase the target, firing a volley before returning.</description>
     <defaultLabelColor>(1, 0.48, 0.35)</defaultLabelColor>
     <hediffClass>HediffWithComps</hediffClass>
     <initialSeverity>10</initialSeverity>
@@ -99,6 +99,14 @@
     <comps>
       <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_TVGearQuality">
         <baseDurability>2400</baseDurability>
+      </li>
+      <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_FunnelLauncher">
+        <range>18</range>
+        <cooldownTicks>240</cooldownTicks>
+        <petalCount>3</petalCount>
+        <damage>12</damage>
+        <armorPenetration>12</armorPenetration>
+        <durabilityPerVolley>20</durabilityPerVolley>
       </li>
     </comps>
   </HediffDef>
@@ -430,11 +438,11 @@
     </comps>
   </HediffDef>
 
-  <!-- 悬浮载重背架（后勤） -->
+  <!-- 悬浮货箱（后勤，保留原 defName 兼容旧存档） -->
   <HediffDef>
     <defName>TV_Hediff_CarryRack</defName>
-    <label>carry rack</label>
-    <description>Floating load-bearing rack. Increases the wearer's carrying capacity.</description>
+    <label>floating cargo pod</label>
+    <description>A hovering cargo pod that follows the wearer and carries supplies. Increases carrying capacity by the amount set in mod settings.</description>
     <defaultLabelColor>(0.4, 0.73, 0.42)</defaultLabelColor>
     <hediffClass>HediffWithComps</hediffClass>
     <initialSeverity>10</initialSeverity>
@@ -442,11 +450,7 @@
     <everCurableByItem>false</everCurableByItem>
     <tendable>false</tendable>
     <stages>
-      <li>
-        <statOffsets>
-          <CarryingCapacity>30</CarryingCapacity>
-        </statOffsets>
-      </li>
+      <li />
     </stages>
     <modExtensions>
       <li Class="RimDigitalLife.TacticalVest.TVGearItemExtension">

@@ -135,6 +135,10 @@
     <Compile Include="Source\TVMobilityUtility.cs" />
     <Compile Include="Source\HediffComp_TVMobileJoy.cs" />
     <Compile Include="Source\TVEMPStrike.cs" />
+    <Compile Include="Source\TacticalVestSettings.cs" />
+    <Compile Include="Source\HediffComp_FunnelLauncher.cs" />
+    <Compile Include="Source\TV_FunnelSwarm.cs" />
+    <Compile Include="Source\TVStatPatches.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="About\About.xml" />

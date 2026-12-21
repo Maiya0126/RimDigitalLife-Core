@@ -20,6 +20,13 @@
   <TV_RecallNoWearer>附近没有带空槽的佩戴者。</TV_RecallNoWearer>
   <TV_CoverCountdown>掩体：{0}秒</TV_CoverCountdown>
   <TV_FootGearAlreadyEquipped>已经装备了一件脚下悬浮套件，不能再装第二件。</TV_FootGearAlreadyEquipped>
+  <TV_ArmGearAlreadyEquipped>已经装备了一件手臂位武装，斩击臂与电磁打击臂只能二选一。</TV_ArmGearAlreadyEquipped>
+  <TV_Command_FireFunnels>发射浮游炮</TV_Command_FireFunnels>
+  <TV_Command_FireFunnelsDesc>展开 {1} 瓣浮游炮追踪 {0} 格内的敌对目标，连续齐射 {1} 次。每次齐射消耗耐久。</TV_Command_FireFunnelsDesc>
+  <TV_FunnelOnCooldown>浮游炮正在重新充能，还需 {0} 秒。</TV_FunnelOnCooldown>
+  <TV_Settings_CarryHeader>悬浮货箱</TV_Settings_CarryHeader>
+  <TV_Settings_CarryDesc>悬浮货箱提供的额外负重上限。可调范围 {0} 到 {1}，默认值 {2}。</TV_Settings_CarryDesc>
+  <TV_Settings_CarryBonus>额外负重上限</TV_Settings_CarryBonus>
   <TV_Command_GearSlots>悬浮装备</TV_Command_GearSlots>
   <TV_Command_GearSlotsDesc>打开悬浮装备管理窗口，查看并更换各槽位的悬浮装备。</TV_Command_GearSlotsDesc>
   <TV_Window_GearSlots_Title>悬浮装备管理</TV_Window_GearSlots_Title>

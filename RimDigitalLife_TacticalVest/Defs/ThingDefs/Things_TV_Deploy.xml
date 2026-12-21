@@ -21,4 +21,24 @@
     </graphicData>
   </ThingDef>
 
+  <!-- 浮游炮齐射编队：展开多瓣飞向目标连续脉冲攻击，打完后自行消散 -->
+  <ThingDef>
+    <defName>TV_FunnelSwarm</defName>
+    <label>funnel swarm</label>
+    <thingClass>RimDigitalLife.TacticalVest.TV_FunnelSwarm</thingClass>
+    <category>Projectile</category>
+    <tickerType>Normal</tickerType>
+    <altitudeLayer>Projectile</altitudeLayer>
+    <useHitPoints>false</useHitPoints>
+    <selectable>false</selectable>
+    <neverMultiSelect>true</neverMultiSelect>
+    <drawGUIOverlay>false</drawGUIOverlay>
+    <graphicData>
+      <texPath>TV/TV_Equip_FunnelPetal</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.34</drawSize>
+      <shaderType>Transparent</shaderType>
+    </graphicData>
+  </ThingDef>
+
 </Defs>

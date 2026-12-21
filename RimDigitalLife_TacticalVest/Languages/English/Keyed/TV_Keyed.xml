@@ -20,6 +20,13 @@
   <TV_RecallNoWearer>No wearer with a free slot nearby.</TV_RecallNoWearer>
   <TV_CoverCountdown>Cover: {0}s</TV_CoverCountdown>
   <TV_FootGearAlreadyEquipped>Another foot-mounted floating gear is already equipped.</TV_FootGearAlreadyEquipped>
+  <TV_ArmGearAlreadyEquipped>A floating arm weapon is already equipped. Only one arm weapon can be equipped at a time.</TV_ArmGearAlreadyEquipped>
+  <TV_Command_FireFunnels>Fire funnel pods</TV_Command_FireFunnels>
+  <TV_Command_FireFunnelsDesc>Spread {1} funnel pods to chase a hostile target within {0} tiles and fire {1} shots. Each volley drains durability.</TV_Command_FireFunnelsDesc>
+  <TV_FunnelOnCooldown>Funnel pods are recharging, ready in {0} seconds.</TV_FunnelOnCooldown>
+  <TV_Settings_CarryHeader>Floating cargo pod</TV_Settings_CarryHeader>
+  <TV_Settings_CarryDesc>Extra carrying capacity granted by the floating cargo pod. Range {0} to {1}, default {2}.</TV_Settings_CarryDesc>
+  <TV_Settings_CarryBonus>Extra carrying capacity</TV_Settings_CarryBonus>
   <TV_Command_GearSlots>Floating gear</TV_Command_GearSlots>
   <TV_Command_GearSlotsDesc>Open the floating gear window to view and change the gear in each slot.</TV_Command_GearSlotsDesc>
   <TV_Window_GearSlots_Title>Floating Gear</TV_Window_GearSlots_Title>

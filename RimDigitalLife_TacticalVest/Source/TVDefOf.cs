@@ -10,7 +10,11 @@ namespace RimDigitalLife.TacticalVest
         public static HediffDef TV_Hediff_FlightUnit;
         public static HediffDef TV_Hediff_FieldProjector;
         public static HediffDef TV_Hediff_EMPArm;
+        public static HediffDef TV_Hediff_BladeArm;
+        public static HediffDef TV_Hediff_RailPistol;
+        public static HediffDef TV_Hediff_CarryRack;
         public static ThingDef TV_FlyingDeployerPod;
+        public static ThingDef TV_FunnelSwarm;
         public static ThingDef TV_DeployedGear;
         public static ThingDef TV_DeployedFieldProjector;
 

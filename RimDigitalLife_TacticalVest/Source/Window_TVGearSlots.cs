@@ -349,16 +349,6 @@ namespace RimDigitalLife.TacticalVest
                 GUI.color = Color.white;
             }
 
-            Rect badge = new Rect(drawRect.xMax - 19f, drawRect.y - 5f, 18f, 16f);
-            Widgets.DrawBoxSolid(badge, new Color(0.018f, 0.09f, 0.13f, 0.98f));
-            DrawRectOutline(badge, new Color(accent.r, accent.g, accent.b, 0.75f), 1f);
-            Text.Font = GameFont.Tiny;
-            Text.Anchor = TextAnchor.MiddleCenter;
-            GUI.color = accent;
-            Widgets.Label(badge, (index + 1).ToString());
-            GUI.color = Color.white;
-            Text.Anchor = TextAnchor.UpperLeft;
-            Text.Font = GameFont.Small;
         }
 
         private Color LineColorFor(GearSlot slot)
@@ -422,7 +412,7 @@ namespace RimDigitalLife.TacticalVest
             }
             else
             {
-                title = "TV_Window_GearSlots_Slot".Translate((idx + 1).ToString()) + "  " + "TV_Window_GearSlots_Empty".Translate();
+                title = "TV_Window_GearSlots_Empty".Translate();
             }
             Rect titleRect = new Rect(x, panel.y + 144f, w, 44f);
             Widgets.Label(titleRect, title);
@@ -519,8 +509,6 @@ namespace RimDigitalLife.TacticalVest
         {
             Hediff equipped = slot != null ? slot.EquipHediff : null;
             StringBuilder sb = new StringBuilder();
-            sb.Append("TV_Window_GearSlots_Slot".Translate((index + 1).ToString()));
-            sb.Append("  ");
             if (equipped == null)
             {
                 sb.Append("TV_Window_GearSlots_Empty".Translate());

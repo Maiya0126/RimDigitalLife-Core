@@ -7,6 +7,7 @@ namespace RimDigitalLife.TacticalVest
 {
     /// <summary>
     /// 悬浮装备绘制层。MapDrawer 会自动实例化所有 MapDrawLayer 的非 SectionLayer 子类，每帧调用 DrawLayer。
+    /// 按装备功能分区绘制：飞行单元贴地，手臂武装贴身右侧，浮游炮成簇悬浮，辅助套件缩小后分布周身。
     /// </summary>
     public class TV_GearSlotLayer : MapDrawLayer
     {
@@ -16,6 +17,25 @@ namespace RimDigitalLife.TacticalVest
         private const float SwayAmplitude = 0.035f;
         private const int BobPeriodTicks = 150;
         private const int SwayPeriodTicks = 210;
+
+        private const float ArmScale = 0.9f;
+        private const float FunnelScale = 0.38f;
+        private const float AuxScale = 0.58f;
+
+        private static readonly Dictionary<string, Graphic> ScaledGraphics = new Dictionary<string, Graphic>();
+
+        // 辅助套件锚点：肩侧、头顶、腰侧与身体两侧，避开脚下与手臂区
+        private static readonly Vector3[] AuxAnchors = new Vector3[]
+        {
+            new Vector3(0.42f, 1.40f, 0.04f),
+            new Vector3(-0.42f, 1.44f, 0.04f),
+            new Vector3(0.20f, 1.68f, 0.00f),
+            new Vector3(-0.20f, 1.68f, 0.00f),
+            new Vector3(0.54f, 1.02f, 0.10f),
+            new Vector3(-0.60f, 0.68f, 0.14f),
+            new Vector3(0.00f, 1.86f, 0.00f),
+            new Vector3(0.44f, 0.64f, 0.16f),
+        };
 
         public TV_GearSlotLayer(Map map) : base(map)
         {
@@ -74,56 +94,110 @@ namespace RimDigitalLife.TacticalVest
             Vector3 footBase = basePos;
             if (pawn.Spawned && TVHoverUtility.IsHovering(pawn)) footBase -= TVHoverUtility.OffsetFor(pawn);
 
-            // 先画脚下位装备
+            bool armDrawn = false;
+            bool funnelDrawn = false;
+            List<int> auxiliary = null;
+
             for (int i = 0; i < count; i++)
             {
                 GearSlot slot = comp.slots[i];
                 if (slot == null || slot.IsEmpty) continue;
                 Hediff equipped = slot.EquipHediff;
-                if (equipped == null || !HediffComp_GearSlots.IsFootOnly(equipped.def)) continue;
+                if (equipped == null) continue;
                 ThingDef itemDef = TVGearRegistry.ItemFor(equipped.def);
                 if (itemDef == null || itemDef.graphic == null) continue;
                 float phase = i * 1.7f;
-                float bob = Bob(ticks, phase);
-                Vector3 pos = new Vector3(footBase.x + SwayX(ticks, phase), FootHeight + bob, footBase.z + SwayZ(ticks, phase));
-                itemDef.graphic.DrawFromDef(pos, Rot4.North, itemDef, 0f);
+
+                if (HediffComp_GearSlots.IsFootOnly(equipped.def))
+                {
+                    Vector3 pos = new Vector3(footBase.x + SwayX(ticks, phase), FootHeight + Bob(ticks, phase), footBase.z + SwayZ(ticks, phase));
+                    DrawScaled(itemDef, pos, 1f);
+                    continue;
+                }
+
+                if (HediffComp_GearSlots.IsArmGear(equipped.def))
+                {
+                    // 斩击臂与电磁打击臂互斥，统一绘制在小人右手边
+                    if (armDrawn) continue;
+                    armDrawn = true;
+                    Vector3 armPos = new Vector3(
+                        basePos.x - 0.55f + SwayX(ticks, phase),
+                        0.98f + Bob(ticks, phase),
+                        basePos.z + 0.08f + SwayZ(ticks, phase));
+                    DrawScaled(itemDef, armPos, ArmScale);
+                    continue;
+                }
+
+                if (HediffComp_GearSlots.IsFunnelGear(equipped.def))
+                {
+                    if (funnelDrawn) continue;
+                    funnelDrawn = true;
+                    DrawFunnelCluster(itemDef, basePos, ticks);
+                    continue;
+                }
+
+                if (auxiliary == null) auxiliary = new List<int>();
+                auxiliary.Add(i);
             }
 
-            List<int> order = null;
-            for (int i = 0; i < count; i++)
+            if (auxiliary == null) return;
+            for (int a = 0; a < auxiliary.Count; a++)
             {
-                GearSlot slot = comp.slots[i];
-                if (slot == null || slot.IsEmpty) continue;
-                Hediff equipped = slot.EquipHediff;
-                if (equipped != null && HediffComp_GearSlots.IsFootOnly(equipped.def)) continue;
-                if (order == null) order = new List<int>();
-                order.Add(i);
-            }
-            if (order == null) return;
-
-            float radius = count >= 7 ? 0.95f : 0.85f;
-
-            // 按环上前后位置排序，靠后的先画
-            order.Sort(delegate (int a, int b) { return SlotDepth(a, count).CompareTo(SlotDepth(b, count)); });
-
-            for (int i = 0; i < order.Count; i++)
-            {
-                int index = order[i];
+                int index = auxiliary[a];
                 GearSlot slot = comp.slots[index];
                 Hediff equipped = slot.EquipHediff;
                 if (equipped == null) continue;
                 ThingDef itemDef = TVGearRegistry.ItemFor(equipped.def);
                 if (itemDef == null || itemDef.graphic == null) continue;
-
-                float angle = 360f / count * index - 90f;
-                float rad = angle * Mathf.Deg2Rad;
+                Vector3 anchor = AuxAnchors[a % AuxAnchors.Length];
                 float phase = index * 1.7f;
                 Vector3 pos = new Vector3(
-                    basePos.x + Mathf.Cos(rad) * radius + SwayX(ticks, phase),
-                    BaseHeight + Bob(ticks, phase),
-                    basePos.z + Mathf.Sin(rad) * radius + SwayZ(ticks, phase));
-                itemDef.graphic.DrawFromDef(pos, Rot4.North, itemDef, 0f);
+                    basePos.x + anchor.x + SwayX(ticks, phase),
+                    anchor.y + Bob(ticks, phase),
+                    basePos.z + anchor.z + SwayZ(ticks, phase));
+                DrawScaled(itemDef, pos, AuxScale);
             }
+        }
+
+        /// <summary>浮游炮平时收拢成三瓣，在小人右侧上方环绕悬浮。</summary>
+        private static void DrawFunnelCluster(ThingDef itemDef, Vector3 basePos, float ticks)
+        {
+            Vector3 center = new Vector3(
+                basePos.x - 0.46f + SwayX(ticks, 2.3f),
+                BaseHeight + 0.18f + Bob(ticks, 2.3f),
+                basePos.z + 0.10f + SwayZ(ticks, 2.3f));
+            float orbit = ticks / 190f * Mathf.PI * 2f;
+            Graphic graphic = ScaledGraphic(itemDef, FunnelScale);
+            if (graphic == null) return;
+            for (int p = 0; p < 3; p++)
+            {
+                float angle = orbit + p * (Mathf.PI * 2f / 3f);
+                Vector3 pos = center + new Vector3(
+                    Mathf.Cos(angle) * 0.10f,
+                    Mathf.Sin(angle) * 0.07f,
+                    Mathf.Sin(angle) * 0.04f);
+                graphic.DrawFromDef(pos, Rot4.North, itemDef, 0f);
+            }
+        }
+
+        private static void DrawScaled(ThingDef itemDef, Vector3 pos, float scale)
+        {
+            Graphic graphic = ScaledGraphic(itemDef, scale);
+            if (graphic == null) return;
+            graphic.DrawFromDef(pos, Rot4.North, itemDef, 0f);
+        }
+
+        private static Graphic ScaledGraphic(ThingDef itemDef, float scale)
+        {
+            if (itemDef == null || itemDef.graphic == null) return null;
+            string key = itemDef.defName + "|" + scale.ToString("F2");
+            Graphic cached;
+            if (ScaledGraphics.TryGetValue(key, out cached) && cached != null) return cached;
+            Graphic graphic = scale == 1f
+                ? itemDef.graphic
+                : itemDef.graphic.GetCopy(itemDef.graphic.drawSize * scale);
+            ScaledGraphics[key] = graphic;
+            return graphic;
         }
 
         /// <summary>睡觉、倒地、被搬运、游泳或洗澡等状态时隐藏悬浮装备。</summary>
@@ -155,11 +229,6 @@ namespace RimDigitalLife.TacticalVest
         private static float SwayZ(float ticks, float phase)
         {
             return Mathf.Sin(ticks / SwayPeriodTicks * Mathf.PI * 2f + phase * 0.8f) * SwayAmplitude;
-        }
-
-        private static float SlotDepth(int index, int count)
-        {
-            return Mathf.Sin((360f / count * index - 90f) * Mathf.Deg2Rad);
         }
     }
 }

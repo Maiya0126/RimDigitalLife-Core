@@ -212,6 +212,7 @@ namespace RimDigitalLife.TacticalVest
                 if (itemDef == null) continue;
                 if (!CategoryAllowed(pair.Value)) continue;
                 if (IsFootOnly(pair.Value) && HasFootOnlyGear()) continue;
+                if (IsArmGear(pair.Value) && HasArmGear()) continue;
                 if (!pawn.inventory.innerContainer.Any((Thing t) => t.def == itemDef)) continue;
                 ThingDef captured = itemDef;
                 options.Add(new FloatMenuOption(captured.LabelCap, delegate { GearEquipUtility.EquipFromInventory(pawn, target, captured); }));
@@ -254,6 +255,7 @@ namespace RimDigitalLife.TacticalVest
             if (pawn == null || pawn.health == null || pawn.health.hediffSet == null) return false;
             if (!CategoryAllowed(hediffDef)) return false;
             if (IsFootOnly(hediffDef) && HasFootOnlyGear()) return false;
+            if (IsArmGear(hediffDef) && HasArmGear()) return false;
 
             EnsureSlots();
             GearSlot free = null;
@@ -302,10 +304,35 @@ namespace RimDigitalLife.TacticalVest
             return false;
         }
 
+        /// <summary>当前是否已装备一件手臂位武装（斩击臂与电磁打击臂互斥）。</summary>
+        public bool HasArmGear()
+        {
+            if (slots == null) return false;
+            for (int i = 0; i < slots.Count; i++)
+            {
+                GearSlot slot = slots[i];
+                if (slot == null || slot.IsEmpty) continue;
+                Hediff equipped = slot.EquipHediff;
+                if (equipped != null && IsArmGear(equipped.def)) return true;
+            }
+            return false;
+        }
+
         public static bool IsFootOnly(HediffDef hediffDef)
         {
             TVGearItemExtension ext = hediffDef != null ? hediffDef.GetModExtension<TVGearItemExtension>() : null;
             return ext != null && ext.footOnly;
+        }
+
+        public static bool IsArmGear(HediffDef hediffDef)
+        {
+            if (hediffDef == null) return false;
+            return hediffDef == TVDefOf.TV_Hediff_BladeArm || hediffDef == TVDefOf.TV_Hediff_EMPArm;
+        }
+
+        public static bool IsFunnelGear(HediffDef hediffDef)
+        {
+            return hediffDef == TVDefOf.TV_Hediff_RailPistol;
         }
 
         public static bool IsDeployable(HediffDef hediffDef)
