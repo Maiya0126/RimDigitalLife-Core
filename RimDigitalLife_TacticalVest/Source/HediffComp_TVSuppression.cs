@@ -34,7 +34,8 @@ namespace RimDigitalLife.TacticalVest
 
             if (pawn.guest.IsPrisoner && pawn.guest.resistance > 0f)
             {
-                pawn.guest.resistance = Mathf.Max(0f, pawn.guest.resistance - Props.resistancePerCheck);
+                float reduce = Props.resistancePerCheck * TacticalVestSettings.AuxEffectMultiplier;
+                pawn.guest.resistance = Mathf.Max(0f, pawn.guest.resistance - reduce);
             }
         }
 

@@ -52,7 +52,8 @@ namespace RimDigitalLife.TacticalVest
                 if (need == null) continue;
                 float current = need.CurLevelPercentage;
                 if (current >= Props.floorLevel) continue;
-                need.CurLevelPercentage = Mathf.Min(Props.floorLevel, current + Props.raisePerInterval);
+                float raise = Props.raisePerInterval * TacticalVestSettings.AuxEffectMultiplier;
+                need.CurLevelPercentage = Mathf.Min(Props.floorLevel, current + raise);
             }
         }
 

@@ -40,7 +40,7 @@ namespace RimDigitalLife.TacticalVest
 
             Need_Joy joy = pawn.needs != null ? pawn.needs.joy : null;
             if (joy == null) return;
-            float amount = Props != null ? Props.joyPerCheck : 0.02f;
+            float amount = (Props != null ? Props.joyPerCheck : 0.02f) * TacticalVestSettings.AuxEffectMultiplier;
             if (amount > 0f) joy.GainJoy(amount, JoyKindDefOf.Social);
         }
     }

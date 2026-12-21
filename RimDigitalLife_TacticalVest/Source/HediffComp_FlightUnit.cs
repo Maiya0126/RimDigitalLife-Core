@@ -49,7 +49,7 @@ namespace RimDigitalLife.TacticalVest
 
             Command_Action cmd = new Command_Action();
             cmd.defaultLabel = "TV_Command_FlightJump".Translate();
-            cmd.defaultDesc = "TV_Command_FlightJumpDesc".Translate(Props.range.ToString("F0"));
+            cmd.defaultDesc = "TV_Command_FlightJumpDesc".Translate(TacticalVestSettings.FlightRange.ToString("F0"));
             Texture2D icon = ContentFinder<Texture2D>.Get("TV/TV_Equip_FlightUnit", false);
             cmd.icon = icon != null ? icon : TexCommand.Attack;
             cmd.action = delegate { BeginJump(pawn); };
@@ -69,7 +69,7 @@ namespace RimDigitalLife.TacticalVest
             tp.canTargetCorpses = false;
 
             Map map = pawn.Map;
-            float range = Props.range > 0f ? Props.range : 12f;
+            float range = TacticalVestSettings.FlightRange;
 
             Action<LocalTargetInfo> action = delegate (LocalTargetInfo targ)
             {
@@ -94,12 +94,14 @@ namespace RimDigitalLife.TacticalVest
         private void DoJump(Pawn pawn, Map map, IntVec3 cell)
         {
             int now = Find.TickManager.TicksGame;
-            if (now - lastJumpTick < Props.cooldownTicks) return;
+            int cooldown = Mathf.Max(0, Mathf.RoundToInt(TacticalVestSettings.FlightCooldownSeconds * 60f));
+            if (now - lastJumpTick < cooldown) return;
             if (!JumpUtility.DoJump(pawn, new LocalTargetInfo(cell), null, VerbProps)) return;
             lastJumpTick = now;
-            if (Props.durabilityPerJump > 0f && parent != null)
+            float durabilityCost = TacticalVestSettings.FlightDurabilityCost;
+            if (durabilityCost > 0f && parent != null)
             {
-                parent.Severity -= Props.durabilityPerJump;
+                parent.Severity -= durabilityCost;
                 if (parent.Severity <= 0f) ConsumeSelf(pawn);
             }
         }

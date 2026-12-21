@@ -10,13 +10,14 @@ namespace RimDigitalLife.TacticalVest
 
         private static Harmony harmony;
         private readonly TacticalVestSettings settings;
-        private string carryBuffer = "30";
+        private readonly TVSettingsPanel panel;
 
         public TacticalVestMod(ModContentPack content) : base(content)
         {
             settings = GetSettings<TacticalVestSettings>();
             TacticalVestSettings.Loaded = settings;
-            carryBuffer = Mathf.RoundToInt(settings.carryCapacityBonus).ToString();
+            settings.ClampAll();
+            panel = new TVSettingsPanel(this, settings);
             if (harmony == null)
             {
                 harmony = new Harmony("maiya.rimdigitallife.tacticalvest");
@@ -35,30 +36,7 @@ namespace RimDigitalLife.TacticalVest
 
         public override void DoSettingsWindowContents(Rect inRect)
         {
-            float oldValue = settings.carryCapacityBonus;
-            Listing_Standard listing = new Listing_Standard();
-            listing.Begin(inRect);
-            listing.Label("TV_Settings_CarryHeader".Translate());
-            listing.Gap(4f);
-            listing.Label("TV_Settings_CarryDesc".Translate(
-                TacticalVestSettings.MinCarryBonus.ToString("F0"),
-                TacticalVestSettings.MaxCarryBonus.ToString("F0"),
-                TacticalVestSettings.DefaultCarryBonus.ToString("F0")));
-            listing.Gap(10f);
-            listing.TextFieldNumericLabeled<float>(
-                "TV_Settings_CarryBonus".Translate(),
-                ref settings.carryCapacityBonus,
-                ref carryBuffer,
-                TacticalVestSettings.MinCarryBonus,
-                TacticalVestSettings.MaxCarryBonus);
-            settings.carryCapacityBonus = Mathf.Clamp(settings.carryCapacityBonus, TacticalVestSettings.MinCarryBonus, TacticalVestSettings.MaxCarryBonus);
-            listing.End();
-
-            if (!Mathf.Approximately(oldValue, settings.carryCapacityBonus))
-            {
-                TacticalVestSettings.RefreshCarryCache();
-                WriteSettings();
-            }
+            panel.Draw(inRect);
         }
     }
 }

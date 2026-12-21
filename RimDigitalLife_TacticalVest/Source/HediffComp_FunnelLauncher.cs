@@ -56,7 +56,8 @@ namespace RimDigitalLife.TacticalVest
 
             Command_Action cmd = new Command_Action();
             cmd.defaultLabel = "TV_Command_FireFunnels".Translate();
-            cmd.defaultDesc = "TV_Command_FireFunnelsDesc".Translate(Props.range.ToString("F0"), Props.petalCount.ToString());
+            cmd.defaultDesc = "TV_Command_FireFunnelsDesc".Translate(
+                TacticalVestSettings.FunnelRange.ToString("F0"), Props.petalCount.ToString());
             Texture2D icon = ContentFinder<Texture2D>.Get("TV/TV_Equip_RailPistol", false);
             cmd.icon = icon != null ? icon : TexCommand.Attack;
             cmd.action = delegate { BeginTarget(pawn); };
@@ -76,7 +77,7 @@ namespace RimDigitalLife.TacticalVest
             tp.canTargetCorpses = false;
 
             Map map = pawn.Map;
-            float range = Props.range > 0f ? Props.range : 18f;
+            float range = TacticalVestSettings.FunnelRange;
 
             Action<LocalTargetInfo> action = delegate (LocalTargetInfo targ)
             {
@@ -101,7 +102,7 @@ namespace RimDigitalLife.TacticalVest
         {
             if (pawn == null || map == null || target == null) return;
             int now = Find.TickManager.TicksGame;
-            int cooldown = Props.cooldownTicks > 0 ? Props.cooldownTicks : 240;
+            int cooldown = Mathf.Max(1, Mathf.RoundToInt(TacticalVestSettings.FunnelCooldownSeconds * 60f));
             if (now - lastFireTick < cooldown)
             {
                 int remain = Mathf.Max(1, cooldown - (now - lastFireTick));
@@ -113,14 +114,15 @@ namespace RimDigitalLife.TacticalVest
             if (swarm == null) return;
             GenSpawn.Spawn(swarm, pawn.PositionHeld, map, WipeMode.Vanish);
             int petals = Props.petalCount > 0 ? Props.petalCount : 3;
-            float damage = Props.damage > 0f ? Props.damage : 12f;
+            float damage = TacticalVestSettings.FunnelDamage;
             float armorPen = Props.armorPenetration > 0f ? Props.armorPenetration : 12f;
             swarm.Launch(pawn, target, damage, armorPen, petals);
 
             lastFireTick = now;
-            if (Props.durabilityPerVolley > 0f && parent != null)
+            float durabilityCost = TacticalVestSettings.FunnelDurabilityCost;
+            if (durabilityCost > 0f && parent != null)
             {
-                parent.Severity -= Props.durabilityPerVolley;
+                parent.Severity -= durabilityCost;
                 if (parent.Severity <= 0f) ConsumeSelf(pawn);
             }
         }

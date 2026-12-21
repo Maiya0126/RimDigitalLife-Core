@@ -139,6 +139,7 @@
     <Compile Include="Source\HediffComp_FunnelLauncher.cs" />
     <Compile Include="Source\TV_FunnelSwarm.cs" />
     <Compile Include="Source\TVStatPatches.cs" />
+    <Compile Include="Source\TVSettingsPanel.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="About\About.xml" />

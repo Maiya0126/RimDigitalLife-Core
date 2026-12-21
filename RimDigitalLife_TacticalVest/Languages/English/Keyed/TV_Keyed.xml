@@ -51,4 +51,45 @@
   <TV_Category_mobility>Mobility</TV_Category_mobility>
   <TV_Category_work>Work</TV_Category_work>
   <TV_Category_care>Care</TV_Category_care>
+  <TV_Settings_Title>System Settings</TV_Settings_Title>
+  <TV_Settings_Subtitle>Tactical Vest Config Matrix {0}</TV_Settings_Subtitle>
+  <TV_Settings_Hint>Changes apply immediately and save automatically. Use the close button below to return to the game.</TV_Settings_Hint>
+  <TV_Settings_Status>CONFIG LINK SYNCED</TV_Settings_Status>
+  <TV_Settings_StatusSub>{0} tunable parameters</TV_Settings_StatusSub>
+  <TV_Settings_CarryBonusDesc>Extra carrying capacity provided by the floating cargo pod.</TV_Settings_CarryBonusDesc>
+  <TV_Settings_FunnelDamage>Damage per pod</TV_Settings_FunnelDamage>
+  <TV_Settings_FunnelDamageDesc>Damage dealt by each funnel pod hit.</TV_Settings_FunnelDamageDesc>
+  <TV_Settings_FunnelRange>Lock range</TV_Settings_FunnelRange>
+  <TV_Settings_FunnelRangeDesc>Maximum distance for selecting a hostile target.</TV_Settings_FunnelRangeDesc>
+  <TV_Settings_FunnelCooldown>Recharge time</TV_Settings_FunnelCooldown>
+  <TV_Settings_FunnelCooldownDesc>Cooldown between funnel volleys.</TV_Settings_FunnelCooldownDesc>
+  <TV_Settings_FunnelDurability>Volley durability</TV_Settings_FunnelDurability>
+  <TV_Settings_FunnelDurabilityDesc>Durability consumed by each volley.</TV_Settings_FunnelDurabilityDesc>
+  <TV_Settings_FlightRange>Jump range</TV_Settings_FlightRange>
+  <TV_Settings_FlightRangeDesc>Maximum distance of the jump target.</TV_Settings_FlightRangeDesc>
+  <TV_Settings_FlightCooldown>Jump cooldown</TV_Settings_FlightCooldown>
+  <TV_Settings_FlightCooldownDesc>Minimum interval between jumps.</TV_Settings_FlightCooldownDesc>
+  <TV_Settings_FlightDurability>Jump durability</TV_Settings_FlightDurability>
+  <TV_Settings_FlightDurabilityDesc>Durability consumed by each jump.</TV_Settings_FlightDurabilityDesc>
+  <TV_Settings_EMPStun>Stun duration</TV_Settings_EMPStun>
+  <TV_Settings_EMPStunDesc>How long hostile targets are stunned after a melee hit.</TV_Settings_EMPStunDesc>
+  <TV_Settings_EMPDamage>EMP damage</TV_Settings_EMPDamage>
+  <TV_Settings_EMPDamageDesc>Extra EMP damage dealt to mechanoids on melee hit.</TV_Settings_EMPDamageDesc>
+  <TV_Settings_AuxMultiplier>Support multiplier</TV_Settings_AuxMultiplier>
+  <TV_Settings_AuxMultiplierDesc>Multiplier for handheld joy, need upkeep and suppression speed. Fixed research, farming and crafting bonuses are not affected.</TV_Settings_AuxMultiplierDesc>
+  <TV_Settings_Unit_Points>pts</TV_Settings_Unit_Points>
+  <TV_Settings_Unit_Tiles>tiles</TV_Settings_Unit_Tiles>
+  <TV_Settings_Unit_Seconds>s</TV_Settings_Unit_Seconds>
+  <TV_Settings_Unit_Multiplier>x</TV_Settings_Unit_Multiplier>
+  <TV_Settings_RangeTip>Range {0} to {1}, default {2}.</TV_Settings_RangeTip>
+  <TV_Settings_Group_Funnel>Funnel pods</TV_Settings_Group_Funnel>
+  <TV_Settings_Group_Aux>Support suites</TV_Settings_Group_Aux>
+  <TV_Settings_Group_Flight>Flight unit</TV_Settings_Group_Flight>
+  <TV_Settings_Group_EMP>EMP strike arm</TV_Settings_Group_EMP>
+  <TV_Settings_Group_Ops>Operations</TV_Settings_Group_Ops>
+  <TV_Settings_Reset>Reset to defaults</TV_Settings_Reset>
+  <TV_Settings_ResetHint>Restore every parameter to its default value.</TV_Settings_ResetHint>
+  <TV_Settings_Saved>Saved</TV_Settings_Saved>
+  <TV_Settings_AutoSave>AUTO SAVE</TV_Settings_AutoSave>
+  <TV_Settings_OpsNote>Settings are stored with your game and can be reset at any time.</TV_Settings_OpsNote>
 </LanguageData>

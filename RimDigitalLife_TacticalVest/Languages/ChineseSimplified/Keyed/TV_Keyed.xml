@@ -51,4 +51,45 @@
   <TV_Category_mobility>机动类</TV_Category_mobility>
   <TV_Category_work>工作类</TV_Category_work>
   <TV_Category_care>护理类</TV_Category_care>
+  <TV_Settings_Title>系统设置</TV_Settings_Title>
+  <TV_Settings_Subtitle>数码战术背心 · 配置矩阵 {0}</TV_Settings_Subtitle>
+  <TV_Settings_Hint>修改即时生效并自动保存，点击下方关闭按钮返回游戏。</TV_Settings_Hint>
+  <TV_Settings_Status>配置链路已同步</TV_Settings_Status>
+  <TV_Settings_StatusSub>共 {0} 项可调参数</TV_Settings_StatusSub>
+  <TV_Settings_CarryBonusDesc>悬浮货箱提供的额外负重上限。</TV_Settings_CarryBonusDesc>
+  <TV_Settings_FunnelDamage>每瓣伤害</TV_Settings_FunnelDamage>
+  <TV_Settings_FunnelDamageDesc>每瓣浮游炮命中时造成的伤害。</TV_Settings_FunnelDamageDesc>
+  <TV_Settings_FunnelRange>锁定距离</TV_Settings_FunnelRange>
+  <TV_Settings_FunnelRangeDesc>可选择敌对目标的最远距离。</TV_Settings_FunnelRangeDesc>
+  <TV_Settings_FunnelCooldown>充能时间</TV_Settings_FunnelCooldown>
+  <TV_Settings_FunnelCooldownDesc>两次浮游炮齐射之间的冷却时间。</TV_Settings_FunnelCooldownDesc>
+  <TV_Settings_FunnelDurability>齐射耐久</TV_Settings_FunnelDurability>
+  <TV_Settings_FunnelDurabilityDesc>每次齐射消耗的耐久。</TV_Settings_FunnelDurabilityDesc>
+  <TV_Settings_FlightRange>跳跃距离</TV_Settings_FlightRange>
+  <TV_Settings_FlightRangeDesc>悬浮跳跃可选择的最远落点距离。</TV_Settings_FlightRangeDesc>
+  <TV_Settings_FlightCooldown>跳跃冷却</TV_Settings_FlightCooldown>
+  <TV_Settings_FlightCooldownDesc>两次悬浮跳跃之间的最短间隔。</TV_Settings_FlightCooldownDesc>
+  <TV_Settings_FlightDurability>跳跃耐久</TV_Settings_FlightDurability>
+  <TV_Settings_FlightDurabilityDesc>每次悬浮跳跃消耗的耐久。</TV_Settings_FlightDurabilityDesc>
+  <TV_Settings_EMPStun>眩晕时间</TV_Settings_EMPStun>
+  <TV_Settings_EMPStunDesc>近战命中后眩晕敌对目标的时间。</TV_Settings_EMPStunDesc>
+  <TV_Settings_EMPDamage>EMP 伤害</TV_Settings_EMPDamage>
+  <TV_Settings_EMPDamageDesc>近战命中机械族时造成的额外 EMP 伤害。</TV_Settings_EMPDamageDesc>
+  <TV_Settings_AuxMultiplier>辅助效果倍率</TV_Settings_AuxMultiplier>
+  <TV_Settings_AuxMultiplierDesc>调整掌机娱乐、需求维持与压制速度的倍率，不影响研究、种植、制作等固定加成。</TV_Settings_AuxMultiplierDesc>
+  <TV_Settings_Unit_Points>点</TV_Settings_Unit_Points>
+  <TV_Settings_Unit_Tiles>格</TV_Settings_Unit_Tiles>
+  <TV_Settings_Unit_Seconds>秒</TV_Settings_Unit_Seconds>
+  <TV_Settings_Unit_Multiplier>倍</TV_Settings_Unit_Multiplier>
+  <TV_Settings_RangeTip>可调范围 {0} 到 {1}，默认 {2}。</TV_Settings_RangeTip>
+  <TV_Settings_Group_Funnel>浮游炮套件</TV_Settings_Group_Funnel>
+  <TV_Settings_Group_Aux>辅助套件</TV_Settings_Group_Aux>
+  <TV_Settings_Group_Flight>飞行单元</TV_Settings_Group_Flight>
+  <TV_Settings_Group_EMP>电磁打击臂</TV_Settings_Group_EMP>
+  <TV_Settings_Group_Ops>配置操作</TV_Settings_Group_Ops>
+  <TV_Settings_Reset>恢复默认</TV_Settings_Reset>
+  <TV_Settings_ResetHint>把所有参数恢复为默认值。</TV_Settings_ResetHint>
+  <TV_Settings_Saved>已保存</TV_Settings_Saved>
+  <TV_Settings_AutoSave>自动保存</TV_Settings_AutoSave>
+  <TV_Settings_OpsNote>设置随存档保存，可随时恢复默认。</TV_Settings_OpsNote>
 </LanguageData>
