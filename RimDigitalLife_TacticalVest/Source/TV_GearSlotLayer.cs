@@ -53,6 +53,7 @@ namespace RimDigitalLife.TacticalVest
         private static void DrawPawnGear(Pawn pawn, Vector3 basePos)
         {
             if (pawn == null || pawn.health == null || pawn.health.hediffSet == null) return;
+            if (IsGearHidden(pawn)) return;
 
             HediffComp_GearSlots comp = null;
             List<Hediff> hediffs = pawn.health.hediffSet.hediffs;
@@ -119,6 +120,22 @@ namespace RimDigitalLife.TacticalVest
                     basePos.z + Mathf.Sin(rad) * radius + SwayZ(ticks, phase));
                 itemDef.graphic.DrawFromDef(pos, Rot4.North, itemDef, 0f);
             }
+        }
+
+        /// <summary>睡觉、倒地、被搬运、游泳或洗澡等状态时隐藏悬浮装备。</summary>
+        private static bool IsGearHidden(Pawn pawn)
+        {
+            if (pawn.Dead || pawn.Downed || pawn.CarriedBy != null) return true;
+            if (pawn.Swimming) return true;
+            if (PawnUtility.GetPosture(pawn) != PawnPosture.Standing) return true;
+            if (pawn.jobs != null && pawn.jobs.curDriver != null && pawn.jobs.curDriver.asleep) return true;
+            JobDef jobDef = pawn.CurJobDef;
+            if (jobDef != null && !string.IsNullOrEmpty(jobDef.defName))
+            {
+                string name = jobDef.defName.ToLowerInvariant();
+                if (name.Contains("bath") || name.Contains("shower") || name.Contains("wash")) return true;
+            }
+            return false;
         }
 
         private static float Bob(float ticks, float phase)
