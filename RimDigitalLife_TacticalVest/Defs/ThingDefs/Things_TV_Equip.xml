@@ -359,16 +359,40 @@
     </graphicData>
   </ThingDef>
 
-  <!-- ============ 娱乐悬浮套件（工作套件，由套件托着数码游戏机） ============ -->
-  <ThingDef ParentName="TV_GearItemBase">
+  <!-- 娱乐悬浮套件已移除：保留 Def 仅用于旧存档兼容，不再提供配方与装备入口 -->
+  <ThingDef ParentName="ResourceBase">
     <defName>TV_Equip_GameSuite</defName>
-    <label>floating entertainment suite</label>
-    <description>A floating entertainment dock that carries a digital handheld console. It automatically docks a console from the wearer's inventory or waist and keeps the wearer entertained while working or traveling.</description>
+    <label>floating entertainment suite (legacy)</label>
+    <description>Legacy item kept for save compatibility. It can no longer be crafted or equipped.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <thingCategories>
+      <li>ResourcesRaw</li>
+    </thingCategories>
+    <stackLimit>1</stackLimit>
+    <useHitPoints>true</useHitPoints>
+    <selectable>true</selectable>
+    <rotatable>false</rotatable>
     <graphicData>
       <texPath>TV/TV_Equip_GameSuite</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>1.0</drawSize>
     </graphicData>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Mass>2</Mass>
+      <MarketValue>200</MarketValue>
+      <Flammability>0</Flammability>
+    </statBases>
+    <comps>
+      <li>
+        <compClass>CompQuality</compClass>
+      </li>
+      <li Class="RimDigitalLife.TacticalVest.ThingCompProperties_TVLabelColor" />
+    </comps>
+    <tradeability>None</tradeability>
+    <generateAllowChance>0</generateAllowChance>
+    <generateCommonality>0</generateCommonality>
   </ThingDef>
 
   <ThingDef ParentName="TV_GearHeldBase">

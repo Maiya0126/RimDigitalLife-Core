@@ -78,6 +78,23 @@ namespace RimDigitalLife.TacticalVest
                 EnsureSlots();
                 RebindHediffs();
                 CleanupDangling();
+                ExpireRemovedGear();
+            }
+        }
+
+        /// <summary>读档清理已移除装备：旧存档的娱乐悬浮套件自动归还挂载掌机并移除套件。</summary>
+        private void ExpireRemovedGear()
+        {
+            if (slots == null) return;
+            for (int i = 0; i < slots.Count; i++)
+            {
+                GearSlot slot = slots[i];
+                if (slot == null || slot.IsEmpty) continue;
+                Hediff equipped = slot.EquipHediff;
+                if (equipped != null && equipped.def == TVDefOf.TV_Hediff_GameSuite)
+                {
+                    ConsumeEquip(equipped);
+                }
             }
         }
 

@@ -36,8 +36,8 @@
   <TV_Equip_SuiteRecovery.description>提升免疫力增长与伤口愈合速度，并改善休息效果的悬浮康复模块。</TV_Equip_SuiteRecovery.description>
   <TV_Equip_CarryRack.label>悬浮货箱</TV_Equip_CarryRack.label>
   <TV_Equip_CarryRack.description>跟随佩戴者悬浮的小型货箱，装载补给并提升负重上限。负重加成数值可在模组设置中调整。</TV_Equip_CarryRack.description>
-  <TV_Equip_GameSuite.label>悬浮娱乐套件</TV_Equip_GameSuite.label>
-  <TV_Equip_GameSuite.description>托着一台数码游戏机悬浮在佩戴者身旁的娱乐套件。会自动从背包或腰部挂载一台游戏机，边走边玩，工作和赶路时也能缓慢提升娱乐值。</TV_Equip_GameSuite.description>
+  <TV_Equip_GameSuite.label>悬浮娱乐套件（旧）</TV_Equip_GameSuite.label>
+  <TV_Equip_GameSuite.description>旧存档保留的娱乐悬浮套件，已不再提供配方与装备入口。读档时会自动归还挂载的掌机并移除套件。</TV_Equip_GameSuite.description>
   <TV_FunnelSwarm.label>悬浮炮编队</TV_FunnelSwarm.label>
   <TV_DeployedFieldProjector.label>部署态力场投射器</TV_DeployedFieldProjector.label>
   <TV_DeployedFieldProjector.description>部署在地上的悬浮力场投射器，在数码终端信号范围内持续展开拦截弹丸的临时能量护盾。</TV_DeployedFieldProjector.description>

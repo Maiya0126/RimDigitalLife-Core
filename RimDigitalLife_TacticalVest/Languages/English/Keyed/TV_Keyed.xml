@@ -76,7 +76,7 @@
   <TV_Settings_EMPDamage>EMP damage</TV_Settings_EMPDamage>
   <TV_Settings_EMPDamageDesc>Extra EMP damage dealt to mechanoids on melee hit.</TV_Settings_EMPDamageDesc>
   <TV_Settings_AuxMultiplier>Support multiplier</TV_Settings_AuxMultiplier>
-  <TV_Settings_AuxMultiplierDesc>Multiplier for entertainment suite joy, need upkeep and suppression speed. Fixed research, farming and crafting bonuses are not affected.</TV_Settings_AuxMultiplierDesc>
+  <TV_Settings_AuxMultiplierDesc>Multiplier for handheld joy, need upkeep and suppression speed. Fixed research, farming and crafting bonuses are not affected.</TV_Settings_AuxMultiplierDesc>
   <TV_Settings_Unit_Points>pts</TV_Settings_Unit_Points>
   <TV_Settings_Unit_Tiles>tiles</TV_Settings_Unit_Tiles>
   <TV_Settings_Unit_Seconds>s</TV_Settings_Unit_Seconds>

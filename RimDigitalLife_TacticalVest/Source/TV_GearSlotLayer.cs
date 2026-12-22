@@ -8,7 +8,7 @@ namespace RimDigitalLife.TacticalVest
     /// <summary>
     /// 悬浮装备绘制层。MapDrawer 会自动实例化所有 MapDrawLayer 的非 SectionLayer 子类，每帧调用 DrawLayer。
     /// 飞行单元真正贴脚随身体同步悬浮，货箱始终在身后，手臂武装在右手侧，悬浮炮在右上方，
-    /// 辅助套件统一悬浮在头顶左上方组合区，每件装备占据固定小分区并随朝向旋转。
+    /// 力场与掩体投射器悬浮在身体左侧；六件辅助套件在头顶左上方按 2 列 3 行两两组合排列，并随朝向旋转。
     /// </summary>
     public class TV_GearSlotLayer : MapDrawLayer
     {
@@ -17,41 +17,36 @@ namespace RimDigitalLife.TacticalVest
 
         private const float ArmScale = 0.9f;
         private const float FunnelScale = 0.38f;
-        private const float AuxScale = 0.44f;
+        private const float AuxScale = 0.52f;
+        private const float ProjectorScale = 0.58f;
         private const float CarryScale = 0.72f;
         private const float FlightScale = 0.95f;
 
         private static readonly Dictionary<string, Graphic> ScaledGraphics = new Dictionary<string, Graphic>();
 
-        // 辅助套件头顶左上方组合区：3x3 固定小分区，每个分区对应一件辅助装备。
+        // 辅助套件头顶左上方组合区：2 列 3 行，每行是一对相邻套件。
         // 锚点坐标：x=右侧偏移（负数为左），y=高度偏移，z=前方偏移（正数朝前）。
         private static readonly string[] AuxSlotDefNames = new string[]
         {
-            "TV_Hediff_FieldProjector",
-            "TV_Hediff_CoverProjector",
-            "TV_Hediff_SuiteRecovery",
             "TV_Hediff_SuiteResearch",
             "TV_Hediff_SuiteIndustry",
             "TV_Hediff_SuiteFarming",
-            "TV_Hediff_CareKit",
-            "TV_Hediff_GameSuite",
             "TV_Hediff_SuiteChores",
+            "TV_Hediff_CareKit",
+            "TV_Hediff_SuiteRecovery",
         };
 
         private static readonly Vector3[] AuxSlotAnchors = new Vector3[]
         {
-            new Vector3(-1.05f, 1.96f, 0.02f),
-            new Vector3(-1.05f, 1.70f, 0.02f),
-            new Vector3(-1.05f, 1.44f, 0.02f),
-            new Vector3(-0.70f, 1.96f, 0.04f),
-            new Vector3(-0.70f, 1.70f, 0.04f),
-            new Vector3(-0.70f, 1.44f, 0.04f),
-            new Vector3(-0.35f, 1.96f, 0.02f),
-            new Vector3(-0.35f, 1.70f, 0.02f),
-            new Vector3(-0.35f, 1.44f, 0.02f),
+            new Vector3(-0.88f, 1.98f, 0.02f),
+            new Vector3(-0.50f, 1.98f, 0.04f),
+            new Vector3(-0.88f, 1.72f, 0.02f),
+            new Vector3(-0.50f, 1.72f, 0.04f),
+            new Vector3(-0.88f, 1.46f, 0.02f),
+            new Vector3(-0.50f, 1.46f, 0.04f),
         };
 
-        private static readonly Vector3 AuxFallbackAnchor = new Vector3(-0.70f, 1.70f, 0.04f);
+        private static readonly Vector3 AuxFallbackAnchor = new Vector3(-0.69f, 1.72f, 0.03f);
 
         public TV_GearSlotLayer(Map map) : base(map)
         {
@@ -116,6 +111,8 @@ namespace RimDigitalLife.TacticalVest
             bool armDrawn = false;
             bool funnelDrawn = false;
             bool carryDrawn = false;
+            bool fieldDrawn = false;
+            bool coverDrawn = false;
             List<int> auxiliary = null;
 
             for (int i = 0; i < count; i++)
@@ -142,6 +139,26 @@ namespace RimDigitalLife.TacticalVest
                     carryDrawn = true;
                     Vector3 carryPos = LocalPos(basePos, right, forward, 0.30f, -0.95f, 1.18f, bob);
                     DrawScaled(itemDef, carryPos, CarryScale);
+                    continue;
+                }
+
+                if (equipped.def == TVDefOf.TV_Hediff_FieldProjector)
+                {
+                    // 力场投射器不属于头顶辅助组合区，悬浮在身体左侧肩旁
+                    if (fieldDrawn) continue;
+                    fieldDrawn = true;
+                    Vector3 fieldPos = LocalPos(basePos, right, forward, -0.86f, 0.12f, 1.02f, bob);
+                    DrawScaled(itemDef, fieldPos, ProjectorScale);
+                    continue;
+                }
+
+                if (equipped.def == TVDefOf.TV_Hediff_CoverProjector)
+                {
+                    // 掩体投射器悬浮在身体左后腰旁，与力场投射器错开
+                    if (coverDrawn) continue;
+                    coverDrawn = true;
+                    Vector3 coverPos = LocalPos(basePos, right, forward, -0.82f, -0.18f, 0.78f, bob);
+                    DrawScaled(itemDef, coverPos, ProjectorScale);
                     continue;
                 }
 
@@ -189,8 +206,8 @@ namespace RimDigitalLife.TacticalVest
             string defName = hediffDef != null ? hediffDef.defName : null;
             if (!string.IsNullOrEmpty(defName))
             {
-                // 旧存档兼容：早先直装的掌机归入娱乐套件分区
-                if (defName.StartsWith("TV_Hediff_Handheld_")) return AuxSlotAnchors[7];
+                // 旧存档兼容：早先直装的掌机归入辅助组合区中央兜底位置
+                if (defName.StartsWith("TV_Hediff_Handheld_") || defName == "TV_Hediff_GameSuite") return AuxFallbackAnchor;
                 for (int i = 0; i < AuxSlotDefNames.Length; i++)
                 {
                     if (AuxSlotDefNames[i] == defName) return AuxSlotAnchors[i];

@@ -76,7 +76,7 @@
   <TV_Settings_EMPDamage>EMP 伤害</TV_Settings_EMPDamage>
   <TV_Settings_EMPDamageDesc>近战命中机械族时造成的额外 EMP 伤害。</TV_Settings_EMPDamageDesc>
   <TV_Settings_AuxMultiplier>辅助效果倍率</TV_Settings_AuxMultiplier>
-  <TV_Settings_AuxMultiplierDesc>调整娱乐套件、需求维持与压制速度的倍率，不影响研究、种植、制作等固定加成。</TV_Settings_AuxMultiplierDesc>
+  <TV_Settings_AuxMultiplierDesc>调整掌机娱乐、需求维持与压制速度的倍率，不影响研究、种植、制作等固定加成。</TV_Settings_AuxMultiplierDesc>
   <TV_Settings_Unit_Points>点</TV_Settings_Unit_Points>
   <TV_Settings_Unit_Tiles>格</TV_Settings_Unit_Tiles>
   <TV_Settings_Unit_Seconds>秒</TV_Settings_Unit_Seconds>

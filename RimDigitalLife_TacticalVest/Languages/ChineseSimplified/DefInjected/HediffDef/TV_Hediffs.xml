@@ -30,8 +30,8 @@
   <TV_Hediff_SuiteRecovery.description>提升免疫力增长与伤口愈合速度，并改善休息效果。</TV_Hediff_SuiteRecovery.description>
   <TV_Hediff_CarryRack.label>悬浮货箱</TV_Hediff_CarryRack.label>
   <TV_Hediff_CarryRack.description>跟随佩戴者悬浮的货箱，提升的负重上限由模组设置决定。</TV_Hediff_CarryRack.description>
-  <TV_Hediff_GameSuite.label>娱乐套件</TV_Hediff_GameSuite.label>
-  <TV_Hediff_GameSuite.description>托着数码游戏机的悬浮娱乐套件，装载期间持续提升佩戴者的娱乐值。</TV_Hediff_GameSuite.description>
+  <TV_Hediff_GameSuite.label>娱乐套件（旧）</TV_Hediff_GameSuite.label>
+  <TV_Hediff_GameSuite.description>旧存档兼容用的娱乐套件，读档后自动归还挂载掌机并移除。</TV_Hediff_GameSuite.description>
   <TV_Hediff_Handheld_RiDS.label>RiDS</TV_Hediff_Handheld_RiDS.label>
   <TV_Hediff_Handheld_RiDS.description>装进槽位的悬浮掌机。边走边玩，工作和赶路时也能缓慢提升娱乐值。</TV_Hediff_Handheld_RiDS.description>
   <TV_Hediff_Handheld_RSP.label>RSP</TV_Hediff_Handheld_RSP.label>

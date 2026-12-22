@@ -23,6 +23,8 @@ namespace RimDigitalLife.TacticalVest
                 HediffDef def = all[i];
                 TVGearItemExtension ext = def.GetModExtension<TVGearItemExtension>();
                 if (ext == null || ext.itemDef == null) continue;
+                // 娱乐悬浮套件已移除：保留 Def 仅用于旧存档兼容，不参与装备与制作入口
+                if (def == TVDefOf.TV_Hediff_GameSuite || ext.itemDef == TVDefOf.TV_Equip_GameSuite) continue;
                 itemToHediff[ext.itemDef] = def;
                 hediffToItem[def] = ext.itemDef;
                 hediffToCategory[def] = ext.gearCategory;
