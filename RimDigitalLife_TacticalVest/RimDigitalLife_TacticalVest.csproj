@@ -140,6 +140,7 @@
     <Compile Include="Source\TV_FunnelSwarm.cs" />
     <Compile Include="Source\TVStatPatches.cs" />
     <Compile Include="Source\TVSettingsPanel.cs" />
+    <Compile Include="Source\HediffComp_GameSuite.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="About\About.xml" />

@@ -14,7 +14,7 @@ namespace RimDigitalLife.TacticalVest
         private const int PulseInterval = 8;
 
         private Pawn owner;
-        private Pawn target;
+        private Thing target;
         private Vector3 originPos;
         private float damage = 12f;
         private float armorPenetration = 12f;
@@ -23,7 +23,7 @@ namespace RimDigitalLife.TacticalVest
         private int ticksElapsed;
         private bool launched;
 
-        public void Launch(Pawn shooter, Pawn victim, float dmg, float armorPen, int petalCount)
+        public void Launch(Pawn shooter, Thing victim, float dmg, float armorPen, int petalCount)
         {
             owner = shooter;
             target = victim;
@@ -47,7 +47,7 @@ namespace RimDigitalLife.TacticalVest
 
         private bool TargetValid
         {
-            get { return target != null && target.Spawned && !target.Dead && Map != null && target.Map == Map; }
+            get { return target != null && target.Spawned && !target.Destroyed && Map != null && target.Map == Map; }
         }
 
         public override Vector3 DrawPos
@@ -84,8 +84,8 @@ namespace RimDigitalLife.TacticalVest
             if (attackTick % PulseInterval != 0) return;
 
             pulsesFired++;
-            Pawn pawnTarget = target;
-            if (pawnTarget != null)
+            Thing hitTarget = target;
+            if (hitTarget != null)
             {
                 DamageInfo info = new DamageInfo(
                     DamageDefOf.Bullet,
@@ -96,8 +96,8 @@ namespace RimDigitalLife.TacticalVest
                     null,
                     null,
                     DamageInfo.SourceCategory.ThingOrUnknown,
-                    pawnTarget);
-                pawnTarget.TakeDamage(info);
+                    hitTarget);
+                hitTarget.TakeDamage(info);
             }
             if (pulsesFired >= petals)
             {

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -11,6 +12,7 @@ namespace RimDigitalLife.TacticalVest
         private static Texture2D unequip;
         private static Texture2D deploy;
         private static Texture2D recall;
+        private static readonly Dictionary<string, Texture2D> IconCache = new Dictionary<string, Texture2D>();
 
         public static Texture2D Equip
         {
@@ -46,6 +48,39 @@ namespace RimDigitalLife.TacticalVest
                 if (recall == null) recall = Load("TV/TV_Gizmo_Recall", TexCommand.DropCarriedPawn);
                 return recall;
             }
+        }
+
+        /// <summary>按当前穿戴的背心或包被贴图返回槽位窗口图标，找不到时回退默认图标。</summary>
+        public static Texture2D IconFor(Pawn pawn)
+        {
+            if (pawn != null && pawn.apparel != null)
+            {
+                List<Apparel> worn = pawn.apparel.WornApparel;
+                if (worn != null)
+                {
+                    for (int i = 0; i < worn.Count; i++)
+                    {
+                        Apparel apparel = worn[i];
+                        if (apparel == null || apparel.def == null) continue;
+                        if (apparel.TryGetComp<ThingComp_GearVest>() == null) continue;
+                        Texture2D tex = TextureForDef(apparel.def);
+                        if (tex != null) return tex;
+                    }
+                }
+            }
+            return Equip;
+        }
+
+        private static Texture2D TextureForDef(ThingDef def)
+        {
+            if (def == null || def.graphicData == null) return null;
+            string path = def.graphicData.texPath;
+            if (string.IsNullOrEmpty(path)) return null;
+            Texture2D cached;
+            if (IconCache.TryGetValue(path, out cached)) return cached;
+            Texture2D tex = ContentFinder<Texture2D>.Get(path, false);
+            IconCache[path] = tex;
+            return tex;
         }
 
         private static Texture2D Load(string path, Texture2D fallback)

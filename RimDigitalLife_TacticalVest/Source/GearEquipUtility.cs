@@ -11,6 +11,7 @@ namespace RimDigitalLife.TacticalVest
         public static bool EquipFromInventory(Pawn pawn, GearSlot slot, ThingDef itemDef)
         {
             if (pawn == null || slot == null || itemDef == null) return false;
+            if (itemDef.IsApparel) return false;
             if (!slot.IsEmpty) return false;
             if (pawn.inventory == null || pawn.inventory.innerContainer == null) return false;
             if (pawn.health == null || pawn.health.hediffSet == null) return false;
@@ -113,6 +114,9 @@ namespace RimDigitalLife.TacticalVest
             }
             float severity = hediff.Severity;
             int itemHp = GearDurability.SeverityToItemHp(severity, itemDef, hediffDef, quality, stuff);
+
+            HediffComp_GameSuite gameSuite = HediffUtility.TryGetComp<HediffComp_GameSuite>(hediff);
+            if (gameSuite != null) gameSuite.EjectConsole(pawn, preferInventory, false);
 
             slot.ClearEquip();
             pawn.health.RemoveHediff(hediff);

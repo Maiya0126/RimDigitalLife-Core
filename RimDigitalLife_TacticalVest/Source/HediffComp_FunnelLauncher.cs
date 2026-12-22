@@ -69,10 +69,10 @@ namespace RimDigitalLife.TacticalVest
             TargetingParameters tp = new TargetingParameters();
             tp.canTargetLocations = false;
             tp.canTargetPawns = true;
-            tp.canTargetBuildings = false;
+            tp.canTargetBuildings = true;
             tp.canTargetItems = false;
             tp.canTargetFires = false;
-            tp.canTargetPlants = false;
+            tp.canTargetPlants = true;
             tp.canTargetSelf = false;
             tp.canTargetCorpses = false;
 
@@ -82,15 +82,14 @@ namespace RimDigitalLife.TacticalVest
             Action<LocalTargetInfo> action = delegate (LocalTargetInfo targ)
             {
                 if (!targ.IsValid) return;
-                Fire(pawn, map, targ.Pawn);
+                Fire(pawn, map, targ.Thing);
             };
 
             Func<LocalTargetInfo, bool> validator = delegate (LocalTargetInfo targ)
             {
-                Pawn target = targ.Pawn;
-                if (target == null || !target.Spawned || target.Dead) return false;
+                Thing target = targ.Thing;
+                if (target == null || target == pawn || !target.Spawned || target.Destroyed) return false;
                 if (target.Map != map) return false;
-                if (!target.HostileTo(pawn)) return false;
                 if (pawn.Position.DistanceTo(target.Position) > range) return false;
                 return true;
             };
@@ -98,7 +97,7 @@ namespace RimDigitalLife.TacticalVest
             Find.Targeter.BeginTargeting(tp, action, null, validator, pawn, null, null, true, null, null);
         }
 
-        private void Fire(Pawn pawn, Map map, Pawn target)
+        private void Fire(Pawn pawn, Map map, Thing target)
         {
             if (pawn == null || map == null || target == null) return;
             int now = Find.TickManager.TicksGame;

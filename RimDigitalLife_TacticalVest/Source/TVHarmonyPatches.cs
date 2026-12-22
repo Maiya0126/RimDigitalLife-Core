@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using HarmonyLib;
 using RimWorld;
 using Verse;
+using Verse.AI;
 
 namespace RimDigitalLife.TacticalVest
 {
@@ -68,6 +69,27 @@ namespace RimDigitalLife.TacticalVest
                 return false;
             }
             return true;
+        }
+    }
+
+    /// <summary>阻止小人被服装优化任务自动脱下战术背心（Worker/Soldier 服装政策曾导致解除征召后自动脱背心）。</summary>
+    [HarmonyPatch(typeof(JobGiver_OptimizeApparel), "TryGiveJob")]
+    public static class Patch_JobGiver_OptimizeApparel_TryGiveJob
+    {
+        [HarmonyPostfix]
+        public static void Postfix(Pawn pawn, ref Job __result)
+        {
+            if (pawn == null || __result == null) return;
+            if (__result.def != JobDefOf.RemoveApparel) return;
+            Apparel apparel = __result.targetA.Thing as Apparel;
+            if (apparel == null || apparel.def == null || apparel.def.defName == null) return;
+            if (!apparel.def.defName.StartsWith("TV_GearVest")) return;
+
+            __result = null;
+            if (pawn.mindState != null)
+            {
+                pawn.mindState.nextApparelOptimizeTick = GenTicks.TicksGame + 6000;
+            }
         }
     }
 }

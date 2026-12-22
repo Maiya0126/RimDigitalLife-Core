@@ -24,7 +24,7 @@
   <!-- 浮游炮齐射编队：展开多瓣飞向目标连续脉冲攻击，打完后自行消散 -->
   <ThingDef>
     <defName>TV_FunnelSwarm</defName>
-    <label>funnel swarm</label>
+    <label>cannon swarm</label>
     <thingClass>RimDigitalLife.TacticalVest.TV_FunnelSwarm</thingClass>
     <category>Projectile</category>
     <tickerType>Normal</tickerType>

@@ -76,11 +76,11 @@
     </comps>
   </HediffDef>
 
-  <!-- 浮游炮（保留原 defName 兼容旧存档） -->
+  <!-- 悬浮炮（保留原 defName 兼容旧存档） -->
   <HediffDef>
     <defName>TV_Hediff_RailPistol</defName>
-    <label>floating funnel pod</label>
-    <description>A cluster of floating funnel pods that orbit the wearer. When ordered to attack, the pods spread out and chase the target, firing a volley before returning.</description>
+    <label>floating cannon</label>
+    <description>A cluster of floating cannon pods that orbit the wearer. When ordered to fire, the pods spread out and chase the target, firing a volley before returning.</description>
     <defaultLabelColor>(1, 0.48, 0.35)</defaultLabelColor>
     <hediffClass>HediffWithComps</hediffClass>
     <initialSeverity>10</initialSeverity>
@@ -465,7 +465,38 @@
     </comps>
   </HediffDef>
 
-  <!-- 掌机入槽：边走边玩（itemDef 指向 Core 掌机，卸下时还原为原物品） -->
+  <!-- 娱乐悬浮套件：套件托着数码游戏机，自动从背包或腰部挂载一台核心游戏机 -->
+  <HediffDef>
+    <defName>TV_Hediff_GameSuite</defName>
+    <label>entertainment suite</label>
+    <description>A floating entertainment dock that carries a digital handheld console. Automatically docks a console from the wearer's inventory or waist and keeps the wearer entertained while working or traveling.</description>
+    <defaultLabelColor>(0.4, 0.73, 0.42)</defaultLabelColor>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>10</initialSeverity>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <tendable>false</tendable>
+    <stages>
+      <li />
+    </stages>
+    <modExtensions>
+      <li Class="RimDigitalLife.TacticalVest.TVGearItemExtension">
+        <itemDef>TV_Equip_GameSuite</itemDef>
+        <gearCategory>work</gearCategory>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_TVGearQuality">
+        <baseDurability>100</baseDurability>
+      </li>
+      <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_GameSuite">
+        <joyPerCheck>0.02</joyPerCheck>
+        <checkIntervalTicks>250</checkIntervalTicks>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <!-- 掌机入槽：旧存档兼容，新装备改由娱乐悬浮套件挂载 -->
   <HediffDef>
     <defName>TV_Hediff_Handheld_RiDS</defName>
     <label>RiDS</label>

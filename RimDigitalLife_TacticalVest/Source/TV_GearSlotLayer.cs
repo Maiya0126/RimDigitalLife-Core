@@ -7,34 +7,32 @@ namespace RimDigitalLife.TacticalVest
 {
     /// <summary>
     /// 悬浮装备绘制层。MapDrawer 会自动实例化所有 MapDrawLayer 的非 SectionLayer 子类，每帧调用 DrawLayer。
-    /// 按装备功能分区绘制：飞行单元贴地，手臂武装贴身右侧，浮游炮成簇悬浮，辅助套件缩小后分布周身。
+    /// 飞行单元贴脚随身体同步悬浮，货箱始终在身后，手臂武装在右手侧，浮游炮在左上方，辅助套件分散在身体外围。
     /// </summary>
     public class TV_GearSlotLayer : MapDrawLayer
     {
-        private const float BaseHeight = 1.35f;
-        private const float FootHeight = 0.18f;
-        private const float BobAmplitude = 0.03f;
-        private const float SwayAmplitude = 0.035f;
-        private const int BobPeriodTicks = 150;
-        private const int SwayPeriodTicks = 210;
+        private const int HoverPeriodTicks = 120;
+        private const float HoverBobAmplitude = 0.03f;
 
         private const float ArmScale = 0.9f;
         private const float FunnelScale = 0.38f;
         private const float AuxScale = 0.58f;
+        private const float CarryScale = 0.72f;
+        private const float FlightScale = 0.95f;
 
         private static readonly Dictionary<string, Graphic> ScaledGraphics = new Dictionary<string, Graphic>();
 
-        // 辅助套件锚点：肩侧、头顶、腰侧与身体两侧，避开脚下与手臂区
+        // 辅助套件锚点：拉开到身体外围，分布在肩侧、头顶、腰侧与下方两侧，避开脚下
         private static readonly Vector3[] AuxAnchors = new Vector3[]
         {
-            new Vector3(0.42f, 1.40f, 0.04f),
-            new Vector3(-0.42f, 1.44f, 0.04f),
-            new Vector3(0.20f, 1.68f, 0.00f),
-            new Vector3(-0.20f, 1.68f, 0.00f),
-            new Vector3(0.54f, 1.02f, 0.10f),
-            new Vector3(-0.60f, 0.68f, 0.14f),
-            new Vector3(0.00f, 1.86f, 0.00f),
-            new Vector3(0.44f, 0.64f, 0.16f),
+            new Vector3(-0.86f, 1.52f, 0.00f),
+            new Vector3(0.86f, 1.52f, 0.00f),
+            new Vector3(-0.96f, 1.14f, 0.06f),
+            new Vector3(0.96f, 1.14f, 0.06f),
+            new Vector3(-0.86f, 0.78f, 0.12f),
+            new Vector3(0.86f, 0.78f, 0.12f),
+            new Vector3(-0.44f, 1.88f, 0.00f),
+            new Vector3(0.44f, 1.88f, 0.00f),
         };
 
         public TV_GearSlotLayer(Map map) : base(map)
@@ -89,13 +87,16 @@ namespace RimDigitalLife.TacticalVest
             if (count <= 0) return;
 
             float ticks = GenTicks.TicksAbs;
+            float phase = (ticks + pawn.thingIDNumber * 71f) / HoverPeriodTicks * Mathf.PI * 2f;
+            float bob = Mathf.Sin(phase) * HoverBobAmplitude;
 
-            // 脚下位装备贴地绘制，抵消飞行单元带来的整体上浮偏移
-            Vector3 footBase = basePos;
-            if (pawn.Spawned && TVHoverUtility.IsHovering(pawn)) footBase -= TVHoverUtility.OffsetFor(pawn);
+            Rot4 rot = pawn.Rotation;
+            Vector3 backward = BackwardVector(rot);
+            Vector3 right = RightVector(rot);
 
             bool armDrawn = false;
             bool funnelDrawn = false;
+            bool carryDrawn = false;
             List<int> auxiliary = null;
 
             for (int i = 0; i < count; i++)
@@ -106,12 +107,24 @@ namespace RimDigitalLife.TacticalVest
                 if (equipped == null) continue;
                 ThingDef itemDef = TVGearRegistry.ItemFor(equipped.def);
                 if (itemDef == null || itemDef.graphic == null) continue;
-                float phase = i * 1.7f;
 
                 if (HediffComp_GearSlots.IsFootOnly(equipped.def))
                 {
-                    Vector3 pos = new Vector3(footBase.x + SwayX(ticks, phase), FootHeight + Bob(ticks, phase), footBase.z + SwayZ(ticks, phase));
-                    DrawScaled(itemDef, pos, 1f);
+                    // 飞行单元贴在脚底，直接跟随 basePos（已包含飞行悬浮偏移），不再做独立摆动
+                    Vector3 pos = new Vector3(basePos.x, basePos.y + 0.02f, basePos.z - 0.12f);
+                    DrawScaled(itemDef, pos, FlightScale);
+                    continue;
+                }
+
+                if (equipped.def == TVDefOf.TV_Hediff_CarryRack)
+                {
+                    if (carryDrawn) continue;
+                    carryDrawn = true;
+                    Vector3 carryPos = new Vector3(
+                        basePos.x + backward.x * 0.95f + right.x * 0.30f,
+                        basePos.y + 1.18f + bob,
+                        basePos.z + backward.z * 0.95f + right.z * 0.30f);
+                    DrawScaled(itemDef, carryPos, CarryScale);
                     continue;
                 }
 
@@ -121,9 +134,9 @@ namespace RimDigitalLife.TacticalVest
                     if (armDrawn) continue;
                     armDrawn = true;
                     Vector3 armPos = new Vector3(
-                        basePos.x - 0.55f + SwayX(ticks, phase),
-                        0.98f + Bob(ticks, phase),
-                        basePos.z + 0.08f + SwayZ(ticks, phase));
+                        basePos.x + right.x * 0.85f,
+                        basePos.y + 1.02f + bob,
+                        basePos.z + right.z * 0.85f);
                     DrawScaled(itemDef, armPos, ArmScale);
                     continue;
                 }
@@ -132,7 +145,11 @@ namespace RimDigitalLife.TacticalVest
                 {
                     if (funnelDrawn) continue;
                     funnelDrawn = true;
-                    DrawFunnelCluster(itemDef, basePos, ticks);
+                    Vector3 funnelPos = new Vector3(
+                        basePos.x - 0.70f,
+                        basePos.y + 1.62f + bob,
+                        basePos.z + 0.05f);
+                    DrawFunnelCluster(itemDef, funnelPos, phase);
                     continue;
                 }
 
@@ -150,23 +167,18 @@ namespace RimDigitalLife.TacticalVest
                 ThingDef itemDef = TVGearRegistry.ItemFor(equipped.def);
                 if (itemDef == null || itemDef.graphic == null) continue;
                 Vector3 anchor = AuxAnchors[a % AuxAnchors.Length];
-                float phase = index * 1.7f;
                 Vector3 pos = new Vector3(
-                    basePos.x + anchor.x + SwayX(ticks, phase),
-                    anchor.y + Bob(ticks, phase),
-                    basePos.z + anchor.z + SwayZ(ticks, phase));
+                    basePos.x + anchor.x,
+                    basePos.y + anchor.y + bob,
+                    basePos.z + anchor.z);
                 DrawScaled(itemDef, pos, AuxScale);
             }
         }
 
-        /// <summary>浮游炮平时收拢成三瓣，在小人右侧上方环绕悬浮。</summary>
-        private static void DrawFunnelCluster(ThingDef itemDef, Vector3 basePos, float ticks)
+        /// <summary>浮游炮平时收拢成三瓣，在佩戴者左侧上方环绕悬浮。</summary>
+        private static void DrawFunnelCluster(ThingDef itemDef, Vector3 center, float phase)
         {
-            Vector3 center = new Vector3(
-                basePos.x - 0.46f + SwayX(ticks, 2.3f),
-                BaseHeight + 0.18f + Bob(ticks, 2.3f),
-                basePos.z + 0.10f + SwayZ(ticks, 2.3f));
-            float orbit = ticks / 190f * Mathf.PI * 2f;
+            float orbit = phase + GenTicks.TicksAbs / 190f * Mathf.PI * 2f;
             Graphic graphic = ScaledGraphic(itemDef, FunnelScale);
             if (graphic == null) return;
             for (int p = 0; p < 3; p++)
@@ -193,11 +205,41 @@ namespace RimDigitalLife.TacticalVest
             string key = itemDef.defName + "|" + scale.ToString("F2");
             Graphic cached;
             if (ScaledGraphics.TryGetValue(key, out cached) && cached != null) return cached;
-            Graphic graphic = scale == 1f
-                ? itemDef.graphic
-                : itemDef.graphic.GetCopy(itemDef.graphic.drawSize * scale);
+            Graphic graphic;
+            if (scale == 1f)
+            {
+                graphic = itemDef.graphic;
+            }
+            else
+            {
+                // Graphic_RandomRotated 的 GetCopy 会触发泛型约束异常，先解包内层主图再复制
+                Graphic source = itemDef.graphic;
+                while (source is Graphic_RandomRotated rotated && rotated.SubGraphic != null)
+                {
+                    source = rotated.SubGraphic;
+                }
+                graphic = source.GetCopy(source.drawSize * scale);
+            }
             ScaledGraphics[key] = graphic;
             return graphic;
+        }
+
+        private static Vector3 BackwardVector(Rot4 rot)
+        {
+            if (rot == Rot4.North) return new Vector3(0f, 0f, -1f);
+            if (rot == Rot4.South) return new Vector3(0f, 0f, 1f);
+            if (rot == Rot4.East) return new Vector3(-1f, 0f, 0f);
+            if (rot == Rot4.West) return new Vector3(1f, 0f, 0f);
+            return new Vector3(0f, 0f, 1f);
+        }
+
+        private static Vector3 RightVector(Rot4 rot)
+        {
+            if (rot == Rot4.North) return new Vector3(1f, 0f, 0f);
+            if (rot == Rot4.South) return new Vector3(-1f, 0f, 0f);
+            if (rot == Rot4.East) return new Vector3(0f, 0f, -1f);
+            if (rot == Rot4.West) return new Vector3(0f, 0f, 1f);
+            return new Vector3(1f, 0f, 0f);
         }
 
         /// <summary>睡觉、倒地、被搬运、游泳或洗澡等状态时隐藏悬浮装备。</summary>
@@ -214,21 +256,6 @@ namespace RimDigitalLife.TacticalVest
                 if (name.Contains("bath") || name.Contains("shower") || name.Contains("wash")) return true;
             }
             return false;
-        }
-
-        private static float Bob(float ticks, float phase)
-        {
-            return Mathf.Sin(ticks / BobPeriodTicks * Mathf.PI * 2f + phase) * BobAmplitude;
-        }
-
-        private static float SwayX(float ticks, float phase)
-        {
-            return Mathf.Cos(ticks / SwayPeriodTicks * Mathf.PI * 2f + phase * 1.3f) * SwayAmplitude;
-        }
-
-        private static float SwayZ(float ticks, float phase)
-        {
-            return Mathf.Sin(ticks / SwayPeriodTicks * Mathf.PI * 2f + phase * 0.8f) * SwayAmplitude;
         }
     }
 }

@@ -66,6 +66,10 @@
       <careIfDamaged>false</careIfDamaged>
       <wearPerDay>0</wearPerDay>
       <developmentalStageFilter>Adult, Child</developmentalStageFilter>
+      <defaultOutfitTags>
+        <li>Worker</li>
+        <li>Soldier</li>
+      </defaultOutfitTags>
     </apparel>
     <comps>
       <li Class="RimDigitalLife.TacticalVest.ThingCompProperties_GearVest">
@@ -131,6 +135,10 @@
       <careIfDamaged>false</careIfDamaged>
       <wearPerDay>0</wearPerDay>
       <developmentalStageFilter>Adult, Child</developmentalStageFilter>
+      <defaultOutfitTags>
+        <li>Worker</li>
+        <li>Soldier</li>
+      </defaultOutfitTags>
     </apparel>
     <comps>
       <li Class="RimDigitalLife.TacticalVest.ThingCompProperties_GearVest">
@@ -266,6 +274,10 @@
       <careIfDamaged>false</careIfDamaged>
       <wearPerDay>0</wearPerDay>
       <developmentalStageFilter>Adult, Child</developmentalStageFilter>
+      <defaultOutfitTags>
+        <li>Worker</li>
+        <li>Soldier</li>
+      </defaultOutfitTags>
     </apparel>
     <comps>
       <li Class="RimDigitalLife.TacticalVest.ThingCompProperties_SuppressionVest">

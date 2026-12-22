@@ -21,9 +21,9 @@
   <TV_CoverCountdown>Cover: {0}s</TV_CoverCountdown>
   <TV_FootGearAlreadyEquipped>Another foot-mounted floating gear is already equipped.</TV_FootGearAlreadyEquipped>
   <TV_ArmGearAlreadyEquipped>A floating arm weapon is already equipped. Only one arm weapon can be equipped at a time.</TV_ArmGearAlreadyEquipped>
-  <TV_Command_FireFunnels>Fire funnel pods</TV_Command_FireFunnels>
-  <TV_Command_FireFunnelsDesc>Spread {1} funnel pods to chase a hostile target within {0} tiles and fire {1} shots. Each volley drains durability.</TV_Command_FireFunnelsDesc>
-  <TV_FunnelOnCooldown>Funnel pods are recharging, ready in {0} seconds.</TV_FunnelOnCooldown>
+  <TV_Command_FireFunnels>Fire cannon pods</TV_Command_FireFunnels>
+  <TV_Command_FireFunnelsDesc>Spread {1} cannon pods to chase any target within {0} tiles (hostile pawns, wildlife, walls and buildings) and fire {1} shots. Each volley drains durability.</TV_Command_FireFunnelsDesc>
+  <TV_FunnelOnCooldown>Cannon pods are recharging, ready in {0} seconds.</TV_FunnelOnCooldown>
   <TV_Settings_CarryHeader>Floating cargo pod</TV_Settings_CarryHeader>
   <TV_Settings_CarryDesc>Extra carrying capacity granted by the floating cargo pod. Range {0} to {1}, default {2}.</TV_Settings_CarryDesc>
   <TV_Settings_CarryBonus>Extra carrying capacity</TV_Settings_CarryBonus>
@@ -58,11 +58,11 @@
   <TV_Settings_StatusSub>{0} tunable parameters</TV_Settings_StatusSub>
   <TV_Settings_CarryBonusDesc>Extra carrying capacity provided by the floating cargo pod.</TV_Settings_CarryBonusDesc>
   <TV_Settings_FunnelDamage>Damage per pod</TV_Settings_FunnelDamage>
-  <TV_Settings_FunnelDamageDesc>Damage dealt by each funnel pod hit.</TV_Settings_FunnelDamageDesc>
+  <TV_Settings_FunnelDamageDesc>Damage dealt by each cannon pod hit.</TV_Settings_FunnelDamageDesc>
   <TV_Settings_FunnelRange>Lock range</TV_Settings_FunnelRange>
-  <TV_Settings_FunnelRangeDesc>Maximum distance for selecting a hostile target.</TV_Settings_FunnelRangeDesc>
+  <TV_Settings_FunnelRangeDesc>Maximum distance for selecting a target.</TV_Settings_FunnelRangeDesc>
   <TV_Settings_FunnelCooldown>Recharge time</TV_Settings_FunnelCooldown>
-  <TV_Settings_FunnelCooldownDesc>Cooldown between funnel volleys.</TV_Settings_FunnelCooldownDesc>
+  <TV_Settings_FunnelCooldownDesc>Cooldown between cannon volleys.</TV_Settings_FunnelCooldownDesc>
   <TV_Settings_FunnelDurability>Volley durability</TV_Settings_FunnelDurability>
   <TV_Settings_FunnelDurabilityDesc>Durability consumed by each volley.</TV_Settings_FunnelDurabilityDesc>
   <TV_Settings_FlightRange>Jump range</TV_Settings_FlightRange>
@@ -76,13 +76,13 @@
   <TV_Settings_EMPDamage>EMP damage</TV_Settings_EMPDamage>
   <TV_Settings_EMPDamageDesc>Extra EMP damage dealt to mechanoids on melee hit.</TV_Settings_EMPDamageDesc>
   <TV_Settings_AuxMultiplier>Support multiplier</TV_Settings_AuxMultiplier>
-  <TV_Settings_AuxMultiplierDesc>Multiplier for handheld joy, need upkeep and suppression speed. Fixed research, farming and crafting bonuses are not affected.</TV_Settings_AuxMultiplierDesc>
+  <TV_Settings_AuxMultiplierDesc>Multiplier for entertainment suite joy, need upkeep and suppression speed. Fixed research, farming and crafting bonuses are not affected.</TV_Settings_AuxMultiplierDesc>
   <TV_Settings_Unit_Points>pts</TV_Settings_Unit_Points>
   <TV_Settings_Unit_Tiles>tiles</TV_Settings_Unit_Tiles>
   <TV_Settings_Unit_Seconds>s</TV_Settings_Unit_Seconds>
   <TV_Settings_Unit_Multiplier>x</TV_Settings_Unit_Multiplier>
   <TV_Settings_RangeTip>Range {0} to {1}, default {2}.</TV_Settings_RangeTip>
-  <TV_Settings_Group_Funnel>Funnel pods</TV_Settings_Group_Funnel>
+  <TV_Settings_Group_Funnel>Cannon pods</TV_Settings_Group_Funnel>
   <TV_Settings_Group_Aux>Support suites</TV_Settings_Group_Aux>
   <TV_Settings_Group_Flight>Flight unit</TV_Settings_Group_Flight>
   <TV_Settings_Group_EMP>EMP strike arm</TV_Settings_Group_EMP>
@@ -92,4 +92,12 @@
   <TV_Settings_Saved>Saved</TV_Settings_Saved>
   <TV_Settings_AutoSave>AUTO SAVE</TV_Settings_AutoSave>
   <TV_Settings_OpsNote>Settings are stored with your game and can be reset at any time.</TV_Settings_OpsNote>
+  <TV_Command_MountConsole>Load console</TV_Command_MountConsole>
+  <TV_Command_MountConsoleDesc>Take a digital handheld console from inventory or waist apparel and dock it in the entertainment suite.</TV_Command_MountConsoleDesc>
+  <TV_Command_EjectConsoleNamed>Eject console ({0})</TV_Command_EjectConsoleNamed>
+  <TV_Command_EjectConsoleDesc>Return the docked console to inventory. Auto-mount stays paused until you load a console manually.</TV_Command_EjectConsoleDesc>
+  <TV_GameSuite_Mounted>Docked {0} in the entertainment suite.</TV_GameSuite_Mounted>
+  <TV_GameSuite_AutoMounted>The entertainment suite automatically docked {0}.</TV_GameSuite_AutoMounted>
+  <TV_GameSuite_Ejected>Ejected {0} from the entertainment suite.</TV_GameSuite_Ejected>
+  <TV_GameSuite_NoConsole>No digital handheld console available in inventory or on waist.</TV_GameSuite_NoConsole>
 </LanguageData>

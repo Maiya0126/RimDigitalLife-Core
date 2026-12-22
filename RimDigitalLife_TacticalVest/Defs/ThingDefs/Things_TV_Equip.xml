@@ -117,11 +117,11 @@
     </graphicData>
   </ThingDef>
 
-  <!-- ============ 浮游炮套件（远程，保留原 defName 兼容旧存档） ============ -->
+  <!-- ============ 悬浮炮套件（远程，保留原 defName 兼容旧存档） ============ -->
   <ThingDef ParentName="TV_GearItemBase">
     <defName>TV_Equip_RailPistol</defName>
-    <label>floating funnel pod</label>
-    <description>A cluster of floating funnel pods that orbit the wearer. When ordered to attack, the pods spread out and chase the target, firing a volley before returning.</description>
+    <label>floating cannon</label>
+    <description>A cluster of floating cannon pods that orbit the wearer. When ordered to fire, the pods spread out and chase the target, firing a volley before returning.</description>
     <graphicData>
       <texPath>TV/TV_Equip_RailPistol</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -131,7 +131,7 @@
 
   <ThingDef ParentName="TV_GearHeldBase">
     <defName>TV_Equip_RailPistol_Held</defName>
-    <label>floating funnel pod</label>
+    <label>floating cannon</label>
     <graphicData>
       <texPath>TV/TV_Equip_RailPistol_Held</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -354,6 +354,28 @@
     <label>floating cargo pod</label>
     <graphicData>
       <texPath>TV/TV_Equip_CarryRack_Held</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <!-- ============ 娱乐悬浮套件（工作套件，由套件托着数码游戏机） ============ -->
+  <ThingDef ParentName="TV_GearItemBase">
+    <defName>TV_Equip_GameSuite</defName>
+    <label>floating entertainment suite</label>
+    <description>A floating entertainment dock that carries a digital handheld console. It automatically docks a console from the wearer's inventory or waist and keeps the wearer entertained while working or traveling.</description>
+    <graphicData>
+      <texPath>TV/TV_Equip_GameSuite</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.0</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="TV_GearHeldBase">
+    <defName>TV_Equip_GameSuite_Held</defName>
+    <label>floating entertainment suite</label>
+    <graphicData>
+      <texPath>TV/TV_Equip_GameSuite_Held</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>0.8</drawSize>
     </graphicData>

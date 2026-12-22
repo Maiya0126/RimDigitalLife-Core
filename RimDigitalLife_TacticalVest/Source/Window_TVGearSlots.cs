@@ -50,7 +50,6 @@ namespace RimDigitalLife.TacticalVest
             forcePause = true;
             absorbInputAroundWindow = true;
             closeOnClickedOutside = false;
-            EnsureTextures();
         }
 
         public override Vector2 InitialSize => new Vector2(WindowWidth, WindowHeight);
@@ -74,6 +73,7 @@ namespace RimDigitalLife.TacticalVest
             }
             if (selectedIndex < 0 || selectedIndex >= slots.Count) selectedIndex = FirstEquippedIndex(slots);
 
+            EnsureTextures();
             DrawBackdrop(inRect);
             Apparel provider = FindProvider();
             DrawHeader(inRect, slots, provider);

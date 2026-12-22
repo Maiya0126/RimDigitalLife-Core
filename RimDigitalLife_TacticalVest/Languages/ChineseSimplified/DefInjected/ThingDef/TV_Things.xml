@@ -8,8 +8,8 @@
   <TV_Equip_FieldProjector.description>悬浮在穿戴者身旁的防御力场投射器。</TV_Equip_FieldProjector.description>
   <TV_Equip_BladeArm.label>悬浮斩击臂</TV_Equip_BladeArm.label>
   <TV_Equip_BladeArm.description>装有单分子刀刃的悬浮机械臂。</TV_Equip_BladeArm.description>
-  <TV_Equip_RailPistol.label>悬浮浮游炮套件</TV_Equip_RailPistol.label>
-  <TV_Equip_RailPistol.description>平时收拢成簇环绕在佩戴者身旁的浮游炮。下达攻击指令后会展开为三瓣飞向目标，连续追踪齐射后返回。每次齐射消耗耐久。</TV_Equip_RailPistol.description>
+  <TV_Equip_RailPistol.label>悬浮炮</TV_Equip_RailPistol.label>
+  <TV_Equip_RailPistol.description>平时收拢成簇环绕在佩戴者身旁的悬浮炮。下达攻击指令后会展开为三瓣飞向目标，可攻击敌对目标、野生动物、墙壁与建筑，连续追踪齐射后返回。每次齐射消耗耐久。</TV_Equip_RailPistol.description>
   <TV_Equip_FlightUnit.label>悬浮飞行单元</TV_Equip_FlightUnit.label>
   <TV_Equip_FlightUnit.description>让穿戴者可以持续滞空的悬浮推进单元。</TV_Equip_FlightUnit.description>
   <TV_Equip_ResearchSuite.label>悬浮研究套件</TV_Equip_ResearchSuite.label>
@@ -36,7 +36,9 @@
   <TV_Equip_SuiteRecovery.description>提升免疫力增长与伤口愈合速度，并改善休息效果的悬浮康复模块。</TV_Equip_SuiteRecovery.description>
   <TV_Equip_CarryRack.label>悬浮货箱</TV_Equip_CarryRack.label>
   <TV_Equip_CarryRack.description>跟随佩戴者悬浮的小型货箱，装载补给并提升负重上限。负重加成数值可在模组设置中调整。</TV_Equip_CarryRack.description>
-  <TV_FunnelSwarm.label>浮游炮编队</TV_FunnelSwarm.label>
+  <TV_Equip_GameSuite.label>悬浮娱乐套件</TV_Equip_GameSuite.label>
+  <TV_Equip_GameSuite.description>托着一台数码游戏机悬浮在佩戴者身旁的娱乐套件。会自动从背包或腰部挂载一台游戏机，边走边玩，工作和赶路时也能缓慢提升娱乐值。</TV_Equip_GameSuite.description>
+  <TV_FunnelSwarm.label>悬浮炮编队</TV_FunnelSwarm.label>
   <TV_DeployedFieldProjector.label>部署态力场投射器</TV_DeployedFieldProjector.label>
   <TV_DeployedFieldProjector.description>部署在地上的悬浮力场投射器，在数码终端信号范围内持续展开拦截弹丸的临时能量护盾。</TV_DeployedFieldProjector.description>
 </LanguageData>

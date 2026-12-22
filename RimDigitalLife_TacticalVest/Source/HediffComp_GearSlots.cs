@@ -175,7 +175,7 @@ namespace RimDigitalLife.TacticalVest
             {
                 defaultLabel = "TV_Command_GearSlots".Translate(),
                 defaultDesc = "TV_Command_GearSlotsDesc".Translate(),
-                icon = TVIcons.Equip,
+                icon = TVIcons.IconFor(pawn),
                 action = delegate { Find.WindowStack.Add(new Window_TVGearSlots(pawn, this)); }
             };
 
@@ -209,7 +209,7 @@ namespace RimDigitalLife.TacticalVest
             foreach (KeyValuePair<ThingDef, HediffDef> pair in TVGearRegistry.ItemToHediff)
             {
                 ThingDef itemDef = pair.Key;
-                if (itemDef == null) continue;
+                if (itemDef == null || itemDef.IsApparel) continue;
                 if (!CategoryAllowed(pair.Value)) continue;
                 if (IsFootOnly(pair.Value) && HasFootOnlyGear()) continue;
                 if (IsArmGear(pair.Value) && HasArmGear()) continue;
@@ -244,6 +244,8 @@ namespace RimDigitalLife.TacticalVest
             GearSlot slot = SlotContaining(hediff);
             if (slot != null) slot.ClearEquip();
             Pawn p = GearPawn;
+            HediffComp_GameSuite gameSuite = HediffUtility.TryGetComp<HediffComp_GameSuite>(hediff);
+            if (gameSuite != null) gameSuite.EjectConsole(p, true, false);
             if (p != null && p.health != null) p.health.RemoveHediff(hediff);
         }
 
