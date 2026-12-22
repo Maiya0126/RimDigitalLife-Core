@@ -1,8 +1,19 @@
-# RimDigitalLife TacticalVest（数码战术背心·悬浮套件）项目计划
+# RimDigitalLife TacticalVest（数码战术背心·悬浮套件）开发日志
 
-> 版本：v1.0（2026-12-15 定稿）
-> 状态：待开工（P1）
-> 本文档为项目唯一事实源（Single Source of Truth），各阶段完成后回写进展。
+> 更新日期：2026-12-22
+> 当前阶段：P4 进行中（玩法与界面迭代，工坊发布待办）
+> 本文档整合项目计划、每次更新调整记录与当前进度，作为项目唯一事实源（Single Source of Truth），每次调整后同步更新。
+
+---
+
+## 当前进度
+
+| 阶段 | 内容 | 状态 | 说明 |
+|---|---|---|---|
+| P1 | 槽位框架、背心、打样装备、T0 设备协同、本地化 | 已完成 | 基础背心 4 槽、进阶背心 8 槽、新生儿包被、槽位管理窗口、自动回收均可用 |
+| P2 | 投掷回收、部署形态、配方、T2 终端约束 | 已完成 | 部署态装备与掩体、终端信号维持、全部配方接入原版工作台 |
+| P3 | 效果铺量与套装扩展 | 已完成 | 战斗、防御、移动、生产、护理、后勤装备落地；掌机槽位改为悬浮娱乐套件自动挂载；T3 移动协同可用 |
+| P4 | 飞行、界面与美术润色、工坊发布 | 进行中 | 飞行单元已实现点选跃迁与悬浮视觉；贴图已全部自产替换；设置页、装备管理窗口与悬浮布局持续按反馈迭代；工坊发布待办 |
 
 ---
 
@@ -147,14 +158,14 @@
 | 装备 | 机制 | 通道 | 阶段 |
 | --- | --- | --- | --- |
 | 悬浮斩击臂 | 悬浮近战臂 | 近战攻击 | P1 已打样 |
-| 悬浮磁轨手枪 | 悬浮远程枪 | 原版投射物 | P1 已打样 |
+| 悬浮炮 | 悬浮三瓣炮组，可攻击敌对目标、野生动物、墙壁与建筑 | 原版投射物，追踪齐射 | P1 已打样 |
 | 悬浮电磁打击臂 | 近战命中附带眩晕，对机械族额外 EMP（原眩晕臂与原 EMP 脉冲臂合并） | 攻击附 stunTicks 加 `DamageDefOf.EMP` | P2 |
 
 ### defense 防御（2）
 
 | 装备 | 机制 | 通道 | 阶段 |
 | --- | --- | --- | --- |
-| 悬浮力场投射器 | 悬浮拦截护盾（ARMIR 同名装备） | P1 已打样，P2 接原版拦截器落地形态 | P1 已打样 |
+| 悬浮力场投射器 | 穿戴时形成跟身拦截护盾，掷出可部署范围更大的临时护盾 | 原版 `CompProperties_ProjectileInterceptor`，落地形态走终端维持 | P1 已打样 |
 | 悬浮掩体投射器 | 一次性消耗，在指定位置生成半掩体，约40秒后自动消散 | `GenSpawn.Spawn` + `Find.Targeter.BeginTargeting`，投掷 mote 加 `SoundDefOf.Building_Complete` | P2 |
 
 ### mobility 移动（1）
@@ -163,7 +174,7 @@
 | --- | --- | --- | --- |
 | 悬浮飞行单元 | 点选跃迁（跃过障碍跳到指定位置，消耗耐久），被动小幅提移速 | gizmo 直调 `JumpUtility.DoJump`（原版跳包飞行器）加 `MoveSpeed` | P1 已打样 |
 
-### work 生产（4，由原 9 件合并）
+### work 生产（5，由原 9 件合并并补入娱乐套件）
 
 | 装备 | 机制 | 通道 | 阶段 |
 | --- | --- | --- | --- |
@@ -171,6 +182,7 @@
 | 悬浮农业套件 | 种植、采收与捕捞 | `PlantWorkSpeed` `PlantHarvestYield` `FishingSpeed` `FishingYield`（渔业需 Odyssey） | P3 |
 | 悬浮工业套件 | 挖矿、建造与制作台 | `MiningSpeed` `DeepDrillingSpeed` `MiningYield` `ConstructionSpeed` `ConstructSuccessChance` `GeneralLaborSpeed` | P3 |
 | 悬浮杂务套件 | 打扫、医疗与屠宰烹饪 | `CleaningSpeed` `CleaningTimeFactor` `MedicalTendSpeed` `MedicalTendQuality` `MedicalSurgerySuccessChance` `MeatAmount` `EatingSpeed` | P3 |
+| 悬浮娱乐套件 | 自动从背包或腰部挂载一台数码游戏机，边走边玩并持续提升娱乐值 | `HediffComp_GameSuite` 读设置倍率，挂载期间抬升 `Joy` | P3 |
 
 ### care 护理（2）
 
@@ -189,7 +201,7 @@
 
 | 装备 | 机制 | 通道 | 阶段 |
 | --- | --- | --- | --- |
-| 悬浮载重背架 | 提高负重 | `CarryingCapacity` | P3 |
+| 悬浮货箱 | 跟随佩戴者悬浮在身后，提高负重，加成数值由模组设置调整 | `CarryingCapacity` | P3 |
 
 **已砍掉的候选（连同理由，勿重复讨论）**
 
@@ -202,7 +214,7 @@
 - 冲刺腿甲：本质是移速加成，与飞行单元自带的 `MoveSpeed` 重复
 - 滑翔翼：爬行速度与坠落减伤价值低
 - 儿童启蒙套件：孩子靠大人教导与观察学习，悬浮件逻辑不通
-- 娱乐套件、心态稳定器：必要性不足
+- 娱乐套件、心态稳定器：必要性不足（娱乐套件后于 2026-12-22 以悬浮娱乐套件重新加入，见 work 表）
 - 社交插件：悬浮件提升谈判能力逻辑不通
 - 夜视件：1.7 无夜视属性，黑暗只影响命中，带灯即可解决
 - 移动终端：等 Core 终端机制定稿后再议
@@ -232,7 +244,7 @@
 - 验证纪律：反编译（DecompilerServer）核实一切 API 与枚举值；贴图验证用像素网格色块统计；日志 `Player.log` 于 `C:\Users\Admin\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Logs\`
 - 游戏内显示字符：禁真 emoji；Dingbat 符号（✦★✓等）1.6/1.7 实测可用
 
-## 7. 进展回写区
+## 7. 更新记录与开发日志
 
 | 日期 | 阶段 | 内容 |
 |---|---|---|
@@ -269,3 +281,4 @@
 | 2026-12-22 | 设置 | Mod 设置页改为动态科技 HUD 面板（新建 Source/TVSettingsPanel.cs：网格背景、扫描线、顶栏扫光与在线指示灯、左侧旋转刻度雷达与背心图标、分组卡片、自绘滑块与数值输入框、悬停提示、恢复默认按钮、保存闪现提示，贴图与程序纹理懒加载）；TacticalVestSettings 扩展为 11 项可调参数（负重加成、浮游炮每瓣伤害/锁定距离/充能时间/齐射耐久、飞行单元跳跃距离/冷却/耐久、电磁打击臂眩晕时间/EMP 伤害、辅助效果倍率），ExposeData 保存、ClampAll、ResetToDefaults；浮游炮、飞行单元、电磁打击臂、掌机娱乐、需求维持、压制速度均改读设置；中英 Keyed 补齐设置页文案；TacticalVestMod 设置页委托面板绘制并保留无参 PatchAll |
 | 2026-12-22 | 体验 | 按第三轮反馈调整：重写 TV_GearSlotLayer 布局（复用 120 tick 悬浮节奏与相位，飞行单元贴脚随身体同步、货箱按朝向始终在身后、手臂武装在右手侧、悬浮炮在左上方、辅助套件外圈锚点分散，尺寸适度缩小）；ScaledGraphic 解包 Graphic_RandomRotated 修复游戏机红叉报错；TV_Hediff_RailPistol 与 TV_Equip_RailPistol 改名悬浮炮（保留 defName），目标放宽到任意 Thing（墙、野生动物、建筑、植物，排除自身），TV_FunnelSwarm 目标改 Thing；新增娱乐悬浮套件 TV_Equip_GameSuite/TV_Hediff_GameSuite 与 HediffComp_GameSuite，自动从背包或腰部挂载 4 款 Core 游戏机并持续提升娱乐值，支持装载/取出，卸下时归还，旧 Handheld Hediff 保留兼容而槽位菜单与装备入口跳过 Apparel 游戏机；战术背心加 defaultOutfitTags Worker/Soldier 并新增 Harmony 拦截 JobGiver_OptimizeApparel 的 RemoveApparel 任务；TVIcons.IconFor 按穿戴背心或包被贴图动态返回槽位 Gizmo 图标；Window_TVGearSlots 纹理生成改为 DoWindowContents 首帧懒加载；补齐中英 Keyed 与中文 DefInjected，新增 TV_Equip_GameSuite 贴图 |
 | 2026-12-22 | 体验 | 按第四轮反馈调整：TV_GearSlotLayer 改用按朝向旋转的局部坐标（右侧、前方、高度）换算，悬浮炮移到头顶右上方，手臂与辅助套件位置随朝向旋转，货箱保持身后随朝向绕转；飞行单元扣除 pawn.def.Altitude 基准高度后真正贴脚；实现穿戴态力场投射器功能：新增 HediffComp_FieldProjector 与 Ethereal 实体 TV_PersonalField，挂 CompProperties_ProjectileInterceptor（半径1.6、拦截地面与飞行弹丸、120耐久、EMP600 tick），在佩戴者所在格维持跟身能量护盾，掷出部署的范围护盾保持原有行为；新增 Source/HediffComp_FieldProjector.cs 与 Source/TV_PersonalField.cs，TVDefOf 增加 TV_PersonalField，Things_TV_Deployed.xml 增加护盾 Def，更新力场投射器中英文描述与中文 DefInjected；辅助套件暂保持外围分散布局并随朝向旋转，头顶左上组合方案待用户确认 |
+| 2026-12-22 | 体验 | 按第五轮反馈调整：辅助套件改为头顶左上方 3x3 固定组合区（每件辅助装备固定小分区，单个正常显示、多个拼成整体，仍随朝向旋转，旧存档直装掌机归入娱乐套件分区），辅助绘制缩放调整为 0.44；项目文档 PLAN.md 与 PLAN.html 更名为 DEVLOG.md 与 DEVLOG.html，整合原计划、当前进度总览与逐次更新记录并同步 HTML |

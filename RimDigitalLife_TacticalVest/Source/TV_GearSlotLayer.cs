@@ -7,7 +7,8 @@ namespace RimDigitalLife.TacticalVest
 {
     /// <summary>
     /// 悬浮装备绘制层。MapDrawer 会自动实例化所有 MapDrawLayer 的非 SectionLayer 子类，每帧调用 DrawLayer。
-    /// 飞行单元真正贴脚随身体同步悬浮，货箱始终在身后，手臂武装在右手侧，悬浮炮在右上方，辅助套件随朝向分布在身体外围。
+    /// 飞行单元真正贴脚随身体同步悬浮，货箱始终在身后，手臂武装在右手侧，悬浮炮在右上方，
+    /// 辅助套件统一悬浮在头顶左上方组合区，每件装备占据固定小分区并随朝向旋转。
     /// </summary>
     public class TV_GearSlotLayer : MapDrawLayer
     {
@@ -16,24 +17,41 @@ namespace RimDigitalLife.TacticalVest
 
         private const float ArmScale = 0.9f;
         private const float FunnelScale = 0.38f;
-        private const float AuxScale = 0.58f;
+        private const float AuxScale = 0.44f;
         private const float CarryScale = 0.72f;
         private const float FlightScale = 0.95f;
 
         private static readonly Dictionary<string, Graphic> ScaledGraphics = new Dictionary<string, Graphic>();
 
-        // 辅助套件锚点：拉开到身体外围，分布在肩侧、头顶、腰侧与下方两侧，避开脚下
-        private static readonly Vector3[] AuxAnchors = new Vector3[]
+        // 辅助套件头顶左上方组合区：3x3 固定小分区，每个分区对应一件辅助装备。
+        // 锚点坐标：x=右侧偏移（负数为左），y=高度偏移，z=前方偏移（正数朝前）。
+        private static readonly string[] AuxSlotDefNames = new string[]
         {
-            new Vector3(-0.86f, 1.52f, 0.00f),
-            new Vector3(0.86f, 1.52f, 0.00f),
-            new Vector3(-0.96f, 1.14f, 0.06f),
-            new Vector3(0.96f, 1.14f, 0.06f),
-            new Vector3(-0.86f, 0.78f, 0.12f),
-            new Vector3(0.86f, 0.78f, 0.12f),
-            new Vector3(-0.44f, 1.88f, 0.00f),
-            new Vector3(0.44f, 1.88f, 0.00f),
+            "TV_Hediff_FieldProjector",
+            "TV_Hediff_CoverProjector",
+            "TV_Hediff_SuiteRecovery",
+            "TV_Hediff_SuiteResearch",
+            "TV_Hediff_SuiteIndustry",
+            "TV_Hediff_SuiteFarming",
+            "TV_Hediff_CareKit",
+            "TV_Hediff_GameSuite",
+            "TV_Hediff_SuiteChores",
         };
+
+        private static readonly Vector3[] AuxSlotAnchors = new Vector3[]
+        {
+            new Vector3(-1.05f, 1.96f, 0.02f),
+            new Vector3(-1.05f, 1.70f, 0.02f),
+            new Vector3(-1.05f, 1.44f, 0.02f),
+            new Vector3(-0.70f, 1.96f, 0.04f),
+            new Vector3(-0.70f, 1.70f, 0.04f),
+            new Vector3(-0.70f, 1.44f, 0.04f),
+            new Vector3(-0.35f, 1.96f, 0.02f),
+            new Vector3(-0.35f, 1.70f, 0.02f),
+            new Vector3(-0.35f, 1.44f, 0.02f),
+        };
+
+        private static readonly Vector3 AuxFallbackAnchor = new Vector3(-0.70f, 1.70f, 0.04f);
 
         public TV_GearSlotLayer(Map map) : base(map)
         {
@@ -159,10 +177,26 @@ namespace RimDigitalLife.TacticalVest
                 if (equipped == null) continue;
                 ThingDef itemDef = TVGearRegistry.ItemFor(equipped.def);
                 if (itemDef == null || itemDef.graphic == null) continue;
-                Vector3 anchor = AuxAnchors[a % AuxAnchors.Length];
+                Vector3 anchor = AuxAnchorFor(equipped.def);
                 Vector3 pos = LocalPos(basePos, right, forward, anchor.x, anchor.z, anchor.y, bob);
                 DrawScaled(itemDef, pos, AuxScale);
             }
+        }
+
+        /// <summary>查找辅助装备在头顶左上方组合区里的固定小分区。</summary>
+        private static Vector3 AuxAnchorFor(HediffDef hediffDef)
+        {
+            string defName = hediffDef != null ? hediffDef.defName : null;
+            if (!string.IsNullOrEmpty(defName))
+            {
+                // 旧存档兼容：早先直装的掌机归入娱乐套件分区
+                if (defName.StartsWith("TV_Hediff_Handheld_")) return AuxSlotAnchors[7];
+                for (int i = 0; i < AuxSlotDefNames.Length; i++)
+                {
+                    if (AuxSlotDefNames[i] == defName) return AuxSlotAnchors[i];
+                }
+            }
+            return AuxFallbackAnchor;
         }
 
         /// <summary>按佩戴者当前朝向把局部坐标（右侧、前方、高度）换算成世界位置。</summary>
