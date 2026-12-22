@@ -121,6 +121,8 @@
     <Compile Include="Source\HediffComp_TVNeedSoother.cs" />
     <Compile Include="Source\ThingComp_TVLimitedLife.cs" />
     <Compile Include="Source\HediffComp_CoverProjector.cs" />
+    <Compile Include="Source\HediffComp_FieldProjector.cs" />
+    <Compile Include="Source\TV_PersonalField.cs" />
     <Compile Include="Source\HediffComp_FlightUnit.cs" />
     <Compile Include="Source\TV_FlyingDeployer.cs" />
     <Compile Include="Source\TV_DeployedGear.cs" />

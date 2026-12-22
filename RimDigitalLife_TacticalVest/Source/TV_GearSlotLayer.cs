@@ -7,7 +7,7 @@ namespace RimDigitalLife.TacticalVest
 {
     /// <summary>
     /// 悬浮装备绘制层。MapDrawer 会自动实例化所有 MapDrawLayer 的非 SectionLayer 子类，每帧调用 DrawLayer。
-    /// 飞行单元贴脚随身体同步悬浮，货箱始终在身后，手臂武装在右手侧，浮游炮在左上方，辅助套件分散在身体外围。
+    /// 飞行单元真正贴脚随身体同步悬浮，货箱始终在身后，手臂武装在右手侧，悬浮炮在右上方，辅助套件随朝向分布在身体外围。
     /// </summary>
     public class TV_GearSlotLayer : MapDrawLayer
     {
@@ -93,6 +93,7 @@ namespace RimDigitalLife.TacticalVest
             Rot4 rot = pawn.Rotation;
             Vector3 backward = BackwardVector(rot);
             Vector3 right = RightVector(rot);
+            Vector3 forward = new Vector3(-backward.x, 0f, -backward.z);
 
             bool armDrawn = false;
             bool funnelDrawn = false;
@@ -110,8 +111,9 @@ namespace RimDigitalLife.TacticalVest
 
                 if (HediffComp_GearSlots.IsFootOnly(equipped.def))
                 {
-                    // 飞行单元贴在脚底，直接跟随 basePos（已包含飞行悬浮偏移），不再做独立摆动
-                    Vector3 pos = new Vector3(basePos.x, basePos.y + 0.02f, basePos.z - 0.12f);
+                    // 飞行单元贴在小人脚底：Pawn.DrawPos.y 含 def.Altitude 基准高度，先减回地面，再保留飞行悬浮偏移
+                    float footY = Mathf.Max(0.02f, basePos.y - pawn.def.Altitude + 0.02f);
+                    Vector3 pos = new Vector3(basePos.x, footY, basePos.z);
                     DrawScaled(itemDef, pos, FlightScale);
                     continue;
                 }
@@ -120,10 +122,7 @@ namespace RimDigitalLife.TacticalVest
                 {
                     if (carryDrawn) continue;
                     carryDrawn = true;
-                    Vector3 carryPos = new Vector3(
-                        basePos.x + backward.x * 0.95f + right.x * 0.30f,
-                        basePos.y + 1.18f + bob,
-                        basePos.z + backward.z * 0.95f + right.z * 0.30f);
+                    Vector3 carryPos = LocalPos(basePos, right, forward, 0.30f, -0.95f, 1.18f, bob);
                     DrawScaled(itemDef, carryPos, CarryScale);
                     continue;
                 }
@@ -133,10 +132,7 @@ namespace RimDigitalLife.TacticalVest
                     // 斩击臂与电磁打击臂互斥，统一绘制在小人右手边
                     if (armDrawn) continue;
                     armDrawn = true;
-                    Vector3 armPos = new Vector3(
-                        basePos.x + right.x * 0.85f,
-                        basePos.y + 1.02f + bob,
-                        basePos.z + right.z * 0.85f);
+                    Vector3 armPos = LocalPos(basePos, right, forward, 0.85f, 0.06f, 1.02f, bob);
                     DrawScaled(itemDef, armPos, ArmScale);
                     continue;
                 }
@@ -145,10 +141,7 @@ namespace RimDigitalLife.TacticalVest
                 {
                     if (funnelDrawn) continue;
                     funnelDrawn = true;
-                    Vector3 funnelPos = new Vector3(
-                        basePos.x - 0.70f,
-                        basePos.y + 1.62f + bob,
-                        basePos.z + 0.05f);
+                    Vector3 funnelPos = LocalPos(basePos, right, forward, 0.72f, 0.05f, 1.62f, bob);
                     DrawFunnelCluster(itemDef, funnelPos, phase);
                     continue;
                 }
@@ -167,15 +160,21 @@ namespace RimDigitalLife.TacticalVest
                 ThingDef itemDef = TVGearRegistry.ItemFor(equipped.def);
                 if (itemDef == null || itemDef.graphic == null) continue;
                 Vector3 anchor = AuxAnchors[a % AuxAnchors.Length];
-                Vector3 pos = new Vector3(
-                    basePos.x + anchor.x,
-                    basePos.y + anchor.y + bob,
-                    basePos.z + anchor.z);
+                Vector3 pos = LocalPos(basePos, right, forward, anchor.x, anchor.z, anchor.y, bob);
                 DrawScaled(itemDef, pos, AuxScale);
             }
         }
 
-        /// <summary>浮游炮平时收拢成三瓣，在佩戴者左侧上方环绕悬浮。</summary>
+        /// <summary>按佩戴者当前朝向把局部坐标（右侧、前方、高度）换算成世界位置。</summary>
+        private static Vector3 LocalPos(Vector3 basePos, Vector3 right, Vector3 forward, float side, float forwardOffset, float height, float bob)
+        {
+            return new Vector3(
+                basePos.x + right.x * side + forward.x * forwardOffset,
+                basePos.y + height + bob,
+                basePos.z + right.z * side + forward.z * forwardOffset);
+        }
+
+        /// <summary>悬浮炮平时收拢成三瓣，在佩戴者右上方环绕悬浮。</summary>
         private static void DrawFunnelCluster(ThingDef itemDef, Vector3 center, float phase)
         {
             float orbit = phase + GenTicks.TicksAbs / 190f * Mathf.PI * 2f;

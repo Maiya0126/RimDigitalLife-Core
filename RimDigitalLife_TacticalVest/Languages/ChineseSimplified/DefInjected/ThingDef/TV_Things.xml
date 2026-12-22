@@ -5,7 +5,7 @@
   <TV_GearVest_Advanced.label>数码战术背心（进阶）</TV_GearVest_Advanced.label>
   <TV_GearVest_Advanced.description>强化型数码战术背心，提供八个悬浮装备槽位。不占用原版服装层，可以与全身服装同穿。</TV_GearVest_Advanced.description>
   <TV_Equip_FieldProjector.label>悬浮力场投射器</TV_Equip_FieldProjector.label>
-  <TV_Equip_FieldProjector.description>悬浮在穿戴者身旁的防御力场投射器。</TV_Equip_FieldProjector.description>
+  <TV_Equip_FieldProjector.description>悬浮在穿戴者身旁的防御力场投射器。穿戴时在佩戴者周围形成贴身能量护盾，也可掷出部署为靠数码终端供能的范围护盾。</TV_Equip_FieldProjector.description>
   <TV_Equip_BladeArm.label>悬浮斩击臂</TV_Equip_BladeArm.label>
   <TV_Equip_BladeArm.description>装有单分子刀刃的悬浮机械臂。</TV_Equip_BladeArm.description>
   <TV_Equip_RailPistol.label>悬浮炮</TV_Equip_RailPistol.label>
@@ -41,4 +41,6 @@
   <TV_FunnelSwarm.label>悬浮炮编队</TV_FunnelSwarm.label>
   <TV_DeployedFieldProjector.label>部署态力场投射器</TV_DeployedFieldProjector.label>
   <TV_DeployedFieldProjector.description>部署在地上的悬浮力场投射器，在数码终端信号范围内持续展开拦截弹丸的临时能量护盾。</TV_DeployedFieldProjector.description>
+  <TV_PersonalField.label>跟身力场护盾</TV_PersonalField.label>
+  <TV_PersonalField.description>穿戴态力场投射器维持的贴身能量护盾，拦截来袭弹丸。</TV_PersonalField.description>
 </LanguageData>

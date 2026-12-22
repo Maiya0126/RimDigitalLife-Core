@@ -3,7 +3,7 @@
   <TV_Hediff_GearSlots.label>数码装备槽位</TV_Hediff_GearSlots.label>
   <TV_Hediff_GearSlots.description>悬浮战术装备的隐形槽位载体。</TV_Hediff_GearSlots.description>
   <TV_Hediff_FieldProjector.label>力场投射器</TV_Hediff_FieldProjector.label>
-  <TV_Hediff_FieldProjector.description>悬浮防御力场投射器。</TV_Hediff_FieldProjector.description>
+  <TV_Hediff_FieldProjector.description>悬浮防御力场投射器。穿戴时在佩戴者周围形成贴身能量护盾，也可掷出部署为范围更大的临时护盾。</TV_Hediff_FieldProjector.description>
   <TV_Hediff_BladeArm.label>斩击臂</TV_Hediff_BladeArm.label>
   <TV_Hediff_BladeArm.description>悬浮近战斩击臂。</TV_Hediff_BladeArm.description>
   <TV_Hediff_RailPistol.label>悬浮炮</TV_Hediff_RailPistol.label>

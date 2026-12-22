@@ -17,6 +17,7 @@ namespace RimDigitalLife.TacticalVest
         public static ThingDef TV_FunnelSwarm;
         public static ThingDef TV_DeployedGear;
         public static ThingDef TV_DeployedFieldProjector;
+        public static ThingDef TV_PersonalField;
 
         static TVDefOf()
         {

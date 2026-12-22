@@ -104,4 +104,32 @@
     </comps>
   </ThingDef>
 
+  <!-- 穿戴态力场投射器的跟身护盾实体：不可见 Ethereal 载体，挂原版弹道拦截器，跟随佩戴者移动。 -->
+  <ThingDef>
+    <defName>TV_PersonalField</defName>
+    <label>personal field shield</label>
+    <description>An invisible personal energy shield maintained by a worn floating field projector.</description>
+    <thingClass>RimDigitalLife.TacticalVest.TV_PersonalField</thingClass>
+    <tickerType>Normal</tickerType>
+    <drawerType>RealtimeOnly</drawerType>
+    <drawOffscreen>true</drawOffscreen>
+    <useHitPoints>false</useHitPoints>
+    <selectable>false</selectable>
+    <passability>PassThroughOnly</passability>
+    <comps>
+      <li Class="CompProperties_ProjectileInterceptor">
+        <radius>1.6</radius>
+        <interceptGroundProjectiles>true</interceptGroundProjectiles>
+        <interceptAirProjectiles>true</interceptAirProjectiles>
+        <interceptOutgoingProjectiles>false</interceptOutgoingProjectiles>
+        <hitPoints>120</hitPoints>
+        <disarmedByEmpForTicks>600</disarmedByEmpForTicks>
+        <minAlpha>0.10</minAlpha>
+        <idlePulseSpeed>1.4</idlePulseSpeed>
+        <minIdleAlpha>0.05</minIdleAlpha>
+        <color>(0.45, 0.80, 0.85)</color>
+      </li>
+    </comps>
+  </ThingDef>
+
 </Defs>

@@ -25,7 +25,7 @@
   <HediffDef>
     <defName>TV_Hediff_FieldProjector</defName>
     <label>field projector</label>
-    <description>Floating defensive field projector.</description>
+    <description>A floating defensive field projector. Forms a personal energy shield around the wearer, and can also be thrown to deploy a larger temporary shield.</description>
     <defaultLabelColor>(0.31, 0.76, 0.97)</defaultLabelColor>
     <hediffClass>HediffWithComps</hediffClass>
     <initialSeverity>10</initialSeverity>
@@ -45,6 +45,9 @@
     <comps>
       <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_TVGearQuality">
         <baseDurability>4800</baseDurability>
+      </li>
+      <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_FieldProjector">
+        <shieldDef>TV_PersonalField</shieldDef>
       </li>
     </comps>
   </HediffDef>

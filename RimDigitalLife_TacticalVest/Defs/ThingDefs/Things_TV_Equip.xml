@@ -77,7 +77,7 @@
   <ThingDef ParentName="TV_GearItemBase">
     <defName>TV_Equip_FieldProjector</defName>
     <label>floating field projector</label>
-    <description>A floating projector that deploys a defensive energy field around its wearer.</description>
+    <description>A floating projector that forms a personal energy shield around its wearer. It can also be thrown to deploy a larger temporary shield powered by a digital terminal.</description>
     <graphicData>
       <texPath>TV/TV_Equip_FieldProjector</texPath>
       <graphicClass>Graphic_Single</graphicClass>
