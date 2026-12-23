@@ -7,8 +7,8 @@ namespace RimDigitalLife.TacticalVest
 {
     /// <summary>
     /// 悬浮装备绘制层。MapDrawer 会自动实例化所有 MapDrawLayer 的非 SectionLayer 子类，每帧调用 DrawLayer。
-    /// 飞行单元真正贴脚随身体同步悬浮，货箱始终在身后，手臂武装在右手侧，悬浮炮在右上方，
-    /// 力场与掩体投射器悬浮在身体左侧；六件辅助套件在头顶左上方按 2 列 3 行两两组合排列，并随朝向旋转。
+    /// 飞行单元以脚下圆盘贴地跟随，货箱始终在身后侧腰，手臂武装在右手侧，悬浮炮在右上方，
+    /// 力场与掩体投射器悬浮在身体左侧；六件辅助套件在头顶左上方按 2 列 3 行紧密拼合排列，并随朝向旋转。
     /// </summary>
     public class TV_GearSlotLayer : MapDrawLayer
     {
@@ -17,7 +17,7 @@ namespace RimDigitalLife.TacticalVest
 
         private const float ArmScale = 0.9f;
         private const float FunnelScale = 0.38f;
-        private const float AuxScale = 0.52f;
+        private const float AuxScale = 0.58f;
         private const float ProjectorScale = 0.58f;
         private const float CarryScale = 0.72f;
         private const float FlightScale = 0.95f;
@@ -38,15 +38,15 @@ namespace RimDigitalLife.TacticalVest
 
         private static readonly Vector3[] AuxSlotAnchors = new Vector3[]
         {
-            new Vector3(-0.88f, 1.98f, 0.02f),
-            new Vector3(-0.50f, 1.98f, 0.04f),
-            new Vector3(-0.88f, 1.72f, 0.02f),
-            new Vector3(-0.50f, 1.72f, 0.04f),
-            new Vector3(-0.88f, 1.46f, 0.02f),
-            new Vector3(-0.50f, 1.46f, 0.04f),
+            new Vector3(-0.76f, 2.03f, 0.03f),
+            new Vector3(-0.44f, 2.03f, 0.03f),
+            new Vector3(-0.76f, 1.82f, 0.03f),
+            new Vector3(-0.44f, 1.82f, 0.03f),
+            new Vector3(-0.76f, 1.61f, 0.03f),
+            new Vector3(-0.44f, 1.61f, 0.03f),
         };
 
-        private static readonly Vector3 AuxFallbackAnchor = new Vector3(-0.69f, 1.72f, 0.03f);
+        private static readonly Vector3 AuxFallbackAnchor = new Vector3(-0.60f, 1.82f, 0.03f);
 
         public TV_GearSlotLayer(Map map) : base(map)
         {
@@ -126,9 +126,10 @@ namespace RimDigitalLife.TacticalVest
 
                 if (HediffComp_GearSlots.IsFootOnly(equipped.def))
                 {
-                    // 飞行单元贴在小人脚底：Pawn.DrawPos.y 含 def.Altitude 基准高度，先减回地面，再保留飞行悬浮偏移
-                    float footY = Mathf.Max(0.02f, basePos.y - pawn.def.Altitude + 0.02f);
-                    Vector3 pos = new Vector3(basePos.x, footY, basePos.z);
+                    // 飞行单元贴在小人脚下：以影子所在的落脚格为基准；悬浮补丁会把 Pawn.DrawPos 沿 z 抬高，
+                    // 这里扣掉同源偏移并压到地面高度，圆盘素材随朝向一致显示。
+                    Vector3 hoverOffset = TVHoverUtility.IsHovering(pawn) ? TVHoverUtility.OffsetFor(pawn) : Vector3.zero;
+                    Vector3 pos = new Vector3(basePos.x - hoverOffset.x, 0.02f, basePos.z - hoverOffset.z);
                     DrawScaled(itemDef, pos, FlightScale);
                     continue;
                 }
@@ -137,7 +138,8 @@ namespace RimDigitalLife.TacticalVest
                 {
                     if (carryDrawn) continue;
                     carryDrawn = true;
-                    Vector3 carryPos = LocalPos(basePos, right, forward, 0.30f, -0.95f, 1.18f, bob);
+                    // 货箱悬浮在身后侧腰位置：降低高度并向后偏移，避免面向南（朝玩家）时压在头顶
+                    Vector3 carryPos = LocalPos(basePos, right, forward, 0.40f, -0.70f, 0.30f, bob);
                     DrawScaled(itemDef, carryPos, CarryScale);
                     continue;
                 }
