@@ -38,15 +38,15 @@ namespace RimDigitalLife.TacticalVest
 
         private static readonly Vector3[] AuxSlotAnchors = new Vector3[]
         {
-            new Vector3(-0.76f, 2.03f, 0.03f),
-            new Vector3(-0.44f, 2.03f, 0.03f),
-            new Vector3(-0.76f, 1.82f, 0.03f),
-            new Vector3(-0.44f, 1.82f, 0.03f),
-            new Vector3(-0.76f, 1.61f, 0.03f),
-            new Vector3(-0.44f, 1.61f, 0.03f),
+            new Vector3(-0.76086f, 2.10f, 0.03f),
+            new Vector3(-0.43914f, 2.10f, 0.03f),
+            new Vector3(-0.76086f, 1.74f, 0.03f),
+            new Vector3(-0.43914f, 1.74f, 0.03f),
+            new Vector3(-0.76086f, 1.38f, 0.03f),
+            new Vector3(-0.43914f, 1.38f, 0.03f),
         };
 
-        private static readonly Vector3 AuxFallbackAnchor = new Vector3(-0.60f, 1.82f, 0.03f);
+        private static readonly Vector3 AuxFallbackAnchor = new Vector3(-0.60f, 1.74f, 0.03f);
 
         public TV_GearSlotLayer(Map map) : base(map)
         {
