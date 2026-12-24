@@ -7,8 +7,9 @@ namespace RimDigitalLife.TacticalVest
 {
     /// <summary>
     /// 悬浮装备绘制层。MapDrawer 会自动实例化所有 MapDrawLayer 的非 SectionLayer 子类，每帧调用 DrawLayer。
-    /// 飞行单元以脚下圆盘贴地跟随，货箱始终在身后侧腰，手臂武装在右手侧，悬浮炮在右上方，
-    /// 力场与掩体投射器悬浮在身体左侧；六件辅助套件在头顶左上方按 2 列 3 行紧密拼合排列，并随朝向旋转。
+    /// 飞行单元以脚下圆盘贴脚并跟随佩戴者悬浮，货箱按朝向放在身后近地面位置，手臂武装在右手侧，
+    /// 悬浮炮在右上方，力场与掩体投射器悬浮在身体左侧；六件辅助套件在头顶左上方按屏幕水平接缝拼成
+    /// 2 列 3 行，不随朝向翻折，任何视角都保持整齐。
     /// </summary>
     public class TV_GearSlotLayer : MapDrawLayer
     {
@@ -21,11 +22,13 @@ namespace RimDigitalLife.TacticalVest
         private const float ProjectorScale = 0.58f;
         private const float CarryScale = 0.72f;
         private const float FlightScale = 0.95f;
+        // 小人立姿贴图1格高，脚底约在 DrawPos.z - 0.44；圆盘顶面略高于中心，中心放在 -0.70 让顶面对齐脚底
+        private const float FlightZOffset = 0.70f;
 
         private static readonly Dictionary<string, Graphic> ScaledGraphics = new Dictionary<string, Graphic>();
 
-        // 辅助套件头顶左上方组合区：2 列 3 行，每行是一对相邻套件。
-        // 锚点坐标：x=右侧偏移（负数为左），y=高度偏移，z=前方偏移（正数朝前）。
+        // 辅助套件头顶左上方组合区：屏幕对齐的 2 列 3 行，每行是一对贴图接缝正对的相邻套件。
+        // 偏移量：x=屏幕横向，y=沿世界z的屏幕纵向；列间距0.32172与双联贴图接缝像素对齐。
         private static readonly string[] AuxSlotDefNames = new string[]
         {
             "TV_Hediff_SuiteResearch",
@@ -36,17 +39,17 @@ namespace RimDigitalLife.TacticalVest
             "TV_Hediff_SuiteRecovery",
         };
 
-        private static readonly Vector3[] AuxSlotAnchors = new Vector3[]
+        private static readonly Vector2[] AuxSlotOffsets = new Vector2[]
         {
-            new Vector3(-0.76086f, 2.10f, 0.03f),
-            new Vector3(-0.43914f, 2.10f, 0.03f),
-            new Vector3(-0.76086f, 1.74f, 0.03f),
-            new Vector3(-0.43914f, 1.74f, 0.03f),
-            new Vector3(-0.76086f, 1.38f, 0.03f),
-            new Vector3(-0.43914f, 1.38f, 0.03f),
+            new Vector2(-0.76086f, 1.90f),
+            new Vector2(-0.43914f, 1.90f),
+            new Vector2(-0.76086f, 1.35f),
+            new Vector2(-0.43914f, 1.35f),
+            new Vector2(-0.76086f, 0.80f),
+            new Vector2(-0.43914f, 0.80f),
         };
 
-        private static readonly Vector3 AuxFallbackAnchor = new Vector3(-0.60f, 1.74f, 0.03f);
+        private static readonly Vector2 AuxFallbackOffset = new Vector2(-0.60f, 1.35f);
 
         public TV_GearSlotLayer(Map map) : base(map)
         {
@@ -126,10 +129,9 @@ namespace RimDigitalLife.TacticalVest
 
                 if (HediffComp_GearSlots.IsFootOnly(equipped.def))
                 {
-                    // 飞行单元贴在小人脚下：以影子所在的落脚格为基准；悬浮补丁会把 Pawn.DrawPos 沿 z 抬高，
-                    // 这里扣掉同源偏移并压到地面高度，圆盘素材随朝向一致显示。
-                    Vector3 hoverOffset = TVHoverUtility.IsHovering(pawn) ? TVHoverUtility.OffsetFor(pawn) : Vector3.zero;
-                    Vector3 pos = new Vector3(basePos.x - hoverOffset.x, 0.02f, basePos.z - hoverOffset.z);
+                    // 飞行单元贴在脚底：精灵平面沿世界z铺开，脚底在 DrawPos.z 下方约0.44，
+                    // 直接沿用 basePos 的高度与悬浮偏移，圆盘便随小人一起上下浮动。
+                    Vector3 pos = new Vector3(basePos.x, basePos.y, basePos.z - FlightZOffset);
                     DrawScaled(itemDef, pos, FlightScale);
                     continue;
                 }
@@ -138,8 +140,8 @@ namespace RimDigitalLife.TacticalVest
                 {
                     if (carryDrawn) continue;
                     carryDrawn = true;
-                    // 货箱悬浮在身后侧腰位置：降低高度并向后偏移，避免面向南（朝玩家）时压在头顶
-                    Vector3 carryPos = LocalPos(basePos, right, forward, 0.40f, -0.70f, 0.30f, bob);
+                    // 货箱按朝向放在屏幕空间的身后近地面位置，朝南时居中藏在背后被小人图层遮住
+                    Vector3 carryPos = CarryPos(basePos, rot, bob);
                     DrawScaled(itemDef, carryPos, CarryScale);
                     continue;
                 }
@@ -196,26 +198,59 @@ namespace RimDigitalLife.TacticalVest
                 if (equipped == null) continue;
                 ThingDef itemDef = TVGearRegistry.ItemFor(equipped.def);
                 if (itemDef == null || itemDef.graphic == null) continue;
-                Vector3 anchor = AuxAnchorFor(equipped.def);
-                Vector3 pos = LocalPos(basePos, right, forward, anchor.x, anchor.z, anchor.y, bob);
+                Vector2 offset = AuxOffsetFor(equipped.def);
+                // 屏幕对齐：横向直接用世界x，纵向用世界z，不随小人朝向旋转翻折
+                Vector3 pos = new Vector3(basePos.x + offset.x, basePos.y + bob, basePos.z + offset.y);
                 DrawScaled(itemDef, pos, AuxScale);
             }
         }
 
         /// <summary>查找辅助装备在头顶左上方组合区里的固定小分区。</summary>
-        private static Vector3 AuxAnchorFor(HediffDef hediffDef)
+        private static Vector2 AuxOffsetFor(HediffDef hediffDef)
         {
             string defName = hediffDef != null ? hediffDef.defName : null;
             if (!string.IsNullOrEmpty(defName))
             {
                 // 旧存档兼容：早先直装的掌机归入辅助组合区中央兜底位置
-                if (defName.StartsWith("TV_Hediff_Handheld_") || defName == "TV_Hediff_GameSuite") return AuxFallbackAnchor;
+                if (defName.StartsWith("TV_Hediff_Handheld_") || defName == "TV_Hediff_GameSuite") return AuxFallbackOffset;
                 for (int i = 0; i < AuxSlotDefNames.Length; i++)
                 {
-                    if (AuxSlotDefNames[i] == defName) return AuxSlotAnchors[i];
+                    if (AuxSlotDefNames[i] == defName) return AuxSlotOffsets[i];
                 }
             }
-            return AuxFallbackAnchor;
+            return AuxFallbackOffset;
+        }
+
+        /// <summary>货箱按朝向放在屏幕空间的身后近地面位置。</summary>
+        private static Vector3 CarryPos(Vector3 basePos, Rot4 rot, float bob)
+        {
+            float xOffset;
+            float zOffset;
+            if (rot == Rot4.East)
+            {
+                // 面向右：身后在屏幕左侧，贴地
+                xOffset = -0.70f;
+                zOffset = -0.40f;
+            }
+            else if (rot == Rot4.West)
+            {
+                // 面向左：身后在屏幕右侧，同样贴地，不能沿世界z抬到后脑勺
+                xOffset = 0.70f;
+                zOffset = -0.40f;
+            }
+            else if (rot == Rot4.North)
+            {
+                // 面向北：身后在屏幕下方偏右
+                xOffset = 0.40f;
+                zOffset = -0.70f;
+            }
+            else
+            {
+                // 面向南（朝屏幕）：居中压在背后脚边，由后画的小人图层遮住
+                xOffset = 0.0f;
+                zOffset = -0.40f;
+            }
+            return new Vector3(basePos.x + xOffset, basePos.y + 0.30f + bob, basePos.z + zOffset);
         }
 
         /// <summary>按佩戴者当前朝向把局部坐标（右侧、前方、高度）换算成世界位置。</summary>
