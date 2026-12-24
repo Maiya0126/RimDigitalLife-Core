@@ -18,7 +18,7 @@ namespace RimDigitalLife.TacticalVest
 
         private const float ArmScale = 0.9f;
         private const float FunnelScale = 0.38f;
-        private const float AuxScale = 0.58f;
+        private const float AuxScale = 0.50f;
         private const float ProjectorScale = 0.58f;
         private const float CarryScale = 0.72f;
         private const float FlightScale = 0.95f;
@@ -28,7 +28,7 @@ namespace RimDigitalLife.TacticalVest
         private static readonly Dictionary<string, Graphic> ScaledGraphics = new Dictionary<string, Graphic>();
 
         // 辅助套件头顶左上方组合区：屏幕对齐的 2 列 3 行，每行是一对贴图接缝正对的相邻套件。
-        // 偏移量：x=屏幕横向，y=沿世界z的屏幕纵向；列间距0.32172与双联贴图接缝像素对齐。
+        // 偏移量：x=屏幕横向，y=沿世界z的屏幕纵向；列间距0.27734与0.50缩放下的双联贴图接缝对齐。
         private static readonly string[] AuxSlotDefNames = new string[]
         {
             "TV_Hediff_SuiteResearch",
@@ -41,15 +41,15 @@ namespace RimDigitalLife.TacticalVest
 
         private static readonly Vector2[] AuxSlotOffsets = new Vector2[]
         {
-            new Vector2(-0.76086f, 1.90f),
-            new Vector2(-0.43914f, 1.90f),
-            new Vector2(-0.76086f, 1.35f),
-            new Vector2(-0.43914f, 1.35f),
-            new Vector2(-0.76086f, 0.80f),
-            new Vector2(-0.43914f, 0.80f),
+            new Vector2(-0.73867f, 1.74f),
+            new Vector2(-0.46133f, 1.74f),
+            new Vector2(-0.73867f, 1.27f),
+            new Vector2(-0.46133f, 1.27f),
+            new Vector2(-0.73867f, 0.80f),
+            new Vector2(-0.46133f, 0.80f),
         };
 
-        private static readonly Vector2 AuxFallbackOffset = new Vector2(-0.60f, 1.35f);
+        private static readonly Vector2 AuxFallbackOffset = new Vector2(-0.60f, 1.27f);
 
         public TV_GearSlotLayer(Map map) : base(map)
         {
@@ -246,9 +246,9 @@ namespace RimDigitalLife.TacticalVest
             }
             else
             {
-                // 面向南（朝屏幕）：居中压在背后脚边，由后画的小人图层遮住
-                xOffset = 0.0f;
-                zOffset = -0.40f;
+                // 面向南（朝屏幕）：货箱放到小人北侧身后，z大于小人与脚下圆盘，深度上位于它们后面
+                float bobScale = 0.2f;
+                return new Vector3(basePos.x, basePos.y + 0.01f + bob * bobScale, basePos.z + 0.14f);
             }
             return new Vector3(basePos.x + xOffset, basePos.y + 0.30f + bob, basePos.z + zOffset);
         }
