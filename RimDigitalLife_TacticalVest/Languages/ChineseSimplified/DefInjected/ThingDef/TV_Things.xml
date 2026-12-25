@@ -7,9 +7,9 @@
   <TV_Equip_FieldProjector.label>悬浮力场投射器</TV_Equip_FieldProjector.label>
   <TV_Equip_FieldProjector.description>悬浮在穿戴者身旁的防御力场投射器。穿戴时在佩戴者周围形成贴身能量护盾，也可掷出部署为靠数码终端供能的范围护盾。</TV_Equip_FieldProjector.description>
   <TV_Equip_BladeArm.label>悬浮斩击臂</TV_Equip_BladeArm.label>
-  <TV_Equip_BladeArm.description>装有单分子刀刃的悬浮机械臂。</TV_Equip_BladeArm.description>
+  <TV_Equip_BladeArm.description>悬浮在佩戴者右侧的巨型机械臂，装有单分子刀刃，可与电磁打击臂同时装备。</TV_Equip_BladeArm.description>
   <TV_Equip_RailPistol.label>悬浮炮</TV_Equip_RailPistol.label>
-  <TV_Equip_RailPistol.description>平时收拢成簇环绕在佩戴者身旁的悬浮炮。下达攻击指令后会展开为三瓣飞向目标，可攻击敌对目标、野生动物、墙壁与建筑，连续追踪齐射后返回。每次齐射消耗耐久。</TV_Equip_RailPistol.description>
+  <TV_Equip_RailPistol.description>背负在身后的大型悬浮炮箱。下达攻击指令后会从箱中放出三瓣悬浮炮，每瓣连续发射三道青色激光，目标倒下后会自动寻找 10 格内的下一个敌对目标，打完后返回炮箱。每次出击消耗 40 点耐久。</TV_Equip_RailPistol.description>
   <TV_Equip_FlightUnit.label>悬浮飞行单元</TV_Equip_FlightUnit.label>
   <TV_Equip_FlightUnit.description>让穿戴者可以持续滞空的悬浮推进单元。</TV_Equip_FlightUnit.description>
   <TV_Equip_ResearchSuite.label>悬浮研究套件</TV_Equip_ResearchSuite.label>
@@ -19,13 +19,13 @@
   <TV_Equip_CareKit.label>悬浮护理套件</TV_Equip_CareKit.label>
   <TV_Equip_CareKit.description>维持佩戴者玩耍与食物需求的护理模块，适合婴儿、儿童以及需要照顾的人佩戴。</TV_Equip_CareKit.description>
   <TV_Equip_CoverProjector.label>悬浮掩体投射器</TV_Equip_CoverProjector.label>
-  <TV_Equip_CoverProjector.description>一次性消耗的悬浮投射器，在指定位置生成一道数码掩体，用完即毁。</TV_Equip_CoverProjector.description>
+  <TV_Equip_CoverProjector.description>背负在身后的大型悬浮投射箱，在指定位置生成一道数码掩体。箱内可储存四次投射，用完最后一次后损毁。</TV_Equip_CoverProjector.description>
   <TV_CoverProjectorCover.label>数码掩体</TV_CoverProjectorCover.label>
   <TV_CoverProjectorCover.description>投射到地面的临时硬光掩体，能挡下部分来袭火力，可以穿越，一段时间后自动消散。</TV_CoverProjectorCover.description>
   <TV_SuppressVest.label>悬浮抑制背心</TV_SuppressVest.label>
   <TV_SuppressVest.description>发给奴隶与囚犯的管控服。像奴隶项圈一样维持压制，并缓慢消磨囚犯的招募抵抗。</TV_SuppressVest.description>
   <TV_Equip_EMPArm.label>悬浮电磁打击臂</TV_Equip_EMPArm.label>
-  <TV_Equip_EMPArm.description>带电磁脉冲发生器的悬浮机械臂。近战命中会眩晕目标，对机械族额外造成EMP伤害。</TV_Equip_EMPArm.description>
+  <TV_Equip_EMPArm.description>悬浮在佩戴者左侧的巨型机械臂，带电磁脉冲发生器。近战命中会眩晕目标，对机械族额外造成EMP伤害，可与斩击臂同时装备。</TV_Equip_EMPArm.description>
   <TV_Equip_SuiteFarming.label>悬浮农业套件</TV_Equip_SuiteFarming.label>
   <TV_Equip_SuiteFarming.description>提升种植速度与收获产量的悬浮农业模块。启用奥德赛时还会提升捕鱼效率与渔获。</TV_Equip_SuiteFarming.description>
   <TV_Equip_SuiteIndustry.label>悬浮工业套件</TV_Equip_SuiteIndustry.label>
@@ -34,8 +34,8 @@
   <TV_Equip_SuiteChores.description>提升清洁、医疗护理、手术与屠宰效率的悬浮杂务模块。</TV_Equip_SuiteChores.description>
   <TV_Equip_SuiteRecovery.label>悬浮康复套件</TV_Equip_SuiteRecovery.label>
   <TV_Equip_SuiteRecovery.description>提升免疫力增长与伤口愈合速度，并改善休息效果的悬浮康复模块。</TV_Equip_SuiteRecovery.description>
-  <TV_Equip_CarryRack.label>悬浮货箱</TV_Equip_CarryRack.label>
-  <TV_Equip_CarryRack.description>跟随佩戴者悬浮的小型货箱，装载补给并提升负重上限。负重加成数值可在模组设置中调整。</TV_Equip_CarryRack.description>
+  <TV_Equip_CarryRack.label>悬浮背包</TV_Equip_CarryRack.label>
+  <TV_Equip_CarryRack.description>挂在背后的悬浮背包，跟随佩戴者装载补给并提升负重上限。负重加成数值可在模组设置中调整。</TV_Equip_CarryRack.description>
   <TV_Equip_GameSuite.label>悬浮娱乐套件（旧）</TV_Equip_GameSuite.label>
   <TV_Equip_GameSuite.description>旧存档保留的娱乐悬浮套件，已不再提供配方与装备入口。读档时会自动归还挂载的掌机并移除套件。</TV_Equip_GameSuite.description>
   <TV_FunnelSwarm.label>悬浮炮编队</TV_FunnelSwarm.label>

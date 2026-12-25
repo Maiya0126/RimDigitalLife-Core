@@ -229,7 +229,6 @@ namespace RimDigitalLife.TacticalVest
                 if (itemDef == null || itemDef.IsApparel) continue;
                 if (!CategoryAllowed(pair.Value)) continue;
                 if (IsFootOnly(pair.Value) && HasFootOnlyGear()) continue;
-                if (IsArmGear(pair.Value) && HasArmGear()) continue;
                 if (!pawn.inventory.innerContainer.Any((Thing t) => t.def == itemDef)) continue;
                 ThingDef captured = itemDef;
                 options.Add(new FloatMenuOption(captured.LabelCap, delegate { GearEquipUtility.EquipFromInventory(pawn, target, captured); }));
@@ -274,7 +273,6 @@ namespace RimDigitalLife.TacticalVest
             if (pawn == null || pawn.health == null || pawn.health.hediffSet == null) return false;
             if (!CategoryAllowed(hediffDef)) return false;
             if (IsFootOnly(hediffDef) && HasFootOnlyGear()) return false;
-            if (IsArmGear(hediffDef) && HasArmGear()) return false;
 
             EnsureSlots();
             GearSlot free = null;

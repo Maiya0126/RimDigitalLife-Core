@@ -17,13 +17,16 @@ namespace RimDigitalLife.TacticalVest
         /// <summary>一次展开投放的浮游炮瓣数。</summary>
         public int petalCount = 3;
 
+        /// <summary>每瓣每次出击可连续射击的次数。</summary>
+        public int shotsPerPetal = 3;
+
         /// <summary>每瓣命中造成的伤害。</summary>
-        public float damage = 12f;
+        public float damage = 8f;
 
         public float armorPenetration = 12f;
 
         /// <summary>每次发射消耗的耐久。</summary>
-        public float durabilityPerVolley = 20f;
+        public float durabilityPerVolley = 40f;
 
         public HediffCompProperties_FunnelLauncher()
         {
@@ -56,8 +59,12 @@ namespace RimDigitalLife.TacticalVest
 
             Command_Action cmd = new Command_Action();
             cmd.defaultLabel = "TV_Command_FireFunnels".Translate();
+            int shots = Props.shotsPerPetal > 0 ? Props.shotsPerPetal : 3;
             cmd.defaultDesc = "TV_Command_FireFunnelsDesc".Translate(
-                TacticalVestSettings.FunnelRange.ToString("F0"), Props.petalCount.ToString());
+                TacticalVestSettings.FunnelRange.ToString("F0"),
+                Props.petalCount.ToString(),
+                shots.ToString(),
+                TacticalVestSettings.FunnelDurabilityCost.ToString("F0"));
             Texture2D icon = ContentFinder<Texture2D>.Get("TV/TV_Equip_RailPistol", false);
             cmd.icon = icon != null ? icon : TexCommand.Attack;
             cmd.action = delegate { BeginTarget(pawn); };
@@ -109,13 +116,28 @@ namespace RimDigitalLife.TacticalVest
                 return;
             }
 
+            List<Thing> active = map.listerThings.ThingsOfDef(TVDefOf.TV_FunnelSwarm);
+            if (active != null)
+            {
+                for (int i = 0; i < active.Count; i++)
+                {
+                    TV_FunnelSwarm existing = active[i] as TV_FunnelSwarm;
+                    if (existing != null && existing.OwnedBy(pawn))
+                    {
+                        Messages.Message("TV_FunnelStillActive".Translate(), MessageTypeDefOf.RejectInput, false);
+                        return;
+                    }
+                }
+            }
+
             TV_FunnelSwarm swarm = ThingMaker.MakeThing(TVDefOf.TV_FunnelSwarm, null) as TV_FunnelSwarm;
             if (swarm == null) return;
             GenSpawn.Spawn(swarm, pawn.PositionHeld, map, WipeMode.Vanish);
             int petals = Props.petalCount > 0 ? Props.petalCount : 3;
+            int shots = Props.shotsPerPetal > 0 ? Props.shotsPerPetal : 3;
             float damage = TacticalVestSettings.FunnelDamage;
             float armorPen = Props.armorPenetration > 0f ? Props.armorPenetration : 12f;
-            swarm.Launch(pawn, target, damage, armorPen, petals);
+            swarm.Launch(pawn, target, damage, armorPen, petals, shots);
 
             lastFireTick = now;
             float durabilityCost = TacticalVestSettings.FunnelDurabilityCost;

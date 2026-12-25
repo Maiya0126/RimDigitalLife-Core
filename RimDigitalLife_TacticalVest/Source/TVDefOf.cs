@@ -15,6 +15,12 @@ namespace RimDigitalLife.TacticalVest
         public static HediffDef TV_Hediff_RailPistol;
         public static HediffDef TV_Hediff_CarryRack;
         public static HediffDef TV_Hediff_GameSuite;
+        public static HediffDef TV_Hediff_SuiteResearch;
+        public static HediffDef TV_Hediff_SuiteIndustry;
+        public static HediffDef TV_Hediff_SuiteFarming;
+        public static HediffDef TV_Hediff_SuiteChores;
+        public static HediffDef TV_Hediff_CareKit;
+        public static HediffDef TV_Hediff_SuiteRecovery;
         public static ThingDef TV_Equip_GameSuite;
         public static ThingDef TV_FlyingDeployerPod;
         public static ThingDef TV_FunnelSwarm;

@@ -11,6 +11,7 @@ namespace RimDigitalLife.TacticalVest
     {
         public ThingDef coverDef;
         public float range = 8f;
+        public int maxCharges = 4;
 
         public HediffCompProperties_CoverProjector()
         {
@@ -18,10 +19,36 @@ namespace RimDigitalLife.TacticalVest
         }
     }
 
-    /// <summary>掩体投射器：点选地面后在落点生成一座临时掩体，随后消耗本件装备。</summary>
+    /// <summary>掩体投射器：点选地面后在落点生成一座临时掩体，箱内可储存多次投射，耗尽后装备损毁。</summary>
     public class HediffComp_CoverProjector : HediffComp
     {
+        private int remainingCharges = -1;
+
         public HediffCompProperties_CoverProjector Props => (HediffCompProperties_CoverProjector)props;
+
+        private int MaxCharges
+        {
+            get { return Props != null && Props.maxCharges > 0 ? Props.maxCharges : 4; }
+        }
+
+        private int RemainingCharges
+        {
+            get
+            {
+                if (remainingCharges < 0) remainingCharges = MaxCharges;
+                return remainingCharges;
+            }
+        }
+
+        public override void CompExposeData()
+        {
+            base.CompExposeData();
+            Scribe_Values.Look(ref remainingCharges, "TV_coverProjectorCharges", -1);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                if (remainingCharges < 0) remainingCharges = MaxCharges;
+            }
+        }
 
         public override IEnumerable<Gizmo> CompGetGizmos()
         {
@@ -30,9 +57,11 @@ namespace RimDigitalLife.TacticalVest
             if (pawn.Faction != Faction.OfPlayer) yield break;
             if (Props == null || Props.coverDef == null) yield break;
 
+            int remaining = RemainingCharges;
+            int max = MaxCharges;
             Command_Action cmd = new Command_Action();
-            cmd.defaultLabel = "TV_Command_DeployCover".Translate();
-            cmd.defaultDesc = "TV_Command_DeployCoverDesc".Translate();
+            cmd.defaultLabel = "TV_Command_DeployCoverLabel".Translate(remaining.ToString(), max.ToString());
+            cmd.defaultDesc = "TV_Command_DeployCoverDesc".Translate(remaining.ToString(), max.ToString());
             Texture2D icon = ContentFinder<Texture2D>.Get("TV/TV_Equip_CoverProjector", false);
             cmd.icon = icon != null ? icon : TexCommand.Attack;
             cmd.action = delegate { BeginDeploy(pawn); };
@@ -79,13 +108,15 @@ namespace RimDigitalLife.TacticalVest
 
         private void Deploy(Pawn pawn, Map map, IntVec3 cell)
         {
-            // 生成飞行投影舱，由它从佩戴者飞向落点，落地后自己生成掩体
+            if (RemainingCharges <= 0) return;
+            // 生成飞行投影舱，由它从背后掩体箱飞向落点，落地后自己生成掩体
             TV_FlyingDeployer pod = GenSpawn.Spawn(TVDefOf.TV_FlyingDeployerPod, cell, map, WipeMode.Vanish) as TV_FlyingDeployer;
             if (pod != null)
             {
-                pod.LaunchToCell(cell, pawn.DrawPos, Props.coverDef, 40);
+                pod.LaunchToCell(cell, TV_GearSlotLayer.GetCoverBoxPos(pawn), Props.coverDef, 40);
             }
-            ConsumeSelf(pawn);
+            remainingCharges = RemainingCharges - 1;
+            if (remainingCharges <= 0) ConsumeSelf(pawn);
         }
 
         private void ConsumeSelf(Pawn pawn)

@@ -5,9 +5,9 @@
   <TV_Hediff_FieldProjector.label>力场投射器</TV_Hediff_FieldProjector.label>
   <TV_Hediff_FieldProjector.description>悬浮防御力场投射器。穿戴时在佩戴者周围形成贴身能量护盾，也可掷出部署为范围更大的临时护盾。</TV_Hediff_FieldProjector.description>
   <TV_Hediff_BladeArm.label>斩击臂</TV_Hediff_BladeArm.label>
-  <TV_Hediff_BladeArm.description>悬浮近战斩击臂。</TV_Hediff_BladeArm.description>
+  <TV_Hediff_BladeArm.description>悬浮在佩戴者右侧的巨型近战斩击臂，可与电磁打击臂同时装备。</TV_Hediff_BladeArm.description>
   <TV_Hediff_RailPistol.label>悬浮炮</TV_Hediff_RailPistol.label>
-  <TV_Hediff_RailPistol.description>平时收拢成簇环绕在佩戴者身旁的悬浮炮，攻击时展开三瓣飞向目标追踪齐射，可攻击敌对目标、野生动物、墙壁与建筑。</TV_Hediff_RailPistol.description>
+  <TV_Hediff_RailPistol.description>收拢在背后炮箱里的悬浮炮。下达攻击指令后从炮箱放出三瓣，每瓣连续发射三道青色激光，目标倒下后会自动寻找 10 格内的下一个敌对目标，打完后返回炮箱。</TV_Hediff_RailPistol.description>
   <TV_Hediff_FlightUnit.label>飞行单元</TV_Hediff_FlightUnit.label>
   <TV_Hediff_FlightUnit.description>悬浮推进单元，可让佩戴者跃过障碍跳到指定位置，每次跳跃消耗耐久。</TV_Hediff_FlightUnit.description>
   <TV_Hediff_SuiteResearch.label>研究套件</TV_Hediff_SuiteResearch.label>
@@ -15,11 +15,11 @@
   <TV_Hediff_CareKit.label>护理套件</TV_Hediff_CareKit.label>
   <TV_Hediff_CareKit.description>悬浮护理模块，持续维持佩戴者的玩耍与食物需求。</TV_Hediff_CareKit.description>
   <TV_Hediff_CoverProjector.label>掩体投射器</TV_Hediff_CoverProjector.label>
-  <TV_Hediff_CoverProjector.description>可部署一次数码掩体的一次性悬浮投射器。</TV_Hediff_CoverProjector.description>
+  <TV_Hediff_CoverProjector.description>背负在身后的巨型悬浮投射箱，可在指定位置投射数码掩体。箱内可储存四次投射，用完最后一次后损毁。</TV_Hediff_CoverProjector.description>
   <TV_Hediff_Suppression.label>被压制</TV_Hediff_Suppression.label>
   <TV_Hediff_Suppression.description>正被悬浮抑制背心持续压制。佩戴者为囚犯时，招募抵抗会缓慢下降。</TV_Hediff_Suppression.description>
   <TV_Hediff_EMPArm.label>电磁打击臂</TV_Hediff_EMPArm.label>
-  <TV_Hediff_EMPArm.description>悬浮电磁打击臂。近战命中会眩晕目标，对机械族额外造成EMP伤害。</TV_Hediff_EMPArm.description>
+  <TV_Hediff_EMPArm.description>悬浮在佩戴者左侧的巨型电磁打击臂。近战命中会眩晕目标，对机械族额外造成EMP伤害，可与斩击臂同时装备。</TV_Hediff_EMPArm.description>
   <TV_Hediff_SuiteFarming.label>农业套件</TV_Hediff_SuiteFarming.label>
   <TV_Hediff_SuiteFarming.description>提升种植速度与收获产量，启用奥德赛时还会提升捕鱼效率与渔获。</TV_Hediff_SuiteFarming.description>
   <TV_Hediff_SuiteIndustry.label>工业套件</TV_Hediff_SuiteIndustry.label>
@@ -28,8 +28,8 @@
   <TV_Hediff_SuiteChores.description>提升清洁、医疗护理、手术与屠宰效率。</TV_Hediff_SuiteChores.description>
   <TV_Hediff_SuiteRecovery.label>康复套件</TV_Hediff_SuiteRecovery.label>
   <TV_Hediff_SuiteRecovery.description>提升免疫力增长与伤口愈合速度，并改善休息效果。</TV_Hediff_SuiteRecovery.description>
-  <TV_Hediff_CarryRack.label>悬浮货箱</TV_Hediff_CarryRack.label>
-  <TV_Hediff_CarryRack.description>跟随佩戴者悬浮的货箱，提升的负重上限由模组设置决定。</TV_Hediff_CarryRack.description>
+  <TV_Hediff_CarryRack.label>悬浮背包</TV_Hediff_CarryRack.label>
+  <TV_Hediff_CarryRack.description>挂在背后的悬浮背包，跟随佩戴者并装载补给，提升的负重上限由模组设置决定。</TV_Hediff_CarryRack.description>
   <TV_Hediff_GameSuite.label>娱乐套件（旧）</TV_Hediff_GameSuite.label>
   <TV_Hediff_GameSuite.description>旧存档兼容用的娱乐套件，读档后自动归还挂载掌机并移除。</TV_Hediff_GameSuite.description>
   <TV_Hediff_Handheld_RiDS.label>RiDS</TV_Hediff_Handheld_RiDS.label>

@@ -9,7 +9,8 @@
   <TV_Tip_DeviceSync>Digital devices worn: {0}, research speed +{1}%</TV_Tip_DeviceSync>
   <TV_Tip_NeedSoother>Keeping needs topped up: {0}</TV_Tip_NeedSoother>
   <TV_Command_DeployCover>Deploy digital cover</TV_Command_DeployCover>
-  <TV_Command_DeployCoverDesc>Pick a spot to project a temporary digital barricade. The projector is destroyed after use.</TV_Command_DeployCoverDesc>
+  <TV_Command_DeployCoverLabel>Deploy digital cover ({0}/{1})</TV_Command_DeployCoverLabel>
+  <TV_Command_DeployCoverDesc>Pick a spot to project a temporary digital barricade from the cover box on your back. {0} / {1} charges remain; the projector is destroyed when the last charge is used.</TV_Command_DeployCoverDesc>
   <TV_Command_FlightJump>Jet jump</TV_Command_FlightJump>
   <TV_Command_FlightJumpDesc>Leap over obstacles to a spot within {0} tiles. Each jump drains durability.</TV_Command_FlightJumpDesc>
   <TV_Tip_Resistance>Recruit resistance: {0}</TV_Tip_Resistance>
@@ -20,12 +21,12 @@
   <TV_RecallNoWearer>No wearer with a free slot nearby.</TV_RecallNoWearer>
   <TV_CoverCountdown>Cover: {0}s</TV_CoverCountdown>
   <TV_FootGearAlreadyEquipped>Another foot-mounted floating gear is already equipped.</TV_FootGearAlreadyEquipped>
-  <TV_ArmGearAlreadyEquipped>A floating arm weapon is already equipped. Only one arm weapon can be equipped at a time.</TV_ArmGearAlreadyEquipped>
   <TV_Command_FireFunnels>Fire cannon pods</TV_Command_FireFunnels>
-  <TV_Command_FireFunnelsDesc>Spread {1} cannon pods to chase any target within {0} tiles (hostile pawns, wildlife, walls and buildings) and fire {1} shots. Each volley drains durability.</TV_Command_FireFunnelsDesc>
+  <TV_Command_FireFunnelsDesc>Launch {1} petals from the cannon box on your back at a target within {0} tiles. Each petal fires {2} cyan laser shots, automatically moves on to another hostile within 10 tiles if its target falls, and returns to the box when done. Each sortie drains {3} durability.</TV_Command_FireFunnelsDesc>
   <TV_FunnelOnCooldown>Cannon pods are recharging, ready in {0} seconds.</TV_FunnelOnCooldown>
-  <TV_Settings_CarryHeader>Floating cargo pod</TV_Settings_CarryHeader>
-  <TV_Settings_CarryDesc>Extra carrying capacity granted by the floating cargo pod. Range {0} to {1}, default {2}.</TV_Settings_CarryDesc>
+  <TV_FunnelStillActive>The previous cannon petals have not all returned to the box yet.</TV_FunnelStillActive>
+  <TV_Settings_CarryHeader>Floating backpack</TV_Settings_CarryHeader>
+  <TV_Settings_CarryDesc>Extra carrying capacity granted by the floating backpack. Range {0} to {1}, default {2}.</TV_Settings_CarryDesc>
   <TV_Settings_CarryBonus>Extra carrying capacity</TV_Settings_CarryBonus>
   <TV_Command_GearSlots>Floating gear</TV_Command_GearSlots>
   <TV_Command_GearSlotsDesc>Open the floating gear window to view and change the gear in each slot.</TV_Command_GearSlotsDesc>
@@ -56,15 +57,15 @@
   <TV_Settings_Hint>Changes apply immediately and save automatically. Use the close button below to return to the game.</TV_Settings_Hint>
   <TV_Settings_Status>CONFIG LINK SYNCED</TV_Settings_Status>
   <TV_Settings_StatusSub>{0} tunable parameters</TV_Settings_StatusSub>
-  <TV_Settings_CarryBonusDesc>Extra carrying capacity provided by the floating cargo pod.</TV_Settings_CarryBonusDesc>
-  <TV_Settings_FunnelDamage>Damage per pod</TV_Settings_FunnelDamage>
-  <TV_Settings_FunnelDamageDesc>Damage dealt by each cannon pod hit.</TV_Settings_FunnelDamageDesc>
+  <TV_Settings_CarryBonusDesc>Extra carrying capacity provided by the floating backpack.</TV_Settings_CarryBonusDesc>
+  <TV_Settings_FunnelDamage>Damage per laser</TV_Settings_FunnelDamage>
+  <TV_Settings_FunnelDamageDesc>Damage dealt by each cyan laser hit.</TV_Settings_FunnelDamageDesc>
   <TV_Settings_FunnelRange>Lock range</TV_Settings_FunnelRange>
   <TV_Settings_FunnelRangeDesc>Maximum distance for selecting a target.</TV_Settings_FunnelRangeDesc>
   <TV_Settings_FunnelCooldown>Recharge time</TV_Settings_FunnelCooldown>
-  <TV_Settings_FunnelCooldownDesc>Cooldown between cannon volleys.</TV_Settings_FunnelCooldownDesc>
-  <TV_Settings_FunnelDurability>Volley durability</TV_Settings_FunnelDurability>
-  <TV_Settings_FunnelDurabilityDesc>Durability consumed by each volley.</TV_Settings_FunnelDurabilityDesc>
+  <TV_Settings_FunnelCooldownDesc>Cooldown between cannon sorties.</TV_Settings_FunnelCooldownDesc>
+  <TV_Settings_FunnelDurability>Durability per sortie</TV_Settings_FunnelDurability>
+  <TV_Settings_FunnelDurabilityDesc>Durability consumed each time all three petals are launched.</TV_Settings_FunnelDurabilityDesc>
   <TV_Settings_FlightRange>Jump range</TV_Settings_FlightRange>
   <TV_Settings_FlightRangeDesc>Maximum distance of the jump target.</TV_Settings_FlightRangeDesc>
   <TV_Settings_FlightCooldown>Jump cooldown</TV_Settings_FlightCooldown>

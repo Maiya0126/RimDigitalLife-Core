@@ -6,50 +6,58 @@ using Verse;
 namespace RimDigitalLife.TacticalVest
 {
     /// <summary>
-    /// 悬浮装备绘制层。MapDrawer 会自动实例化所有 MapDrawLayer 的非 SectionLayer 子类，每帧调用 DrawLayer。
-    /// 飞行单元以脚下圆盘贴脚并跟随佩戴者悬浮，货箱按朝向放在身后近地面位置，手臂武装在右手侧，
-    /// 悬浮炮在右上方，力场与掩体投射器悬浮在身体左侧；六件辅助套件在头顶左上方按屏幕水平接缝拼成
-    /// 2 列 3 行，不随朝向翻折，任何视角都保持整齐。
+    /// 悬浮装备绘制层。所有悬浮件都在小人图层之下，按屏幕深度从远到近排序绘制。
+    /// 飞行单元以脚下圆盘贴脚并跟随悬浮，货箱按朝向挂在背后，斩击臂在右、电磁打击臂在左，
+    /// 悬浮炮箱在右后、掩体投射器箱在左后；三组辅助套件与力场投射器共四个单元在身后沿椭圆轨道绕圈。
     /// </summary>
     public class TV_GearSlotLayer : MapDrawLayer
     {
         private const int HoverPeriodTicks = 120;
         private const float HoverBobAmplitude = 0.03f;
 
-        private const float ArmScale = 0.9f;
-        private const float FunnelScale = 0.38f;
+        private const float BigArmScale = 1.30f;
+        private const float BigBoxScale = 1.30f;
         private const float AuxScale = 0.50f;
         private const float ProjectorScale = 0.58f;
-        private const float CarryScale = 0.72f;
+        private const float CarryScale = 0.58f;
         private const float FlightScale = 0.95f;
         // 小人立姿贴图1格高，脚底约在 DrawPos.z - 0.44；圆盘顶面略高于中心，中心放在 -0.70 让顶面对齐脚底
         private const float FlightZOffset = 0.70f;
 
+        // 身后辅助环：四个单元沿椭圆轨道均匀绕圈，整圈都在小人身后
+        private const float RingPeriodTicks = 600f;
+        private const float RingCenterZ = 0.50f;
+        private const float RingRadiusX = 0.90f;
+        private const float RingRadiusZ = 0.30f;
+        private const float RingPairHalfSpacing = 0.13867f;
+
+        private const float FunnelBoxX = 0.60f;
+        private const float CoverBoxX = -0.60f;
+        private const float BigBoxY = 0.56f;
+        private const float BigBoxZ = 0.36f;
+        private const float BigArmX = 0.78f;
+        private const float BigArmY = 0.58f;
+        private const float BigArmZ = 0.06f;
+
         private static readonly Dictionary<string, Graphic> ScaledGraphics = new Dictionary<string, Graphic>();
 
-        // 辅助套件头顶左上方组合区：屏幕对齐的 2 列 3 行，每行是一对贴图接缝正对的相邻套件。
-        // 偏移量：x=屏幕横向，y=沿世界z的屏幕纵向；列间距0.27734与0.50缩放下的双联贴图接缝对齐。
-        private static readonly string[] AuxSlotDefNames = new string[]
+        private enum AuxUnit
         {
-            "TV_Hediff_SuiteResearch",
-            "TV_Hediff_SuiteIndustry",
-            "TV_Hediff_SuiteFarming",
-            "TV_Hediff_SuiteChores",
-            "TV_Hediff_CareKit",
-            "TV_Hediff_SuiteRecovery",
-        };
+            ResearchIndustry = 0,
+            FarmingChores = 1,
+            CareRecovery = 2,
+            FieldProjector = 3,
+        }
 
-        private static readonly Vector2[] AuxSlotOffsets = new Vector2[]
+        private class RenderItem
         {
-            new Vector2(-0.73867f, 1.74f),
-            new Vector2(-0.46133f, 1.74f),
-            new Vector2(-0.73867f, 1.27f),
-            new Vector2(-0.46133f, 1.27f),
-            new Vector2(-0.73867f, 0.80f),
-            new Vector2(-0.46133f, 0.80f),
-        };
-
-        private static readonly Vector2 AuxFallbackOffset = new Vector2(-0.60f, 1.27f);
+            public float depth;
+            public int order;
+            public Vector3 pos;
+            public ThingDef itemDef;
+            public float scale;
+            public string customTexPath;
+        }
 
         public TV_GearSlotLayer(Map map) : base(map)
         {
@@ -57,6 +65,18 @@ namespace RimDigitalLife.TacticalVest
 
         public override void Regenerate()
         {
+        }
+
+        public static Vector3 GetFunnelBoxPos(Pawn pawn)
+        {
+            Vector3 b = pawn != null ? pawn.DrawPos : Vector3.zero;
+            return new Vector3(b.x + FunnelBoxX, b.y + BigBoxY, b.z + BigBoxZ);
+        }
+
+        public static Vector3 GetCoverBoxPos(Pawn pawn)
+        {
+            Vector3 b = pawn != null ? pawn.DrawPos : Vector3.zero;
+            return new Vector3(b.x + CoverBoxX, b.y + BigBoxY, b.z + BigBoxZ);
         }
 
         public override void DrawLayer()
@@ -105,18 +125,20 @@ namespace RimDigitalLife.TacticalVest
             float ticks = GenTicks.TicksAbs;
             float phase = (ticks + pawn.thingIDNumber * 71f) / HoverPeriodTicks * Mathf.PI * 2f;
             float bob = Mathf.Sin(phase) * HoverBobAmplitude;
-
             Rot4 rot = pawn.Rotation;
-            Vector3 backward = BackwardVector(rot);
-            Vector3 right = RightVector(rot);
-            Vector3 forward = new Vector3(-backward.x, 0f, -backward.z);
 
-            bool armDrawn = false;
-            bool funnelDrawn = false;
             bool carryDrawn = false;
             bool fieldDrawn = false;
             bool coverDrawn = false;
-            List<int> auxiliary = null;
+            bool bladeDrawn = false;
+            bool empDrawn = false;
+            bool funnelDrawn = false;
+            bool hasResearch = false, hasIndustry = false, hasFarming = false, hasChores = false;
+            bool hasCare = false, hasRecovery = false;
+            List<HediffDef> fallbackAux = null;
+
+            List<RenderItem> items = new List<RenderItem>();
+            int order = 0;
 
             for (int i = 0; i < count; i++)
             {
@@ -129,10 +151,8 @@ namespace RimDigitalLife.TacticalVest
 
                 if (HediffComp_GearSlots.IsFootOnly(equipped.def))
                 {
-                    // 飞行单元贴在脚底：精灵平面沿世界z铺开，脚底在 DrawPos.z 下方约0.44，
-                    // 直接沿用 basePos 的高度与悬浮偏移，圆盘便随小人一起上下浮动。
                     Vector3 pos = new Vector3(basePos.x, basePos.y, basePos.z - FlightZOffset);
-                    DrawScaled(itemDef, pos, FlightScale);
+                    AddItem(items, ref order, basePos.z - FlightZOffset, pos, itemDef, FlightScale, null);
                     continue;
                 }
 
@@ -140,39 +160,42 @@ namespace RimDigitalLife.TacticalVest
                 {
                     if (carryDrawn) continue;
                     carryDrawn = true;
-                    // 货箱按朝向放在屏幕空间的身后近地面位置，朝南时居中藏在背后被小人图层遮住
                     Vector3 carryPos = CarryPos(basePos, rot, bob);
-                    DrawScaled(itemDef, carryPos, CarryScale);
+                    string suffix = rot == Rot4.North ? "North" : rot == Rot4.West ? "West" : rot == Rot4.East ? "East" : "South";
+                    AddItem(items, ref order, carryPos.z, carryPos, itemDef, CarryScale, "TV/TV_Equip_CarryRack_" + suffix);
                     continue;
                 }
 
                 if (equipped.def == TVDefOf.TV_Hediff_FieldProjector)
                 {
-                    // 力场投射器不属于头顶辅助组合区，悬浮在身体左侧肩旁
-                    if (fieldDrawn) continue;
                     fieldDrawn = true;
-                    Vector3 fieldPos = LocalPos(basePos, right, forward, -0.86f, 0.12f, 1.02f, bob);
-                    DrawScaled(itemDef, fieldPos, ProjectorScale);
                     continue;
                 }
 
                 if (equipped.def == TVDefOf.TV_Hediff_CoverProjector)
                 {
-                    // 掩体投射器悬浮在身体左后腰旁，与力场投射器错开
                     if (coverDrawn) continue;
                     coverDrawn = true;
-                    Vector3 coverPos = LocalPos(basePos, right, forward, -0.82f, -0.18f, 0.78f, bob);
-                    DrawScaled(itemDef, coverPos, ProjectorScale);
+                    Vector3 coverPos = new Vector3(basePos.x + CoverBoxX, basePos.y + BigBoxY + bob * 0.6f, basePos.z + BigBoxZ);
+                    AddItem(items, ref order, basePos.z + BigBoxZ, coverPos, itemDef, BigBoxScale, null);
                     continue;
                 }
 
-                if (HediffComp_GearSlots.IsArmGear(equipped.def))
+                if (equipped.def == TVDefOf.TV_Hediff_BladeArm)
                 {
-                    // 斩击臂与电磁打击臂互斥，统一绘制在小人右手边
-                    if (armDrawn) continue;
-                    armDrawn = true;
-                    Vector3 armPos = LocalPos(basePos, right, forward, 0.85f, 0.06f, 1.02f, bob);
-                    DrawScaled(itemDef, armPos, ArmScale);
+                    if (bladeDrawn) continue;
+                    bladeDrawn = true;
+                    Vector3 armPos = new Vector3(basePos.x + BigArmX, basePos.y + BigArmY + bob * 0.8f, basePos.z + BigArmZ);
+                    AddItem(items, ref order, basePos.z + BigArmZ, armPos, itemDef, BigArmScale, null);
+                    continue;
+                }
+
+                if (equipped.def == TVDefOf.TV_Hediff_EMPArm)
+                {
+                    if (empDrawn) continue;
+                    empDrawn = true;
+                    Vector3 armPos = new Vector3(basePos.x - BigArmX, basePos.y + BigArmY + bob * 0.8f, basePos.z + BigArmZ);
+                    AddItem(items, ref order, basePos.z + BigArmZ, armPos, itemDef, BigArmScale, null);
                     continue;
                 }
 
@@ -180,103 +203,165 @@ namespace RimDigitalLife.TacticalVest
                 {
                     if (funnelDrawn) continue;
                     funnelDrawn = true;
-                    Vector3 funnelPos = LocalPos(basePos, right, forward, 0.72f, 0.05f, 1.62f, bob);
-                    DrawFunnelCluster(itemDef, funnelPos, phase);
+                    Vector3 funnelPos = new Vector3(basePos.x + FunnelBoxX, basePos.y + BigBoxY + bob * 0.6f, basePos.z + BigBoxZ);
+                    AddItem(items, ref order, basePos.z + BigBoxZ, funnelPos, itemDef, BigBoxScale, null);
                     continue;
                 }
 
-                if (auxiliary == null) auxiliary = new List<int>();
-                auxiliary.Add(i);
-            }
-
-            if (auxiliary == null) return;
-            for (int a = 0; a < auxiliary.Count; a++)
-            {
-                int index = auxiliary[a];
-                GearSlot slot = comp.slots[index];
-                Hediff equipped = slot.EquipHediff;
-                if (equipped == null) continue;
-                ThingDef itemDef = TVGearRegistry.ItemFor(equipped.def);
-                if (itemDef == null || itemDef.graphic == null) continue;
-                Vector2 offset = AuxOffsetFor(equipped.def);
-                // 屏幕对齐：横向直接用世界x，纵向用世界z，不随小人朝向旋转翻折
-                Vector3 pos = new Vector3(basePos.x + offset.x, basePos.y + bob, basePos.z + offset.y);
-                DrawScaled(itemDef, pos, AuxScale);
-            }
-        }
-
-        /// <summary>查找辅助装备在头顶左上方组合区里的固定小分区。</summary>
-        private static Vector2 AuxOffsetFor(HediffDef hediffDef)
-        {
-            string defName = hediffDef != null ? hediffDef.defName : null;
-            if (!string.IsNullOrEmpty(defName))
-            {
-                // 旧存档兼容：早先直装的掌机归入辅助组合区中央兜底位置
-                if (defName.StartsWith("TV_Hediff_Handheld_") || defName == "TV_Hediff_GameSuite") return AuxFallbackOffset;
-                for (int i = 0; i < AuxSlotDefNames.Length; i++)
+                string defName = equipped.def.defName;
+                if (defName == "TV_Hediff_SuiteResearch") hasResearch = true;
+                else if (defName == "TV_Hediff_SuiteIndustry") hasIndustry = true;
+                else if (defName == "TV_Hediff_SuiteFarming") hasFarming = true;
+                else if (defName == "TV_Hediff_SuiteChores") hasChores = true;
+                else if (defName == "TV_Hediff_CareKit") hasCare = true;
+                else if (defName == "TV_Hediff_SuiteRecovery") hasRecovery = true;
+                else
                 {
-                    if (AuxSlotDefNames[i] == defName) return AuxSlotOffsets[i];
+                    if (fallbackAux == null) fallbackAux = new List<HediffDef>();
+                    fallbackAux.Add(equipped.def);
                 }
             }
-            return AuxFallbackOffset;
+
+            DrawRing(pawn, basePos, bob, ticks, items, ref order, hasResearch, hasIndustry, hasFarming, hasChores, hasCare, hasRecovery, fieldDrawn);
+
+            if (fallbackAux != null)
+            {
+                for (int i = 0; i < fallbackAux.Count; i++)
+                {
+                    HediffDef def = fallbackAux[i];
+                    if (def == null) continue;
+                    ThingDef itemDef = TVGearRegistry.ItemFor(def);
+                    if (itemDef == null || itemDef.graphic == null) continue;
+                    Vector3 pos = new Vector3(basePos.x - 0.60f, basePos.y + bob, basePos.z + 1.27f);
+                    AddItem(items, ref order, pos.z, pos, itemDef, AuxScale, null);
+                }
+            }
+
+            // 深度大的先画（更靠屏幕上方/身后），让靠前的小件覆盖身后的大件
+            items.Sort(delegate (RenderItem a, RenderItem b)
+            {
+                int cmp = b.depth.CompareTo(a.depth);
+                return cmp != 0 ? cmp : a.order.CompareTo(b.order);
+            });
+
+            for (int i = 0; i < items.Count; i++)
+            {
+                RenderItem item = items[i];
+                Graphic custom = null;
+                if (!string.IsNullOrEmpty(item.customTexPath))
+                {
+                    custom = GetCustomGraphic(item.customTexPath, item.scale);
+                }
+                if (custom != null)
+                {
+                    custom.DrawFromDef(item.pos, Rot4.North, item.itemDef, 0f);
+                }
+                else
+                {
+                    DrawScaled(item.itemDef, item.pos, item.scale);
+                }
+            }
         }
 
-        /// <summary>货箱按朝向放在屏幕空间的身后近地面位置。</summary>
+        private static void DrawRing(Pawn pawn, Vector3 basePos, float bob, float ticks, List<RenderItem> items, ref int order,
+            bool hasResearch, bool hasIndustry, bool hasFarming, bool hasChores, bool hasCare, bool hasRecovery, bool fieldDrawn)
+        {
+            float baseAngle = (ticks / RingPeriodTicks + pawn.thingIDNumber * 0.137f) * Mathf.PI * 2f;
+            ThingDef research = ItemForHediff(TVDefOf.TV_Hediff_SuiteResearch);
+            ThingDef industry = ItemForHediff(TVDefOf.TV_Hediff_SuiteIndustry);
+            ThingDef farming = ItemForHediff(TVDefOf.TV_Hediff_SuiteFarming);
+            ThingDef chores = ItemForHediff(TVDefOf.TV_Hediff_SuiteChores);
+            ThingDef care = ItemForHediff(TVDefOf.TV_Hediff_CareKit);
+            ThingDef recovery = ItemForHediff(TVDefOf.TV_Hediff_SuiteRecovery);
+            ThingDef field = ItemForHediff(TVDefOf.TV_Hediff_FieldProjector);
+
+            for (int unit = 0; unit < 4; unit++)
+            {
+                float angle = baseAngle + unit * (Mathf.PI * 2f / 4f);
+                float cx = basePos.x + Mathf.Cos(angle) * RingRadiusX;
+                float cz = basePos.z + RingCenterZ + Mathf.Sin(angle) * RingRadiusZ;
+                float cy = basePos.y + bob + Mathf.Sin(angle) * 0.04f;
+                float depth = cz;
+
+                if (unit == (int)AuxUnit.ResearchIndustry)
+                {
+                    AddPairRingItem(items, ref order, research, hasResearch, industry, hasIndustry, basePos, cx, cy, cz, depth);
+                }
+                else if (unit == (int)AuxUnit.FarmingChores)
+                {
+                    AddPairRingItem(items, ref order, farming, hasFarming, chores, hasChores, basePos, cx, cy, cz, depth);
+                }
+                else if (unit == (int)AuxUnit.CareRecovery)
+                {
+                    AddPairRingItem(items, ref order, care, hasCare, recovery, hasRecovery, basePos, cx, cy, cz, depth);
+                }
+                else if (fieldDrawn && field != null && field.graphic != null)
+                {
+                    Vector3 pos = new Vector3(cx, cy, cz);
+                    AddItem(items, ref order, depth, pos, field, ProjectorScale, null);
+                }
+            }
+        }
+
+        private static void AddPairRingItem(List<RenderItem> items, ref int order,
+            ThingDef leftDef, bool hasLeft, ThingDef rightDef, bool hasRight,
+            Vector3 basePos, float cx, float cy, float cz, float depth)
+        {
+            if (hasLeft && leftDef != null && leftDef.graphic != null)
+            {
+                Vector3 pos = new Vector3(cx - RingPairHalfSpacing, cy, cz);
+                AddItem(items, ref order, depth, pos, leftDef, AuxScale, null);
+            }
+            if (hasRight && rightDef != null && rightDef.graphic != null)
+            {
+                Vector3 pos = new Vector3(cx + RingPairHalfSpacing, cy, cz);
+                AddItem(items, ref order, depth, pos, rightDef, AuxScale, null);
+            }
+        }
+
+        private static ThingDef ItemForHediff(HediffDef def)
+        {
+            return def != null ? TVGearRegistry.ItemFor(def) : null;
+        }
+
+        private static void AddItem(List<RenderItem> items, ref int order, float depth, Vector3 pos, ThingDef itemDef, float scale, string customTexPath)
+        {
+            RenderItem item = new RenderItem();
+            item.depth = depth;
+            item.order = order++;
+            item.pos = pos;
+            item.itemDef = itemDef;
+            item.scale = scale;
+            item.customTexPath = customTexPath;
+            items.Add(item);
+        }
+
+        /// <summary>货箱按朝向挂在背后，参考原版背包护具的四向偏移。</summary>
         private static Vector3 CarryPos(Vector3 basePos, Rot4 rot, float bob)
         {
             float xOffset;
             float zOffset;
             if (rot == Rot4.East)
             {
-                // 面向右：身后在屏幕左侧，贴地
-                xOffset = -0.70f;
-                zOffset = -0.40f;
+                xOffset = -0.10f;
+                zOffset = 0.02f;
             }
             else if (rot == Rot4.West)
             {
-                // 面向左：身后在屏幕右侧，同样贴地，不能沿世界z抬到后脑勺
-                xOffset = 0.70f;
-                zOffset = -0.40f;
+                xOffset = 0.10f;
+                zOffset = 0.02f;
             }
             else if (rot == Rot4.North)
             {
-                // 面向北：身后在屏幕下方偏右
-                xOffset = 0.40f;
-                zOffset = -0.70f;
+                xOffset = 0f;
+                zOffset = -0.08f;
             }
             else
             {
-                // 面向南（朝屏幕）：货箱放到小人北侧身后，z大于小人与脚下圆盘，深度上位于它们后面
-                float bobScale = 0.2f;
-                return new Vector3(basePos.x, basePos.y + 0.01f + bob * bobScale, basePos.z + 0.14f);
+                xOffset = 0f;
+                zOffset = 0.06f;
             }
-            return new Vector3(basePos.x + xOffset, basePos.y + 0.30f + bob, basePos.z + zOffset);
-        }
-
-        /// <summary>按佩戴者当前朝向把局部坐标（右侧、前方、高度）换算成世界位置。</summary>
-        private static Vector3 LocalPos(Vector3 basePos, Vector3 right, Vector3 forward, float side, float forwardOffset, float height, float bob)
-        {
-            return new Vector3(
-                basePos.x + right.x * side + forward.x * forwardOffset,
-                basePos.y + height + bob,
-                basePos.z + right.z * side + forward.z * forwardOffset);
-        }
-
-        /// <summary>悬浮炮平时收拢成三瓣，在佩戴者右上方环绕悬浮。</summary>
-        private static void DrawFunnelCluster(ThingDef itemDef, Vector3 center, float phase)
-        {
-            float orbit = phase + GenTicks.TicksAbs / 190f * Mathf.PI * 2f;
-            Graphic graphic = ScaledGraphic(itemDef, FunnelScale);
-            if (graphic == null) return;
-            for (int p = 0; p < 3; p++)
-            {
-                float angle = orbit + p * (Mathf.PI * 2f / 3f);
-                Vector3 pos = center + new Vector3(
-                    Mathf.Cos(angle) * 0.10f,
-                    Mathf.Sin(angle) * 0.07f,
-                    Mathf.Sin(angle) * 0.04f);
-                graphic.DrawFromDef(pos, Rot4.North, itemDef, 0f);
-            }
+            return new Vector3(basePos.x + xOffset, basePos.y + 0.55f + bob * 0.4f, basePos.z + zOffset);
         }
 
         private static void DrawScaled(ThingDef itemDef, Vector3 pos, float scale)
@@ -311,22 +396,18 @@ namespace RimDigitalLife.TacticalVest
             return graphic;
         }
 
-        private static Vector3 BackwardVector(Rot4 rot)
+        private static Graphic GetCustomGraphic(string texPath, float scale)
         {
-            if (rot == Rot4.North) return new Vector3(0f, 0f, -1f);
-            if (rot == Rot4.South) return new Vector3(0f, 0f, 1f);
-            if (rot == Rot4.East) return new Vector3(-1f, 0f, 0f);
-            if (rot == Rot4.West) return new Vector3(1f, 0f, 0f);
-            return new Vector3(0f, 0f, 1f);
-        }
-
-        private static Vector3 RightVector(Rot4 rot)
-        {
-            if (rot == Rot4.North) return new Vector3(1f, 0f, 0f);
-            if (rot == Rot4.South) return new Vector3(-1f, 0f, 0f);
-            if (rot == Rot4.East) return new Vector3(0f, 0f, -1f);
-            if (rot == Rot4.West) return new Vector3(0f, 0f, 1f);
-            return new Vector3(1f, 0f, 0f);
+            if (string.IsNullOrEmpty(texPath)) return null;
+            string key = texPath + "|" + scale.ToString("F2");
+            Graphic cached;
+            if (ScaledGraphics.TryGetValue(key, out cached) && cached != null) return cached;
+            if (ContentFinder<Texture2D>.Get(texPath, false) == null) return null;
+            Graphic baseGraphic = GraphicDatabase.Get<Graphic_Single>(texPath, ShaderDatabase.Transparent);
+            if (baseGraphic == null) return null;
+            Graphic graphic = baseGraphic.GetCopy(baseGraphic.drawSize * scale);
+            ScaledGraphics[key] = graphic;
+            return graphic;
         }
 
         /// <summary>睡觉、倒地、被搬运、游泳或洗澡等状态时隐藏悬浮装备。</summary>

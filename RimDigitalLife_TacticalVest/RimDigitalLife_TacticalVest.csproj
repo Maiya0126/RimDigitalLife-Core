@@ -101,6 +101,12 @@
       <Private>False</Private>
     </Reference>
   </ItemGroup>
+  <ItemGroup Condition=" '$(GameVer)' != '16' ">
+    <Reference Include="Waylith">
+      <HintPath>$(RW17Root)Waylith.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Source\TacticalVestMod.cs" />

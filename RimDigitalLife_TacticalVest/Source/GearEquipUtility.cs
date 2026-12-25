@@ -33,20 +33,6 @@ namespace RimDigitalLife.TacticalVest
                 }
             }
 
-            if (HediffComp_GearSlots.IsArmGear(hediffDef))
-            {
-                List<Hediff> hediffs = pawn.health.hediffSet.hediffs;
-                for (int i = 0; i < hediffs.Count; i++)
-                {
-                    HediffComp_GearSlots gearComp = HediffUtility.TryGetComp<HediffComp_GearSlots>(hediffs[i]);
-                    if (gearComp != null && gearComp.HasArmGear())
-                    {
-                        Messages.Message("TV_ArmGearAlreadyEquipped".Translate(), MessageTypeDefOf.RejectInput, false);
-                        return false;
-                    }
-                }
-            }
-
             ThingOwner<Thing> container = pawn.inventory.innerContainer;
             Thing thing = null;
             for (int i = 0; i < container.Count; i++)

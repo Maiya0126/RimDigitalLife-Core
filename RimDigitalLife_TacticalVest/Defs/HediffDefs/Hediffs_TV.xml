@@ -83,7 +83,7 @@
   <HediffDef>
     <defName>TV_Hediff_RailPistol</defName>
     <label>floating cannon</label>
-    <description>A cluster of floating cannon pods that orbit the wearer. When ordered to fire, the pods spread out and chase the target, firing a volley before returning.</description>
+    <description>A heavy floating cannon box carried behind the wearer. When ordered to fire, three petals launch from the box and each fires three cyan laser shots at a chosen target, then automatically moves on to another hostile within about ten tiles if one falls. All petals return to the box when done.</description>
     <defaultLabelColor>(1, 0.48, 0.35)</defaultLabelColor>
     <hediffClass>HediffWithComps</hediffClass>
     <initialSeverity>10</initialSeverity>
@@ -107,9 +107,10 @@
         <range>18</range>
         <cooldownTicks>240</cooldownTicks>
         <petalCount>3</petalCount>
-        <damage>12</damage>
+        <shotsPerPetal>3</shotsPerPetal>
+        <damage>8</damage>
         <armorPenetration>12</armorPenetration>
-        <durabilityPerVolley>20</durabilityPerVolley>
+        <durabilityPerVolley>40</durabilityPerVolley>
       </li>
     </comps>
   </HediffDef>
@@ -241,11 +242,11 @@
     </comps>
   </HediffDef>
 
-  <!-- 悬浮掩体投射器（防御，一次性消耗） -->
+  <!-- 悬浮掩体投射器（防御，四次充能，耗尽后消耗） -->
   <HediffDef>
     <defName>TV_Hediff_CoverProjector</defName>
     <label>cover projector</label>
-    <description>Floating one-shot projector. Deploy a temporary hard-light barricade at a chosen spot.</description>
+    <description>A large floating projector box carried behind the wearer. Deploy a temporary hard-light barricade at a chosen spot. Holds four charges and is consumed when the last charge is used.</description>
     <defaultLabelColor>(0.31, 0.76, 0.97)</defaultLabelColor>
     <hediffClass>HediffWithComps</hediffClass>
     <initialSeverity>10</initialSeverity>
@@ -268,6 +269,7 @@
       <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_CoverProjector">
         <coverDef>TV_CoverProjectorCover</coverDef>
         <range>8</range>
+        <maxCharges>4</maxCharges>
       </li>
     </comps>
   </HediffDef>
@@ -441,11 +443,11 @@
     </comps>
   </HediffDef>
 
-  <!-- 悬浮货箱（后勤，保留原 defName 兼容旧存档） -->
+  <!-- 悬浮背包（后勤，保留原 defName 兼容旧存档） -->
   <HediffDef>
     <defName>TV_Hediff_CarryRack</defName>
-    <label>floating cargo pod</label>
-    <description>A hovering cargo pod that follows the wearer and carries supplies. Increases carrying capacity by the amount set in mod settings.</description>
+    <label>floating backpack</label>
+    <description>A hovering backpack that follows the wearer and carries supplies. Increases carrying capacity by the amount set in mod settings.</description>
     <defaultLabelColor>(0.4, 0.73, 0.42)</defaultLabelColor>
     <hediffClass>HediffWithComps</hediffClass>
     <initialSeverity>10</initialSeverity>

@@ -99,7 +99,7 @@
   <ThingDef ParentName="TV_GearItemBase">
     <defName>TV_Equip_BladeArm</defName>
     <label>floating blade arm</label>
-    <description>A floating mechanical arm fitted with a monomolecular blade.</description>
+    <description>A large floating mechanical arm fitted with a monomolecular blade, carried at the wearer's right side. Can be equipped together with the EMP strike arm.</description>
     <graphicData>
       <texPath>TV/TV_Equip_BladeArm</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -121,7 +121,7 @@
   <ThingDef ParentName="TV_GearItemBase">
     <defName>TV_Equip_RailPistol</defName>
     <label>floating cannon</label>
-    <description>A cluster of floating cannon pods that orbit the wearer. When ordered to fire, the pods spread out and chase the target, firing a volley before returning.</description>
+    <description>A heavy floating cannon box carried behind the wearer. When ordered to fire, three petals launch from the box and each fires three cyan laser shots at a chosen target, then automatically moves on to another hostile within about ten tiles if one falls. All petals return to the box when done.</description>
     <graphicData>
       <texPath>TV/TV_Equip_RailPistol</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -205,11 +205,11 @@
     </graphicData>
   </ThingDef>
 
-  <!-- ============ 悬浮掩体投射器（防御，一次性消耗，落地生成掩体） ============ -->
+  <!-- ============ 悬浮掩体投射器（防御，四次充能，落地生成掩体） ============ -->
   <ThingDef ParentName="TV_GearItemBase">
     <defName>TV_Equip_CoverProjector</defName>
     <label>floating cover projector</label>
-    <description>A one-shot floating projector that materializes a hard-light barricade at a chosen spot. Consumed after use.</description>
+    <description>A large floating projector box carried behind the wearer that materializes a hard-light barricade at a chosen spot. Holds four charges and is consumed when the last charge is used.</description>
     <graphicData>
       <texPath>TV/TV_Equip_CoverProjector</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -231,7 +231,7 @@
   <ThingDef ParentName="TV_GearItemBase">
     <defName>TV_Equip_EMPArm</defName>
     <label>floating EMP strike arm</label>
-    <description>A floating armored arm that shocks melee targets. Hits stun the victim, and mechanoids take extra EMP damage.</description>
+    <description>A large floating armored arm carried at the wearer's left side. Hits stun the victim, and mechanoids take extra EMP damage. Can be equipped together with the blade arm.</description>
     <graphicData>
       <texPath>TV/TV_Equip_EMPArm</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -337,11 +337,11 @@
     </graphicData>
   </ThingDef>
 
-  <!-- ============ 悬浮货箱（后勤，保留原 defName 兼容旧存档） ============ -->
+  <!-- ============ 悬浮背包（后勤，保留原 defName 兼容旧存档） ============ -->
   <ThingDef ParentName="TV_GearItemBase">
     <defName>TV_Equip_CarryRack</defName>
-    <label>floating cargo pod</label>
-    <description>A hovering cargo pod that follows the wearer and carries supplies. Increases carrying capacity by the amount set in mod settings.</description>
+    <label>floating backpack</label>
+    <description>A hovering backpack that follows the wearer and carries supplies. Increases carrying capacity by the amount set in mod settings.</description>
     <graphicData>
       <texPath>TV/TV_Equip_CarryRack</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -351,7 +351,7 @@
 
   <ThingDef ParentName="TV_GearHeldBase">
     <defName>TV_Equip_CarryRack_Held</defName>
-    <label>floating cargo pod</label>
+    <label>floating backpack</label>
     <graphicData>
       <texPath>TV/TV_Equip_CarryRack_Held</texPath>
       <graphicClass>Graphic_Single</graphicClass>

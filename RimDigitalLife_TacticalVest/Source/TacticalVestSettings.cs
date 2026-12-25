@@ -13,7 +13,7 @@ namespace RimDigitalLife.TacticalVest
 
         public const float MinFunnelDamage = 4f;
         public const float MaxFunnelDamage = 60f;
-        public const float DefaultFunnelDamage = 12f;
+        public const float DefaultFunnelDamage = 8f;
 
         public const float MinFunnelRange = 6f;
         public const float MaxFunnelRange = 30f;
@@ -25,7 +25,7 @@ namespace RimDigitalLife.TacticalVest
 
         public const float MinFunnelDurabilityCost = 5f;
         public const float MaxFunnelDurabilityCost = 100f;
-        public const float DefaultFunnelDurabilityCost = 20f;
+        public const float DefaultFunnelDurabilityCost = 40f;
 
         public const float MinFlightRange = 4f;
         public const float MaxFlightRange = 30f;
@@ -62,6 +62,7 @@ namespace RimDigitalLife.TacticalVest
         public float empStunSeconds = DefaultEMPStun;
         public float empDamage = DefaultEMPDamage;
         public float auxEffectMultiplier = DefaultAuxMultiplier;
+        private int settingsVersion;
 
         internal static TacticalVestSettings Loaded;
 
@@ -178,8 +179,16 @@ namespace RimDigitalLife.TacticalVest
             Scribe_Values.Look(ref empStunSeconds, "TV_empStunSeconds", DefaultEMPStun);
             Scribe_Values.Look(ref empDamage, "TV_empDamage", DefaultEMPDamage);
             Scribe_Values.Look(ref auxEffectMultiplier, "TV_auxEffectMultiplier", DefaultAuxMultiplier);
+            Scribe_Values.Look(ref settingsVersion, "TV_settingsVersion", 0);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
+                // 第十轮悬浮炮改为每道激光 8 伤害、每次出击耗 40 耐久，旧档里仍是旧默认值的迁移到新默认
+                if (settingsVersion < 1)
+                {
+                    if (Mathf.Approximately(funnelDamage, 12f)) funnelDamage = DefaultFunnelDamage;
+                    if (Mathf.Approximately(funnelDurabilityCost, 20f)) funnelDurabilityCost = DefaultFunnelDurabilityCost;
+                    settingsVersion = 1;
+                }
                 ClampAll();
             }
         }
