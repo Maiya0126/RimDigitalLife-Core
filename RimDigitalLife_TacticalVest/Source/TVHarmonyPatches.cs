@@ -1,6 +1,8 @@
 using System.Collections.Generic;
+using System.Reflection;
 using HarmonyLib;
 using RimWorld;
+using UnityEngine;
 using Verse;
 using Verse.AI;
 
@@ -69,6 +71,22 @@ namespace RimDigitalLife.TacticalVest
                 return false;
             }
             return true;
+        }
+    }
+
+    /// <summary>小人渲染完成后补画悬浮货箱，让朝北等朝向的货箱盖在身体上层而不是被身体遮住。</summary>
+    [HarmonyPatch(typeof(PawnRenderer), nameof(PawnRenderer.RenderPawnAt))]
+    public static class Patch_PawnRenderer_RenderPawnAt
+    {
+        private static readonly FieldInfo PawnField = typeof(PawnRenderer).GetField(
+            "pawn", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
+
+        [HarmonyPostfix]
+        public static void Postfix(PawnRenderer __instance, Vector3 drawLoc)
+        {
+            if (__instance == null || PawnField == null) return;
+            Pawn pawn = PawnField.GetValue(__instance) as Pawn;
+            if (pawn != null) TV_GearSlotLayer.DrawCarryPodOverlay(pawn, drawLoc);
         }
     }
 

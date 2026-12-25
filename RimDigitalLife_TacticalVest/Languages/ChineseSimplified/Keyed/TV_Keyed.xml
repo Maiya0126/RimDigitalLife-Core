@@ -25,8 +25,8 @@
   <TV_Command_FireFunnelsDesc>从背后悬浮炮箱放出 {1} 瓣悬浮炮，锁定 {0} 格内的目标。每瓣可连续发射 {2} 道青色激光，目标倒下后会自动寻找 10 格内的下一个敌对目标，全部打完后返回炮箱。每次出击消耗 {3} 点耐久。</TV_Command_FireFunnelsDesc>
   <TV_FunnelOnCooldown>悬浮炮正在重新充能，还需 {0} 秒。</TV_FunnelOnCooldown>
   <TV_FunnelStillActive>上一轮悬浮炮还没有全部返回炮箱。</TV_FunnelStillActive>
-  <TV_Settings_CarryHeader>悬浮背包</TV_Settings_CarryHeader>
-  <TV_Settings_CarryDesc>悬浮背包提供的额外负重上限。可调范围 {0} 到 {1}，默认值 {2}。</TV_Settings_CarryDesc>
+  <TV_Settings_CarryHeader>悬浮货箱</TV_Settings_CarryHeader>
+  <TV_Settings_CarryDesc>悬浮货箱提供的额外负重上限。可调范围 {0} 到 {1}，默认值 {2}。</TV_Settings_CarryDesc>
   <TV_Settings_CarryBonus>额外负重上限</TV_Settings_CarryBonus>
   <TV_Command_GearSlots>悬浮装备</TV_Command_GearSlots>
   <TV_Command_GearSlotsDesc>打开悬浮装备管理窗口，查看并更换各槽位的悬浮装备。</TV_Command_GearSlotsDesc>
@@ -57,7 +57,7 @@
   <TV_Settings_Hint>修改即时生效并自动保存，点击下方关闭按钮返回游戏。</TV_Settings_Hint>
   <TV_Settings_Status>配置链路已同步</TV_Settings_Status>
   <TV_Settings_StatusSub>共 {0} 项可调参数</TV_Settings_StatusSub>
-  <TV_Settings_CarryBonusDesc>悬浮背包提供的额外负重上限。</TV_Settings_CarryBonusDesc>
+  <TV_Settings_CarryBonusDesc>悬浮货箱提供的额外负重上限。</TV_Settings_CarryBonusDesc>
   <TV_Settings_FunnelDamage>每道激光伤害</TV_Settings_FunnelDamage>
   <TV_Settings_FunnelDamageDesc>每道青色激光命中时造成的伤害。</TV_Settings_FunnelDamageDesc>
   <TV_Settings_FunnelRange>锁定距离</TV_Settings_FunnelRange>

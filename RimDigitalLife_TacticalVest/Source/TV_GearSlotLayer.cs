@@ -7,7 +7,7 @@ namespace RimDigitalLife.TacticalVest
 {
     /// <summary>
     /// 悬浮装备绘制层。所有悬浮件都在小人图层之下，按屏幕深度从远到近排序绘制。
-    /// 飞行单元以脚下圆盘贴脚并跟随悬浮，货箱按朝向挂在背后，斩击臂在右、电磁打击臂在左，
+    /// 飞行单元以脚下圆盘贴脚并跟随悬浮，货箱按朝向悬浮在背后，斩击臂在右、电磁打击臂在左，
     /// 悬浮炮箱在右后、掩体投射器箱在左后；三组辅助套件与力场投射器共四个单元在身后沿椭圆轨道绕圈。
     /// </summary>
     public class TV_GearSlotLayer : MapDrawLayer
@@ -19,7 +19,7 @@ namespace RimDigitalLife.TacticalVest
         private const float BigBoxScale = 1.30f;
         private const float AuxScale = 0.50f;
         private const float ProjectorScale = 0.58f;
-        private const float CarryScale = 0.58f;
+        private const float CarryScale = 0.62f;
         private const float FlightScale = 0.95f;
         // 小人立姿贴图1格高，脚底约在 DrawPos.z - 0.44；圆盘顶面略高于中心，中心放在 -0.70 让顶面对齐脚底
         private const float FlightZOffset = 0.70f;
@@ -160,6 +160,8 @@ namespace RimDigitalLife.TacticalVest
                 {
                     if (carryDrawn) continue;
                     carryDrawn = true;
+                    // 朝南时货箱在小人身后（被身体自然遮挡），走本层；其余朝向由 PawnRenderer 渲染后补画，避免被身体盖住
+                    if (pawn.Spawned && rot != Rot4.South) continue;
                     Vector3 carryPos = CarryPos(basePos, rot, bob);
                     string suffix = rot == Rot4.North ? "North" : rot == Rot4.West ? "West" : rot == Rot4.East ? "East" : "South";
                     AddItem(items, ref order, carryPos.z, carryPos, itemDef, CarryScale, "TV/TV_Equip_CarryRack_" + suffix);
@@ -263,6 +265,52 @@ namespace RimDigitalLife.TacticalVest
             }
         }
 
+        /// <summary>小人渲染完成后补画悬浮货箱（朝北、朝东、朝西时货箱在身体前方或侧面，需要画在小人上层）。</summary>
+        public static void DrawCarryPodOverlay(Pawn pawn, Vector3 basePos)
+        {
+            if (pawn == null || !pawn.Spawned || pawn.Map == null || Find.CurrentMap != pawn.Map) return;
+            Rot4 rot = pawn.Rotation;
+            if (rot == Rot4.South) return;
+            if (pawn.health == null || pawn.health.hediffSet == null || IsGearHidden(pawn)) return;
+
+            HediffComp_GearSlots comp = null;
+            List<Hediff> hediffs = pawn.health.hediffSet.hediffs;
+            for (int i = 0; i < hediffs.Count; i++)
+            {
+                if (hediffs[i] == null || hediffs[i].def != TVDefOf.TV_Hediff_GearSlots) continue;
+                comp = HediffUtility.TryGetComp<HediffComp_GearSlots>(hediffs[i]);
+                break;
+            }
+            if (comp == null || comp.slots == null) return;
+
+            for (int i = 0; i < comp.slots.Count; i++)
+            {
+                GearSlot slot = comp.slots[i];
+                if (slot == null || slot.IsEmpty) continue;
+                Hediff equipped = slot.EquipHediff;
+                if (equipped == null || equipped.def != TVDefOf.TV_Hediff_CarryRack) continue;
+
+                ThingDef itemDef = TVGearRegistry.ItemFor(equipped.def);
+                if (itemDef == null || itemDef.graphic == null) return;
+
+                float ticks = GenTicks.TicksAbs;
+                float phase = (ticks + pawn.thingIDNumber * 71f) / HoverPeriodTicks * Mathf.PI * 2f;
+                float bob = Mathf.Sin(phase) * HoverBobAmplitude;
+                Vector3 carryPos = CarryPos(basePos, rot, bob);
+                string suffix = rot == Rot4.North ? "North" : rot == Rot4.West ? "West" : rot == Rot4.East ? "East" : "South";
+                Graphic custom = GetCustomGraphic("TV/TV_Equip_CarryRack_" + suffix, CarryScale);
+                if (custom != null)
+                {
+                    custom.DrawFromDef(carryPos, Rot4.North, itemDef, 0f);
+                }
+                else
+                {
+                    DrawScaled(itemDef, carryPos, CarryScale);
+                }
+                return;
+            }
+        }
+
         private static void DrawRing(Pawn pawn, Vector3 basePos, float bob, float ticks, List<RenderItem> items, ref int order,
             bool hasResearch, bool hasIndustry, bool hasFarming, bool hasChores, bool hasCare, bool hasRecovery, bool fieldDrawn)
         {
@@ -336,7 +384,7 @@ namespace RimDigitalLife.TacticalVest
             items.Add(item);
         }
 
-        /// <summary>货箱按朝向挂在背后，参考原版背包护具的四向偏移。</summary>
+        /// <summary>货箱按朝向悬浮在背后，参考原版背包护具的四向偏移。</summary>
         private static Vector3 CarryPos(Vector3 basePos, Rot4 rot, float bob)
         {
             float xOffset;

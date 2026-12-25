@@ -34,8 +34,8 @@
   <TV_Equip_SuiteChores.description>提升清洁、医疗护理、手术与屠宰效率的悬浮杂务模块。</TV_Equip_SuiteChores.description>
   <TV_Equip_SuiteRecovery.label>悬浮康复套件</TV_Equip_SuiteRecovery.label>
   <TV_Equip_SuiteRecovery.description>提升免疫力增长与伤口愈合速度，并改善休息效果的悬浮康复模块。</TV_Equip_SuiteRecovery.description>
-  <TV_Equip_CarryRack.label>悬浮背包</TV_Equip_CarryRack.label>
-  <TV_Equip_CarryRack.description>挂在背后的悬浮背包，跟随佩戴者装载补给并提升负重上限。负重加成数值可在模组设置中调整。</TV_Equip_CarryRack.description>
+  <TV_Equip_CarryRack.label>悬浮货箱</TV_Equip_CarryRack.label>
+  <TV_Equip_CarryRack.description>无背带、悬浮在背后的货箱，跟随佩戴者装载补给并提升负重上限。负重加成数值可在模组设置中调整。</TV_Equip_CarryRack.description>
   <TV_Equip_GameSuite.label>悬浮娱乐套件（旧）</TV_Equip_GameSuite.label>
   <TV_Equip_GameSuite.description>旧存档保留的娱乐悬浮套件，已不再提供配方与装备入口。读档时会自动归还挂载的掌机并移除套件。</TV_Equip_GameSuite.description>
   <TV_FunnelSwarm.label>悬浮炮编队</TV_FunnelSwarm.label>

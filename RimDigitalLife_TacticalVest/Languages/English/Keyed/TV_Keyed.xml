@@ -25,8 +25,8 @@
   <TV_Command_FireFunnelsDesc>Launch {1} petals from the cannon box on your back at a target within {0} tiles. Each petal fires {2} cyan laser shots, automatically moves on to another hostile within 10 tiles if its target falls, and returns to the box when done. Each sortie drains {3} durability.</TV_Command_FireFunnelsDesc>
   <TV_FunnelOnCooldown>Cannon pods are recharging, ready in {0} seconds.</TV_FunnelOnCooldown>
   <TV_FunnelStillActive>The previous cannon petals have not all returned to the box yet.</TV_FunnelStillActive>
-  <TV_Settings_CarryHeader>Floating backpack</TV_Settings_CarryHeader>
-  <TV_Settings_CarryDesc>Extra carrying capacity granted by the floating backpack. Range {0} to {1}, default {2}.</TV_Settings_CarryDesc>
+  <TV_Settings_CarryHeader>Floating cargo pod</TV_Settings_CarryHeader>
+  <TV_Settings_CarryDesc>Extra carrying capacity granted by the floating cargo pod. Range {0} to {1}, default {2}.</TV_Settings_CarryDesc>
   <TV_Settings_CarryBonus>Extra carrying capacity</TV_Settings_CarryBonus>
   <TV_Command_GearSlots>Floating gear</TV_Command_GearSlots>
   <TV_Command_GearSlotsDesc>Open the floating gear window to view and change the gear in each slot.</TV_Command_GearSlotsDesc>
@@ -57,7 +57,7 @@
   <TV_Settings_Hint>Changes apply immediately and save automatically. Use the close button below to return to the game.</TV_Settings_Hint>
   <TV_Settings_Status>CONFIG LINK SYNCED</TV_Settings_Status>
   <TV_Settings_StatusSub>{0} tunable parameters</TV_Settings_StatusSub>
-  <TV_Settings_CarryBonusDesc>Extra carrying capacity provided by the floating backpack.</TV_Settings_CarryBonusDesc>
+  <TV_Settings_CarryBonusDesc>Extra carrying capacity provided by the floating cargo pod.</TV_Settings_CarryBonusDesc>
   <TV_Settings_FunnelDamage>Damage per laser</TV_Settings_FunnelDamage>
   <TV_Settings_FunnelDamageDesc>Damage dealt by each cyan laser hit.</TV_Settings_FunnelDamageDesc>
   <TV_Settings_FunnelRange>Lock range</TV_Settings_FunnelRange>

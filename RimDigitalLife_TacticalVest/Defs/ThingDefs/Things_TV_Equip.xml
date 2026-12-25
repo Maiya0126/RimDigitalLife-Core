@@ -337,11 +337,11 @@
     </graphicData>
   </ThingDef>
 
-  <!-- ============ 悬浮背包（后勤，保留原 defName 兼容旧存档） ============ -->
+  <!-- ============ 悬浮货箱（后勤，保留原 defName 兼容旧存档） ============ -->
   <ThingDef ParentName="TV_GearItemBase">
     <defName>TV_Equip_CarryRack</defName>
-    <label>floating backpack</label>
-    <description>A hovering backpack that follows the wearer and carries supplies. Increases carrying capacity by the amount set in mod settings.</description>
+    <label>floating cargo pod</label>
+    <description>A strap-free cargo pod that hovers behind the wearer and carries supplies. Increases carrying capacity by the amount set in mod settings.</description>
     <graphicData>
       <texPath>TV/TV_Equip_CarryRack</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -351,7 +351,7 @@
 
   <ThingDef ParentName="TV_GearHeldBase">
     <defName>TV_Equip_CarryRack_Held</defName>
-    <label>floating backpack</label>
+    <label>floating cargo pod</label>
     <graphicData>
       <texPath>TV/TV_Equip_CarryRack_Held</texPath>
       <graphicClass>Graphic_Single</graphicClass>

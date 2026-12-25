@@ -28,8 +28,8 @@
   <TV_Hediff_SuiteChores.description>提升清洁、医疗护理、手术与屠宰效率。</TV_Hediff_SuiteChores.description>
   <TV_Hediff_SuiteRecovery.label>康复套件</TV_Hediff_SuiteRecovery.label>
   <TV_Hediff_SuiteRecovery.description>提升免疫力增长与伤口愈合速度，并改善休息效果。</TV_Hediff_SuiteRecovery.description>
-  <TV_Hediff_CarryRack.label>悬浮背包</TV_Hediff_CarryRack.label>
-  <TV_Hediff_CarryRack.description>挂在背后的悬浮背包，跟随佩戴者并装载补给，提升的负重上限由模组设置决定。</TV_Hediff_CarryRack.description>
+  <TV_Hediff_CarryRack.label>悬浮货箱</TV_Hediff_CarryRack.label>
+  <TV_Hediff_CarryRack.description>无背带、悬浮在背后的货箱，跟随佩戴者并装载补给，提升的负重上限由模组设置决定。</TV_Hediff_CarryRack.description>
   <TV_Hediff_GameSuite.label>娱乐套件（旧）</TV_Hediff_GameSuite.label>
   <TV_Hediff_GameSuite.description>旧存档兼容用的娱乐套件，读档后自动归还挂载掌机并移除。</TV_Hediff_GameSuite.description>
   <TV_Hediff_Handheld_RiDS.label>RiDS</TV_Hediff_Handheld_RiDS.label>
