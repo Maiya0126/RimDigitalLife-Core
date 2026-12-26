@@ -37,4 +37,18 @@
 		<researchViewY>8.50</researchViewY>
 	</ResearchProjectDef>
 
+	<!-- LOHAS育婴舱研究：智能育儿 -->
+	<ResearchProjectDef>
+		<defName>LOHAS_ChildCare</defName>
+		<label>Smart Childcare</label>
+		<description>Construct the LOHAS BabyHub: a nursery pod that feeds, entertains and teaches babies on its own, freeing caregivers for other work.</description>
+		<baseCost>2000</baseCost>
+		<techLevel>Spacer</techLevel>
+		<prerequisites>
+			<li>FertilityTreatments</li>
+		</prerequisites>
+		<researchViewX>16.00</researchViewX>
+		<researchViewY>9.50</researchViewY>
+	</ResearchProjectDef>
+
 </Defs>

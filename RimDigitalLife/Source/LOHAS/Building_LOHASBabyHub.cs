@@ -1,0 +1,73 @@
+using System;
+using System.Linq;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace RimDigitalLife.LOHAS
+{
+    /// <summary>
+    /// 乐活育婴舱：Building_Bed子类（保留原版婴儿床全部互动链，bed_crib+bed_maxBodySize限定婴儿）。
+    /// Normal tick：躺舱婴儿饥饿时自动消耗内置BabyFood库存加营养；同时自动陪玩/学习。
+    /// 参考：原版JobDriver_BottleFeedBaby数值路径（反编译核对）。
+    /// </summary>
+    public class Building_LOHASBabyHub : Building_Bed
+    {
+        private const float FeedHungerThreshold = 0.45f;
+        private const float FeedTargetLevel = 0.92f;
+        private const float NutritionPerFuelUnit = 0.2f; // 1单位燃料=10份BabyFood（每份0.05）
+        private const float PlayGainPerTick = 0.0002f;
+
+        private CompRefuelable fuelComp;
+
+        private CompRefuelable FuelComp => fuelComp ?? (fuelComp = GetComp<CompRefuelable>());
+
+        public float StoredNutrition => (FuelComp?.Fuel ?? 0f) * NutritionPerFuelUnit;
+
+        public override void TickInterval(int delta)
+        {
+            base.TickInterval(delta);
+            if (!Spawned)
+            {
+                return;
+            }
+            var power = GetComp<CompPowerTrader>();
+            if (power != null && !power.PowerOn)
+            {
+                return;
+            }
+            foreach (Pawn baby in CurOccupants.ToList())
+            {
+                if (baby == null || baby.needs == null)
+                {
+                    continue;
+                }
+                // 自动喂养：饥饿低于阈值时消耗库存加营养（数值路径同原版瓶喂）
+                Need_Food food = baby.needs.food;
+                if (food != null && food.CurLevel < FeedHungerThreshold && StoredNutrition > 0f)
+                {
+                    float need = food.MaxLevel * FeedTargetLevel - food.CurLevel;
+                    float give = Mathf.Min(need, StoredNutrition);
+                    if (give > 0f)
+                    {
+                        food.CurLevel += give;
+                        FuelComp.ConsumeFuel(give / NutritionPerFuelUnit);
+                        baby.records.AddTo(RecordDefOf.NutritionEaten, give);
+                        baby.needs.mood?.thoughts?.memories?.TryGainMemory(ThoughtDefOf.FedMe, null);
+                    }
+                }
+                // 自动玩乐+学习：按BabyPlayGainFactor直改需求（绕开Job系统，参考BabyPlayUtility.PlayTickCheckEnd数值）
+                float gainFactor = def.GetStatValue(StatDefOf.BabyPlayGainFactor);
+                baby.needs.play?.Play(PlayGainPerTick * delta * gainFactor);
+                baby.needs.learning?.Learn(PlayGainPerTick * 0.8f * delta * gainFactor);
+            }
+        }
+
+        public override string GetInspectString()
+        {
+            string baseStr = base.GetInspectString();
+            string line = "LOHAS_BabyHub_Stock".Translate(StoredNutrition.ToString("0.#"));
+            return string.IsNullOrEmpty(baseStr) ? line : baseStr + "\n" + line;
+        }
+    }
+}

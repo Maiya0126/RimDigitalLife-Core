@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+	<LOHAS_BabyHub.label>乐活育婴舱</LOHAS_BabyHub.label>
+	<LOHAS_BabyHub.description>乐活出品的智能育儿舱。婴儿像睡婴儿床一样躺在里面，舱体自动从内置婴儿食品库存为婴儿喂食，还能陪玩和启蒙，无需育儿者照看。\n\n乐活出品：活得健康，活得聪明。</LOHAS_BabyHub.description>
+
+	<LOHAS_ChildCare.label>智能育儿</LOHAS_ChildCare.label>
+	<LOHAS_ChildCare.description>解锁乐活育婴舱：自动为婴儿喂食、陪玩和启蒙的育儿舱，把育儿者解放出来做其他工作。</LOHAS_ChildCare.description>
+
+</LanguageData>

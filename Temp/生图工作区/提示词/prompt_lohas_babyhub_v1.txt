@@ -1,0 +1,7 @@
+TRUE TOP-DOWN ORTHOGRAPHIC view looking straight down, RimWorld game asset, hand-drawn cartoon style.
+
+A single 1x1 square smart nursery pod viewed from directly above, in plan view like a vanilla RimWorld crib: a rounded-square pearl-white housing filling the tile, with an oval cocoon opening in the center showing a soft pale-blue quilted mattress pad with a tiny pillow at the top edge. A slim dark charcoal control strip runs along the bottom edge with two small buttons and a tiny cyan indicator light. Subtle teal ring emblem at the top-right corner of the housing.
+
+Bold solid black outline around the silhouette, no internal outlines, value contrast only. Muted desaturated palette (pearl white, pale blue, dark charcoal, restrained cyan). Flat color blocks, no perspective, no side faces, no vanishing point, no isometric tilt, no shadows on ground.
+
+Single object centered on pure solid white background, no floor tiles, no baby, no text, no watermark.

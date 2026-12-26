@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+	<!-- 乐活育婴舱：原版Crib互动链基础上加自动喂养（内置BabyFood库存）+自动玩乐/学习，1x1，参考反编译确认的原版婴儿机制 -->
+
+	<ThingDef ParentName="FurnitureBase">
+		<defName>LOHAS_BabyHub</defName>
+		<label>LOHAS BabyHub</label>
+		<description>A smart nursery pod from LOHAS. Babies sleep in it like a crib, and while inside it automatically bottle-feeds them from its built-in BabyFood stock and keeps them entertained and learning, no caregiver needed.\n\nPowered by LOHAS - Live Well, Live Smart.</description>
+		<thingClass>RimDigitalLife.LOHAS.Building_LOHASBabyHub</thingClass>
+		<graphicData>
+			<texPath>Things/Building/LOHAS/LOHAS_BabyHub</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(1.4,1.4)</drawSize>
+		</graphicData>
+		<uiIconPath>Things/Building/LOHAS/LOHAS_BabyHub</uiIconPath>
+		<altitudeLayer>Building</altitudeLayer>
+		<rotatable>false</rotatable>
+		<selectable>true</selectable>
+		<soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+		<castEdgeShadows>false</castEdgeShadows>
+		<building>
+			<bed_showSleeperBody>true</bed_showSleeperBody>
+			<bed_healPerDay>10</bed_healPerDay>
+			<bed_crib>true</bed_crib>
+			<bed_maxBodySize>0.25</bed_maxBodySize>
+			<bed_emptyCountsForBarracks>false</bed_emptyCountsForBarracks>
+			<bed_DisplayOwnerType>false</bed_DisplayOwnerType>
+			<claimable>true</claimable>
+		</building>
+		<statBases>
+			<MarketValue>3800</MarketValue>
+			<MaxHitPoints>120</MaxHitPoints>
+			<WorkToBuild>4800</WorkToBuild>
+			<Mass>35</Mass>
+			<Beauty>12</Beauty>
+			<Flammability>0.3</Flammability>
+			<BedRestEffectiveness>1.0</BedRestEffectiveness>
+			<Comfort>0.88</Comfort>
+			<Cleanliness>1</Cleanliness>
+			<BabyPlayGainFactor>1.5</BabyPlayGainFactor>
+			<ImmunityGainSpeedFactor>1.1</ImmunityGainSpeedFactor>
+		</statBases>
+		<comps>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_Breakdownable"/>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<shortCircuitInRain>true</shortCircuitInRain>
+				<basePowerConsumption>150</basePowerConsumption>
+			</li>
+			<li Class="CompProperties_Refuelable">
+				<fuelLabel>LOHAS_BabyHub_BabyFood</fuelLabel>
+				<fuelGizmoLabel>LOHAS_BabyHub_BabyFoodGizmo</fuelGizmoLabel>
+				<fuelIconPath>Things/Building/LOHAS/LOHAS_BabyHub</fuelIconPath>
+				<fuelFilter>
+					<thingDefs>
+						<li>BabyFood</li>
+					</thingDefs>
+				</fuelFilter>
+				<initialFuelPercent>0.5</initialFuelPercent>
+				<fuelCapacity>50</fuelCapacity>
+				<consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+			</li>
+		</comps>
+		<tickerType>Normal</tickerType>
+		<drawerType>MapMeshAndRealTime</drawerType>
+		<repairEffect>Repair</repairEffect>
+		<canOverlapZones>false</canOverlapZones>
+		<terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+		<passability>PassThroughOnly</passability>
+		<pathCost>42</pathCost>
+		<fillPercent>0.4</fillPercent>
+		<defaultPlacingRot>South</defaultPlacingRot>
+		<leaveResourcesWhenKilled>True</leaveResourcesWhenKilled>
+		<researchPrerequisites>
+			<li>LOHAS_ChildCare</li>
+		</researchPrerequisites>
+		<techLevel>Spacer</techLevel>
+	</ThingDef>
+
+</Defs>

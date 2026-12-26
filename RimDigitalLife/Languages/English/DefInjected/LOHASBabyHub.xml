@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+	<LOHAS_BabyHub.label>LOHAS BabyHub</LOHAS_BabyHub.label>
+	<LOHAS_BabyHub.description>A smart nursery pod from LOHAS. Babies sleep in it like a crib, and while inside it automatically bottle-feeds them from its built-in BabyFood stock and keeps them entertained and learning, no caregiver needed.\n\nPowered by LOHAS - Live Well, Live Smart.</LOHAS_BabyHub.description>
+
+	<LOHAS_ChildCare.label>Smart Childcare</LOHAS_ChildCare.label>
+	<LOHAS_ChildCare.description>Construct the LOHAS BabyHub: a nursery pod that feeds, entertains and teaches babies on its own, freeing caregivers for other work.</LOHAS_ChildCare.description>
+
+</LanguageData>
