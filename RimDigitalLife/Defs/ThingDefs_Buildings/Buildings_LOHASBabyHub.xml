@@ -10,12 +10,13 @@
 		<thingClass>RimDigitalLife.LOHAS.Building_LOHASBabyHub</thingClass>
 		<graphicData>
 			<texPath>Things/Building/LOHAS/LOHAS_BabyHub</texPath>
-			<graphicClass>Graphic_Single</graphicClass>
+			<graphicClass>Graphic_Multi</graphicClass>
 			<drawSize>(1.4,1.4)</drawSize>
 		</graphicData>
-		<uiIconPath>Things/Building/LOHAS/LOHAS_BabyHub</uiIconPath>
+		<uiIconPath>Things/Building/LOHAS/LOHAS_BabyHub_south</uiIconPath>
 		<altitudeLayer>Building</altitudeLayer>
-		<rotatable>false</rotatable>
+		<rotatable>true</rotatable>
+		<defaultPlacingRot>South</defaultPlacingRot>
 		<selectable>true</selectable>
 		<soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
 		<castEdgeShadows>false</castEdgeShadows>
