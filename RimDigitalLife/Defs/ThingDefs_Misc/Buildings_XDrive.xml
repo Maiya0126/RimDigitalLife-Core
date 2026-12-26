@@ -157,13 +157,14 @@
   <!-- 建造档：Tier 1（30组），不含冷藏 comp 功耗（3档后需要电由代码判定；这里直接挂 CompPowerTrader 但 0 功耗，3档以上运行时改功耗） -->
   <ThingDef ParentName="RDL_XDriveBase">
     <defName>RDL_XDrive</defName>
-    <label>XDrive One</label>
-    <description>Built on a nano storage matrix, XDrive compresses vast supplies into a single glowing floor tile. CloudCellar is Macrosoft's storage subscription for colonists: drop your goods in, take them out whenever, one tile holds an entire lifetime.\n\nTier 1-2 run with zero power, with per-mod category filtering plus one-click value and item-class presets; Tier 3 unlocks active refrigeration and requires grid power; Tier 5 keeps stored goods fresh even longer; Tier 6 grants a golden grille finish at max tier.\n\nThe surface is fully walkable, with haulers able to load and retrieve from four sides at once.\n\nExpanding tiers consumes steel, components, plasteel and advanced components in rising amounts, but unlocks ever greater capacity and features.</description>
+    <label>XDrive Vault One</label>
+    <description>Built on a nano storage matrix, XDrive Vault compresses vast supplies into a single glowing floor tile. Drop your goods in, take them out whenever, one tile holds an entire lifetime.\n\nTier 1-2 run with zero power, with per-mod category filtering plus one-click value and item-class presets; Tier 3 unlocks active refrigeration and requires grid power; Tier 5 keeps stored goods fresh even longer; Tier 6 grants a golden grille finish at max tier.\n\nThe surface is fully walkable, with haulers able to load and retrieve from four sides at once.\n\nExpanding tiers consumes steel, components, plasteel and advanced components in rising amounts, but unlocks ever greater capacity and features.</description>
     <costList>
       <Steel>150</Steel>
       <ComponentIndustrial>8</ComponentIndustrial>
     </costList>
     <comps>
+      <li Class="RimDigitalLife.CompProperties_XDriveBreathGlow"/>
       <li Class="CompProperties_Breakdownable"/>
       <li Class="CompProperties_Power">
         <compClass>RimWorld.CompPowerTrader</compClass>

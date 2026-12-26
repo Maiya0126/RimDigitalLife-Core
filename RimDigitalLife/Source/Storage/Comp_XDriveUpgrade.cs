@@ -54,7 +54,7 @@ namespace RimDigitalLife
                 return "RDL_XDrive_Product".Translate() + " " + tierName;
             }
             string[] en = { "One", "Two", "Three", "Four", "Five", "Six" };
-            return "XDrive " + (t >= 1 && t <= 6 ? en[t - 1] : t.ToString());
+            return "XDrive Vault " + (t >= 1 && t <= 6 ? en[t - 1] : t.ToString());
         }
 
         public Color TierColor

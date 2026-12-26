@@ -1,0 +1,9 @@
+Top-down orthographic view, perfectly flat floor tile seen straight from above, RimWorld terrain-style game texture: a single square high-tech "data deck" floor tile, 2x2 cells implied by subtle cross seams at center. Dark grey-blue brushed metal floor panel, seamless and flat, filled edge to edge with FAINT thin glowing cyan circuit traces forming a symmetric mandala-like nanostorage pattern.
+
+Node layout (important): one larger glowing hexagonal node at the exact center, four medium glowing hexagonal nodes at the quarter points (top, bottom, left, right along the cross seams), AND four small glowing hexagonal nodes near the four corners of the tile, each corner node connected to the circuit traces and clearly visible. All hexagon nodes have a subtle cyan inner glow.
+
+The circuit lines are very subtle, low contrast, so the tile reads as calm matte metal flooring first, circuitry second.
+
+Add smooth dark vignette shading at the four corners and along the outer edges, giving the flat tile a slight sense of depth and weight, as if slightly recessed; the shading is gentle and gradual, not black, not muddy, and it must NOT hide the corner nodes.
+
+Opaque, even illumination, flat hand-drawn cartoon game art style with clean shapes, muted desaturated palette with restrained cyan glow accents, no perspective, no walls, no front face, no isometric tilt, no items, no text, no watermark, seamless square tile filling the entire canvas edge to edge.
