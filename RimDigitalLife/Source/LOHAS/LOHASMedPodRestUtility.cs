@@ -1,0 +1,185 @@
+using RimWorld;
+using System.Collections.Generic;
+using System.Linq;
+using Verse;
+using Verse.AI;
+
+namespace RimDigitalLife.LOHAS
+{
+    /// <summary>医疗舱寻床工具。移植自MedPodRestUtility（CC BY-SA 4.0）。</summary>
+    public static class LOHASMedPodRestUtility
+    {
+        private static List<ThingDef> medPodDefsBestToWorst
+        {
+            get
+            {
+                if (medPodDefsBestToWorstCached == null)
+                {
+                    medPodDefsBestToWorstCached = new List<ThingDef> { LOHASMedPodDef.LOHAS_MediPod, LOHASMedPodDef.LOHAS_VetPod };
+                }
+                return medPodDefsBestToWorstCached;
+            }
+        }
+
+        private static List<ThingDef> medPodDefsBestToWorstCached;
+
+        private static List<Thing> tempMedPodList = new List<Thing>();
+
+        public static string NoPathTrans;
+
+        public static void ResetStaticData()
+        {
+            NoPathTrans = "NoPath".Translate();
+        }
+
+        public static bool IsValidBedForUserType(Building_LOHASMedPod bedMedPod, Pawn pawn)
+        {
+            if (pawn.RaceProps.Animal && !bedMedPod.def.building.bed_humanlike)
+            {
+                return true;
+            }
+            bool isSlave = pawn.GuestStatus == GuestStatus.Slave;
+            bool isPrisoner = pawn.GuestStatus == GuestStatus.Prisoner;
+
+            if (bedMedPod.ForSlaves != isSlave)
+            {
+                return false;
+            }
+            if (bedMedPod.ForPrisoners != isPrisoner)
+            {
+                return false;
+            }
+            if (bedMedPod.ForColonists && (!pawn.IsColonist || pawn.GuestStatus == GuestStatus.Guest) && !bedMedPod.allowGuests)
+            {
+                return false;
+            }
+            return true;
+        }
+
+        public static bool IsValidMedPodFor(Building_LOHASMedPod bedMedPod, Pawn patientPawn, Pawn travelerPawn, GuestStatus? guestStatus = null)
+        {
+            if (bedMedPod == null)
+            {
+                return false;
+            }
+            if (!bedMedPod.powerComp.PowerOn)
+            {
+                return false;
+            }
+            if (bedMedPod.IsForbidden(travelerPawn))
+            {
+                return false;
+            }
+            if (!travelerPawn.CanReserve(bedMedPod))
+            {
+                Pawn otherPawn = travelerPawn.Map.reservationManager.FirstRespectedReserver(bedMedPod, patientPawn);
+                if (otherPawn != null)
+                {
+                    JobFailReason.Is("ReservedBy".Translate(otherPawn.LabelShort, otherPawn));
+                }
+                return false;
+            }
+            if (!travelerPawn.CanReach(bedMedPod, PathEndMode.OnCell, Danger.Deadly))
+            {
+                JobFailReason.Is(NoPathTrans);
+                return false;
+            }
+            if (travelerPawn.Map.designationManager.DesignationOn(bedMedPod, DesignationDefOf.Deconstruct) != null)
+            {
+                return false;
+            }
+            if (!RestUtility.CanUseBedEver(patientPawn, bedMedPod.def))
+            {
+                return false;
+            }
+            if (!IsValidBedForUserType(bedMedPod, patientPawn))
+            {
+                return false;
+            }
+            if (!LOHASMedPodHealthAIUtility.ShouldSeekMedPodRest(patientPawn, bedMedPod))
+            {
+                return false;
+            }
+            if (!LOHASMedPodHealthAIUtility.HasAllowedMedicalCareCategory(patientPawn))
+            {
+                return false;
+            }
+            if (!LOHASMedPodHealthAIUtility.IsValidRaceForMedPod(patientPawn, bedMedPod.DisallowedRaces))
+            {
+                return false;
+            }
+            if (!LOHASMedPodHealthAIUtility.IsValidXenotypeForMedPod(patientPawn, bedMedPod.DisallowedXenotypes))
+            {
+                return false;
+            }
+            if (LOHASMedPodHealthAIUtility.HasUsageBlockingHediffs(patientPawn, bedMedPod.UsageBlockingHediffs))
+            {
+                return false;
+            }
+            if (LOHASMedPodHealthAIUtility.HasUsageBlockingTraits(patientPawn, bedMedPod.UsageBlockingTraits))
+            {
+                return false;
+            }
+            if (bedMedPod.Aborted)
+            {
+                return false;
+            }
+            if (bedMedPod.IsBurning())
+            {
+                return false;
+            }
+            if (bedMedPod.IsBrokenDown())
+            {
+                return false;
+            }
+            return true;
+        }
+
+        public static Building_LOHASMedPod FindBestMedPod(Pawn pawn, Pawn patient)
+        {
+            if (!medPodDefsBestToWorst.Any())
+            {
+                return null;
+            }
+
+            Map map = patient.Map;
+            ListerThings listerThings = map.listerThings;
+            tempMedPodList.Clear();
+
+            try
+            {
+                foreach (ThingDef medPodDef in medPodDefsBestToWorst)
+                {
+                    if (!RestUtility.CanUseBedEver(patient, medPodDef))
+                    {
+                        continue;
+                    }
+                    foreach (Thing medPod in listerThings.ThingsOfDef(medPodDef))
+                    {
+                        var bedMedPod = medPod as Building_LOHASMedPod;
+                        if (bedMedPod != null && bedMedPod.Medical
+                        && IsValidMedPodFor(bedMedPod, patient, pawn, patient.GuestStatus))
+                        {
+                            tempMedPodList.Add(bedMedPod);
+                        }
+                    }
+                }
+
+                for (int i = 0; i < 2; i++)
+                {
+                    Danger maxDanger = i == 0 ? Danger.None : Danger.Deadly;
+                    Building_LOHASMedPod bedMedPod = (Building_LOHASMedPod)GenClosest.ClosestThingReachable(patient.Position, map, ThingRequest.ForUndefined(), PathEndMode.OnCell, TraverseParms.For(pawn), validator: thing => thing.Position.GetDangerFor(patient, map) <= maxDanger, customGlobalSearchSet: tempMedPodList);
+                    if (bedMedPod != null)
+                    {
+                        return bedMedPod;
+                    }
+                }
+            }
+            finally
+            {
+                tempMedPodList.Clear();
+            }
+            return null;
+        }
+    }
+}

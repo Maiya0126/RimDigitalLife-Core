@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- LOHAS医疗舱JobDefs（基于MedPod CC BY-SA 4.0）。Carry/Rescue复用原版JobDriver_TakeToBed -->
+	<JobDef>
+		<defName>LOHAS_CarryToMedPod</defName>
+		<driverClass>JobDriver_TakeToBed</driverClass>
+		<reportString>carrying TargetA to TargetB.</reportString>
+		<casualInterruptible>false</casualInterruptible>
+		<carryThingAfterJob>true</carryThingAfterJob>
+	</JobDef>
+
+	<JobDef>
+		<defName>LOHAS_PatientGoToMedPod</defName>
+		<driverClass>RimDigitalLife.LOHAS.JobDriver_LOHASPatientGoToMedPod</driverClass>
+		<reportString>Receiving treatment in TargetA.</reportString>
+		<suspendable>false</suspendable>
+		<allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+	</JobDef>
+
+	<JobDef>
+		<defName>LOHAS_RescueToMedPod</defName>
+		<driverClass>JobDriver_TakeToBed</driverClass>
+		<reportString>rescuing TargetA to TargetB.</reportString>
+		<casualInterruptible>false</casualInterruptible>
+		<carryThingAfterJob>true</carryThingAfterJob>
+	</JobDef>
+
+</Defs>

@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+	<!-- LOHAS医疗舱：基于MedPod（sumghai，CC BY-SA 4.0）移植优化，去核心化（IsolinearProcessor→零部件），2x2，四朝向 -->
+	<ThingDef ParentName="FurnitureBase" Name="LOHASMedPodBedBase" Abstract="True">
+		<thingClass>RimDigitalLife.LOHAS.Building_LOHASMedPod</thingClass>
+		<altitudeLayer>Building</altitudeLayer>
+		<soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+		<selectable>true</selectable>
+		<building>
+			<bed_showSleeperBody>true</bed_showSleeperBody>
+			<bed_defaultMedical>true</bed_defaultMedical>
+		</building>
+		<castEdgeShadows>false</castEdgeShadows>
+		<statBases>
+			<MedicalTendQualityOffset>0.101</MedicalTendQualityOffset>
+		</statBases>
+		<comps>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_Breakdownable"/>
+			<li Class="CompProperties_Forbiddable"/>
+			<li Class="CompProperties_AssignableToPawn">
+				<drawAssignmentOverlay>false</drawAssignmentOverlay>
+				<compClass>CompAssignableToPawn_Bed</compClass>
+			</li>
+			<li Class="RimDigitalLife.LOHAS.CompProperties_LOHASTreatmentRestrictions">
+				<alwaysTreatableHediffs>
+					<li>Anesthetic</li>
+					<li>ChemicalDamageModerate</li>
+					<li>ChemicalDamageSevere</li>
+					<li>Cirrhosis</li>
+					<li>FoodPoisoning</li>
+					<li>LuciferiumHigh</li>
+					<li>ResurrectionPsychosis</li>
+					<li>ToxicBuildup</li>
+					<li>TraumaSavant</li>
+				</alwaysTreatableHediffs>
+				<neverTreatableHediffs>
+					<li>Sterilized</li>
+				</neverTreatableHediffs>
+				<nonCriticalTreatableHediffs>
+					<li>AlcoholHigh</li>
+					<li>AlcoholTolerance</li>
+					<li>AmbrosiaHigh</li>
+					<li>AmbrosiaTolerance</li>
+					<li>FlakeHigh</li>
+					<li>GoJuiceHigh</li>
+					<li>GoJuiceTolerance</li>
+					<li>LungRotExposure</li>
+					<li>PsychiteTolerance</li>
+					<li>SmokeleafHigh</li>
+					<li>SmokeleafTolerance</li>
+					<li>WakeUpHigh</li>
+					<li>WakeUpTolerance</li>
+					<li>YayoHigh</li>
+					<li MayRequire="Ludeon.RimWorld.Royalty">PsychicSuppression</li>
+				</nonCriticalTreatableHediffs>
+			</li>
+			<li Class="RimDigitalLife.LOHAS.CompProperties_LOHASMedPodSettings">
+				<!-- 默认值：maxDiagnosisTime 15s / maxPerHediffHealingTime 30s / 诊断8000W 治疗32000W -->
+			</li>
+			<li Class="RimDigitalLife.LOHAS.CompProperties_LOHASRotatingGlow"/>
+		</comps>
+		<tickerType>Normal</tickerType>
+		<drawerType>MapMeshAndRealTime</drawerType>
+		<repairEffect>Repair</repairEffect>
+		<canOverlapZones>false</canOverlapZones>
+		<terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+		<passability>PassThroughOnly</passability>
+		<defaultPlacingRot>South</defaultPlacingRot>
+		<fillPercent>0.4</fillPercent>
+		<pathCost>42</pathCost>
+		<leaveResourcesWhenKilled>True</leaveResourcesWhenKilled>
+		<researchPrerequisites>
+			<li>LOHAS_AutoDiagnosis</li>
+		</researchPrerequisites>
+		<constructionSkillPrerequisite>10</constructionSkillPrerequisite>
+		<techLevel>Spacer</techLevel>
+	</ThingDef>
+
+	<!-- 乐活康复舱（人用） -->
+	<ThingDef ParentName="LOHASMedPodBedBase">
+		<defName>LOHAS_MediPod</defName>
+		<label>LOHAS RejuvePod</label>
+		<description>A smart care pod from LOHAS. Lying inside, the pod diagnoses the patient automatically and treats nearly all kinds of injuries and diseases, including regenerating missing body parts. Grid-connected: no exotic core required.\n\nPowered by LOHAS - Live Well, Live Smart.</description>
+		<graphicData>
+			<texPath>Things/Building/LOHAS/LOHAS_MediPod</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<drawSize>(2,2)</drawSize>
+		</graphicData>
+		<uiIconPath>Things/Building/LOHAS/LOHAS_MediPod_south</uiIconPath>
+		<statBases>
+			<MarketValue>32000</MarketValue>
+			<MaxHitPoints>250</MaxHitPoints>
+			<WorkToBuild>22000</WorkToBuild>
+			<Mass>160</Mass>
+			<Beauty>15</Beauty>
+			<Flammability>0.3</Flammability>
+			<BedRestEffectiveness>1</BedRestEffectiveness>
+			<Comfort>0.80</Comfort>
+		</statBases>
+		<constructEffect>ConstructMetal</constructEffect>
+		<size>(2,2)</size>
+		<costList>
+			<ComponentIndustrial>10</ComponentIndustrial>
+			<ComponentSpacer>6</ComponentSpacer>
+			<Plasteel>80</Plasteel>
+			<Steel>60</Steel>
+		</costList>
+		<comps>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<shortCircuitInRain>true</shortCircuitInRain>
+				<basePowerConsumption>400</basePowerConsumption>
+			</li>
+		</comps>
+	</ThingDef>
+
+	<!-- 乐活兽用康复舱（动物用） -->
+	<ThingDef ParentName="LOHASMedPodBedBase">
+		<defName>LOHAS_VetPod</defName>
+		<label>LOHAS VetPod</label>
+		<description>A veterinary care pod from LOHAS, sized for animals. Automatic diagnosis and treatment for animal injuries and diseases, including regenerating missing body parts. Grid-connected: no exotic core required.\n\nPowered by LOHAS - Live Well, Live Smart.</description>
+		<graphicData>
+			<texPath>Things/Building/LOHAS/LOHAS_VetPod</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<drawSize>(2,2)</drawSize>
+		</graphicData>
+		<uiIconPath>Things/Building/LOHAS/LOHAS_VetPod_east</uiIconPath>
+		<statBases>
+			<MarketValue>28000</MarketValue>
+			<MaxHitPoints>250</MaxHitPoints>
+			<WorkToBuild>24000</WorkToBuild>
+			<Mass>140</Mass>
+			<Beauty>10</Beauty>
+			<Flammability>0.3</Flammability>
+			<BedRestEffectiveness>1</BedRestEffectiveness>
+			<Comfort>0.80</Comfort>
+		</statBases>
+		<constructEffect>ConstructMetal</constructEffect>
+		<size>(2,2)</size>
+		<costList>
+			<ComponentIndustrial>10</ComponentIndustrial>
+			<ComponentSpacer>6</ComponentSpacer>
+			<Plasteel>90</Plasteel>
+			<Steel>70</Steel>
+		</costList>
+		<building>
+			<bed_humanlike>false</bed_humanlike>
+			<bed_maxBodySize>0.875</bed_maxBodySize>
+		</building>
+		<comps>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<shortCircuitInRain>true</shortCircuitInRain>
+				<basePowerConsumption>400</basePowerConsumption>
+			</li>
+		</comps>
+	</ThingDef>
+
+</Defs>

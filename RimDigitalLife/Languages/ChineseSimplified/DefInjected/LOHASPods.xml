@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RimWorld-ConflictableDefs>
+	<!-- LOHAS医疗舱 DefInjected（简体中文） -->
+	<ThingDef>
+		<LOHAS_MediPod.label>乐活康复舱</LOHAS_MediPod.label>
+		<LOHAS_MediPod.description>乐活（LOHAS）出品的智能照护舱。病人躺入后自动诊断并治疗几乎所有伤病，包括再生缺失身体部位。并网即用，无需稀有核心。\n\n乐活（LOHAS），健康生活，智慧生活。</LOHAS_MediPod.description>
+		<LOHAS_VetPod.label>乐活兽用康复舱</LOHAS_VetPod.label>
+		<LOHAS_VetPod.description>乐活（LOHAS）出品的动物照护舱，专为动物体型设计。自动诊断并治疗动物伤病，包括再生缺失身体部位。并网即用，无需稀有核心。\n\n乐活（LOHAS），健康生活，智慧生活。</LOHAS_VetPod.description>
+	</ThingDef>
+	<ResearchProjectDef>
+		<LOHAS_AutoDiagnosis.label>自动诊疗技术</LOHAS_AutoDiagnosis.label>
+		<LOHAS_AutoDiagnosis.description>建造乐活照护舱：智能医疗床，通过电刺激引导活细胞修复进程，自动诊断并治疗多种伤病。</LOHAS_AutoDiagnosis.description>
+	</ResearchProjectDef>
+</RimWorld-ConflictableDefs>

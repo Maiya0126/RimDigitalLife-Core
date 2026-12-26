@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RimWorld-ConflictableDefs>
+	<!-- LOHAS医疗舱 Keyed（英文） -->
+	<LOHASMedPod_InspectorStatus_NoPower>No power.</LOHASMedPod_InspectorStatus_NoPower>
+	<LOHASMedPod_InspectorStatus_Idle>Idle. Awaiting patient.</LOHASMedPod_InspectorStatus_Idle>
+	<LOHASMedPod_InspectorStatus_DiagnosisProgress>Diagnosing... {0}s</LOHASMedPod_InspectorStatus_DiagnosisProgress>
+	<LOHASMedPod_InspectorStatus_DiagnosisComplete>Diagnosis complete.</LOHASMedPod_InspectorStatus_DiagnosisComplete>
+	<LOHASMedPod_InspectorStatus_HealingProgress>Healing... {0}s</LOHASMedPod_InspectorStatus_HealingProgress>
+	<LOHASMedPod_InspectorStatus_PatientDischarged>Discharging patient...</LOHASMedPod_InspectorStatus_PatientDischarged>
+	<LOHASMedPod_FloatMenu_Unpowered>(no power)</LOHASMedPod_FloatMenu_Unpowered>
+	<LOHASMedPod_FloatMenu_MedicalCareCategoryTooLow>(medical care too low)</LOHASMedPod_FloatMenu_MedicalCareCategoryTooLow>
+	<LOHASMedPod_FloatMenu_PatientWithHediffNotAllowed>(patient condition {0} not treatable)</LOHASMedPod_FloatMenu_PatientWithHediffNotAllowed>
+	<LOHASMedPod_FloatMenu_PatientWithTraitNotAllowed>(patient trait {0} not treatable)</LOHASMedPod_FloatMenu_PatientWithTraitNotAllowed>
+	<LOHASMedPod_FloatMenu_RaceNotAllowed>(can't treat {0})</LOHASMedPod_FloatMenu_RaceNotAllowed>
+	<LOHASMedPod_CommandGizmoAllowGuests_Label>Allow guests ({0})</LOHASMedPod_CommandGizmoAllowGuests_Label>
+	<LOHASMedPod_CommandGizmoAllowGuests_Desc>Allow non-colonist guests and visitors to use this pod for treatment.</LOHASMedPod_CommandGizmoAllowGuests_Desc>
+	<LOHASMedPod_CommandGizmoAbortTreatment_Label>Abort treatment</LOHASMedPod_CommandGizmoAbortTreatment_Label>
+	<LOHASMedPod_CommandGizmoAbortTreatment_Desc>Abort the ongoing treatment and discharge the patient.</LOHASMedPod_CommandGizmoAbortTreatment_Desc>
+	<LOHASMedPod_CommandGizmoDisabled_MedPodInUse>{0} is in use.</LOHASMedPod_CommandGizmoDisabled_MedPodInUse>
+	<LOHASMedPod_CommandGizmoDisabled_PatientReceivingTreatment>{0} is currently receiving treatment in {1}.</LOHASMedPod_CommandGizmoDisabled_PatientReceivingTreatment>
+	<LOHASMedPod_Message_TreatmentComplete>{0} has been fully treated.</LOHASMedPod_Message_TreatmentComplete>
+	<LOHASMedPod_Message_TreatmentInterrupted>Treatment of {0} was interrupted.</LOHASMedPod_Message_TreatmentInterrupted>
+	<LOHASMedPod_Letter_TraitRemoved_Label>{0}: trait removed</LOHASMedPod_Letter_TraitRemoved_Label>
+	<LOHASMedPod_Letter_TraitRemoved_Desc>{PAWN} has been cured of the following traits:</LOHASMedPod_Letter_TraitRemoved_Desc>
+</RimWorld-ConflictableDefs>

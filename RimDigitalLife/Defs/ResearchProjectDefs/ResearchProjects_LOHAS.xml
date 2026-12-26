@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+	<!-- LOHAS医疗舱研究：自动诊疗（去核心化，无需稀有材料） -->
+	<ResearchProjectDef>
+		<defName>LOHAS_AutoDiagnosis</defName>
+		<label>Automated Diagnosis and Care</label>
+		<description>Construct LOHAS care pods: smart beds that automatically diagnose and treat a wide range of diseases and injuries by electrically stimulating and guiding the repair processes of living cells.</description>
+		<baseCost>4500</baseCost>
+		<techLevel>Spacer</techLevel>
+		<prerequisites>
+			<li>AdvancedFabrication</li>
+		</prerequisites>
+		<hiddenPrerequisites>
+			<li>HospitalBed</li>
+			<li>VitalsMonitor</li>
+		</hiddenPrerequisites>
+		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+		<requiredResearchFacilities>
+			<li>MultiAnalyzer</li>
+		</requiredResearchFacilities>
+		<researchViewX>19.00</researchViewX>
+		<researchViewY>6.50</researchViewY>
+	</ResearchProjectDef>
+
+</Defs>

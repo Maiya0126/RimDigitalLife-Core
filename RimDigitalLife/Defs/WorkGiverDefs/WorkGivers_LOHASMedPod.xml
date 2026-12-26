@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- LOHAS医疗舱WorkGiverDefs（基于MedPod CC BY-SA 4.0） -->
+
+	<!-- 病人 -->
+	<WorkGiverDef>
+		<defName>LOHASPatientGoToMedPodEmergency</defName>
+		<label>go to LOHAS pod for emergency treatment</label>
+		<giverClass>RimDigitalLife.LOHAS.WorkGiver_LOHASPatientGoToMedPod</giverClass>
+		<workType>Patient</workType>
+		<emergency>true</emergency>
+		<verb>receive treatment in</verb>
+		<gerund>receiving treatment in</gerund>
+		<tagToGive>RestingForMedicalReasons</tagToGive>
+		<priorityInType>100</priorityInType>
+	</WorkGiverDef>
+
+	<!-- 医生 -->
+	<WorkGiverDef>
+		<defName>LOHASDoctorRescueToMedPod</defName>
+		<label>rescue downed allies to LOHAS pod</label>
+		<giverClass>RimDigitalLife.LOHAS.WorkGiver_LOHASDoctorRescueToMedPod</giverClass>
+		<workType>Doctor</workType>
+		<emergency>true</emergency>
+		<verb>rescue</verb>
+		<gerund>rescuing</gerund>
+		<requiredCapacities>
+			<li>Manipulation</li>
+		</requiredCapacities>
+		<priorityInType>120</priorityInType>
+		<prioritizeSustains>true</prioritizeSustains>
+	</WorkGiverDef>
+
+	<WorkGiverDef>
+		<defName>LOHASDoctorCarryFromBedToMedPod</defName>
+		<label>carry patients from bed to LOHAS pod</label>
+		<giverClass>RimDigitalLife.LOHAS.WorkGiver_LOHASDoctorCarryFromBedToMedPod</giverClass>
+		<workType>Doctor</workType>
+		<emergency>true</emergency>
+		<verb>carry</verb>
+		<gerund>carrying</gerund>
+		<requiredCapacities>
+			<li>Manipulation</li>
+		</requiredCapacities>
+		<priorityInType>115</priorityInType>
+		<prioritizeSustains>true</prioritizeSustains>
+	</WorkGiverDef>
+
+	<!-- 病床休养 -->
+	<WorkGiverDef>
+		<defName>LOHASPatientGoToMedPodTreatment</defName>
+		<label>go to LOHAS pod for treatment</label>
+		<giverClass>RimDigitalLife.LOHAS.WorkGiver_LOHASPatientGoToMedPod</giverClass>
+		<workType>PatientBedRest</workType>
+		<verb>receive treatment in</verb>
+		<gerund>receiving treatment in</gerund>
+		<tagToGive>RestingForMedicalReasons</tagToGive>
+		<priorityInType>100</priorityInType>
+	</WorkGiverDef>
+
+	<!-- 看守 -->
+	<WorkGiverDef>
+		<defName>LOHASWardenRescueToMedPod</defName>
+		<label>rescue downed prisoner to LOHAS pod</label>
+		<giverClass>RimDigitalLife.LOHAS.WorkGiver_LOHASWardenRescueToMedPod</giverClass>
+		<workType>Warden</workType>
+		<emergency>true</emergency>
+		<verb>rescue</verb>
+		<gerund>rescuing</gerund>
+		<requiredCapacities>
+			<li>Manipulation</li>
+		</requiredCapacities>
+		<priorityInType>120</priorityInType>
+		<prioritizeSustains>true</prioritizeSustains>
+	</WorkGiverDef>
+
+	<WorkGiverDef>
+		<defName>LOHASWardenCarryFromBedToMedPod</defName>
+		<label>carry prisoners from bed to LOHAS pod</label>
+		<giverClass>RimDigitalLife.LOHAS.WorkGiver_LOHASWardenCarryFromBedToMedPod</giverClass>
+		<workType>Warden</workType>
+		<emergency>true</emergency>
+		<verb>carry</verb>
+		<gerund>carrying</gerund>
+		<requiredCapacities>
+			<li>Manipulation</li>
+		</requiredCapacities>
+		<priorityInType>115</priorityInType>
+		<prioritizeSustains>true</prioritizeSustains>
+	</WorkGiverDef>
+
+</Defs>

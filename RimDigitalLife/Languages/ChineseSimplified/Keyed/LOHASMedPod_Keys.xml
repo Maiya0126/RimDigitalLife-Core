@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RimWorld-ConflictableDefs>
+	<!-- LOHAS医疗舱 Keyed（简体中文） -->
+	<LOHASMedPod_InspectorStatus_NoPower>无电力供应。</LOHASMedPod_InspectorStatus_NoPower>
+	<LOHASMedPod_InspectorStatus_Idle>待机中，等待病人。</LOHASMedPod_InspectorStatus_Idle>
+	<LOHASMedPod_InspectorStatus_DiagnosisProgress>诊断中… {0}秒</LOHASMedPod_InspectorStatus_DiagnosisProgress>
+	<LOHASMedPod_InspectorStatus_DiagnosisComplete>诊断完成。</LOHASMedPod_InspectorStatus_DiagnosisComplete>
+	<LOHASMedPod_InspectorStatus_HealingProgress>治疗中… {0}秒</LOHASMedPod_InspectorStatus_HealingProgress>
+	<LOHASMedPod_InspectorStatus_PatientDischarged>正在送出病人…</LOHASMedPod_InspectorStatus_PatientDischarged>
+	<LOHASMedPod_FloatMenu_Unpowered>（无电力供应）</LOHASMedPod_FloatMenu_Unpowered>
+	<LOHASMedPod_FloatMenu_MedicalCareCategoryTooLow>（医疗等级过低）</LOHASMedPod_FloatMenu_MedicalCareCategoryTooLow>
+	<LOHASMedPod_FloatMenu_PatientWithHediffNotAllowed>（健康状况{0}无法治疗）</LOHASMedPod_FloatMenu_PatientWithHediffNotAllowed>
+	<LOHASMedPod_FloatMenu_PatientWithTraitNotAllowed>（特性{0}无法治疗）</LOHASMedPod_FloatMenu_PatientWithTraitNotAllowed>
+	<LOHASMedPod_FloatMenu_RaceNotAllowed>（无法治疗{0}）</LOHASMedPod_FloatMenu_RaceNotAllowed>
+	<LOHASMedPod_CommandGizmoAllowGuests_Label>允许访客使用 ({0})</LOHASMedPod_CommandGizmoAllowGuests_Label>
+	<LOHASMedPod_CommandGizmoAllowGuests_Desc>允许非殖民者的访客使用此舱体接受治疗。</LOHASMedPod_CommandGizmoAllowGuests_Desc>
+	<LOHASMedPod_CommandGizmoAbortTreatment_Label>中止治疗 (Abort Treatment)</LOHASMedPod_CommandGizmoAbortTreatment_Label>
+	<LOHASMedPod_CommandGizmoAbortTreatment_Desc>中止当前治疗并将病人送出舱体。</LOHASMedPod_CommandGizmoAbortTreatment_Desc>
+	<LOHASMedPod_CommandGizmoDisabled_MedPodInUse>{0}正在使用中。</LOHASMedPod_CommandGizmoDisabled_MedPodInUse>
+	<LOHASMedPod_CommandGizmoDisabled_PatientReceivingTreatment>{0}正在{1}接受治疗。</LOHASMedPod_CommandGizmoDisabled_PatientReceivingTreatment>
+	<LOHASMedPod_Message_TreatmentComplete>{0}已完全康复。</LOHASMedPod_Message_TreatmentComplete>
+	<LOHASMedPod_Message_TreatmentInterrupted>{0}的治疗被中断。</LOHASMedPod_Message_TreatmentInterrupted>
+	<LOHASMedPod_Letter_TraitRemoved_Label>{0}：特性已移除</LOHASMedPod_Letter_TraitRemoved_Label>
+	<LOHASMedPod_Letter_TraitRemoved_Desc>{PAWN}已被治愈以下特性：</LOHASMedPod_Letter_TraitRemoved_Desc>
+</RimWorld-ConflictableDefs>

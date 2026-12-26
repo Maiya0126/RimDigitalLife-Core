@@ -66,6 +66,10 @@
       <HintPath>$(RW17Root)Assembly-CSharp.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="Waylith" Condition=" '$(GameVer)' != '16' ">
+      <HintPath>..\..\..\Games\steamapps\common\RimWorld\Waylith.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
@@ -128,6 +132,15 @@
     <Compile Include="Source\Storage\Patch_XDriveRefrigeration.cs" />
     <Compile Include="Source\Storage\Patch_XDriveFilterInject.cs" />
     <Compile Include="Source\Storage\ITab_XDriveStorage.cs" />
+    <Compile Include="Source\LOHAS\Building_LOHASMedPod.cs" />    <Compile Include="Source\LOHAS\Comp_LOHASMedPodSettings.cs" />
+    <Compile Include="Source\LOHAS\Comp_LOHASRotatingGlow.cs" />
+    <Compile Include="Source\LOHAS\Comp_LOHASTreatmentRestrictions.cs" />
+    <Compile Include="Source\LOHAS\JobDriver_LOHASPatientGoToMedPod.cs" />
+    <Compile Include="Source\LOHAS\LOHASMedPodDef.cs" />
+    <Compile Include="Source\LOHAS\LOHASMedPodHealthAIUtility.cs" />
+    <Compile Include="Source\LOHAS\LOHASMedPodRestUtility.cs" />
+    <Compile Include="Source\LOHAS\Patches_LOHASMedPod.cs" />
+    <Compile Include="Source\LOHAS\WorkGivers_LOHASMedPod.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="About\About.xml" />
@@ -156,9 +169,18 @@
     <Content Include="Languages\English\DefInjected\CompProperties_DigitalComms.xml" />
     <Content Include="Languages\ChineseSimplified\DefInjected\CompProperties_DigitalComms.xml" />
     <Content Include="Defs\ThingDefs_Misc\Buildings_XDrive.xml" />
+    <Content Include="Defs\ThingDefs_Buildings\Buildings_LOHASPods.xml" />
+    <Content Include="Defs\JobDefs\Jobs_LOHASMedPod.xml" />
+    <Content Include="Defs\WorkGiverDefs\WorkGivers_LOHASMedPod.xml" />
+    <Content Include="Defs\ResearchProjectDefs\ResearchProjects_LOHAS.xml" />
+    <Content Include="Languages\ChineseSimplified\Keyed\LOHASMedPod_Keys.xml" />
+    <Content Include="Languages\English\Keyed\LOHASMedPod_Keys.xml" />
+    <Content Include="Languages\ChineseSimplified\DefInjected\LOHASPods.xml" />
+    <Content Include="Languages\English\DefInjected\LOHASPods.xml" />
     <Content Include="Languages\ChineseSimplified\Keyed\RDL_XDrive_Keys.xml" />
     <Content Include="Languages\English\Keyed\RDL_XDrive_Keys.xml" />
     <Content Include="Textures\Things\Building\RDL_XDrive.png" />
+    <Content Include="Textures\Things\Building\LOHAS\LOHAS_PodGlowArc.png" />
     <Content Include="Textures\Things\Building\Rimbox360.png" />
     <Content Include="Textures\Things\Building\RimboxSeriesX.png" />
     <Content Include="Textures\Things\Building\RimStation.png" />
