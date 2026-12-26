@@ -22,4 +22,9 @@
 	<LOHASMedPod_Message_TreatmentInterrupted>Treatment of {0} was interrupted.</LOHASMedPod_Message_TreatmentInterrupted>
 	<LOHASMedPod_Letter_TraitRemoved_Label>{0}: trait removed</LOHASMedPod_Letter_TraitRemoved_Label>
 	<LOHASMedPod_Letter_TraitRemoved_Desc>{PAWN} has been cured of the following traits:</LOHASMedPod_Letter_TraitRemoved_Desc>
+	<!-- DreamPod -->
+	<LOHAS_DreamPod_Nutrient>Nutrient mode</LOHAS_DreamPod_Nutrient>
+	<LOHAS_DreamPod_NoEnergy>No power and nutrients depleted; usable as a plain bed</LOHAS_DreamPod_NoEnergy>
+	<LOHAS_DreamPod_Nutrient>Nutrient reserve</LOHAS_DreamPod_Nutrient>
+	<LOHAS_DreamPod_NutrientGizmo>Fill nutrients</LOHAS_DreamPod_NutrientGizmo>
 </RimWorld-ConflictableDefs>

@@ -1,0 +1,177 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace RimDigitalLife.LOHAS
+{
+    /// <summary>
+    /// 乐活睡眠舱：Building_Bed单铺位+原版CompTempControl温控gizmo+能源双模式+舱内环境模拟。
+    /// 温控：接电网直供；未接电网或断电时消耗CompRefuelable营养燃料继续工作。
+    /// 温度执行用GenTemperature.PushHeat（原版加热器/冷却器同款能量模型）。
+    /// </summary>
+    public class Building_LOHASDreamPod : Building_Bed
+    {
+        private CompTempControl tempControl;
+        private CompPowerTrader powerTrader;
+        private CompRefuelable refuelable;
+
+        private const int CHECK_INTERVAL = 30;         // 每30tick执行一次温控
+        private const float MAX_DEGREE_PER_CHECK = 1.5f; // 单次最多变化1.5℃，与原版空调效率同级
+        // 每改变1℃对应的PushHeat能量（参考原版加热器 energyPerSecond 换算）
+        private const float HEAT_PER_DEGREE = 21f;
+
+        public CompTempControl TempControl => tempControl;
+
+        public override void SpawnSetup(Map map, bool respawningAfterLoad)
+        {
+            base.SpawnSetup(map, respawningAfterLoad);
+            tempControl = GetComp<CompTempControl>();
+            powerTrader = GetComp<CompPowerTrader>();
+            refuelable = GetComp<CompRefuelable>();
+        }
+
+        public override void Tick()
+        {
+            base.Tick();
+            if (!this.IsHashIntervalTick(CHECK_INTERVAL))
+            {
+                return;
+            }
+
+            bool powered = powerTrader != null && powerTrader.PowerOn;
+            if (!powered && refuelable != null && refuelable.HasFuel)
+            {
+                // 电网模式外的营养燃料模式：按温控工作量消耗营养
+                float work = Mathf.Abs(tempControl.TargetTemperature - Position.GetTemperature(Map));
+                if (work > 0.5f)
+                {
+                    refuelable.ConsumeFuel(CHECK_INTERVAL * 0.0002f);
+                }
+                powered = true;
+            }
+
+            if (powered && tempControl != null && PowerOnToWork())
+            {
+                ApplyTemperature();
+            }
+        }
+
+        private bool PowerOnToWork()
+        {
+            if (powerTrader != null && !powerTrader.PowerOn && (refuelable == null || !refuelable.HasFuel))
+            {
+                return false;
+            }
+            return true;
+        }
+
+        private void ApplyTemperature()
+        {
+            float target = tempControl.TargetTemperature;
+            float current = Position.GetTemperature(Map);
+            float delta = target - current;
+            if (Mathf.Abs(delta) < 0.05f)
+            {
+                return;
+            }
+            float change = Mathf.Clamp(delta, -MAX_DEGREE_PER_CHECK, MAX_DEGREE_PER_CHECK);
+            GenTemperature.PushHeat(Position, Map, change * HEAT_PER_DEGREE);
+        }
+
+        public override string GetInspectString()
+        {
+            string text = base.GetInspectString();
+            if (tempControl != null)
+            {
+                text += "\n" + "TargetTemperature".Translate() + ": " + tempControl.TargetTemperature.ToStringTemperature("F0");
+            }
+            if (powerTrader == null || !powerTrader.PowerOn)
+            {
+                if (refuelable != null && refuelable.HasFuel)
+                {
+                    text += "\n" + "LOHAS_DreamPod_NutrientMode".Translate();
+                }
+                else if (refuelable != null)
+                {
+                    text += "\n" + "LOHAS_DreamPod_NoEnergy".Translate();
+                }
+            }
+            return text;
+        }
+    }
+
+    /// <summary>
+    /// 舱体环境护理：居住者睡在舱内时，tick提供微弱疗养外的环境收益：
+    /// 美观/空间/舒适类需求直改、装备护理（耐久恢复+劣化清除）。
+    /// </summary>
+    public class Comp_LOHASDreamPodCare : ThingComp
+    {
+        private const int CARE_INTERVAL = 250;
+        private const float BEAUTY_NEED_PER_TICK = 0.02f;
+        private const float SPACE_NEED_PER_TICK = 0.02f;
+        private const float EQUIP_REPAIR_PER_TICK = 0.5f; // 每次恢复耐久点数
+
+        public override void Tick()
+        {
+            base.Tick();
+            if (!parent.IsHashIntervalTick(CARE_INTERVAL))
+            {
+                return;
+            }
+
+            var pod = parent as Building_Bed;
+            if (pod == null || pod.CurOccupants == null)
+            {
+                return;
+            }
+
+            foreach (Pawn occupant in pod.CurOccupants.ToList())
+            {
+                ApplyCare(occupant);
+            }
+        }
+
+        private void ApplyCare(Pawn pawn)
+        {
+            if (pawn.needs == null)
+            {
+                return;
+            }
+
+            // 环境需求直补（美观/空间，模拟虚拟房间的洁净环境收益）
+            Need beauty = pawn.needs.TryGetNeed(NeedDefOf.Beauty);
+            if (beauty != null)
+            {
+                beauty.CurLevel = Mathf.Min(beauty.MaxLevel, beauty.CurLevel + BEAUTY_NEED_PER_TICK);
+            }
+            Need space = pawn.needs.TryGetNeed(NeedDefOf.Space);
+            if (space != null)
+            {
+                space.CurLevel = Mathf.Min(space.MaxLevel, space.CurLevel + SPACE_NEED_PER_TICK);
+            }
+
+            // 装备护理：穿戴装备恢复耐久
+            if (pawn.apparel != null && pawn.apparel.WornApparel != null)
+            {
+                foreach (Apparel apparel in pawn.apparel.WornApparel)
+                {
+                    if (apparel.HitPoints < apparel.MaxHitPoints)
+                    {
+                        apparel.HitPoints = Mathf.Min(apparel.MaxHitPoints, apparel.HitPoints + EQUIP_REPAIR_PER_TICK);
+                    }
+                }
+            }
+        }
+    }
+
+    public class CompProperties_LOHASDreamPodCare : CompProperties
+    {
+        public CompProperties_LOHASDreamPodCare()
+        {
+            compClass = typeof(Comp_LOHASDreamPodCare);
+        }
+    }
+}

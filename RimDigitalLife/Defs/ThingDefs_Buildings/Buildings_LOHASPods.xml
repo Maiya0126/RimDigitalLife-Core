@@ -158,4 +158,81 @@
 		</comps>
 	</ThingDef>
 
+	<!-- 乐活睡眠舱：2x2，左侧蛋形按摩舱右侧储能设备，原版温控gizmo，能源双模式 -->
+	<ThingDef ParentName="FurnitureBase">
+		<defName>LOHAS_DreamPod</defName>
+		<label>LOHAS DreamPod</label>
+		<description>A sleep pod from LOHAS. One occupant sleeps inside the ergonomic massage cocoon while the integrated power unit keeps the interior at any chosen temperature, shields the sleeper from the elements and gently cares for their apparel. Works on grid power, or on stored nutrients when off-grid.\n\nPowered by LOHAS - Live Well, Live Smart.</description>
+		<graphicData>
+			<texPath>Things/Building/LOHAS/LOHAS_DreamPod</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(2,2)</drawSize>
+		</graphicData>
+		<uiIconPath>Things/Building/LOHAS/LOHAS_DreamPod</uiIconPath>
+		<altitudeLayer>Building</altitudeLayer>
+		<rotatable>false</rotatable>
+		<selectable>true</selectable>
+		<soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+		<castEdgeShadows>false</castEdgeShadows>
+		<building>
+			<bed_showSleeperBody>true</bed_showSleeperBody>
+			<bed_healPerDay>18</bed_healPerDay>
+			<bed_maxBodySize>1.5</bed_maxBodySize>
+			<claimable>false</claimable>
+		</building>
+		<statBases>
+			<MarketValue>12500</MarketValue>
+			<MaxHitPoints>220</MaxHitPoints>
+			<WorkToBuild>12000</WorkToBuild>
+			<Mass>90</Mass>
+			<Beauty>20</Beauty>
+			<Flammability>0.3</Flammability>
+			<BedRestEffectiveness>1.05</BedRestEffectiveness>
+			<Comfort>0.92</Comfort>
+			<Cleanliness>2</Cleanliness>
+		</statBases>
+		<comps>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_Breakdownable"/>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<shortCircuitInRain>true</shortCircuitInRain>
+				<basePowerConsumption>300</basePowerConsumption>
+			</li>
+			<li Class="CompProperties_TempControl">
+				<energyPerSecond>12</energyPerSecond>
+				<maxTargetTemperature>40</maxTargetTemperature>
+				<minTargetTemperature>-20</minTargetTemperature>
+			</li>
+			<li Class="CompProperties_Refuelable">
+				<fuelLabel>LOHAS_DreamPod_Nutrient</fuelLabel>
+				<fuelGizmoLabel>LOHAS_DreamPod_NutrientGizmo</fuelGizmoLabel>
+				<fuelIconPath>Things/Building/LOHAS/LOHAS_DreamPod</fuelIconPath>
+				<fuelFilter>
+					<categories>
+						<li> Foods </li>
+					</categories>
+				</fuelFilter>
+				<initialFuelPercent>1</initialFuelPercent>
+				<fuelCapacity>40</fuelCapacity>
+				<consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+			</li>
+			<li Class="RimDigitalLife.LOHAS.CompProperties_LOHASDreamPodCare"/>
+		</comps>
+		<tickerType>Normal</tickerType>
+		<drawerType>MapMeshAndRealTime</drawerType>
+		<repairEffect>Repair</repairEffect>
+		<canOverlapZones>false</canOverlapZones>
+		<terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+		<passability>PassThroughOnly</passability>
+		<pathCost>42</pathCost>
+		<fillPercent>0.4</fillPercent>
+		<defaultPlacingRot>South</defaultPlacingRot>
+		<leaveResourcesWhenKilled>True</leaveResourcesWhenKilled>
+		<researchPrerequisites>
+			<li>LOHAS_AutoDiagnosis</li>
+		</researchPrerequisites>
+		<techLevel>Spacer</techLevel>
+	</ThingDef>
+
 </Defs>

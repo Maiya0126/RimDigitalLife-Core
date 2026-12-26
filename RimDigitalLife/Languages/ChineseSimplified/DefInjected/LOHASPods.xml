@@ -6,6 +6,8 @@
 		<LOHAS_MediPod.description>乐活（LOHAS）出品的智能照护舱。病人躺入后自动诊断并治疗几乎所有伤病，包括再生缺失身体部位。并网即用，无需稀有核心。\n\n乐活（LOHAS），健康生活，智慧生活。</LOHAS_MediPod.description>
 		<LOHAS_VetPod.label>乐活兽用康复舱</LOHAS_VetPod.label>
 		<LOHAS_VetPod.description>乐活（LOHAS）出品的动物照护舱，专为动物体型设计。自动诊断并治疗动物伤病，包括再生缺失身体部位。并网即用，无需稀有核心。\n\n乐活（LOHAS），健康生活，智慧生活。</LOHAS_VetPod.description>
+		<LOHAS_DreamPod.label>乐活睡眠舱</LOHAS_DreamPod.label>
+		<LOHAS_DreamPod.description>乐活（LOHAS）出品的智能睡眠舱。一人躺入人体工学按摩舱体内安睡，内置供能单元可将舱内温度调节至任意设定值，遮风避雨，并温和护理穿戴的装备。接入电网时直接供电，未并网或远征使用时消耗储存的营养物资。\n\n乐活（LOHAS），健康生活，智慧生活。</LOHAS_DreamPod.description>
 	</ThingDef>
 	<ResearchProjectDef>
 		<LOHAS_AutoDiagnosis.label>自动诊疗技术</LOHAS_AutoDiagnosis.label>
