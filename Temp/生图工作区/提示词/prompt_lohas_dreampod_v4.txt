@@ -1,0 +1,14 @@
+RimWorld game asset, hand-drawn cartoon style, TRUE TOP-DOWN ORTHOGRAPHIC view looking straight down at a 2x2 tile futuristic sleep pod. NO perspective, NO 3D tilt, NO side faces, NO vanishing point, every surface seen flat from directly above, like RimWorld vanilla beds.
+
+Composition on a square canvas (the building occupies a 2x2 tile area, roughly square, LEFT half is the sleeping capsule, RIGHT half is the power storage unit):
+
+LEFT HALF - the egg-shaped sleep capsule seen from above:
+- A vertical oval egg-shaped capsule opening occupying the left half, oriented top to bottom, with a soft blue quilted mattress pad inside visible through the opening, and a small rounded pillow segment at the top of the pad. The capsule is EMPTY, no person.
+- The egg shell is pearl white with smooth rounded rim, thin cyan accent line tracing the oval rim, two tiny cyan status lights on the shell.
+
+RIGHT HALF - the power storage unit seen from above:
+- A rectangular module filling the right half, a dark graphite panel with two stacked glowing cyan energy cells (rounded rectangles) and a small vent grille at its bottom edge, connected to the capsule by a short cable channel across the middle.
+
+A thin black outline separates the left capsule and right unit; both sit inside one continuous rounded rectangular chassis outline around the whole 2x2 footprint.
+
+Style: LOHAS brand clean look, pearl white and light cyan palette with dark graphite accents, bold solid black outline around major silhouettes, value contrast instead of internal outlines, flat color blocks with simple soft shading, muted and clean, easily readable at small size. Single object centered on pure solid white background, no ground plane, no shadows, no text, no watermark.
