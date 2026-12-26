@@ -1,0 +1,7 @@
+Top-down orthographic view, perfectly flat square high-tech "data vault deck" floor tile seen straight from above, RimWorld game asset, hand-drawn cartoon style, filling the entire canvas edge to edge (seamless square tile, no perspective, no side walls, no visible thickness).
+
+Base surface: dark blue-grey brushed metal floor panel with a subtle cross seam dividing it into four quadrants, faint low-contrast cyan circuit traces with one small glowing hexagonal node at the exact center. Keep the circuit pattern subtle and calm, matte metal first.
+
+KEY FEATURE: the four corners are covered by curved triangular armor plates — protective corner clamps lying flat over the tile corners. Each corner plate is roughly a rounded right triangle hugging the corner, with smoothly curved hypotenuse facing the tile center, slightly lighter metal tone with a thin cyan trim line along the curved edge, and two small recessed bolt dots. They look like anti-collision mounting brackets bolted over the corners, giving the flat tile weight and structure.
+
+Style: flat color blocks, simple value shading, oblique parallel projection feel, muted desaturated palette with restrained cyan glow accents, opaque, even illumination, no text, no logo, no watermark, no items.
