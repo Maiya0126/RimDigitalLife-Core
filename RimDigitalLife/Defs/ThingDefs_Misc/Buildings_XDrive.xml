@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 微硬云窖 XDrive：2x2 数据地砖形态数码仓储（六档升级，3档起冷藏） -->
+  <ThingDef ParentName="BuildingBase" Name="RDL_XDriveBase" Abstract="True">
+    <label>XDrive</label>
+    <thingClass>RimDigitalLife.Building_DigitalVault</thingClass>
+    <category>Building</category>
+    <graphicData>
+      <texPath>Things/Building/RDL_XDrive</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2, 2)</drawSize>
+      <damageData>
+        <cornerTLDamage>8</cornerTLDamage>
+        <cornerTRDamage>8</cornerTRDamage>
+        <cornerBLDamage>8</cornerBLDamage>
+        <cornerBRDamage>8</cornerBRDamage>
+      </damageData>
+    </graphicData>
+    <statBases>
+      <WorkToBuild>4200</WorkToBuild>
+      <MaxHitPoints>500</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Mass>30</Mass>
+    </statBases>
+    <size>(2, 2)</size>
+    <rotatable>false</rotatable>
+    <passability>Standable</passability>
+    <fillPercent>0.10</fillPercent>
+    <surfaceType>Item</surfaceType>
+    <altitudeLayer>Building</altitudeLayer>
+    <castEdgeShadows>false</castEdgeShadows>
+    <canOverlapZones>false</canOverlapZones>
+    <constructEffect>ConstructMetal</constructEffect>
+    <designationCategory>Storage</designationCategory>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsFurniture</li>
+    </thingCategories>
+    <blockPlants>true</blockPlants>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <building>
+      <isStorage>true</isStorage>
+      <storageGroupTag>Store</storageGroupTag>
+      <ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
+      <preventDeteriorationOnTop>true</preventDeteriorationOnTop>
+      <fixedStorageSettings>
+        <filter>
+          <categories>
+            <li>Root</li>
+          </categories>
+        </filter>
+      </fixedStorageSettings>
+      <defaultStorageSettings>
+        <priority>Normal</priority>
+        <filter>
+          <categories>
+            <li>Root</li>
+          </categories>
+        </filter>
+      </defaultStorageSettings>
+    </building>
+    <inspectorTabs>
+      <li>RimDigitalLife.ITab_XDriveStorage</li>
+    </inspectorTabs>
+    <comps>
+      <li Class="CompProperties_Flickable"/>
+      <li Class="CompProperties_XDriveUpgrade">
+        <tierCapacities>
+          <li>30</li>
+          <li>70</li>
+          <li>110</li>
+          <li>170</li>
+          <li>230</li>
+          <li>300</li>
+        </tierCapacities>
+        <!-- upgradeCosts[i] = 升到第 i+2 档的成本（共5项：2/3/4/5/6档） -->
+        <upgradeCosts>
+          <!-- 升2档(70组) -->
+          <li>
+            <items>
+              <li>
+                <thingDef>Steel</thingDef>
+                <count>100</count>
+              </li>
+              <li>
+                <thingDef>ComponentIndustrial</thingDef>
+                <count>4</count>
+              </li>
+            </items>
+          </li>
+          <!-- 升3档(110组)：冷藏上线 -->
+          <li>
+            <items>
+              <li>
+                <thingDef>Plasteel</thingDef>
+                <count>40</count>
+              </li>
+              <li>
+                <thingDef>ComponentIndustrial</thingDef>
+                <count>6</count>
+              </li>
+            </items>
+          </li>
+          <!-- 升4档(170组) -->
+          <li>
+            <items>
+              <li>
+                <thingDef>Plasteel</thingDef>
+                <count>60</count>
+              </li>
+              <li>
+                <thingDef>ComponentIndustrial</thingDef>
+                <count>8</count>
+              </li>
+            </items>
+          </li>
+          <!-- 升5档(230组)：保鲜强化 -->
+          <li>
+            <items>
+              <li>
+                <thingDef>Plasteel</thingDef>
+                <count>90</count>
+              </li>
+              <li>
+                <thingDef>ComponentIndustrial</thingDef>
+                <count>10</count>
+              </li>
+              <li>
+                <thingDef>ComponentSpacer</thingDef>
+                <count>2</count>
+              </li>
+            </items>
+          </li>
+          <!-- 升6档(300组)：满级 -->
+          <li>
+            <items>
+              <li>
+                <thingDef>Plasteel</thingDef>
+                <count>150</count>
+              </li>
+              <li>
+                <thingDef>ComponentSpacer</thingDef>
+                <count>5</count>
+              </li>
+            </items>
+          </li>
+        </upgradeCosts>
+      </li>
+    </comps>
+    <researchPrerequisites>
+      <li>MicroelectronicsBasics</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <!-- 建造档：Tier 1（30组），不含冷藏 comp 功耗（3档后需要电由代码判定；这里直接挂 CompPowerTrader 但 0 功耗，3档以上运行时改功耗） -->
+  <ThingDef ParentName="RDL_XDriveBase">
+    <defName>RDL_XDrive</defName>
+    <label>XDrive One</label>
+    <description>Built on a nano storage matrix, XDrive compresses vast supplies into a single glowing floor tile. CloudCellar is Macrosoft's storage subscription for colonists: drop your goods in, take them out whenever, one tile holds an entire lifetime.\n\nTier 1-2 run with zero power, with per-mod category filtering plus one-click value and item-class presets; Tier 3 unlocks active refrigeration and requires grid power; Tier 5 keeps stored goods fresh even longer; Tier 6 grants a golden grille finish at max tier.\n\nThe surface is fully walkable, with haulers able to load and retrieve from four sides at once.\n\nExpanding tiers consumes steel, components, plasteel and advanced components in rising amounts, but unlocks ever greater capacity and features.</description>
+    <costList>
+      <Steel>150</Steel>
+      <ComponentIndustrial>8</ComponentIndustrial>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Breakdownable"/>
+      <li Class="CompProperties_Power">
+        <compClass>RimWorld.CompPowerTrader</compClass>
+        <basePowerConsumption>0</basePowerConsumption>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

@@ -1,0 +1,200 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace RimDigitalLife
+{
+    public class CompProperties_XDriveUpgrade : CompProperties
+    {
+        /// <summary>六档容量（组）</summary>
+        public List<int> tierCapacities = new List<int> { 30, 70, 110, 170, 230, 300 };
+
+        /// <summary>升级成本：upgradeCosts[i] = 升到第 i+2 档的成本（共 tierCapacities.Count-1 项）</summary>
+        public List<XDriveCostSet> upgradeCosts = new List<XDriveCostSet>();
+
+        public CompProperties_XDriveUpgrade()
+        {
+            compClass = typeof(Comp_XDriveUpgrade);
+        }
+    }
+
+    /// <summary>一档升级所需的一组材料</summary>
+    public class XDriveCostSet
+    {
+        public List<ThingDefCountClass> items = new List<ThingDefCountClass>();
+    }
+
+    public class Comp_XDriveUpgrade : ThingComp
+    {
+        public CompProperties_XDriveUpgrade Props => (CompProperties_XDriveUpgrade)props;
+
+        private int tier = 1;
+        private bool refrigerationActive;
+        private int refrigerationCooldown;
+
+        public int Tier => tier;
+        public int CurCapacity => Mathf.Clamp(Props.tierCapacities[Mathf.Clamp(tier - 1, 0, Props.tierCapacities.Count - 1)], 1, int.MaxValue);
+
+        public string TierLabel
+        {
+            get => TierName(tier);
+        }
+
+        public static string TierName(int t)
+        {
+            // 中文：云窖 壹..陆；英文：XDrive One..Six
+            if (LanguageDatabase.activeLanguage.folderName == "ChineseSimplified" ||
+                LanguageDatabase.activeLanguage.folderName == "ChineseTraditional")
+            {
+                string[] cn = { "壹", "贰", "叁", "肆", "伍", "陆" };
+                string tierName = t >= 1 && t <= 6 ? cn[t - 1] : t.ToString();
+                return "RDL_XDrive_Product".Translate() + " " + tierName;
+            }
+            string[] en = { "One", "Two", "Three", "Four", "Five", "Six" };
+            return "XDrive " + (t >= 1 && t <= 6 ? en[t - 1] : t.ToString());
+        }
+
+        public Color TierColor
+        {
+            get
+            {
+                switch (tier)
+                {
+                    case 1: return new Color(0.85f, 0.85f, 0.85f); // 灰白 Basic
+                    case 2: return new Color(0.62f, 0.78f, 0.95f); // 淡蓝
+                    case 3: return new Color(0.30f, 0.55f, 0.90f); // 蓝（冷藏上线）
+                    case 4: return new Color(0.15f, 0.35f, 0.75f); // 深蓝
+                    case 5: return new Color(0.45f, 0.35f, 0.85f); // 蓝紫（保鲜强化）
+                    case 6: return new Color(1.00f, 0.84f, 0.30f); // 金（满级）
+                    default: return Color.white;
+                }
+            }
+        }
+
+        /// <summary>冷藏是否生效（3档起，需接电）</summary>
+        public bool RefrigerationActive
+        {
+            get
+            {
+                if (tier < 3) return false;
+                CompPowerTrader power = parent.GetComp<CompPowerTrader>();
+                return power == null || power.PowerOn;
+            }
+        }
+
+        /// <summary>5档保鲜强化是否生效（在冷藏基础上进一步降低腐坏）</summary>
+        public bool EnhancedPreservation => tier >= 5 && RefrigerationActive;
+
+        public bool CanUpgrade => tier < Props.tierCapacities.Count;
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref tier, "xdriveTier", 1);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                UpdatePowerDraw();
+            }
+        }
+
+        public override void PostSpawnSetup(bool respawningAfterLoad)
+        {
+            base.PostSpawnSetup(respawningAfterLoad);
+            if (!respawningAfterLoad && Props.tierCapacities.Count > 0 && tier < 1)
+            {
+                tier = 1;
+            }
+            UpdatePowerDraw();
+        }
+
+        /// <summary>3档起冷藏需要 200W，低档零功耗；运行时改写 PowerOutput。</summary>
+        public void UpdatePowerDraw()
+        {
+            CompPowerTrader power = parent.GetComp<CompPowerTrader>();
+            if (power == null) return;
+            float want = tier >= 3 ? 200f : 0f;
+            float current = -power.PowerOutput;
+            if (!Mathf.Approximately(current, want))
+            {
+                power.PowerOutput = -want;
+            }
+        }
+
+        public override void PostDraw()
+        {
+            base.PostDraw();
+        }
+
+        public bool CanAffordUpgrade(out List<ThingDefCountClass> missing, Map map)
+        {
+            missing = new List<ThingDefCountClass>();
+            if (!CanUpgrade) return false;
+            List<ThingDefCountClass> cost = Props.upgradeCosts[tier - 1].items; // tier-1 = 升到 tier+1 的索引
+            foreach (ThingDefCountClass c in cost)
+            {
+                int have = map.resourceCounter.GetCount(c.thingDef);
+                if (have < c.count)
+                {
+                    missing.Add(new ThingDefCountClass(c.thingDef, c.count - have));
+                }
+            }
+            return missing.Count == 0;
+        }
+
+        public void DoUpgrade()
+        {
+            Map map = parent.MapHeld;
+            List<ThingDefCountClass> cost = Props.upgradeCosts[tier - 1].items;
+            foreach (ThingDefCountClass c in cost)
+            {
+                ConsumeFromMap(c.thingDef, c.count, map);
+            }
+            tier++;
+            parent.Notify_ColorChanged();
+            UpdatePowerDraw();
+            Messages.Message("RDL_XDrive_Upgraded".Translate(TierLabel, CurCapacity), parent, MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        private static void ConsumeFromMap(ThingDef def, int count, Map map)
+        {
+            int debt = count;
+            List<Thing> all = map.listerThings.ThingsInGroup(ThingRequestGroup.HaulableAlways);
+            foreach (Thing t in all)
+            {
+                if (debt <= 0) break;
+                if (t.def != def || t.IsForbidden(Faction.OfPlayer)) continue;
+                int take = Mathf.Min(debt, t.stackCount);
+                t.SplitOff(take).Destroy();
+                debt -= take;
+            }
+            if (debt > 0)
+            {
+                Log.Warning($"RDL XDrive upgrade: consumed short of {def.defName} by {debt}");
+            }
+        }
+
+        public override IEnumerable<Gizmo> CompGetGizmosExtra()
+        {
+            if (CanUpgrade && DebugSettings.godMode)
+            {
+                yield return new Command_Action
+                {
+                    defaultLabel = "DEV: XDrive upgrade",
+                    action = delegate
+                    {
+                        tier++;
+                        parent.Notify_ColorChanged();
+                    }
+                };
+            }
+        }
+
+        public override string CompInspectStringExtra()
+        {
+            return "RDL_XDrive_Inspect".Translate(TierLabel, parent is Building_DigitalVault b ? b.CurrentStoredCount : 0, CurCapacity);
+        }
+    }
+}

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RDL_XDrive_Product>XDrive</RDL_XDrive_Product>
+  <RDL_XDrive_TierLabel>XDrive {0}</RDL_XDrive_TierLabel>
+  <RDL_XDrive_Inspect>{0}: {1}/{2} stacks</RDL_XDrive_Inspect>
+  <RDL_XDrive_UpgradeHeader>{0} (capacity {1}, stored {2})</RDL_XDrive_UpgradeHeader>
+  <RDL_XDrive_NextTier>Next tier: XDrive {0} (capacity {1})</RDL_XDrive_NextTier>
+  <RDL_XDrive_Cost>Upgrade cost: {0}</RDL_XDrive_Cost>
+  <RDL_XDrive_UpgradeBtn>Expand</RDL_XDrive_UpgradeBtn>
+  <RDL_XDrive_CannotAfford>Not enough materials</RDL_XDrive_CannotAfford>
+  <RDL_XDrive_Missing>Missing: {0}</RDL_XDrive_Missing>
+  <RDL_XDrive_MaxTier>Max tier reached. Thanks for subscribing.</RDL_XDrive_MaxTier>
+  <RDL_XDrive_Upgraded>Expanded: {0}, capacity raised to {1}.</RDL_XDrive_Upgraded>
+  <RDL_XDrive_ModFilter>Filter by mod</RDL_XDrive_ModFilter>
+  <RDL_XDrive_ModFilterDesc>Only accept items from selected mods. Pick specific mods from the list after enabling.</RDL_XDrive_ModFilterDesc>
+  <RDL_XDrive_ShowModList>Select mods</RDL_XDrive_ShowModList>
+  <RDL_XDrive_HideModList>Hide mod list</RDL_XDrive_HideModList>
+  <RDL_XDrive_SelectAll>Select all</RDL_XDrive_SelectAll>
+  <RDL_XDrive_SelectNone>Select none</RDL_XDrive_SelectNone>
+  <RDL_XDrive_CoreGame>Core game</RDL_XDrive_CoreGame>
+
+</LanguageData>

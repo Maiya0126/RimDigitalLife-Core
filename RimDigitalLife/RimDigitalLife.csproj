@@ -18,7 +18,7 @@
     <RW17Root Condition=" '$(GameVer)' == '16' ">..\_refs16\</RW17Root>
     <RW17Root Condition=" '$(GameVer)' != '16' ">..\..\..\Games\steamapps\common\RimWorld\</RW17Root>
     <HarmonyDll Condition=" '$(GameVer)' == '16' ">..\..\..\Games\steamapps\workshop\content\294100\2009463077\1.6\Assemblies\0Harmony.dll</HarmonyDll>
-    <HarmonyDll Condition=" '$(GameVer)' != '16' ">..\..\..\Games\steamapps\workshop\content\294100\2009463077\1.7\Assemblies\0Harmony.dll</HarmonyDll>
+    <HarmonyDll Condition=" '$(GameVer)' != '16' ">..\..\..\Games\steamapps\workshop\content\294100\2009463077\1.6\Assemblies\0Harmony.dll</HarmonyDll>
     <!-- 1.7 (Waylith)：Unity 类型全部在 UnityStubs.dll；1.6：各模块独立 DLL -->
     <RefUnityEngine Condition=" '$(GameVer)' == '16' ">..\_refs16\UnityEngine.dll</RefUnityEngine>
     <RefUnityEngine Condition=" '$(GameVer)' != '16' ">..\..\..\Games\steamapps\common\RimWorld\UnityStubs.dll</RefUnityEngine>
@@ -61,6 +61,7 @@
       <HintPath>$(HarmonyDll)</HintPath>
       <Private>False</Private>
     </Reference>
+
     <Reference Include="Assembly-CSharp">
       <HintPath>$(RW17Root)Assembly-CSharp.dll</HintPath>
       <Private>False</Private>
@@ -121,6 +122,12 @@
     <Compile Include="Source\Graphics\CompConsoleControllers.cs" />
     <Compile Include="Source\Graphics\PlayFeedback.cs" />
     <Compile Include="Source\Graphics\CompWatchDriver.cs" />
+    <Compile Include="Source\Storage\Building_DigitalVault.cs" />
+    <Compile Include="Source\Storage\Comp_XDriveUpgrade.cs" />
+    <Compile Include="Source\Storage\XDriveThingFilter.cs" />
+    <Compile Include="Source\Storage\Patch_XDriveRefrigeration.cs" />
+    <Compile Include="Source\Storage\Patch_XDriveFilterInject.cs" />
+    <Compile Include="Source\Storage\ITab_XDriveStorage.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="About\About.xml" />
@@ -148,6 +155,10 @@
     <Content Include="Languages\ChineseSimplified\DefInjected\HediffDef\MobilityHediffs.xml" />
     <Content Include="Languages\English\DefInjected\CompProperties_DigitalComms.xml" />
     <Content Include="Languages\ChineseSimplified\DefInjected\CompProperties_DigitalComms.xml" />
+    <Content Include="Defs\ThingDefs_Misc\Buildings_XDrive.xml" />
+    <Content Include="Languages\ChineseSimplified\Keyed\RDL_XDrive_Keys.xml" />
+    <Content Include="Languages\English\Keyed\RDL_XDrive_Keys.xml" />
+    <Content Include="Textures\Things\Building\RDL_XDrive.png" />
     <Content Include="Textures\Things\Building\Rimbox360.png" />
     <Content Include="Textures\Things\Building\RimboxSeriesX.png" />
     <Content Include="Textures\Things\Building\RimStation.png" />

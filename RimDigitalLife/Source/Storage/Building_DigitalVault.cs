@@ -1,0 +1,107 @@
+using System.Collections.Generic;
+using System.Linq;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace RimDigitalLife
+{
+    /// <summary>
+    /// 微硬云窖（XDrive）：2x2 数据地砖形态的数码仓储建筑。
+    /// 容量为全局共享记账（六档 30/70/110/170/230/300），四格并行取放。
+    /// </summary>
+    public class Building_DigitalVault : Building_Storage
+    {
+        /// <summary>当前档位（0=未初始化，运行时由升级 comp 写入 1..6）</summary>
+        public int Tier => VaultComp?.Tier ?? 1;
+        public int MaxItems => VaultComp != null ? VaultComp.CurCapacity : 30;
+        public Comp_XDriveUpgrade VaultComp => GetComp<Comp_XDriveUpgrade>();
+
+        /// <summary>当前已存组数（全局共享记账：全部格子的堆叠组数总和）</summary>
+        public int CurrentStoredCount
+        {
+            get
+            {
+                int count = 0;
+                if (Spawned)
+                {
+                    foreach (IntVec3 cell in AllSlotCells())
+                    {
+                        foreach (Thing t in Map.thingGrid.ThingsAt(cell))                        {
+                            if (t != this && t.def.EverStorable(willMinifyIfPossible: false))
+                            {
+                                count++;
+                            }
+                        }
+                    }
+                }
+                return count;
+            }
+        }
+
+        public override int MaxItemsInCell
+        {
+            get
+            {
+                // 全局共享：剩余额度摊给格子，避免 4 格各自 300 组导致 4 倍膨胀。
+                int remaining = MaxItems - CurrentStoredCount;
+                return Mathf.Max(1, remaining);
+            }
+        }
+
+        public override string LabelNoCount
+        {
+            get
+            {
+                if (VaultComp == null)
+                {
+                    return base.LabelNoCount;
+                }
+                return VaultComp.TierLabel;
+            }
+        }
+
+        public override Color DrawColor
+        {
+            get
+            {
+                if (VaultComp != null)
+                {
+                    return VaultComp.TierColor;
+                }
+                return base.DrawColor;
+            }
+        }
+
+        /// <summary>按总剩余空间判定（==0 表示满，供地图生成器等调用）。1.6 为 virtual 可覆写；1.7 非 virtual 用 new 隐藏。</summary>
+        public new int SpaceRemainingFor(ThingDef _)
+        {
+            return MaxItems - CurrentStoredCount;
+        }
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+        }
+
+        /// <summary>
+        /// 把 settings.filter 包装成 XDriveThingFilter（保留原版过滤设定），仅在尚未包装时替换。
+        /// </summary>
+        public void InjectModFilter()
+        {
+            if (settings == null || settings.filter is XDriveThingFilter)
+            {
+                return;
+            }
+            ThingFilter old = settings.filter;
+            XDriveThingFilter wrapped = new XDriveThingFilter();
+            wrapped.CopyAllowancesFrom(old);
+            if (old is XDriveThingFilter oldX)
+            {
+                wrapped.allowedMods = new List<string>(oldX.allowedMods);
+            }
+            wrapped.owner = settings;
+            settings.filter = wrapped;
+        }
+    }
+}

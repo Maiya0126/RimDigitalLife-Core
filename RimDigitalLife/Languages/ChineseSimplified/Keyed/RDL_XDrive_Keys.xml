@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <RDL_XDrive_Product>云窖</RDL_XDrive_Product>
+  <RDL_XDrive_TierLabel>云窖 {0}</RDL_XDrive_TierLabel>
+  <RDL_XDrive_Inspect>{0}：{1}/{2}组</RDL_XDrive_Inspect>
+  <RDL_XDrive_UpgradeHeader>{0}（容量 {1} 组，已存 {2} 组）</RDL_XDrive_UpgradeHeader>
+  <RDL_XDrive_NextTier>下一档：云窖 {0}（容量 {1} 组）</RDL_XDrive_NextTier>
+  <RDL_XDrive_Cost>扩容消耗：{0}</RDL_XDrive_Cost>
+  <RDL_XDrive_UpgradeBtn>扩容</RDL_XDrive_UpgradeBtn>
+  <RDL_XDrive_CannotAfford>材料不足</RDL_XDrive_CannotAfford>
+  <RDL_XDrive_Missing>还差：{0}</RDL_XDrive_Missing>
+  <RDL_XDrive_MaxTier>已达满级容量，感谢订阅。</RDL_XDrive_MaxTier>
+  <RDL_XDrive_Upgraded>扩容成功：{0}，容量提升至 {1} 组。</RDL_XDrive_Upgraded>
+  <RDL_XDrive_ModFilter>按模组归档</RDL_XDrive_ModFilter>
+  <RDL_XDrive_ModFilterDesc>只收纳勾选模组的物品。勾选后可从列表中选择具体模组。</RDL_XDrive_ModFilterDesc>
+  <RDL_XDrive_ShowModList>选择模组</RDL_XDrive_ShowModList>
+  <RDL_XDrive_HideModList>收起模组列表</RDL_XDrive_HideModList>
+  <RDL_XDrive_SelectAll>全选</RDL_XDrive_SelectAll>
+  <RDL_XDrive_SelectNone>全不选</RDL_XDrive_SelectNone>
+  <RDL_XDrive_CoreGame>核心游戏</RDL_XDrive_CoreGame>
+
+</LanguageData>
