@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+	<!-- LOHAS膳坊：参考Replimat（sumghai，CC BY-SA 4.0）简化移植：储罐+中央处理设备+出餐终端（普通/挂墙），无电脑中枢 -->
+
+	<!-- 营养储罐（1x1，同电网共享营养值） -->
+	<ThingDef ParentName="BuildingBase">
+		<defName>LOHAS_FoodTank</defName>
+		<label>LOHAS NutriTank</label>
+		<description>A sealed nutrient storage tank from LOHAS. It holds converted nutrition shared across the power grid, feeding all connected LOHAS FoodFab terminals.\n\nPowered by LOHAS - Live Well, Live Smart.</description>
+		<thingClass>RimDigitalLife.LOHAS.Building_LOHASFoodTank</thingClass>
+		<graphicData>
+			<texPath>Things/Building/LOHAS/LOHAS_FoodTank</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(1.4,1.4)</drawSize>
+		</graphicData>
+		<uiIconPath>Things/Building/LOHAS/LOHAS_FoodTank</uiIconPath>
+		<altitudeLayer>Building</altitudeLayer>
+		<passability>Impassable</passability>
+		<fillPercent>0.85</fillPercent>
+		<pathCost>70</pathCost>
+		<blockWind>true</blockWind>
+		<castEdgeShadows>true</castEdgeShadows>
+		<rotatable>false</rotatable>
+		<selectable>true</selectable>
+		<tickerType>Never</tickerType>
+		<drawerType>MapMeshOnly</drawerType>
+		<terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+		<statBases>
+			<MarketValue>1800</MarketValue>
+			<MaxHitPoints>150</MaxHitPoints>
+			<WorkToBuild>3400</WorkToBuild>
+			<Mass>45</Mass>
+			<Flammability>0.5</Flammability>
+		</statBases>
+		<costList>
+			<Steel>150</Steel>
+			<ComponentIndustrial>4</ComponentIndustrial>
+		</costList>
+		<comps>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>100</basePowerConsumption>
+			</li>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_Breakdownable"/>
+		</comps>
+		<researchPrerequisites>
+			<li>LOHAS_FoodFabrication</li>
+		</researchPrerequisites>
+		<techLevel>Spacer</techLevel>
+		<modExtensions>
+			<li Class="RimDigitalLife.LOHAS.LOHASFoodTankExtension">
+				<nutritionCapacity>500</nutritionCapacity>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+	<!-- 中央处理设备（2x2）：放入营养材料自动转化为营养值灌入同电网储罐 -->
+	<ThingDef ParentName="BuildingBase">
+		<defName>LOHAS_FoodProcessor</defName>
+		<label>LOHAS FoodFab Processor</label>
+		<description>The heart of the LOHAS FoodFab system. Place raw food or meals on top and it dematerializes them into pure nutrition, distributed to every NutriTank on the grid.\n\nPowered by LOHAS - Live Well, Live Smart.</description>
+		<thingClass>RimDigitalLife.LOHAS.Building_LOHASFoodProcessor</thingClass>
+		<graphicData>
+			<texPath>Things/Building/LOHAS/LOHAS_FoodProcessor</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(2,2)</drawSize>
+		</graphicData>
+		<uiIconPath>Things/Building/LOHAS/LOHAS_FoodProcessor</uiIconPath>
+		<altitudeLayer>Building</altitudeLayer>
+		<passability>PassThroughOnly</passability>
+		<pathCost>60</pathCost>
+		<fillPercent>0.4</fillPercent>
+		<blockWind>false</blockWind>
+		<castEdgeShadows>true</castEdgeShadows>
+		<rotatable>false</rotatable>
+		<selectable>true</selectable>
+		<hasInteractionCell>true</hasInteractionCell>
+		<interactionCellOffset>(0,0,1)</interactionCellOffset>
+		<tickerType>Normal</tickerType>
+		<drawerType>MapMeshOnly</drawerType>
+		<terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+		<statBases>
+			<MarketValue>4200</MarketValue>
+			<MaxHitPoints>200</MaxHitPoints>
+			<WorkToBuild>7800</WorkToBuild>
+			<Mass>90</Mass>
+			<Flammability>0.4</Flammability>
+		</statBases>
+		<size>(2,2)</size>
+		<costList>
+			<Steel>220</Steel>
+			<ComponentIndustrial>10</ComponentIndustrial>
+			<ComponentSpacer>2</ComponentSpacer>
+		</costList>
+		<comps>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>450</basePowerConsumption>
+			</li>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_Breakdownable"/>
+			<li Class="CompProperties_Storage">
+				<priority>Important</priority>
+			</li>
+		</comps>
+		<building>
+			<defaultStorageSettings>
+				<filter>
+					<categories>
+						<li>Foods</li>
+					</categories>
+				</filter>
+			</defaultStorageSettings>
+		</building>
+		<researchPrerequisites>
+			<li>LOHAS_FoodFabrication</li>
+		</researchPrerequisites>
+		<techLevel>Spacer</techLevel>
+	</ThingDef>
+
+	<!-- 出餐终端（1x1普通）：原版营养糊机管线，出小人最喜欢的餐 -->
+	<ThingDef ParentName="BuildingBase">
+		<defName>LOHAS_FoodTerminal</defName>
+		<label>LOHAS FoodFab Terminal</label>
+		<description>A food dispenser from LOHAS. Colonists take meals directly from it, always getting their favourite dish, paid from the grid's stored nutrition.\n\nPowered by LOHAS - Live Well, Live Smart.</description>
+		<thingClass>RimDigitalLife.LOHAS.Building_LOHASFoodTerminal</thingClass>
+		<graphicData>
+			<texPath>Things/Building/LOHAS/LOHAS_FoodTerminal</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(1.4,1.4)</drawSize>
+		</graphicData>
+		<uiIconPath>Things/Building/LOHAS/LOHAS_FoodTerminal</uiIconPath>
+		<altitudeLayer>Building</altitudeLayer>
+		<passability>PassThroughOnly</passability>
+		<pathCost>60</pathCost>
+		<fillPercent>0.45</fillPercent>
+		<blockWind>false</blockWind>
+		<castEdgeShadows>true</castEdgeShadows>
+		<rotatable>false</rotatable>
+		<defaultPlacingRot>South</defaultPlacingRot>
+		<selectable>true</selectable>
+		<hasInteractionCell>true</hasInteractionCell>
+		<interactionCellOffset>(0,0,1)</interactionCellOffset>
+		<tickerType>Never</tickerType>
+		<drawerType>MapMeshOnly</drawerType>
+		<terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+		<statBases>
+			<MarketValue>2600</MarketValue>
+			<MaxHitPoints>150</MaxHitPoints>
+			<WorkToBuild>4600</WorkToBuild>
+			<Mass>40</Mass>
+			<Flammability>0.4</Flammability>
+			<Beauty>4</Beauty>
+		</statBases>
+		<size>(1,1)</size>
+		<costList>
+			<Steel>120</Steel>
+			<ComponentIndustrial>6</ComponentIndustrial>
+		</costList>
+		<comps>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>200</basePowerConsumption>
+			</li>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_Breakdownable"/>
+		</comps>
+		<building>
+			<isMealSource>true</isMealSource>
+			<soundDispense>Meal_Simple</soundDispense>
+			<nutritionSystemExpendsNutrition>false</nutritionSystemExpendsNutrition>
+		</building>
+		<researchPrerequisites>
+			<li>LOHAS_FoodFabrication</li>
+		</researchPrerequisites>
+		<techLevel>Spacer</techLevel>
+	</ThingDef>
+
+	<!-- 出餐终端（1x1挂墙版） -->
+	<ThingDef ParentName="BuildingBase">
+		<defName>LOHAS_FoodTerminalWall</defName>
+		<label>LOHAS FoodFab Terminal (wall)</label>
+		<description>A wall-mounted food dispenser from LOHAS. Colonists take meals directly from it, always getting their favourite dish, paid from the grid's stored nutrition.\n\nPowered by LOHAS - Live Well, Live Smart.</description>
+		<thingClass>RimDigitalLife.LOHAS.Building_LOHASFoodTerminal</thingClass>
+		<graphicData>
+			<texPath>Things/Building/LOHAS/LOHAS_FoodTerminalWall</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(1.4,1.4)</drawSize>
+		</graphicData>
+		<uiIconPath>Things/Building/LOHAS/LOHAS_FoodTerminalWall</uiIconPath>
+		<altitudeLayer>DoorMover</altitudeLayer>
+		<passability>Standable</passability>
+		<fillPercent>0</fillPercent>
+		<pathCost>0</pathCost>
+		<blockWind>false</blockWind>
+		<castEdgeShadows>false</castEdgeShadows>
+		<rotatable>false</rotatable>
+		<defaultPlacingRot>South</defaultPlacingRot>
+		<selectable>true</selectable>
+		<hasInteractionCell>true</hasInteractionCell>
+		<interactionCellOffset>(0,0,1)</interactionCellOffset>
+		<tickerType>Never</tickerType>
+		<drawerType>MapMeshOnly</drawerType>
+		<statBases>
+			<MarketValue>2600</MarketValue>
+			<MaxHitPoints>120</MaxHitPoints>
+			<WorkToBuild>4200</WorkToBuild>
+			<Mass>30</Mass>
+			<Flammability>0.4</Flammability>
+			<Beauty>4</Beauty>
+		</statBases>
+		<size>(1,1)</size>
+		<costList>
+			<Steel>100</Steel>
+			<ComponentIndustrial>5</ComponentIndustrial>
+		</costList>
+		<comps>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>200</basePowerConsumption>
+			</li>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_Breakdownable"/>
+		</comps>
+		<building>
+			<isMealSource>true</isMealSource>
+			<soundDispense>Meal_Simple</soundDispense>
+			<nutritionSystemExpendsNutrition>false</nutritionSystemExpendsNutrition>
+			<isAttachment>true</isAttachment>
+		</building>
+		<placeWorkers>
+			<li>PlaceWorker_OnWall</li>
+		</placeWorkers>
+		<researchPrerequisites>
+			<li>LOHAS_FoodFabrication</li>
+		</researchPrerequisites>
+		<techLevel>Spacer</techLevel>
+	</ThingDef>
+
+</Defs>

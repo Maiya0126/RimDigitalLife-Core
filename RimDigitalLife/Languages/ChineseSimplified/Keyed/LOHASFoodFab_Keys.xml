@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RimWorld-ConflictableDefs>
+	<!-- LOHAS膳坊 Keyed（简体中文） -->
+	<LOHAS_FoodTank_NutritionStored>已存营养值：{0} / {1}</LOHAS_FoodTank_NutritionStored>
+	<LOHAS_Processor_NetworkNutrition>电网营养值：{0} / {1}</LOHAS_Processor_NetworkNutrition>
+	<LOHAS_Terminal_NetworkNutrition>电网营养值：{0}</LOHAS_Terminal_NetworkNutrition>
+</RimWorld-ConflictableDefs>

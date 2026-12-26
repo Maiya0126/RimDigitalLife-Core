@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RimWorld-ConflictableDefs>
+	<!-- LOHAS FoodFab DefInjected (English) -->
+	<ThingDef>
+		<LOHAS_FoodTank.label>LOHAS NutriTank</LOHAS_FoodTank.label>
+		<LOHAS_FoodTank.description>A sealed nutrient storage tank from LOHAS. It holds converted nutrition shared across the power grid, feeding all connected LOHAS FoodFab terminals.\n\nPowered by LOHAS - Live Well, Live Smart.</LOHAS_FoodTank.description>
+		<LOHAS_FoodProcessor.label>LOHAS FoodFab Processor</LOHAS_FoodProcessor.label>
+		<LOHAS_FoodProcessor.description>The heart of the LOHAS FoodFab system. Place raw food or meals on top and it dematerializes them into pure nutrition, distributed to every NutriTank on the grid.\n\nPowered by LOHAS - Live Well, Live Smart.</LOHAS_FoodProcessor.description>
+		<LOHAS_FoodTerminal.label>LOHAS FoodFab Terminal</LOHAS_FoodTerminal.label>
+		<LOHAS_FoodTerminal.description>A food dispenser from LOHAS. Colonists take meals directly from it, always getting their favourite dish, paid from the grid's stored nutrition.\n\nPowered by LOHAS - Live Well, Live Smart.</LOHAS_FoodTerminal.description>
+		<LOHAS_FoodTerminalWall.label>LOHAS FoodFab Terminal (wall)</LOHAS_FoodTerminalWall.label>
+		<LOHAS_FoodTerminalWall.description>A wall-mounted food dispenser from LOHAS. Colonists take meals directly from it, always getting their favourite dish, paid from the grid's stored nutrition.\n\nPowered by LOHAS - Live Well, Live Smart.</LOHAS_FoodTerminalWall.description>
+	</ThingDef>
+	<ResearchProjectDef>
+		<LOHAS_FoodFabrication.label>Food Fabrication</LOHAS_FoodFabrication.label>
+		<LOHAS_FoodFabrication.description>Construct LOHAS FoodFab machines: processors that dematerialize raw food into pure nutrition and dispensers that recreate any meal, always serving a colonist's favourite dish.</LOHAS_FoodFabrication.description>
+	</ResearchProjectDef>
+</RimWorld-ConflictableDefs>

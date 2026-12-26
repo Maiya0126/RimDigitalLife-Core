@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RimWorld-ConflictableDefs>
+	<!-- LOHAS FoodFab Keyed (English) -->
+	<LOHAS_FoodTank_NutritionStored>Nutrition stored: {0} / {1}</LOHAS_FoodTank_NutritionStored>
+	<LOHAS_Processor_NetworkNutrition>Grid nutrition: {0} / {1}</LOHAS_Processor_NetworkNutrition>
+	<LOHAS_Terminal_NetworkNutrition>Grid nutrition: {0}</LOHAS_Terminal_NetworkNutrition>
+</RimWorld-ConflictableDefs>

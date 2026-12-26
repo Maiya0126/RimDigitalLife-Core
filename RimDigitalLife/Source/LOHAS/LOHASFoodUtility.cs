@@ -1,0 +1,163 @@
+using System.Collections.Generic;
+using System.Linq;
+using HarmonyLib;
+using RimWorld;
+using Verse;
+
+namespace RimDigitalLife.LOHAS
+{
+    /// <summary>
+    /// FoodFab决策核心：最喜欢的餐选择（FoodOptimality含口味/思想权重）+ 配料填充 + 静态缓存。
+    /// 参考Replimat ReplimatUtility（CC BY-SA 4.0）。
+    /// </summary>
+    public static class LOHASFoodUtility
+    {
+        /// <summary>BestFoodSourceOnMap patch期间的eater/getter缓存。</summary>
+        public static Pawn CurrentEater;
+
+        public static Pawn CurrentGetter;
+
+        public static bool InBestFoodSourceSearch;
+
+        /// <summary>
+        /// 选小人最喜欢的可出餐食物：Foods类别后代→WillEat/食物政策过滤→按FoodOptimality取最高。
+        /// FoodOptimality自带taste（思乡症/爱吃同文化餐）与心情权重，天然实现"一定是最喜欢的"。
+        /// </summary>
+        public static ThingDef PickBestMeal(Pawn eater, Pawn getter, Building_LOHASFoodTerminal terminal)
+        {
+            if (eater == null)
+            {
+                return null;
+            }
+            ThingDef best = null;
+            float bestScore = float.MinValue;
+            foreach (ThingDef food in ThingCategoryDefOf.Foods.DescendantThingDefs)
+            {
+                if (!food.IsMeal || food.ingestible == null)
+                {
+                    continue;
+                }
+                // 排除婴儿食品与劣质餐
+                if (food == ThingDefOf.BabyFood
+                    || (food == ThingDefOf.MealSimple && !ModsConfig.BiotechActive))
+                {
+                    continue;
+                }
+                if (eater.foodRestriction != null
+                    && eater.foodRestriction.CurrentFoodPolicy != null
+                    && !eater.foodRestriction.CurrentFoodPolicy.Allows(food))
+                {
+                    continue;
+                }
+                if (!FoodUtility.WillEat(eater, food, getter, careCategory: true))
+                {
+                    continue;
+                }
+                float cost = food.BaseMass * (food.ingestible.nutrition > 0f ? food.ingestible.nutrition : 0.85f);
+                if (!terminal.HasEnoughNutrition(cost))
+                {
+                    continue;
+                }
+                float score = FoodUtility.FoodOptimality(eater, food, null, 0f);
+                if (score > bestScore)
+                {
+                    bestScore = score;
+                    best = food;
+                }
+            }
+            return best;
+        }
+
+        /// <summary>给CompIngredients餐随机填配料（简化版GenerateIngredients）。</summary>
+        public static void FillIngredients(Thing meal, Pawn eater)
+        {
+            var comp = meal.TryGetComp<CompIngredients>();
+            if (comp == null)
+            {
+                return;
+            }
+            var candidates = ThingCategoryDefOf.FoodRaw.DescendantThingDefs
+                .Where(x => !x.thingCategories.Contains(ThingCategoryDefOf.EggsFertilized)
+                            && FoodUtility.GetMeatSourceCategory(x) != MeatSourceCategory.Humanlike
+                            && (eater?.foodRestriction?.CurrentFoodPolicy?.Allows(x) ?? true))
+                .ToList();
+            for (int i = 0; i < 3 && candidates.Count > 0; i++)
+            {
+                comp.ingredients.Add(candidates.RandomElement());
+            }
+        }
+    }
+
+    /// <summary>
+    /// Harmony桥三件套（参考Replimat Harmony patches，CC BY-SA 4.0）：
+    /// 1) BestFoodSourceOnMap前缀缓存eater/getter（否则终端"没有实物"被原版选源跳过）；
+    /// 2) TakeMealFromDispenser前缀拦截我们的终端走自定义取餐；
+    /// 3) isFoodDispenser已由原版building.isMealSource覆盖，无需patch。
+    /// </summary>
+    [StaticConstructorOnStartup]
+    public static class Patches_LOHASFoodFab
+    {
+        static Patches_LOHASFoodFab()
+        {
+            new Harmony("com.rimdigitallife.mod").PatchAll(typeof(Patches_LOHASFoodFab).Assembly);
+        }
+
+        [HarmonyPatch(typeof(FoodUtility), nameof(FoodUtility.BestFoodSourceOnMap))]
+        public static class Harmony_FoodUtility_BestFoodSourceOnMap
+        {
+            public static void Prefix(ref Pawn getter, ref Pawn eater, ref bool allowDispenserFull)
+            {
+                LOHASFoodUtility.InBestFoodSourceSearch = true;
+                LOHASFoodUtility.CurrentGetter = getter;
+                LOHASFoodUtility.CurrentEater = eater;
+                // 允许满的出餐终端参与选源
+                allowDispenserFull = true;
+            }
+
+            public static void Postfix()
+            {
+                LOHASFoodUtility.InBestFoodSourceSearch = false;
+            }
+        }
+
+        [HarmonyPatch(typeof(Toils_Ingest), nameof(Toils_Ingest.TakeMealFromDispenser))]
+        public static class Harmony_Toils_Ingest_TakeMealFromDispenser
+        {
+            public static bool Prefix(ref TargetIndex ind, ref Pawn eater, ref Toil __result)
+            {
+                var job = eater.jobs.curJob;
+                var target = job.GetTarget(ind).Thing as Building_LOHASFoodTerminal;
+                if (target == null)
+                {
+                    return true; // 非我们的终端走原版
+                }
+                var toil = new Toil();
+                TargetIndex windex = ind;
+                toil.initAction = delegate
+                {
+                    Pawn actor = toil.actor;
+                    Job curJob = actor.jobs.curJob;
+                    var terminal = (Building_LOHASFoodTerminal)curJob.GetTarget(windex).Thing;
+                    Pawn actualEater = eater;
+                    var target2 = curJob.GetTarget(TargetIndex.A);
+                    if (target2.Thing is Pawn feeder)
+                    {
+                        actualEater = feeder;
+                    }
+                    Thing meal = terminal.TryDispenseFood();
+                    if (meal == null)
+                    {
+                        actor.jobs.curDriver.EndJobWith(JobCondition.Incompletable);
+                        return;
+                    }
+                    actor.carryTracker.TryStartCarry(meal);
+                    actor.CurJob.SetTarget(windex, meal);
+                    actor.CurJob.count = 1;
+                };
+                toil.defaultCompleteMode = ToilCompleteMode.Instant;
+                __result = toil;
+                return false;
+            }
+        }
+    }
+}

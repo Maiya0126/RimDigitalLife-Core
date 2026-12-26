@@ -23,4 +23,18 @@
 		<researchViewY>6.50</researchViewY>
 	</ResearchProjectDef>
 
+	<!-- LOHAS膳坊研究：食物复制 -->
+	<ResearchProjectDef>
+		<defName>LOHAS_FoodFabrication</defName>
+		<label>Food Fabrication</label>
+		<description>Construct LOHAS FoodFab machines: processors that dematerialize raw food into pure nutrition and dispensers that recreate any meal, always serving a colonist's favourite dish.</description>
+		<baseCost>3200</baseCost>
+		<techLevel>Spacer</techLevel>
+		<prerequisites>
+			<li>NutrientPaste</li>
+		</prerequisites>
+		<researchViewX>17.00</researchViewX>
+		<researchViewY>8.50</researchViewY>
+	</ResearchProjectDef>
+
 </Defs>

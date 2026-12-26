@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RimWorld-ConflictableDefs>
+	<!-- LOHAS膳坊 DefInjected（简体中文） -->
+	<ThingDef>
+		<LOHAS_FoodTank.label>乐活营养罐</LOHAS_FoodTank.label>
+		<LOHAS_FoodTank.description>乐活出品的密封营养储存罐。它把转化完成的营养值储存在电网内共享，供给所有接入电网的乐活膳坊出餐终端。\n\n乐活出品：活得健康，活得聪明。</LOHAS_FoodTank.description>
+		<LOHAS_FoodProcessor.label>乐活膳坊处理中心</LOHAS_FoodProcessor.label>
+		<LOHAS_FoodProcessor.description>乐活膳坊系统的核心。把生食或餐食放在设备上，它会将其分解为纯粹的营养值，并分配给电网上的每一个营养罐。\n\n乐活出品：活得健康，活得聪明。</LOHAS_FoodProcessor.description>
+		<LOHAS_FoodTerminal.label>乐活膳坊出餐终端</LOHAS_FoodTerminal.label>
+		<LOHAS_FoodTerminal.description>乐活出品的食物分发机。殖民者直接从这里取餐，拿到的永远是自己最喜欢的菜，营养值从电网储存中扣除。\n\n乐活出品：活得健康，活得聪明。</LOHAS_FoodTerminal.description>
+		<LOHAS_FoodTerminalWall.label>乐活膳坊出餐终端（挂墙）</LOHAS_FoodTerminalWall.label>
+		<LOHAS_FoodTerminalWall.description>乐活出品的挂墙式食物分发机。殖民者直接从这里取餐，拿到的永远是自己最喜欢的菜，营养值从电网储存中扣除。\n\n乐活出品：活得健康，活得聪明。</LOHAS_FoodTerminalWall.description>
+	</ThingDef>
+	<ResearchProjectDef>
+		<LOHAS_FoodFabrication.label>食物复制</LOHAS_FoodFabrication.label>
+		<LOHAS_FoodFabrication.description>建造乐活膳坊设备：把生食分解为纯粹营养值的处理中心，以及能重现任何餐食、永远端出殖民者最爱菜品的出餐终端。</LOHAS_FoodFabrication.description>
+	</ResearchProjectDef>
+</RimWorld-ConflictableDefs>
