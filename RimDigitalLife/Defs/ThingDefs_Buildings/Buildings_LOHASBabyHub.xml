@@ -11,12 +11,13 @@
 		<graphicData>
 			<texPath>Things/Building/LOHAS/LOHAS_BabyHub</texPath>
 			<graphicClass>Graphic_Multi</graphicClass>
-			<drawSize>(1.4,1.4)</drawSize>
+			<drawSize>(1,1)</drawSize>
 		</graphicData>
 		<uiIconPath>Things/Building/LOHAS/LOHAS_BabyHub_south</uiIconPath>
 		<altitudeLayer>Building</altitudeLayer>
 		<rotatable>true</rotatable>
 		<defaultPlacingRot>South</defaultPlacingRot>
+		<size>(1,1)</size>
 		<selectable>true</selectable>
 		<soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
 		<castEdgeShadows>false</castEdgeShadows>
@@ -63,6 +64,7 @@
 				<fuelCapacity>50</fuelCapacity>
 				<consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
 			</li>
+			<li Class="RimDigitalLife.LOHAS.CompProperties_LOHASBreathRing"/>
 		</comps>
 		<tickerType>Normal</tickerType>
 		<drawerType>MapMeshAndRealTime</drawerType>

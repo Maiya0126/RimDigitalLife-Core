@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RimWorld-ConflictableDefs>
+<LanguageData>
 	<!-- LOHAS Checkup Report Keyed (English) -->
 	<LOHAS_HealthTab_Label>Checkup report</LOHAS_HealthTab_Label>
 	<LOHAS_HealthReport_Title>LOHAS Health Check Report</LOHAS_HealthReport_Title>
@@ -22,4 +22,4 @@
 	<LOHAS_HealthFinding_TreatableInPod_Advice>Advice: book pod treatment.</LOHAS_HealthFinding_TreatableInPod_Advice>
 	<LOHAS_HealthFinding_NeedsSurgery_Advice>Advice: arrange surgery or appropriate care.</LOHAS_HealthFinding_NeedsSurgery_Advice>
 	<LOHAS_HealthFinding_Untreatable_Advice>Advice: supportive care and monitoring; not treatable in the pod.</LOHAS_HealthFinding_Untreatable_Advice>
-</RimWorld-ConflictableDefs>
+</LanguageData>

@@ -16,6 +16,16 @@ namespace RimDigitalLife.LOHAS
         }
     }
 
+    /// <summary>访客（Hospitality）也能像 MedPod 一样触发去医疗舱。</summary>
+    public class JobGiver_LOHASPatientGoToMedPod : ThinkNode_JobGiver
+    {
+        protected override Job TryGiveJob(Pawn pawn)
+        {
+            Building_LOHASMedPod bedMedPod = LOHASMedPodRestUtility.FindBestMedPod(pawn, pawn);
+            return (bedMedPod != null) ? JobMaker.MakeJob(LOHASMedPodDef.LOHAS_PatientGoToMedPod, bedMedPod) : null;
+        }
+    }
+
     /// <summary>医生把躺普通床的病人抬去医疗舱。</summary>
     public class WorkGiver_LOHASDoctorCarryFromBedToMedPod : WorkGiver_LOHASDoctorRescueToMedPod
     {

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RimWorld-ConflictableDefs>
+<LanguageData>
 	<!-- LOHAS FoodFab Keyed (English) -->
 	<LOHAS_Processor_NutritionStored>Nutrition stored: {0} / {1}</LOHAS_Processor_NutritionStored>
 	<LOHAS_Terminal_NetworkNutrition>Grid nutrition: {0}</LOHAS_Terminal_NetworkNutrition>
@@ -10,4 +10,4 @@
 	<LOHAS_Processor_Gizmo_Desc>Shows stored and pending nutrition. Click to adjust the auto-convert threshold. New food stops being absorbed once the threshold is reached.</LOHAS_Processor_Gizmo_Desc>
 	<LOHAS_Processor_ThresholdDialog>Auto-convert threshold (%)</LOHAS_Processor_ThresholdDialog>
 	<LOHAS_NetworkNutrition>Grid nutrition: {0}</LOHAS_NetworkNutrition>
-</RimWorld-ConflictableDefs>
+</LanguageData>

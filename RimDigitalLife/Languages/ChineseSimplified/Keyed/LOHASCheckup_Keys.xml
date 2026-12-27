@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RimWorld-ConflictableDefs>
+<LanguageData>
 	<!-- LOHAS体检报告 Keyed（简体中文） -->
 	<LOHAS_HealthTab_Label>体检报告</LOHAS_HealthTab_Label>
 	<LOHAS_HealthReport_Title>乐活健康检测报告</LOHAS_HealthReport_Title>
@@ -22,4 +22,4 @@
 	<LOHAS_HealthFinding_TreatableInPod_Advice>建议：预约送舱治疗。</LOHAS_HealthFinding_TreatableInPod_Advice>
 	<LOHAS_HealthFinding_NeedsSurgery_Advice>建议：安排外科手术或相应治疗。</LOHAS_HealthFinding_NeedsSurgery_Advice>
 	<LOHAS_HealthFinding_Untreatable_Advice>建议：日常照护与观察，舱内无法处理。</LOHAS_HealthFinding_Untreatable_Advice>
-</RimWorld-ConflictableDefs>
+</LanguageData>

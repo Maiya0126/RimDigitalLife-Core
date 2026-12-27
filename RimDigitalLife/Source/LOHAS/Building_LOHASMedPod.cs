@@ -76,6 +76,9 @@ namespace RimDigitalLife.LOHAS
         /// <summary>是否可接诊治疗（空闲、有电、无体检占用）。</summary>
         public bool ProcessReady => powerComp != null && powerComp.PowerOn && PatientPawn == null && checkupPawn == null && !Aborted;
 
+        /// <summary>舱体是否运转中（通电且正在诊断/治疗/体征扫描），用于外圈呼吸灯。</summary>
+        public bool IsOperating => powerComp != null && powerComp.PowerOn && GantryMoving();
+
         /// <summary>是否正在等待/进行手动体检。</summary>
         public bool CheckupPending => checkupPawn != null;
 
@@ -318,7 +321,7 @@ namespace RimDigitalLife.LOHAS
                     defaultDesc = "LOHASMedPod_CommandGizmoAllowGuests_Desc".Translate(this.LabelCap),
                     isActive = () => allowGuests,
                     toggleAction = delegate { allowGuests = !allowGuests; },
-                    icon = ContentFinder<Texture2D>.Get("UI/Buttons/LOHAS_AllowGuests", false) ?? ContentFinder<Texture2D>.Get("UI/Buttons/AllowGuests", false),
+                    icon = ContentFinder<Texture2D>.Get("UI/Buttons/LOHAS_AllowGuests", false) ?? BaseContent.WhiteTex,
                     activateSound = SoundDefOf.Tick_Tiny
                 };
             }
@@ -337,7 +340,7 @@ namespace RimDigitalLife.LOHAS
                         Reset();
                     }
                 },
-                icon = ContentFinder<Texture2D>.Get("UI/Buttons/AbortTreatment", true),
+                icon = ContentFinder<Texture2D>.Get("UI/Buttons/AbortTreatment", false) ?? BaseContent.WhiteTex,
                 activateSound = SoundDefOf.Click
             };
             if (PatientPawn == null)

@@ -25,6 +25,25 @@ namespace RimDigitalLife.LOHAS
 
         public CompTempControl TempControl => tempControl;
 
+        /// <summary>睡眠舱是否运行中（有能源且有人在内，或正在调节舱温），用于外圈呼吸灯。</summary>
+        public bool IsOperating
+        {
+            get
+            {
+                bool hasEnergy = (powerTrader != null && powerTrader.PowerOn) || (refuelable != null && refuelable.HasFuel);
+                if (!hasEnergy || !Spawned || Map == null)
+                {
+                    return false;
+                }
+                bool occupied = CurOccupants != null && CurOccupants.Any(p => p != null);
+                if (occupied)
+                {
+                    return true;
+                }
+                return tempControl != null && Mathf.Abs(tempControl.TargetTemperature - Position.GetTemperature(Map)) >= 0.5f;
+            }
+        }
+
         public override void SpawnSetup(Map map, bool respawningAfterLoad)
         {
             base.SpawnSetup(map, respawningAfterLoad);

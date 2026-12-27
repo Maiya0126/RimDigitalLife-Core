@@ -45,7 +45,7 @@
 		<baseCost>2000</baseCost>
 		<techLevel>Spacer</techLevel>
 		<prerequisites>
-			<li>FertilityTreatments</li>
+			<li MayRequire="Ludeon.RimWorld.Biotech">FertilityProcedures</li>
 		</prerequisites>
 		<researchViewX>16.00</researchViewX>
 		<researchViewY>9.50</researchViewY>

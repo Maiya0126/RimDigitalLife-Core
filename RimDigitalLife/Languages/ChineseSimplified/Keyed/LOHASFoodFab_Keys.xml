@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RimWorld-ConflictableDefs>
+<LanguageData>
 	<!-- LOHAS膳坊 Keyed（简体中文） -->
 	<LOHAS_Processor_NutritionStored>已存营养值：{0} / {1}</LOHAS_Processor_NutritionStored>
 	<LOHAS_Terminal_NetworkNutrition>电网营养值：{0}</LOHAS_Terminal_NetworkNutrition>
@@ -10,4 +10,4 @@
 	<LOHAS_Processor_Gizmo_Desc>显示储存营养与待转化营养，点击可打开自动转化阈值滑条。达到阈值后停止吸收新食材。</LOHAS_Processor_Gizmo_Desc>
 	<LOHAS_Processor_ThresholdDialog>自动转化阈值（%）</LOHAS_Processor_ThresholdDialog>
 	<LOHAS_NetworkNutrition>电网营养：{0}</LOHAS_NetworkNutrition>
-</RimWorld-ConflictableDefs>
+</LanguageData>

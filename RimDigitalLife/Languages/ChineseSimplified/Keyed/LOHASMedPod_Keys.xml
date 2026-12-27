@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RimWorld-ConflictableDefs>
+<LanguageData>
 	<!-- LOHAS医疗舱 Keyed（简体中文） -->
 	<LOHASMedPod_InspectorStatus_NoPower>无电力供应。</LOHASMedPod_InspectorStatus_NoPower>
 	<LOHASMedPod_InspectorStatus_Idle>待机中，等待病人。</LOHASMedPod_InspectorStatus_Idle>
@@ -39,4 +39,4 @@
 	<LOHASMedPod_Message_CheckupNoTarget>没有可体检的殖民者或动物。</LOHASMedPod_Message_CheckupNoTarget>
 	<LOHASMedPod_Message_CannotSchedule>无法安排{0}前往体检。</LOHASMedPod_Message_CannotSchedule>
 	<LOHASMedPod_Message_AutoCheckupFindings>自动巡检：{0}发现需治疗异常，详见{1}的体检报告。</LOHASMedPod_Message_AutoCheckupFindings>
-</RimWorld-ConflictableDefs>
+</LanguageData>

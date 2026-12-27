@@ -185,8 +185,21 @@
     <Content Include="Defs\ResearchProjectDefs\ResearchProjects_LOHAS.xml" />
     <Content Include="Languages\ChineseSimplified\Keyed\LOHASMedPod_Keys.xml" />
     <Content Include="Languages\English\Keyed\LOHASMedPod_Keys.xml" />
-    <Content Include="Languages\ChineseSimplified\DefInjected\LOHASPods.xml" />
-    <Content Include="Languages\English\DefInjected\LOHASPods.xml" />
+    <Content Include="Languages\ChineseSimplified\Keyed\LOHASCheckup_Keys.xml" />
+    <Content Include="Languages\English\Keyed\LOHASCheckup_Keys.xml" />
+    <Content Include="Languages\ChineseSimplified\Keyed\LOHASFoodFab_Keys.xml" />
+    <Content Include="Languages\English\Keyed\LOHASFoodFab_Keys.xml" />
+    <Content Include="Languages\ChineseSimplified\Keyed\LOHASBabyHub_Keys.xml" />
+    <Content Include="Languages\English\Keyed\LOHASBabyHub_Keys.xml" />
+    <Content Include="Languages\ChineseSimplified\DefInjected\ThingDef\LOHASMedPods.xml" />
+    <Content Include="Languages\English\DefInjected\ThingDef\LOHASMedPods.xml" />
+    <Content Include="Languages\ChineseSimplified\DefInjected\ThingDef\LOHASFoodFab.xml" />
+    <Content Include="Languages\English\DefInjected\ThingDef\LOHASFoodFab.xml" />
+    <Content Include="Languages\ChineseSimplified\DefInjected\ThingDef\LOHASBabyHub.xml" />
+    <Content Include="Languages\English\DefInjected\ThingDef\LOHASBabyHub.xml" />
+    <Content Include="Languages\ChineseSimplified\DefInjected\ResearchProjectDef\LOHASResearch.xml" />
+    <Content Include="Languages\English\DefInjected\ResearchProjectDef\LOHASResearch.xml" />
+    <Content Include="Patches\Patches_LOHASHospitality.xml" />
     <Content Include="Languages\ChineseSimplified\Keyed\RDL_XDrive_Keys.xml" />
     <Content Include="Languages\English\Keyed\RDL_XDrive_Keys.xml" />
     <Content Include="Textures\Things\Building\RDL_XDrive.png" />
@@ -254,15 +267,18 @@ set MODDIR=D:\games\steamapps\common\Rimworld\Mods\MaiyaMod02 Rim Digital Life -
 if not exist "%MODDIR%\1.7\Assemblies" mkdir "%MODDIR%\1.7\Assemblies"
 copy /Y "$(TargetDir)$(TargetName).dll" "%MODDIR%\1.7\Assemblies\"
 
-:: 暴力清空目标 Defs 文件夹 (防止旧文件残留)
+:: 暴力清空目标 Defs / Languages / Patches 文件夹 (防止旧文件残留)
 if exist "%MODDIR%\Defs" rmdir /S /Q "%MODDIR%\Defs"
+if exist "%MODDIR%\Languages" rmdir /S /Q "%MODDIR%\Languages"
+if exist "%MODDIR%\Patches" rmdir /S /Q "%MODDIR%\Patches"
 
-:: 重新复制 Defs / Textures / About / Languages / Sounds
+:: 重新复制 Defs / Textures / About / Languages / Sounds / Patches
 xcopy /E /I /Y "$(ProjectDir)Defs" "%MODDIR%\Defs"
 xcopy /E /I /Y "$(ProjectDir)Textures" "%MODDIR%\Textures"
 xcopy /E /I /Y "$(ProjectDir)About" "%MODDIR%\About"
 xcopy /E /I /Y "$(ProjectDir)Languages" "%MODDIR%\Languages"
 xcopy /E /I /Y "$(ProjectDir)Sounds" "%MODDIR%\Sounds"
+xcopy /E /I /Y "$(ProjectDir)Patches" "%MODDIR%\Patches"
 </PostBuildEvent>
   </PropertyGroup>
 </Project>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- LOHAS研究项目 DefInjected（简体中文） -->
+	<LOHAS_AutoDiagnosis.label>自动诊疗技术</LOHAS_AutoDiagnosis.label>
+	<LOHAS_AutoDiagnosis.description>建造乐活照护舱：智能医疗床，通过电刺激引导活细胞修复进程，自动诊断并治疗多种伤病。</LOHAS_AutoDiagnosis.description>
+	<LOHAS_FoodFabrication.label>食物复制</LOHAS_FoodFabrication.label>
+	<LOHAS_FoodFabrication.description>建造乐活膳坊设备：把生食分解为纯粹营养值的处理中心，以及能重现任何餐食、永远端出殖民者最爱菜品的出餐终端。</LOHAS_FoodFabrication.description>
+	<LOHAS_ChildCare.label>智能育儿</LOHAS_ChildCare.label>
+	<LOHAS_ChildCare.description>解锁乐活育婴舱：自动为婴儿喂食、陪玩和启蒙的育儿舱，把育儿者解放出来做其他工作。</LOHAS_ChildCare.description>
+</LanguageData>

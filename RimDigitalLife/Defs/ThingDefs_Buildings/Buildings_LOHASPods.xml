@@ -142,6 +142,8 @@
 		</statBases>
 		<constructEffect>ConstructMetal</constructEffect>
 		<size>(2,2)</size>
+		<rotatable>true</rotatable>
+		<defaultPlacingRot>East</defaultPlacingRot>
 		<costList>
 			<ComponentIndustrial>10</ComponentIndustrial>
 			<ComponentSpacer>6</ComponentSpacer>
@@ -150,7 +152,7 @@
 		</costList>
 		<building>
 			<bed_humanlike>false</bed_humanlike>
-			<bed_maxBodySize>0.875</bed_maxBodySize>
+			<bed_maxBodySize>5</bed_maxBodySize>
 		</building>
 		<comps>
 			<li Class="CompProperties_Power">
@@ -162,18 +164,19 @@
 	</ThingDef>
 
 	<!-- 乐活睡眠舱：2x2，左侧蛋形按摩舱右侧储能设备，原版温控gizmo，能源双模式 -->
-	<ThingDef ParentName="FurnitureBase">
+	<ThingDef ParentName="BedBase">
 		<defName>LOHAS_DreamPod</defName>
 		<label>LOHAS DreamPod</label>
 		<description>A sleep pod from LOHAS. One occupant sleeps inside the ergonomic massage cocoon while the integrated power unit keeps the interior at any chosen temperature, shields the sleeper from the elements and gently cares for their apparel. Works on grid power, or on stored nutrients when off-grid.\n\nPowered by LOHAS - Live Well, Live Smart.</description>
+		<thingClass>RimDigitalLife.LOHAS.Building_LOHASDreamPod</thingClass>
 		<graphicData>
 			<texPath>Things/Building/LOHAS/LOHAS_DreamPod</texPath>
-			<graphicClass>Graphic_Single</graphicClass>
+			<graphicClass>Graphic_Multi</graphicClass>
 			<drawSize>(2,2)</drawSize>
 		</graphicData>
-		<uiIconPath>Things/Building/LOHAS/LOHAS_DreamPod</uiIconPath>
+		<uiIconPath>Things/Building/LOHAS/LOHAS_DreamPod_south</uiIconPath>
 		<altitudeLayer>Building</altitudeLayer>
-		<rotatable>false</rotatable>
+		<rotatable>true</rotatable>
 		<selectable>true</selectable>
 		<soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
 		<castEdgeShadows>false</castEdgeShadows>
@@ -181,7 +184,6 @@
 			<bed_showSleeperBody>true</bed_showSleeperBody>
 			<bed_healPerDay>18</bed_healPerDay>
 			<bed_maxBodySize>1.5</bed_maxBodySize>
-			<claimable>false</claimable>
 		</building>
 		<statBases>
 			<MarketValue>12500</MarketValue>
@@ -194,6 +196,7 @@
 			<Comfort>0.92</Comfort>
 			<Cleanliness>2</Cleanliness>
 		</statBases>
+		<size>(2,2)</size>
 		<comps>
 			<li Class="CompProperties_Flickable"/>
 			<li Class="CompProperties_Breakdownable"/>
@@ -221,6 +224,7 @@
 				<consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
 			</li>
 			<li Class="RimDigitalLife.LOHAS.CompProperties_LOHASDreamPodCare"/>
+			<li Class="RimDigitalLife.LOHAS.CompProperties_LOHASBreathRing"/>
 		</comps>
 		<tickerType>Normal</tickerType>
 		<drawerType>MapMeshAndRealTime</drawerType>

@@ -28,6 +28,8 @@
 		<tickerType>Normal</tickerType>
 		<drawerType>MapMeshAndRealTime</drawerType>
 		<terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+		<designationCategory>Production</designationCategory>
+		<uiOrder>2140</uiOrder>
 		<statBases>
 			<MarketValue>4200</MarketValue>
 			<MaxHitPoints>200</MaxHitPoints>
@@ -48,13 +50,11 @@
 			</li>
 			<li Class="CompProperties_Flickable"/>
 			<li Class="CompProperties_Breakdownable"/>
-			<li Class="CompProperties_Storage">
-				<priority>Important</priority>
-			</li>
 			<li Class="RimDigitalLife.LOHAS.CompProperties_LOHASBreathRing"/>
 		</comps>
 		<building>
 			<defaultStorageSettings>
+				<priority>Important</priority>
 				<filter>
 					<categories>
 						<li>Foods</li>
@@ -94,6 +94,8 @@
 		<tickerType>Never</tickerType>
 		<drawerType>MapMeshOnly</drawerType>
 		<terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+		<designationCategory>Production</designationCategory>
+		<uiOrder>2150</uiOrder>
 		<statBases>
 			<MarketValue>2600</MarketValue>
 			<MaxHitPoints>150</MaxHitPoints>
@@ -118,7 +120,6 @@
 		<building>
 			<isMealSource>true</isMealSource>
 			<soundDispense>Meal_Simple</soundDispense>
-			<nutritionSystemExpendsNutrition>false</nutritionSystemExpendsNutrition>
 		</building>
 		<researchPrerequisites>
 			<li>LOHAS_FoodFabrication</li>
@@ -138,7 +139,7 @@
 			<drawSize>(1.4,1.4)</drawSize>
 		</graphicData>
 		<uiIconPath>Things/Building/LOHAS/LOHAS_FoodTerminalWall</uiIconPath>
-		<altitudeLayer>DoorMover</altitudeLayer>
+		<altitudeLayer>DoorMoveable</altitudeLayer>
 		<passability>Standable</passability>
 		<fillPercent>0</fillPercent>
 		<pathCost>0</pathCost>
@@ -151,6 +152,8 @@
 		<interactionCellOffset>(0,0,1)</interactionCellOffset>
 		<tickerType>Never</tickerType>
 		<drawerType>MapMeshOnly</drawerType>
+		<designationCategory>Production</designationCategory>
+		<uiOrder>2160</uiOrder>
 		<statBases>
 			<MarketValue>2600</MarketValue>
 			<MaxHitPoints>120</MaxHitPoints>
@@ -175,7 +178,6 @@
 		<building>
 			<isMealSource>true</isMealSource>
 			<soundDispense>Meal_Simple</soundDispense>
-			<nutritionSystemExpendsNutrition>false</nutritionSystemExpendsNutrition>
 			<isAttachment>true</isAttachment>
 		</building>
 		<placeWorkers>

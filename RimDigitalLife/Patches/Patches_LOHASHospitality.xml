@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Hospitality (Continued)</li>
+			<li>Hospitality</li>
+			<li>Orion.Hospitality</li>
+		</mods>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<!-- 让 Hospitality 访客在 Relax 中也能自行前往乐活医疗舱就诊 -->
+				<li Class="PatchOperationInsert">
+					<xpath>Defs/DutyDef[defName="Relax"]/thinkNode/subNodes/li[@Class="Hospitality.ThinkNode_OnlyAllowed"]/subNodes/li[@Class="ThinkNode_SubtreesByTag" and insertTag="Humanlike_PreMain"]</xpath>
+					<value>
+						<li Class="RimDigitalLife.LOHAS.JobGiver_LOHASPatientGoToMedPod" />
+					</value>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+</Patch>

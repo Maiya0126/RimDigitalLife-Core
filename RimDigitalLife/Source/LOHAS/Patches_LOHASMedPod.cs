@@ -8,7 +8,7 @@ using Verse.AI;
 
 namespace RimDigitalLife.LOHAS
 {
-    // ============ 搴婇摵浣嶏細鍗曟Ы灞呬腑 ============
+    // ============ 床铺位：单铺居中 ============
 
     [HarmonyPatch(typeof(Building_Bed), nameof(Building_Bed.SleepingSlotsCount), MethodType.Getter)]
     public static class LOHAS_Harmony_SleepingSlotsCount
@@ -46,7 +46,7 @@ namespace RimDigitalLife.LOHAS
         }
     }
 
-    // ============ 鐥呬汉韬哄Э锛氫汉浠板崸銆佸姩鐗╀晶鍗?============
+    // ============ 病人躺姿：人仰卧、动物侧卧 ============
 
     [HarmonyPatch(typeof(PawnRenderer), nameof(PawnRenderer.LayingFacing))]
     public static class LOHAS_Harmony_LayingFacing
@@ -95,7 +95,7 @@ namespace RimDigitalLife.LOHAS
         }
     }
 
-    // ============ 娌荤枟鏈熼棿灞忚斀澶栭儴骞查 ============
+    // ============ 治疗期间屏蔽外部干预 ============
 
     [HarmonyPatch(typeof(WorkGiver_Tend), nameof(WorkGiver_Tend.HasJobOnThing))]
     public static class LOHAS_Harmony_WorkGiver_Tend
@@ -103,7 +103,7 @@ namespace RimDigitalLife.LOHAS
         public static void Postfix(ref bool __result, Thing t)
         {
             Pawn patient = t as Pawn;
-            if (patient != null && patient.CurrentBed() is Building_LOHASMedPod bedMedPod && bedMedPod.powerComp.PowerOn)
+            if (patient != null && patient.CurrentBed() is Building_LOHASMedPod bedMedPod && bedMedPod.powerComp != null && bedMedPod.powerComp.PowerOn)
             {
                 __result = false;
             }
@@ -113,7 +113,7 @@ namespace RimDigitalLife.LOHAS
     [HarmonyPatch]
     public static class LOHAS_Harmony_FeedingUtilities
     {
-        public static IEnumerable<MethodInfo> TargetMethods()
+        public static IEnumerable<MethodBase> TargetMethods()
         {
             yield return AccessTools.Method(typeof(FeedPatientUtility), "ShouldBeFed");
             yield return AccessTools.Method(typeof(WardenFeedUtility), "ShouldBeFed");
@@ -121,7 +121,7 @@ namespace RimDigitalLife.LOHAS
 
         public static void Postfix(ref bool __result, Pawn p)
         {
-            if (p.CurrentBed() is Building_LOHASMedPod bedMedPod && bedMedPod.powerComp.PowerOn)
+            if (p.CurrentBed() is Building_LOHASMedPod bedMedPod && bedMedPod.powerComp != null && bedMedPod.powerComp.PowerOn)
             {
                 __result = false;
             }
@@ -152,7 +152,7 @@ namespace RimDigitalLife.LOHAS
         }
     }
 
-    // ============ RestUtility鎷︽埅锛氬尰鐤楄埍鍚堟硶鎬?+ 鍥氱姱鎶撴崟鎺掗櫎 ============
+    // ============ RestUtility拦截：医疗舱合法性 + 囚犯抓捕排除 ============
 
     [HarmonyPatch(typeof(RestUtility), nameof(RestUtility.CanUseBedNow))]
     public static class LOHAS_Harmony_RestUtility_CanUseBedNow
@@ -168,6 +168,7 @@ namespace RimDigitalLife.LOHAS
                         __result = bedMedPod.Spawned
                             && !bedMedPod.IsBurning()
                             && sleeper.MapHeld == bedMedPod.Map
+                            && bedMedPod.powerComp != null
                             && bedMedPod.powerComp.PowerOn
                             && !bedMedPod.IsForbidden(sleeper)
                             && LOHASMedPodHealthAIUtility.IsValidRaceForMedPod(sleeper, bedMedPod.DisallowedRaces)
@@ -182,6 +183,7 @@ namespace RimDigitalLife.LOHAS
                     return;
                 }
                 __result = __result
+                    && bedMedPod.powerComp != null
                     && bedMedPod.powerComp.PowerOn
                     && !bedMedPod.IsForbidden(sleeper)
                     && LOHASMedPodHealthAIUtility.ShouldSeekMedPodRest(sleeper, bedMedPod)
@@ -197,16 +199,31 @@ namespace RimDigitalLife.LOHAS
     [HarmonyPatch(typeof(RestUtility), nameof(RestUtility.IsValidBedFor))]
     public static class LOHAS_Harmony_RestUtility_IsValidBedFor
     {
-        public static void Postfix(ref bool __result, Thing bedThing, Pawn sleeper, Pawn traveler, Pawn sleepingSlotOwnerType, bool checkSocialProperness, bool ignoreOtherReservations, Pawn guestStatus)
+        public static void Postfix(ref bool __result, Thing bedThing, Pawn sleeper, Pawn traveler, bool checkSocialProperness, bool allowMedBedEvenIfSetToNoCare, bool ignoreOtherReservations, GuestStatus? guestStatus)
         {
             if (bedThing is Building_LOHASMedPod && __result && traveler != sleeper && sleeper.Faction != traveler.Faction)
             {
-                // 鎶撴崟鏂板洑鐘椂鎺掗櫎鍖荤枟鑸憋紙闃叉鍥氱姱琚涪杩涙不鐤楄埍锛?                __result = false;
+                // 抓捕新囚犯时排除医疗舱（防止囚犯被丢进治疗舱）
+                __result = false;
             }
         }
     }
 
-    // ============ 鍏哥嫳闀垮線杩旀寰幆闃叉姢 ============
+    // ============ 医疗舱访客权限联动 ============
+
+    [HarmonyPatch(typeof(Building_Bed), nameof(Building_Bed.SetBedOwnerTypeByInterface))]
+    public static class LOHAS_Harmony_BedOwnerType_DisableAllowGuests
+    {
+        public static void Postfix(Building_Bed __instance, BedOwnerType ownerType)
+        {
+            if (__instance is Building_LOHASMedPod bedMedPod && ownerType != BedOwnerType.Colonist)
+            {
+                bedMedPod.allowGuests = false;
+            }
+        }
+    }
+
+    // ============ 典狱长往返死循环防护 ============
 
     [HarmonyPatch(typeof(WorkGiver_Warden_TakeToBed), nameof(WorkGiver_Warden_TakeToBed.JobOnThing))]
     public static class LOHAS_Harmony_WardenTakeToBed
@@ -225,7 +242,7 @@ namespace RimDigitalLife.LOHAS
         }
     }
 
-    // ============ 鑽夌/浜や簰灞忚斀 ============
+    // ============ 草案/交互屏蔽 ============
 
     [HarmonyPatch(typeof(Pawn_DraftController), "GetGizmos")]
     public static class LOHAS_Harmony_DraftController
@@ -247,5 +264,4 @@ namespace RimDigitalLife.LOHAS
             }
         }
     }
-
 }

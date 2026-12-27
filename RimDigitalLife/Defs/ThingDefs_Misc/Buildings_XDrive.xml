@@ -10,12 +10,6 @@
       <texPath>Things/Building/RDL_XDrive</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(2, 2)</drawSize>
-      <damageData>
-        <cornerTLDamage>8</cornerTLDamage>
-        <cornerTRDamage>8</cornerTRDamage>
-        <cornerBLDamage>8</cornerBLDamage>
-        <cornerBRDamage>8</cornerBRDamage>
-      </damageData>
     </graphicData>
     <statBases>
       <WorkToBuild>4200</WorkToBuild>
@@ -41,7 +35,6 @@
     <blockPlants>true</blockPlants>
     <defaultPlacingRot>South</defaultPlacingRot>
     <building>
-      <isStorage>true</isStorage>
       <storageGroupTag>Store</storageGroupTag>
       <ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
       <preventDeteriorationOnTop>true</preventDeteriorationOnTop>

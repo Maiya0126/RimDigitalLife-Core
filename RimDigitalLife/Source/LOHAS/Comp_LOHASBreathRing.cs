@@ -5,36 +5,34 @@ using Verse;
 namespace RimDigitalLife.LOHAS
 {
     /// <summary>
-    /// 乐活膳坊处理中心蓝色呼吸光环：运转时在建筑外围绘制一整圈蓝光，alpha正弦呼吸。
-    /// 绘制模式复用Comp_LOHASRotatingGlow（程序生成环形mesh，单次DrawMesh）。
+    /// 乐活建筑外圈呼吸灯公共绘制工具：程序生成整圈圆环mesh，单个透明DrawMesh/帧。
+    /// 各建筑组件只在“工作中”调用，停工时完全不绘制。
     /// </summary>
-    public class Comp_LOHASBreathRing : ThingComp
+    internal static class LOHASRingGlowUtil
     {
         private static Material glowMat;
         private static Mesh ringMesh;
 
         private const float PERIOD_TICKS = 180f; // 3秒一次呼吸
+        private const int SEGMENTS = 48;
 
-        private static readonly Color GLOW_COLOR = new Color(0.35f, 0.65f, 1f, 1f); // 淡蓝
+        private static readonly Color GLOW_COLOR = new Color(0.35f, 0.65f, 1f, 1f);
 
-        public override void PostDraw()
+        public static void DrawThingRing(Thing thing)
         {
-            base.PostDraw();
-            var processor = parent as Building_LOHASFoodProcessor;
-            if (processor == null || !processor.IsConverting)
+            if (thing == null || !thing.Spawned)
             {
                 return;
             }
             if (glowMat == null)
             {
-                Texture2D tex = ContentFinder<Texture2D>.Get("Things/Building/LOHAS/LOHAS_PodGlowArc", false)
-                    ?? ContentFinder<Texture2D>.Get("Things/Mote/Glow", false)
+                Texture2D tex = ContentFinder<Texture2D>.Get("Things/Building/LOHAS/LOHAS_RingGlow", false)
                     ?? BaseContent.WhiteTex;
                 glowMat = MaterialPool.MatFrom(new MaterialRequest(tex, ShaderDatabase.MoteGlow));
             }
             if (ringMesh == null)
             {
-                ringMesh = BuildRingMesh(0.56f, 0.63f, 48);
+                ringMesh = BuildRingMesh(0.56f, 0.63f, SEGMENTS);
             }
 
             float phase = (Find.TickManager.TicksGame % PERIOD_TICKS) / PERIOD_TICKS;
@@ -42,16 +40,16 @@ namespace RimDigitalLife.LOHAS
             Color c = GLOW_COLOR;
             c.a = Mathf.Lerp(0.12f, 0.55f, pulse);
 
-            Vector3 pos = parent.DrawPos;
+            Vector3 pos = thing.DrawPos;
             pos.y = AltitudeLayer.BuildingOnTop.AltitudeFor() + 0.1f;
-            float scale = (float)parent.def.size.x; // 2x2=2
+            float scale = Mathf.Max(1f, (float)thing.def.size.x);
 
             Matrix4x4 matrix = Matrix4x4.TRS(pos, Quaternion.identity, new Vector3(scale, 1f, scale));
             glowMat.color = c;
             Graphics.DrawMesh(ringMesh, matrix, glowMat, 0);
         }
 
-        /// <summary>生成单位圆整环mesh（XZ平面）。</summary>
+        /// <summary>生成单位圆整环mesh（XZ平面，uv横向环向、纵向内外）。</summary>
         private static Mesh BuildRingMesh(float innerR, float outerR, int segments)
         {
             Mesh mesh = new Mesh();
@@ -83,6 +81,38 @@ namespace RimDigitalLife.LOHAS
             mesh.triangles = tris;
             mesh.RecalculateNormals();
             return mesh;
+        }
+    }
+
+    /// <summary>
+    /// 乐活膳坊处理中心/睡眠舱/育婴舱外圈呼吸灯：仅在建筑工作时绘制整圈蓝光，停工时全灭。
+    /// </summary>
+    public class Comp_LOHASBreathRing : ThingComp
+    {
+        private bool IsWorking()
+        {
+            if (parent is Building_LOHASFoodProcessor processor)
+            {
+                return processor.IsConverting;
+            }
+            if (parent is Building_LOHASDreamPod dreamPod)
+            {
+                return dreamPod.IsOperating;
+            }
+            if (parent is Building_LOHASBabyHub babyHub)
+            {
+                return babyHub.IsOperating;
+            }
+            return false;
+        }
+
+        public override void PostDraw()
+        {
+            base.PostDraw();
+            if (IsWorking())
+            {
+                LOHASRingGlowUtil.DrawThingRing(parent);
+            }
         }
     }
 

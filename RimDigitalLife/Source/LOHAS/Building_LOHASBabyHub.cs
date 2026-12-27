@@ -22,6 +22,24 @@ namespace RimDigitalLife.LOHAS
 
         public float StoredNutrition => (FuelComp?.Fuel ?? 0f) * NutritionPerFuelUnit;
 
+        /// <summary>育婴舱是否运行中（有电且舱内有婴儿），用于外圈呼吸灯。</summary>
+        public bool IsOperating
+        {
+            get
+            {
+                if (!Spawned)
+                {
+                    return false;
+                }
+                CompPowerTrader power = GetComp<CompPowerTrader>();
+                if (power != null && !power.PowerOn)
+                {
+                    return false;
+                }
+                return CurOccupants != null && CurOccupants.Any(b => b != null);
+            }
+        }
+
         protected override void TickInterval(int delta)
         {
             base.TickInterval(delta);
