@@ -40,6 +40,11 @@ namespace RimDigitalLife.TacticalVest
         private const float BigArmZ = 0.06f;
         private const float ArmAngle = 7f;
         private const float BoxAngle = 5f;
+        // 侧面视角：只显示朝向镜头一侧的战斗臂，位置在身侧略靠后；两根柱子都收到身后
+        private const float SideArmRearOffset = 0.42f;
+        private const float SideArmNearOffset = -0.10f;
+        private const float SideColumnBackOffset = 0.52f;
+        private const float SideColumnSpreadZ = 0.27f;
 
         private static readonly Dictionary<string, Graphic> ScaledGraphics = new Dictionary<string, Graphic>();
         private static Material fxGlowMat;
@@ -267,6 +272,7 @@ namespace RimDigitalLife.TacticalVest
         private static void DrawArmsOverlay(Pawn pawn, Vector3 basePos, HediffComp_GearSlots comp)
         {
             float ticks = GenTicks.TicksAbs;
+            Rot4 rot = pawn.Rotation;
             bool bladeDrawn = false;
             bool empDrawn = false;
             for (int i = 0; i < comp.slots.Count; i++)
@@ -279,6 +285,8 @@ namespace RimDigitalLife.TacticalVest
                 if (equipped.def == TVDefOf.TV_Hediff_BladeArm && !bladeDrawn)
                 {
                     bladeDrawn = true;
+                    // 朝西时镜头看到的是左侧，右侧斩击臂藏在背后，不绘制避免穿帮
+                    if (rot == Rot4.West) continue;
                     HediffComp_ArmWeapon armComp = FindArmComp(pawn, TVDefOf.TV_Hediff_BladeArm);
                     if (armComp != null && armComp.Swinging)
                     {
@@ -290,13 +298,15 @@ namespace RimDigitalLife.TacticalVest
                         if (itemDef == null || itemDef.graphic == null) continue;
                         float bob = BobFor(pawn, ticks, 0, 112f, 0.05f);
                         float sway = Mathf.Sin((ticks + pawn.thingIDNumber * 31f) / 96f * Mathf.PI * 2f) * 2.5f;
-                        Vector3 armPos = new Vector3(basePos.x + BigArmX, basePos.y + BigArmY + bob, basePos.z + BigArmZ);
+                        Vector3 armPos = ArmPosition(pawn, basePos, true, bob);
                         DrawScaled(itemDef, armPos, BigArmScale, ArmAngle + sway);
                     }
                 }
                 else if (equipped.def == TVDefOf.TV_Hediff_EMPArm && !empDrawn)
                 {
                     empDrawn = true;
+                    // 朝东时镜头看到的是右侧，左侧电磁打击臂藏在背后，不绘制避免穿帮
+                    if (rot == Rot4.East) continue;
                     HediffComp_ArmWeapon armComp = FindArmComp(pawn, TVDefOf.TV_Hediff_EMPArm);
                     if (armComp != null && armComp.Swinging)
                     {
@@ -308,11 +318,25 @@ namespace RimDigitalLife.TacticalVest
                         if (itemDef == null || itemDef.graphic == null) continue;
                         float bob = BobFor(pawn, ticks, 47, 134f, 0.055f);
                         float sway = Mathf.Sin((ticks + pawn.thingIDNumber * 67f) / 118f * Mathf.PI * 2f) * 2.5f;
-                        Vector3 armPos = new Vector3(basePos.x - BigArmX, basePos.y + BigArmY + bob, basePos.z + BigArmZ);
+                        Vector3 armPos = ArmPosition(pawn, basePos, false, bob);
                         DrawScaled(itemDef, armPos, BigArmScale, -ArmAngle - sway);
                     }
                 }
             }
+        }
+
+        private static Vector3 ArmPosition(Pawn pawn, Vector3 basePos, bool isBlade, float bob)
+        {
+            Rot4 rot = pawn != null ? pawn.Rotation : Rot4.South;
+            if (rot == Rot4.East)
+            {
+                return new Vector3(basePos.x - SideArmRearOffset, basePos.y + BigArmY + bob, basePos.z + SideArmNearOffset);
+            }
+            if (rot == Rot4.West)
+            {
+                return new Vector3(basePos.x + SideArmRearOffset, basePos.y + BigArmY + bob, basePos.z + SideArmNearOffset);
+            }
+            return new Vector3(basePos.x + (isBlade ? BigArmX : -BigArmX), basePos.y + BigArmY + bob, basePos.z + BigArmZ);
         }
 
         private static void DrawColumnsOverlay(Pawn pawn, Vector3 basePos, HediffComp_GearSlots comp)
@@ -334,7 +358,7 @@ namespace RimDigitalLife.TacticalVest
                     if (itemDef == null || itemDef.graphic == null) continue;
                     float bob = BobFor(pawn, ticks, 160, 128f, 0.05f);
                     float sway = Mathf.Sin((ticks + pawn.thingIDNumber * 53f) / 150f * Mathf.PI * 2f) * 2f;
-                    Vector3 pos = new Vector3(basePos.x + CoverBoxX, basePos.y + BigBoxY + bob, basePos.z + BigBoxZ);
+                    Vector3 pos = ColumnPosition(pawn, basePos, true, bob);
                     DrawScaled(itemDef, pos, BigBoxScale, -BoxAngle - sway);
                 }
                 else if (HediffComp_GearSlots.IsFunnelGear(equipped.def) && !funnelDrawn)
@@ -344,10 +368,23 @@ namespace RimDigitalLife.TacticalVest
                     if (itemDef == null || itemDef.graphic == null) continue;
                     float bob = BobFor(pawn, ticks, 95, 140f, 0.05f);
                     float sway = Mathf.Sin((ticks + pawn.thingIDNumber * 43f) / 132f * Mathf.PI * 2f) * 2f;
-                    Vector3 pos = new Vector3(basePos.x + FunnelBoxX, basePos.y + BigBoxY + bob, basePos.z + BigBoxZ);
+                    Vector3 pos = ColumnPosition(pawn, basePos, false, bob);
                     DrawScaled(itemDef, pos, BigBoxScale, BoxAngle + sway);
                 }
             }
+        }
+
+        private static Vector3 ColumnPosition(Pawn pawn, Vector3 basePos, bool isCover, float bob)
+        {
+            Rot4 rot = pawn != null ? pawn.Rotation : Rot4.South;
+            if (rot == Rot4.East || rot == Rot4.West)
+            {
+                // 侧面时两根柱子都移到小人身后，沿纵深错开，不再站在身前
+                float rearX = rot == Rot4.East ? -SideColumnBackOffset : SideColumnBackOffset;
+                float spreadZ = isCover ? -SideColumnSpreadZ : SideColumnSpreadZ;
+                return new Vector3(basePos.x + rearX, basePos.y + BigBoxY + bob, basePos.z + spreadZ);
+            }
+            return new Vector3(basePos.x + (isCover ? CoverBoxX : FunnelBoxX), basePos.y + BigBoxY + bob, basePos.z + BigBoxZ);
         }
 
         private static void DrawNorthCarryOverlay(Pawn pawn, Vector3 basePos, HediffComp_GearSlots comp)
@@ -457,7 +494,7 @@ namespace RimDigitalLife.TacticalVest
             float arc = Mathf.Sin(Mathf.Clamp01(p) * Mathf.PI);
             float ticks = GenTicks.TicksAbs;
             float bob = isBlade ? BobFor(pawn, ticks, 0, 112f, 0.05f) : BobFor(pawn, ticks, 47, 134f, 0.055f);
-            Vector3 armPos = new Vector3(basePos.x + (isBlade ? BigArmX : -BigArmX), basePos.y + BigArmY + bob, basePos.z + BigArmZ);
+            Vector3 armPos = ArmPosition(pawn, basePos, isBlade, bob);
             Vector3 target = comp.swingTarget + new Vector3(0f, 0.42f, 0f);
 
             Vector3 flat = new Vector3(target.x - armPos.x, 0f, target.z - armPos.z);
