@@ -250,11 +250,11 @@
     </comps>
   </HediffDef>
 
-  <!-- 悬浮掩体投射器（防御，四次充能，耗尽后消耗） -->
+  <!-- 悬浮掩体投射器（防御，四次充能，耗尽后保留可用常规材料补充） -->
   <HediffDef>
     <defName>TV_Hediff_CoverProjector</defName>
     <label>cover projector</label>
-    <description>A large floating projector box carried behind the wearer. Deploy a temporary hard-light barricade at a chosen spot. Holds four charges and is consumed when the last charge is used.</description>
+    <description>A large floating projector box carried behind the wearer. Deploy a temporary hard-light barricade at a chosen spot. Holds four charges. The projector is not consumed when charges run out and can be refilled with steel and components.</description>
     <defaultLabelColor>(0.31, 0.76, 0.97)</defaultLabelColor>
     <hediffClass>HediffWithComps</hediffClass>
     <initialSeverity>10</initialSeverity>

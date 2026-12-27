@@ -35,7 +35,7 @@ namespace RimDigitalLife.TacticalVest
         private const float CoverBoxX = -0.46f;
         private const float BigBoxY = 0.56f;
         private const float BigBoxZ = 0.20f;
-        private const float BigArmX = 0.74f;
+        private const float BigArmX = 0.95f;
         private const float BigArmY = 0.58f;
         private const float BigArmZ = 0.06f;
         private const float ArmAngle = 7f;
@@ -134,10 +134,6 @@ namespace RimDigitalLife.TacticalVest
 
             bool carryDrawn = false;
             bool fieldDrawn = false;
-            bool coverDrawn = false;
-            bool bladeDrawn = false;
-            bool empDrawn = false;
-            bool funnelDrawn = false;
             bool hasResearch = false, hasIndustry = false, hasFarming = false, hasChores = false;
             bool hasCare = false, hasRecovery = false;
             List<HediffDef> fallbackAux = null;
@@ -179,54 +175,10 @@ namespace RimDigitalLife.TacticalVest
                     continue;
                 }
 
-                if (equipped.def == TVDefOf.TV_Hediff_CoverProjector)
-                {
-                    if (coverDrawn) continue;
-                    coverDrawn = true;
-                    float coverBob = BobFor(pawn, ticks, 160, 128f, 0.05f);
-                    float coverSway = Mathf.Sin((ticks + pawn.thingIDNumber * 53f) / 150f * Mathf.PI * 2f) * 2f;
-                    Vector3 coverPos = new Vector3(basePos.x + CoverBoxX, basePos.y + BigBoxY + coverBob, basePos.z + BigBoxZ);
-                    AddItem(items, ref order, basePos.z + BigBoxZ, coverPos, itemDef, BigBoxScale, null, -BoxAngle - coverSway);
-                    continue;
-                }
-
-                if (equipped.def == TVDefOf.TV_Hediff_BladeArm)
-                {
-                    if (bladeDrawn) continue;
-                    bladeDrawn = true;
-                    // 挥击期间由 RenderPawnAt 后置补画带位移与角度的攻击臂，基础层不再重复绘制
-                    HediffComp_ArmWeapon bladeComp = FindArmComp(pawn, TVDefOf.TV_Hediff_BladeArm);
-                    if (bladeComp != null && bladeComp.Swinging) continue;
-                    float bladeBob = BobFor(pawn, ticks, 0, 112f, 0.05f);
-                    float bladeSway = Mathf.Sin((ticks + pawn.thingIDNumber * 31f) / 96f * Mathf.PI * 2f) * 2.5f;
-                    Vector3 armPos = new Vector3(basePos.x + BigArmX, basePos.y + BigArmY + bladeBob, basePos.z + BigArmZ);
-                    AddItem(items, ref order, basePos.z + BigArmZ, armPos, itemDef, BigArmScale, null, ArmAngle + bladeSway);
-                    continue;
-                }
-
-                if (equipped.def == TVDefOf.TV_Hediff_EMPArm)
-                {
-                    if (empDrawn) continue;
-                    empDrawn = true;
-                    HediffComp_ArmWeapon empComp = FindArmComp(pawn, TVDefOf.TV_Hediff_EMPArm);
-                    if (empComp != null && empComp.Swinging) continue;
-                    float empBob = BobFor(pawn, ticks, 47, 134f, 0.055f);
-                    float empSway = Mathf.Sin((ticks + pawn.thingIDNumber * 67f) / 118f * Mathf.PI * 2f) * 2.5f;
-                    Vector3 armPos = new Vector3(basePos.x - BigArmX, basePos.y + BigArmY + empBob, basePos.z + BigArmZ);
-                    AddItem(items, ref order, basePos.z + BigArmZ, armPos, itemDef, BigArmScale, null, -ArmAngle - empSway);
-                    continue;
-                }
-
-                if (HediffComp_GearSlots.IsFunnelGear(equipped.def))
-                {
-                    if (funnelDrawn) continue;
-                    funnelDrawn = true;
-                    float funnelBob = BobFor(pawn, ticks, 95, 140f, 0.05f);
-                    float funnelSway = Mathf.Sin((ticks + pawn.thingIDNumber * 43f) / 132f * Mathf.PI * 2f) * 2f;
-                    Vector3 funnelPos = new Vector3(basePos.x + FunnelBoxX, basePos.y + BigBoxY + funnelBob, basePos.z + BigBoxZ);
-                    AddItem(items, ref order, basePos.z + BigBoxZ, funnelPos, itemDef, BigBoxScale, null, BoxAngle + funnelSway);
-                    continue;
-                }
+                // 两根柱子和两只战斗臂改由 RenderPawnAt 后置补画，按朝向控制前后层级
+                if (equipped.def == TVDefOf.TV_Hediff_CoverProjector) continue;
+                if (equipped.def == TVDefOf.TV_Hediff_BladeArm || equipped.def == TVDefOf.TV_Hediff_EMPArm) continue;
+                if (HediffComp_GearSlots.IsFunnelGear(equipped.def)) continue;
 
                 string defName = equipped.def.defName;
                 if (defName == "TV_Hediff_SuiteResearch") hasResearch = true;
@@ -283,23 +235,125 @@ namespace RimDigitalLife.TacticalVest
             }
         }
 
-        /// <summary>小人渲染完成后补画悬浮货箱（朝北时货箱在背部正面，需画在小人上层）、近战攻击特效，以及睡眠、卧床或倒地时的护理与康复套件。</summary>
+        /// <summary>小人渲染完成后补画主要悬浮件：朝北时柱子最高并遮住货箱，其他朝向两臂最前；休息时改画护理与康复套件。</summary>
         public static void DrawCarryPodOverlay(Pawn pawn, Vector3 basePos)
         {
             if (pawn == null || !pawn.Spawned || pawn.Map == null || Find.CurrentMap != pawn.Map) return;
-            DrawArmStrikeOverlay(pawn, basePos);
+            if (pawn.health == null || pawn.health.hediffSet == null || IsGearHidden(pawn)) return;
             if (IsRestingOrSleeping(pawn))
             {
                 DrawRestingCareOverlay(pawn, basePos);
                 return;
             }
-            Rot4 rot = pawn.Rotation;
-            if (rot != Rot4.North) return;
-            if (pawn.health == null || pawn.health.hediffSet == null || IsGearHidden(pawn)) return;
 
             HediffComp_GearSlots comp = FindGearSlotsComp(pawn);
             if (comp == null || comp.slots == null) return;
 
+            if (pawn.Rotation == Rot4.North)
+            {
+                // 背面：两臂在下，货箱居中，两根柱子最后绘制处于最高层级并遮住货箱
+                DrawArmsOverlay(pawn, basePos, comp);
+                DrawNorthCarryOverlay(pawn, basePos, comp);
+                DrawColumnsOverlay(pawn, basePos, comp);
+            }
+            else
+            {
+                // 正面与侧面：先画柱子，最后画两臂，保证两臂始终在最前面
+                DrawColumnsOverlay(pawn, basePos, comp);
+                DrawArmsOverlay(pawn, basePos, comp);
+            }
+        }
+
+        private static void DrawArmsOverlay(Pawn pawn, Vector3 basePos, HediffComp_GearSlots comp)
+        {
+            float ticks = GenTicks.TicksAbs;
+            bool bladeDrawn = false;
+            bool empDrawn = false;
+            for (int i = 0; i < comp.slots.Count; i++)
+            {
+                GearSlot slot = comp.slots[i];
+                if (slot == null || slot.IsEmpty) continue;
+                Hediff equipped = slot.EquipHediff;
+                if (equipped == null) continue;
+
+                if (equipped.def == TVDefOf.TV_Hediff_BladeArm && !bladeDrawn)
+                {
+                    bladeDrawn = true;
+                    HediffComp_ArmWeapon armComp = FindArmComp(pawn, TVDefOf.TV_Hediff_BladeArm);
+                    if (armComp != null && armComp.Swinging)
+                    {
+                        DrawArmSwing(pawn, basePos, armComp, true);
+                    }
+                    else
+                    {
+                        ThingDef itemDef = TVGearRegistry.ItemFor(equipped.def);
+                        if (itemDef == null || itemDef.graphic == null) continue;
+                        float bob = BobFor(pawn, ticks, 0, 112f, 0.05f);
+                        float sway = Mathf.Sin((ticks + pawn.thingIDNumber * 31f) / 96f * Mathf.PI * 2f) * 2.5f;
+                        Vector3 armPos = new Vector3(basePos.x + BigArmX, basePos.y + BigArmY + bob, basePos.z + BigArmZ);
+                        DrawScaled(itemDef, armPos, BigArmScale, ArmAngle + sway);
+                    }
+                }
+                else if (equipped.def == TVDefOf.TV_Hediff_EMPArm && !empDrawn)
+                {
+                    empDrawn = true;
+                    HediffComp_ArmWeapon armComp = FindArmComp(pawn, TVDefOf.TV_Hediff_EMPArm);
+                    if (armComp != null && armComp.Swinging)
+                    {
+                        DrawArmSwing(pawn, basePos, armComp, false);
+                    }
+                    else
+                    {
+                        ThingDef itemDef = TVGearRegistry.ItemFor(equipped.def);
+                        if (itemDef == null || itemDef.graphic == null) continue;
+                        float bob = BobFor(pawn, ticks, 47, 134f, 0.055f);
+                        float sway = Mathf.Sin((ticks + pawn.thingIDNumber * 67f) / 118f * Mathf.PI * 2f) * 2.5f;
+                        Vector3 armPos = new Vector3(basePos.x - BigArmX, basePos.y + BigArmY + bob, basePos.z + BigArmZ);
+                        DrawScaled(itemDef, armPos, BigArmScale, -ArmAngle - sway);
+                    }
+                }
+            }
+        }
+
+        private static void DrawColumnsOverlay(Pawn pawn, Vector3 basePos, HediffComp_GearSlots comp)
+        {
+            float ticks = GenTicks.TicksAbs;
+            bool coverDrawn = false;
+            bool funnelDrawn = false;
+            for (int i = 0; i < comp.slots.Count; i++)
+            {
+                GearSlot slot = comp.slots[i];
+                if (slot == null || slot.IsEmpty) continue;
+                Hediff equipped = slot.EquipHediff;
+                if (equipped == null) continue;
+
+                if (equipped.def == TVDefOf.TV_Hediff_CoverProjector && !coverDrawn)
+                {
+                    coverDrawn = true;
+                    ThingDef itemDef = TVGearRegistry.ItemFor(equipped.def);
+                    if (itemDef == null || itemDef.graphic == null) continue;
+                    float bob = BobFor(pawn, ticks, 160, 128f, 0.05f);
+                    float sway = Mathf.Sin((ticks + pawn.thingIDNumber * 53f) / 150f * Mathf.PI * 2f) * 2f;
+                    Vector3 pos = new Vector3(basePos.x + CoverBoxX, basePos.y + BigBoxY + bob, basePos.z + BigBoxZ);
+                    DrawScaled(itemDef, pos, BigBoxScale, -BoxAngle - sway);
+                }
+                else if (HediffComp_GearSlots.IsFunnelGear(equipped.def) && !funnelDrawn)
+                {
+                    funnelDrawn = true;
+                    ThingDef itemDef = TVGearRegistry.ItemFor(equipped.def);
+                    if (itemDef == null || itemDef.graphic == null) continue;
+                    float bob = BobFor(pawn, ticks, 95, 140f, 0.05f);
+                    float sway = Mathf.Sin((ticks + pawn.thingIDNumber * 43f) / 132f * Mathf.PI * 2f) * 2f;
+                    Vector3 pos = new Vector3(basePos.x + FunnelBoxX, basePos.y + BigBoxY + bob, basePos.z + BigBoxZ);
+                    DrawScaled(itemDef, pos, BigBoxScale, BoxAngle + sway);
+                }
+            }
+        }
+
+        private static void DrawNorthCarryOverlay(Pawn pawn, Vector3 basePos, HediffComp_GearSlots comp)
+        {
+            float ticks = GenTicks.TicksAbs;
+            float bob = BobFor(pawn, ticks, 0, HoverPeriodTicks, HoverBobAmplitude);
             for (int i = 0; i < comp.slots.Count; i++)
             {
                 GearSlot slot = comp.slots[i];
@@ -309,12 +363,8 @@ namespace RimDigitalLife.TacticalVest
 
                 ThingDef itemDef = TVGearRegistry.ItemFor(equipped.def);
                 if (itemDef == null || itemDef.graphic == null) return;
-
-                float ticks = GenTicks.TicksAbs;
-                float bob = BobFor(pawn, ticks, 0, HoverPeriodTicks, HoverBobAmplitude);
-                Vector3 carryPos = CarryPos(basePos, rot, bob);
-                string suffix = "North";
-                Graphic custom = GetCustomGraphic("TV/TV_Equip_CarryRack_" + suffix, CarryScale);
+                Vector3 carryPos = CarryPos(basePos, Rot4.North, bob);
+                Graphic custom = GetCustomGraphic("TV/TV_Equip_CarryRack_North", CarryScale);
                 if (custom != null)
                 {
                     custom.DrawFromDef(carryPos, Rot4.North, itemDef, 0f);
@@ -386,17 +436,6 @@ namespace RimDigitalLife.TacticalVest
                 return HediffUtility.TryGetComp<HediffComp_GearSlots>(hediff);
             }
             return null;
-        }
-
-        /// <summary>战斗臂攻击时在小人上层绘制挥击或电磁爆闪动画。</summary>
-        public static void DrawArmStrikeOverlay(Pawn pawn, Vector3 basePos)
-        {
-            if (pawn == null || !pawn.Spawned || pawn.Map == null || Find.CurrentMap != pawn.Map) return;
-            if (pawn.health == null || pawn.health.hediffSet == null || IsGearHidden(pawn) || IsRestingOrSleeping(pawn)) return;
-            HediffComp_ArmWeapon blade = FindArmComp(pawn, TVDefOf.TV_Hediff_BladeArm);
-            if (blade != null && blade.Swinging) DrawArmSwing(pawn, basePos, blade, true);
-            HediffComp_ArmWeapon emp = FindArmComp(pawn, TVDefOf.TV_Hediff_EMPArm);
-            if (emp != null && emp.Swinging) DrawArmSwing(pawn, basePos, emp, false);
         }
 
         private static HediffComp_ArmWeapon FindArmComp(Pawn pawn, HediffDef def)
@@ -594,10 +633,10 @@ namespace RimDigitalLife.TacticalVest
             }
             else
             {
-                // 正面朝屏幕时货箱藏在躯干背后的北侧并压低高度，避免贴脸
+                // 正面朝屏幕时货箱真正挪到身后北侧，避免贴脸
                 xOffset = 0f;
-                zOffset = 0.34f;
-                yOffset = 0.30f;
+                zOffset = 0.74f;
+                yOffset = 0.28f;
             }
             return new Vector3(basePos.x + xOffset, basePos.y + yOffset + bob * 0.4f, basePos.z + zOffset);
         }

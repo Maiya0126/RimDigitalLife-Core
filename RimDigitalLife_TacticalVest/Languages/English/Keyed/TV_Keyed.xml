@@ -10,7 +10,13 @@
   <TV_Tip_NeedSoother>Keeping needs topped up: {0}</TV_Tip_NeedSoother>
   <TV_Command_DeployCover>Deploy digital cover</TV_Command_DeployCover>
   <TV_Command_DeployCoverLabel>Deploy digital cover ({0}/{1})</TV_Command_DeployCoverLabel>
-  <TV_Command_DeployCoverDesc>Pick a spot to project a temporary digital barricade from the cover box on your back. {0} / {1} charges remain; the projector is destroyed when the last charge is used.</TV_Command_DeployCoverDesc>
+  <TV_Command_DeployCoverDesc>Pick a spot to project a temporary digital barricade from the cover box on your back. {0}/{1} charges remain. The projector is not consumed when charges run out and can be refilled with steel and components.</TV_Command_DeployCoverDesc>
+  <TV_CoverNoCharges>No cover charges left. Refill the projector first.</TV_CoverNoCharges>
+  <TV_Command_RefillCover>Refill cover charges</TV_Command_RefillCover>
+  <TV_Command_RefillCoverLabel>Refill cover charges ({0}/{1})</TV_Command_RefillCoverLabel>
+  <TV_Command_RefillCoverDesc>Spend {0} steel (Steel) and {1} component (ComponentIndustrial) to refill the cover box by 1 charge. Currently {2}/{3}.</TV_Command_RefillCoverDesc>
+  <TV_CoverRefillNoMaterials>Not enough materials: refilling 1 cover charge needs {0} steel and {1} component.</TV_CoverRefillNoMaterials>
+  <TV_CoverRefillSuccess>Cover box refilled to {0}/{1}.</TV_CoverRefillSuccess>
   <TV_Command_FlightJump>Jet jump</TV_Command_FlightJump>
   <TV_Command_FlightJumpDesc>Leap over obstacles to a spot within {0} tiles. Each jump drains durability.</TV_Command_FlightJumpDesc>
   <TV_Tip_Resistance>Recruit resistance: {0}</TV_Tip_Resistance>

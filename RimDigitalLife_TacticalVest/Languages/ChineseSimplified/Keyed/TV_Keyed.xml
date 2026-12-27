@@ -10,7 +10,13 @@
   <TV_Tip_NeedSoother>持续维持需求：{0}</TV_Tip_NeedSoother>
   <TV_Command_DeployCover>部署数码掩体</TV_Command_DeployCover>
   <TV_Command_DeployCoverLabel>部署数码掩体（{0}/{1}）</TV_Command_DeployCoverLabel>
-  <TV_Command_DeployCoverDesc>从背后掩体箱里选一个位置投射一道临时数码掩体。箱内还可投射 {0} / {1} 次，用完最后一次后投射器损毁。</TV_Command_DeployCoverDesc>
+  <TV_Command_DeployCoverDesc>从背后掩体箱里选一个位置投射一道临时数码掩体。箱内还可投射{0}/{1}次，充能耗尽后不会损毁，可用钢铁与零部件补充。</TV_Command_DeployCoverDesc>
+  <TV_CoverNoCharges>掩体箱内已没有投射充能，请先补充。</TV_CoverNoCharges>
+  <TV_Command_RefillCover>补充掩体充能</TV_Command_RefillCover>
+  <TV_Command_RefillCoverLabel>补充掩体充能（{0}/{1}）</TV_Command_RefillCoverLabel>
+  <TV_Command_RefillCoverDesc>消耗{0}钢铁（Steel）与{1}零部件（ComponentIndustrial）为掩体箱补充1次投射充能。当前{2}/{3}。</TV_Command_RefillCoverDesc>
+  <TV_CoverRefillNoMaterials>材料不足：补充1次掩体充能需要{0}钢铁与{1}零部件。</TV_CoverRefillNoMaterials>
+  <TV_CoverRefillSuccess>掩体箱充能已补充至{0}/{1}。</TV_CoverRefillSuccess>
   <TV_Command_FlightJump>悬浮跳跃</TV_Command_FlightJump>
   <TV_Command_FlightJumpDesc>跃过障碍跳到 {0} 格内的指定位置。每次跳跃消耗耐久。</TV_Command_FlightJumpDesc>
   <TV_Tip_Resistance>招募抵抗：{0}</TV_Tip_Resistance>

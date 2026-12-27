@@ -19,9 +19,13 @@ namespace RimDigitalLife.TacticalVest
         }
     }
 
-    /// <summary>掩体投射器：点选地面后在落点生成一座临时掩体，箱内可储存多次投射，耗尽后装备损毁。</summary>
+    /// <summary>掩体投射器：点选地面后在落点生成一座临时掩体，箱内可储存多次投射，耗尽后保留并用常规材料补充。</summary>
     public class HediffComp_CoverProjector : HediffComp
     {
+        private const int RefillSteelCost = 15;
+        private const int RefillComponentCost = 1;
+        private const float RefillSearchRadius = 12f;
+
         private int remainingCharges = -1;
 
         public HediffCompProperties_CoverProjector Props => (HediffCompProperties_CoverProjector)props;
@@ -59,13 +63,86 @@ namespace RimDigitalLife.TacticalVest
 
             int remaining = RemainingCharges;
             int max = MaxCharges;
+            Texture2D icon = ContentFinder<Texture2D>.Get("TV/TV_Equip_CoverProjector", false);
             Command_Action cmd = new Command_Action();
             cmd.defaultLabel = "TV_Command_DeployCoverLabel".Translate(remaining.ToString(), max.ToString());
             cmd.defaultDesc = "TV_Command_DeployCoverDesc".Translate(remaining.ToString(), max.ToString());
-            Texture2D icon = ContentFinder<Texture2D>.Get("TV/TV_Equip_CoverProjector", false);
             cmd.icon = icon != null ? icon : TexCommand.Attack;
             cmd.action = delegate { BeginDeploy(pawn); };
+            if (remaining <= 0) cmd.Disable("TV_CoverNoCharges".Translate());
             yield return cmd;
+
+            if (remaining < max)
+            {
+                Command_Action refill = new Command_Action();
+                refill.defaultLabel = "TV_Command_RefillCoverLabel".Translate(remaining.ToString(), max.ToString());
+                refill.defaultDesc = "TV_Command_RefillCoverDesc".Translate(
+                    RefillSteelCost.ToString(), RefillComponentCost.ToString(), remaining.ToString(), max.ToString());
+                refill.icon = icon != null ? icon : TexCommand.Attack;
+                refill.action = delegate { TryRefill(pawn); };
+                yield return refill;
+            }
+        }
+
+        private void TryRefill(Pawn pawn)
+        {
+            if (pawn == null || pawn.Map == null) return;
+            int steel = 0;
+            int components = 0;
+            List<Thing> steelStacks = new List<Thing>();
+            List<Thing> componentStacks = new List<Thing>();
+            CollectRefillStacks(pawn, ThingDefOf.Steel, steelStacks, ref steel);
+            CollectRefillStacks(pawn, ThingDefOf.ComponentIndustrial, componentStacks, ref components);
+            if (steel < RefillSteelCost || components < RefillComponentCost)
+            {
+                Messages.Message("TV_CoverRefillNoMaterials".Translate(RefillSteelCost.ToString(), RefillComponentCost.ToString()), MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+            ConsumeRefillStacks(steelStacks, RefillSteelCost);
+            ConsumeRefillStacks(componentStacks, RefillComponentCost);
+            remainingCharges = Mathf.Min(MaxCharges, RemainingCharges + 1);
+            Messages.Message("TV_CoverRefillSuccess".Translate(remainingCharges.ToString(), MaxCharges.ToString()), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        private static void CollectRefillStacks(Pawn pawn, ThingDef def, List<Thing> stacks, ref int total)
+        {
+            if (def == null) return;
+            if (pawn.inventory != null && pawn.inventory.innerContainer != null)
+            {
+                foreach (Thing t in pawn.inventory.innerContainer)
+                {
+                    if (t == null || t.def != def || t.stackCount <= 0 || t.IsForbidden(pawn)) continue;
+                    stacks.Add(t);
+                    total += t.stackCount;
+                }
+            }
+            Map map = pawn.Map;
+            if (map == null || map.listerThings == null) return;
+            List<Thing> things = map.listerThings.ThingsOfDef(def);
+            if (things == null) return;
+            for (int i = 0; i < things.Count; i++)
+            {
+                Thing t = things[i];
+                if (t == null || t.def != def || t.stackCount <= 0 || !t.Spawned) continue;
+                if (t.IsForbidden(pawn)) continue;
+                if (t.Position.DistanceTo(pawn.Position) > RefillSearchRadius) continue;
+                if (!StoreUtility.IsInAnyStorage(t)) continue;
+                stacks.Add(t);
+                total += t.stackCount;
+            }
+        }
+
+        private static void ConsumeRefillStacks(List<Thing> stacks, int need)
+        {
+            for (int i = 0; i < stacks.Count && need > 0; i++)
+            {
+                Thing t = stacks[i];
+                if (t == null || t.Destroyed || t.stackCount <= 0) continue;
+                int take = Mathf.Min(need, t.stackCount);
+                Thing taken = t.SplitOff(take);
+                if (taken != null) taken.Destroy(DestroyMode.Vanish);
+                need -= take;
+            }
         }
 
         private void BeginDeploy(Pawn pawn)
@@ -116,21 +193,6 @@ namespace RimDigitalLife.TacticalVest
                 pod.LaunchToCell(cell, TV_GearSlotLayer.GetCoverBoxPos(pawn), Props.coverDef, 40);
             }
             remainingCharges = RemainingCharges - 1;
-            if (remainingCharges <= 0) ConsumeSelf(pawn);
-        }
-
-        private void ConsumeSelf(Pawn pawn)
-        {
-            if (pawn == null || pawn.health == null || pawn.health.hediffSet == null || parent == null) return;
-            List<Hediff> all = pawn.health.hediffSet.hediffs;
-            for (int i = 0; i < all.Count; i++)
-            {
-                HediffComp_GearSlots comp = HediffUtility.TryGetComp<HediffComp_GearSlots>(all[i]);
-                if (comp == null) continue;
-                if (comp.SlotContaining(parent) == null) continue;
-                comp.ConsumeEquip(parent);
-                return;
-            }
         }
     }
 }

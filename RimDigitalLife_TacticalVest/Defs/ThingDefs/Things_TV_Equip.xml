@@ -209,7 +209,7 @@
   <ThingDef ParentName="TV_GearItemBase">
     <defName>TV_Equip_CoverProjector</defName>
     <label>floating cover projector</label>
-    <description>A large floating projector box carried behind the wearer that materializes a hard-light barricade at a chosen spot. Holds four charges and is consumed when the last charge is used.</description>
+    <description>A large floating projector box carried behind the wearer that materializes a hard-light barricade at a chosen spot. Holds four charges. The projector is not consumed when charges run out and can be refilled with steel and components.</description>
     <graphicData>
       <texPath>TV/TV_Equip_CoverProjector</texPath>
       <graphicClass>Graphic_Single</graphicClass>
