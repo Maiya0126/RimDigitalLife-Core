@@ -76,23 +76,27 @@
 		<thingClass>RimDigitalLife.LOHAS.Building_LOHASFoodTerminal</thingClass>
 		<graphicData>
 			<texPath>Things/Building/LOHAS/LOHAS_FoodTerminal</texPath>
-			<graphicClass>Graphic_Single</graphicClass>
-			<drawSize>(1.4,1.4)</drawSize>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<drawSize>(3,3)</drawSize>
+			<shadowData>
+				<volume>(1,1,0.5)</volume>
+				<offset>(0,0,0.25)</offset>
+			</shadowData>
 		</graphicData>
-		<uiIconPath>Things/Building/LOHAS/LOHAS_FoodTerminal</uiIconPath>
+		<uiIconPath>UI/LOHAS/LOHAS_FoodTerminal</uiIconPath>
 		<altitudeLayer>Building</altitudeLayer>
 		<passability>PassThroughOnly</passability>
 		<pathCost>60</pathCost>
 		<fillPercent>0.45</fillPercent>
 		<blockWind>false</blockWind>
 		<castEdgeShadows>true</castEdgeShadows>
-		<rotatable>false</rotatable>
+		<rotatable>true</rotatable>
 		<defaultPlacingRot>South</defaultPlacingRot>
 		<selectable>true</selectable>
 		<hasInteractionCell>true</hasInteractionCell>
 		<interactionCellOffset>(0,0,1)</interactionCellOffset>
-		<tickerType>Never</tickerType>
-		<drawerType>MapMeshOnly</drawerType>
+		<tickerType>Normal</tickerType>
+		<drawerType>MapMeshAndRealTime</drawerType>
 		<terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
 		<designationCategory>Production</designationCategory>
 		<uiOrder>2150</uiOrder>
@@ -119,6 +123,7 @@
 		</comps>
 		<building>
 			<isMealSource>true</isMealSource>
+			<wantsHopperAdjacent>false</wantsHopperAdjacent>
 			<soundDispense>Meal_Simple</soundDispense>
 		</building>
 		<researchPrerequisites>
@@ -135,23 +140,28 @@
 		<thingClass>RimDigitalLife.LOHAS.Building_LOHASFoodTerminal</thingClass>
 		<graphicData>
 			<texPath>Things/Building/LOHAS/LOHAS_FoodTerminalWall</texPath>
-			<graphicClass>Graphic_Single</graphicClass>
-			<drawSize>(1.4,1.4)</drawSize>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<drawSize>(3,3)</drawSize>
+			<drawOffsetNorth>(0,0,1)</drawOffsetNorth>
+			<drawOffsetSouth>(0,-1,-1)</drawOffsetSouth>
+			<drawOffsetWest>(-1,0,0)</drawOffsetWest>
+			<drawOffsetEast>(1,0,0)</drawOffsetEast>
 		</graphicData>
-		<uiIconPath>Things/Building/LOHAS/LOHAS_FoodTerminalWall</uiIconPath>
-		<altitudeLayer>DoorMoveable</altitudeLayer>
+		<uiIconPath>UI/LOHAS/LOHAS_FoodTerminalWall</uiIconPath>
+		<altitudeLayer>BuildingOnTop</altitudeLayer>
 		<passability>Standable</passability>
-		<fillPercent>0</fillPercent>
+		<fillPercent>0.99</fillPercent>
 		<pathCost>0</pathCost>
 		<blockWind>false</blockWind>
 		<castEdgeShadows>false</castEdgeShadows>
-		<rotatable>false</rotatable>
-		<defaultPlacingRot>South</defaultPlacingRot>
+		<rotatable>true</rotatable>
+		<defaultPlacingRot>North</defaultPlacingRot>
 		<selectable>true</selectable>
 		<hasInteractionCell>true</hasInteractionCell>
-		<interactionCellOffset>(0,0,1)</interactionCellOffset>
-		<tickerType>Never</tickerType>
-		<drawerType>MapMeshOnly</drawerType>
+		<interactionCellOffset>(0,0,-1)</interactionCellOffset>
+		<tickerType>Normal</tickerType>
+		<drawerType>MapMeshAndRealTime</drawerType>
+		<terrainAffordanceNeeded IsNull="True" />
 		<designationCategory>Production</designationCategory>
 		<uiOrder>2160</uiOrder>
 		<statBases>
@@ -177,11 +187,14 @@
 		</comps>
 		<building>
 			<isMealSource>true</isMealSource>
+			<wantsHopperAdjacent>false</wantsHopperAdjacent>
 			<soundDispense>Meal_Simple</soundDispense>
 			<isAttachment>true</isAttachment>
+			<isInert>true</isInert>
+			<isEdifice>false</isEdifice>
 		</building>
 		<placeWorkers>
-			<li>PlaceWorker_OnWall</li>
+			<li>Placeworker_AttachedToWall</li>
 		</placeWorkers>
 		<researchPrerequisites>
 			<li>LOHAS_FoodFabrication</li>
