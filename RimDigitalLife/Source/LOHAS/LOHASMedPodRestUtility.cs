@@ -62,6 +62,10 @@ namespace RimDigitalLife.LOHAS
             {
                 return false;
             }
+            if (bedMedPod.CheckupPending)
+            {
+                return false;
+            }
             if (!bedMedPod.powerComp.PowerOn)
             {
                 return false;

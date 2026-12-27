@@ -2,6 +2,7 @@
 using System.Linq;
 using HarmonyLib;
 using RimWorld;
+using UnityEngine;
 using Verse;
 using Verse.AI;
 
@@ -87,6 +88,48 @@ namespace RimDigitalLife.LOHAS
             {
                 comp.ingredients.Add(candidates.RandomElement());
             }
+        }
+
+        /// <summary>同电网营养输送触发阈值与目标饱食度（医疗舱/育婴舱共用）。</summary>
+        public const float FeedHungerThreshold = 0.45f;
+        public const float FeedTargetLevel = 0.92f;
+
+        /// <summary>
+        /// 从同电网膳坊处理核心取营养补到目标饱食度：饥饿低于阈值时取营养补到92%。
+        /// 返回实际补给的营养值；无机网或未达阈值返回0。
+        /// </summary>
+        public static float TryFeedFromGrid(Pawn pawn, Thing consumer)
+        {
+            if (pawn == null || pawn.Dead || pawn.needs?.food == null)
+            {
+                return 0f;
+            }
+            Building building = consumer as Building;
+            if (building == null || !building.Spawned)
+            {
+                return 0f;
+            }
+            Need_Food food = pawn.needs.food;
+            if (food.CurLevel >= FeedHungerThreshold)
+            {
+                return 0f;
+            }
+            float need = food.MaxLevel * FeedTargetLevel - food.CurLevel;
+            if (need <= 0f)
+            {
+                return 0f;
+            }
+            float avail = Building_LOHASFoodProcessor.NetworkNutrition(building);
+            float give = Mathf.Min(need, avail);
+            if (give <= 0.0001f)
+            {
+                return 0f;
+            }
+            Building_LOHASFoodProcessor.DrawNetworkNutrition(building, give);
+            food.CurLevel += give;
+            pawn.records?.AddTo(RecordDefOf.NutritionEaten, give);
+            pawn.needs.mood?.thoughts?.memories?.TryGainMemory(ThoughtDefOf.FedMe, null);
+            return give;
         }
     }
 

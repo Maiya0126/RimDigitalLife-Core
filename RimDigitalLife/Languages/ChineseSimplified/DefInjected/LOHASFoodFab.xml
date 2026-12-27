@@ -3,7 +3,7 @@
 	<!-- LOHAS膳坊 DefInjected（简体中文） -->
 	<ThingDef>
 		<LOHAS_FoodProcessor.label>乐活膳坊处理中心</LOHAS_FoodProcessor.label>
-		<LOHAS_FoodProcessor.description>乐活膳坊系统的核心。把生食或餐食放在设备上，它会将其分解为纯粹的营养值储存在本机内，并与电网上所有接入的膳坊出餐终端共享。\n\n乐活出品：活得健康，活得聪明。</LOHAS_FoodProcessor.description>
+		<LOHAS_FoodProcessor.description>乐活膳坊系统的核心。把生食或餐食放在平台上，处理中心会将其收入机内保持新鲜，再缓慢转化为纯粹的营养值。储存的营养值在同电网的出餐终端、乐活医疗舱与育婴舱之间共享，饥饿不足时会从电网补给。可调节自动转化阈值，达到阈值后停止吸收新食材。\n\n乐活出品：活得健康，活得聪明。</LOHAS_FoodProcessor.description>
 		<LOHAS_FoodTerminal.label>乐活膳坊出餐终端</LOHAS_FoodTerminal.label>
 		<LOHAS_FoodTerminal.description>乐活出品的食物分发机。殖民者直接从这里取餐，拿到的永远是自己最喜欢的菜，营养值从电网储存中扣除。\n\n乐活出品：活得健康，活得聪明。</LOHAS_FoodTerminal.description>
 		<LOHAS_FoodTerminalWall.label>乐活膳坊出餐终端（挂墙）</LOHAS_FoodTerminalWall.label>

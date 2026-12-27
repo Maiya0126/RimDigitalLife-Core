@@ -23,8 +23,20 @@
 	<LOHASMedPod_Letter_TraitRemoved_Label>{0}：特性已移除</LOHASMedPod_Letter_TraitRemoved_Label>
 	<LOHASMedPod_Letter_TraitRemoved_Desc>{PAWN}已被治愈以下特性：</LOHASMedPod_Letter_TraitRemoved_Desc>
 	<!-- 睡眠舱 -->
-	<LOHAS_DreamPod_Nutrient>营养供电中</LOHAS_DreamPod_Nutrient>
+	<LOHAS_DreamPod_NutrientMode>营养供电中</LOHAS_DreamPod_NutrientMode>
 	<LOHAS_DreamPod_NoEnergy>无电力且营养耗尽，仅可作普通床铺</LOHAS_DreamPod_NoEnergy>
 	<LOHAS_DreamPod_Nutrient>营养储备</LOHAS_DreamPod_Nutrient>
 	<LOHAS_DreamPod_NutrientGizmo>填充营养</LOHAS_DreamPod_NutrientGizmo>
+	<!-- 健康体检 -->
+	<LOHASMedPod_InspectorStatus_CheckupProgress>体检扫描中… {0}秒</LOHASMedPod_InspectorStatus_CheckupProgress>
+	<LOHASMedPod_InspectorStatus_CheckupPending>等待{0}前来体检。</LOHASMedPod_InspectorStatus_CheckupPending>
+	<LOHASMedPod_CommandGizmoHealthCheck_Label>健康检测 (Health Check)</LOHASMedPod_CommandGizmoHealthCheck_Label>
+	<LOHASMedPod_CommandGizmoHealthCheck_Desc>选择一名殖民者或动物前来体检扫描，生成纸质体检报告，不进行治疗。</LOHASMedPod_CommandGizmoHealthCheck_Desc>
+	<LOHASMedPod_CommandGizmoDisabled_CheckupUnavailable>当前无法体检（舱体被占用、正在等待体检对象或无电力）。</LOHASMedPod_CommandGizmoDisabled_CheckupUnavailable>
+	<LOHASMedPod_Message_CheckupFindings>{0}体检完成：发现{1}项需处置异常，详见体检报告。</LOHASMedPod_Message_CheckupFindings>
+	<LOHASMedPod_Message_CheckupClean>{0}体检完成：未发现需治疗异常。</LOHASMedPod_Message_CheckupClean>
+	<LOHASMedPod_Message_CheckupInterrupted>电力中断，{0}的体检已中止。</LOHASMedPod_Message_CheckupInterrupted>
+	<LOHASMedPod_Message_CheckupNoTarget>没有可体检的殖民者或动物。</LOHASMedPod_Message_CheckupNoTarget>
+	<LOHASMedPod_Message_CannotSchedule>无法安排{0}前往体检。</LOHASMedPod_Message_CannotSchedule>
+	<LOHASMedPod_Message_AutoCheckupFindings>自动巡检：{0}发现需治疗异常，详见{1}的体检报告。</LOHASMedPod_Message_AutoCheckupFindings>
 </RimWorld-ConflictableDefs>

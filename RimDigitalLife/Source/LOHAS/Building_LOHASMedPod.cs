@@ -20,11 +20,19 @@ namespace RimDigitalLife.LOHAS
         public Comp_LOHASMedPodSettings medpodSettings;
         public Comp_LOHASTreatmentRestrictions treatmentRestrictions;
 
+        private const int AutoCheckupInterval = 15000; // 6小时游戏时间
+
+        private const float AutoCheckupRadius = 12f;
+
         private List<Hediff> patientTreatableHediffs = new List<Hediff>();
 
-        private static float patientSavedFoodNeed;
-
         private static List<Trait> patientTraitsToRemove = new List<Trait>();
+
+        private Pawn checkupPawn;
+        private int checkupAssignedTick;
+        private int nextAutoCheckupTick;
+        private Pawn checkupFinishedPawn;
+        private List<LOHASHealthReport> reports = new List<LOHASHealthReport>();
 
         private float totalNormalizedSeverities = 0f;
 
@@ -63,6 +71,19 @@ namespace RimDigitalLife.LOHAS
 
         private Pawn PatientPawn => GetCurOccupant(0);
 
+        public IReadOnlyList<LOHASHealthReport> Reports => reports;
+
+        /// <summary>是否可接诊治疗（空闲、有电、无体检占用）。</summary>
+        public bool ProcessReady => powerComp != null && powerComp.PowerOn && PatientPawn == null && checkupPawn == null && !Aborted;
+
+        /// <summary>是否正在等待/进行手动体检。</summary>
+        public bool CheckupPending => checkupPawn != null;
+
+        public bool CheckupRequestedFor(Pawn pawn)
+        {
+            return checkupPawn != null && pawn != null && pawn == checkupPawn;
+        }
+
         public override void SpawnSetup(Map map, bool respawningAfterLoad)
         {
             base.SpawnSetup(map, respawningAfterLoad);
@@ -84,6 +105,11 @@ namespace RimDigitalLife.LOHAS
             AlwaysTreatableTraits = treatmentRestrictions.Props.alwaysTreatableTraits;
             DisallowedRaces = treatmentRestrictions.Props.disallowedRaces;
             DisallowedXenotypes = treatmentRestrictions.Props.disallowedXenotypes;
+
+            if (nextAutoCheckupTick <= 0)
+            {
+                nextAutoCheckupTick = Find.TickManager.TicksGame + AutoCheckupInterval;
+            }
         }
 
         public override void DeSpawn(DestroyMode mode = DestroyMode.Vanish)
@@ -108,6 +134,18 @@ namespace RimDigitalLife.LOHAS
         {
             base.ExposeData();
             Scribe_Values.Look(ref allowGuests, "allowGuests", false);
+            Scribe_References.Look(ref checkupPawn, "LOHAS_checkupPawn");
+            Scribe_Values.Look(ref checkupAssignedTick, "LOHAS_checkupAssignedTick", 0);
+            Scribe_Values.Look(ref nextAutoCheckupTick, "LOHAS_nextAutoCheckupTick", 0);
+            Scribe_Collections.Look(ref reports, "LOHAS_healthReports", LookMode.Deep);
+            if (reports == null)
+            {
+                reports = new List<LOHASHealthReport>();
+            }
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                reports.RemoveAll(r => r == null);
+            }
         }
 
         public override string GetInspectString()
@@ -142,7 +180,9 @@ namespace RimDigitalLife.LOHAS
                 {
                     case LOHASMedPodStatus.DiagnosisStarted:
                         float diagnosingProgress = (float)(PatientBodySizeScaledMaxDiagnosingTicks - DiagnosingTicks) / PatientBodySizeScaledMaxDiagnosingTicks * 100;
-                        inspectorStatus = "LOHASMedPod_InspectorStatus_DiagnosisProgress".Translate((int)diagnosingProgress);
+                        inspectorStatus = CheckupRequestedFor(PatientPawn)
+                            ? "LOHASMedPod_InspectorStatus_CheckupProgress".Translate((int)diagnosingProgress)
+                            : "LOHASMedPod_InspectorStatus_DiagnosisProgress".Translate((int)diagnosingProgress);
                         break;
                     case LOHASMedPodStatus.DiagnosisFinished:
                         inspectorStatus = "LOHASMedPod_InspectorStatus_DiagnosisComplete".Translate();
@@ -156,11 +196,20 @@ namespace RimDigitalLife.LOHAS
                         inspectorStatus = "LOHASMedPod_InspectorStatus_PatientDischarged".Translate();
                         break;
                     default:
-                        inspectorStatus = "LOHASMedPod_InspectorStatus_Idle".Translate();
+                        if (checkupPawn != null && PatientPawn == null)
+                        {
+                            inspectorStatus = "LOHASMedPod_InspectorStatus_CheckupPending".Translate(checkupPawn.LabelShort);
+                        }
+                        else
+                        {
+                            inspectorStatus = "LOHASMedPod_InspectorStatus_Idle".Translate();
+                        }
                         break;
                 }
             }
             stringBuilder.AppendInNewLine(inspectorStatus);
+            float gridNutrition = Building_LOHASFoodProcessor.NetworkNutrition(this);
+            stringBuilder.AppendInNewLine("LOHAS_NetworkNutrition".Translate(gridNutrition.ToString("0.#")));
             return stringBuilder.ToString();
         }
 
@@ -296,6 +345,225 @@ namespace RimDigitalLife.LOHAS
                 abortCommand.Disable("LOHASMedPod_CommandGizmoDisabled_MedPodInUse".Translate(def.LabelCap));
             }
             yield return abortCommand;
+
+            var healthCheckCommand = new Command_Action
+            {
+                defaultLabel = "LOHASMedPod_CommandGizmoHealthCheck_Label".Translate(),
+                defaultDesc = "LOHASMedPod_CommandGizmoHealthCheck_Desc".Translate(),
+                action = delegate { OpenHealthCheckMenu(); },
+                icon = ContentFinder<Texture2D>.Get("UI/Commands/Medical", false)
+                    ?? ContentFinder<Texture2D>.Get("UI/Buttons/HealthCard", false)
+                    ?? ContentFinder<Texture2D>.Get("Things/Building/LOHAS/LOHAS_MediPod_south", true),
+                activateSound = SoundDefOf.Tick_Tiny
+            };
+            if (PatientPawn != null || checkupPawn != null || !powerComp.PowerOn)
+            {
+                healthCheckCommand.Disable("LOHASMedPod_CommandGizmoDisabled_CheckupUnavailable".Translate());
+            }
+            yield return healthCheckCommand;
+        }
+
+        // ============ 健康体检（手动触发 + 自动巡检 + 纸质报告数据） ============
+
+        private void OpenHealthCheckMenu()
+        {
+            if (PatientPawn != null || checkupPawn != null || !powerComp.PowerOn || Map == null)
+            {
+                return;
+            }
+            List<FloatMenuOption> options = new List<FloatMenuOption>();
+            foreach (Pawn p in Map.mapPawns.AllPawnsSpawned.OrderBy(p => (p.Position - Position).LengthHorizontalSquared))
+            {
+                if (!IsValidCheckupTarget(p))
+                {
+                    continue;
+                }
+                Pawn target = p;
+                options.Add(new FloatMenuOption(target.LabelShort, delegate
+                {
+                    AssignCheckup(target);
+                }));
+            }
+            if (options.Count == 0)
+            {
+                Messages.Message("LOHASMedPod_Message_CheckupNoTarget".Translate(), MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+            Find.WindowStack.Add(new FloatMenu(options));
+        }
+
+        private bool IsValidPodPawn(Pawn p)
+        {
+            if (p == null || p.Dead || !p.Spawned || p.Faction != Faction.OfPlayer)
+            {
+                return false;
+            }
+            if (!p.RaceProps.IsFlesh || p.RaceProps.IsMechanoid)
+            {
+                return false;
+            }
+            if (!RestUtility.CanUseBedEver(p, def))
+            {
+                return false;
+            }
+            if (!LOHASMedPodRestUtility.IsValidBedForUserType(this, p))
+            {
+                return false;
+            }
+            if (!LOHASMedPodHealthAIUtility.IsValidRaceForMedPod(p, DisallowedRaces))
+            {
+                return false;
+            }
+            if (!LOHASMedPodHealthAIUtility.IsValidXenotypeForMedPod(p, DisallowedXenotypes))
+            {
+                return false;
+            }
+            if (LOHASMedPodHealthAIUtility.HasUsageBlockingHediffs(p, UsageBlockingHediffs))
+            {
+                return false;
+            }
+            if (LOHASMedPodHealthAIUtility.HasUsageBlockingTraits(p, UsageBlockingTraits))
+            {
+                return false;
+            }
+            return true;
+        }
+
+        private bool IsValidCheckupTarget(Pawn p)
+        {
+            if (!IsValidPodPawn(p) || p.Downed || p.GetPosture().InBed())
+            {
+                return false;
+            }
+            if (!p.CanReach(this, PathEndMode.OnCell, Danger.Deadly))
+            {
+                return false;
+            }
+            return true;
+        }
+
+        private void AssignCheckup(Pawn target)
+        {
+            if (target == null || !IsValidCheckupTarget(target) || PatientPawn != null || checkupPawn != null || !powerComp.PowerOn)
+            {
+                Messages.Message("LOHASMedPod_Message_CheckupNoTarget".Translate(), MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+            checkupPawn = target;
+            checkupAssignedTick = Find.TickManager.TicksGame;
+            Job job = JobMaker.MakeJob(LOHASMedPodDef.LOHAS_PatientGoToMedPod, this);
+            job.count = 1;
+            if (!target.jobs.TryTakeOrderedJob(job))
+            {
+                checkupPawn = null;
+                Messages.Message("LOHASMedPod_Message_CannotSchedule".Translate(target.LabelShort), MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+            target.mindState.ResetLastDisturbanceTick();
+        }
+
+        private void CompleteCheckup(Pawn pawn)
+        {
+            LOHASHealthReport report = LOHASHealthCheckUtility.Scan(pawn, this);
+            checkupPawn = null;
+            if (report.HasActionable)
+            {
+                UpsertReport(report);
+                Messages.Message("LOHASMedPod_Message_CheckupFindings".Translate(pawn.LabelShort, report.CountActionable()), pawn, MessageTypeDefOf.NeutralEvent, false);
+            }
+            else
+            {
+                reports.RemoveAll(r => r == null || r.pawnId == pawn.thingIDNumber);
+                Messages.Message("LOHASMedPod_Message_CheckupClean".Translate(pawn.LabelShort), pawn, MessageTypeDefOf.PositiveEvent, false);
+            }
+            checkupFinishedPawn = pawn;
+            status = LOHASMedPodStatus.Idle;
+            if (pawn.CurJobDef == LOHASMedPodDef.LOHAS_PatientGoToMedPod)
+            {
+                pawn.jobs.EndCurrentJob(JobCondition.InterruptForced, true);
+            }
+            if (pawn.GetPosture().InBed())
+            {
+                RestUtility.KickOutOfBed(pawn, this);
+            }
+            Reset();
+        }
+
+        private void UpsertReport(LOHASHealthReport report)
+        {
+            int idx = reports.FindIndex(r => r != null && r.pawnId == report.pawnId);
+            if (idx >= 0)
+            {
+                reports[idx] = report;
+            }
+            else
+            {
+                reports.Add(report);
+            }
+        }
+
+        private void TickCheckupState()
+        {
+            int now = Find.TickManager.TicksGame;
+            if (checkupPawn != null)
+            {
+                bool invalid = checkupPawn.Dead || !checkupPawn.Spawned || checkupPawn.Downed
+                    || (now - checkupAssignedTick > 120
+                        && checkupPawn.CurJobDef != LOHASMedPodDef.LOHAS_PatientGoToMedPod
+                        && checkupPawn.CurrentBed() != this);
+                if (invalid)
+                {
+                    checkupPawn = null;
+                }
+                else
+                {
+                    return;
+                }
+            }
+            if (powerComp.PowerOn && status == LOHASMedPodStatus.Idle && now >= nextAutoCheckupTick)
+            {
+                nextAutoCheckupTick = now + AutoCheckupInterval;
+                RunAutoCheckup();
+            }
+        }
+
+        private void RunAutoCheckup()
+        {
+            if (!Spawned || Map == null)
+            {
+                return;
+            }
+            float radiusSq = AutoCheckupRadius * AutoCheckupRadius;
+            foreach (Pawn p in Map.mapPawns.AllPawnsSpawned)
+            {
+                if (!IsValidPodPawn(p))
+                {
+                    continue;
+                }
+                if ((p.Position - Position).LengthHorizontalSquared > radiusSq)
+                {
+                    continue;
+                }
+                LOHASHealthReport report = LOHASHealthCheckUtility.Scan(p, this);
+                LOHASHealthReport existing = reports.FirstOrDefault(r => r != null && r.pawnId == report.pawnId);
+                if (report.HasActionable)
+                {
+                    if (existing != null && existing.signature == report.signature)
+                    {
+                        existing.scanTick = report.scanTick;
+                        existing.pawnName = report.pawnName;
+                    }
+                    else
+                    {
+                        UpsertReport(report);
+                        Messages.Message("LOHASMedPod_Message_AutoCheckupFindings".Translate(p.LabelShort, LabelShort), p, MessageTypeDefOf.NeutralEvent, false);
+                    }
+                }
+                else if (existing != null)
+                {
+                    reports.Remove(existing);
+                }
+            }
         }
 
         private void SwitchState()
@@ -398,11 +666,6 @@ namespace RimDigitalLife.LOHAS
             MessageTypeDef popupMessageType = finishTreatmentNormally ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NegativeHealthEvent;
             Messages.Message(popupMessage, patientPawn, popupMessageType, true);
 
-            if (patientPawn.needs.food != null)
-            {
-                patientPawn.needs.food.CurLevelPercentage = patientSavedFoodNeed;
-            }
-
             if (!patientTraitsToRemove.NullOrEmpty() && finishTreatmentNormally)
             {
                 patientPawn.story?.traits.allTraits.RemoveAll(x => patientTraitsToRemove.Contains(x));
@@ -453,96 +716,129 @@ namespace RimDigitalLife.LOHAS
 
             if (PatientPawn != null)
             {
-                PatientBodySizeScaledMaxDiagnosingTicks = (int)(MaxDiagnosingTicks * PatientPawn.BodySize);
-                PatientBodySizeScaledMaxHealingTicks = (int)(MaxHealingTicks * PatientPawn.BodySize);
-
-                if (!powerComp.PowerOn)
+                if (checkupFinishedPawn == PatientPawn)
                 {
-                    DischargePatient(PatientPawn, false);
+                    // 体检结束，等待受检者离开舱体
                 }
-
-                switch (status)
+                else
                 {
-                    case LOHASMedPodStatus.Idle:
-                        DiagnosingTicks = PatientBodySizeScaledMaxDiagnosingTicks;
-                        if (PatientPawn.needs.food != null)
-                        {
-                            patientSavedFoodNeed = PatientPawn.needs.food.CurLevelPercentage;
-                        }
-                        SwitchState();
-                        break;
+                    PatientBodySizeScaledMaxDiagnosingTicks = (int)(MaxDiagnosingTicks * PatientPawn.BodySize);
+                    PatientBodySizeScaledMaxHealingTicks = (int)(MaxHealingTicks * PatientPawn.BodySize);
 
-                    case LOHASMedPodStatus.DiagnosisStarted:
-                        DiagnosingTicks--;
-                        if (DiagnosingTicks == 0)
-                        {
-                            SwitchState();
-                        }
-                        break;
-
-                    case LOHASMedPodStatus.DiagnosisFinished:
-                        DiagnosePatient(PatientPawn);
-                        if (patientTreatableHediffs.NullOrEmpty())
-                        {
-                            status = LOHASMedPodStatus.PatientDischarged;
-                        }
-                        else
-                        {
-                            HealingTicks = (int)Math.Ceiling(GetHediffNormalizedSeverity() * PatientBodySizeScaledMaxHealingTicks);
-                            SwitchState();
-                        }
-                        break;
-
-                    case LOHASMedPodStatus.HealingStarted:
-                        HealingTicks--;
-                        ProgressHealingTicks++;
-                        if (HealingTicks == 0)
-                        {
-                            SwitchState();
-                        }
-                        break;
-
-                    case LOHASMedPodStatus.HealingFinished:
-                        if (!patientTreatableHediffs.First().def.isBad && !AlwaysTreatableHediffs.Contains(patientTreatableHediffs.First().def) && !NonCriticalTreatableHediffs.Contains(patientTreatableHediffs.First().def))
-                        {
-                            patientTreatableHediffs.First().Tended(1, 1);
-                        }
-                        else
-                        {
-                            PatientPawn.health.hediffSet.hediffs.Remove(patientTreatableHediffs.First());
-                        }
-                        patientTreatableHediffs.RemoveAt(0);
-                        if (!patientTreatableHediffs.NullOrEmpty())
-                        {
-                            HealingTicks = (int)Math.Ceiling(GetHediffNormalizedSeverity() * PatientBodySizeScaledMaxHealingTicks);
-                            status = LOHASMedPodStatus.HealingStarted;
-                        }
-                        else
-                        {
-                            DischargePatient(PatientPawn);
-                            SwitchState();
-                        }
-                        break;
-
-                    case LOHASMedPodStatus.PatientDischarged:
-                        SwitchState();
-                        Reset();
-                        break;
-                }
-
-                // 治疗期间冻结饥饿需求
-                if (status == LOHASMedPodStatus.DiagnosisStarted || status == LOHASMedPodStatus.DiagnosisFinished || status == LOHASMedPodStatus.HealingStarted || status == LOHASMedPodStatus.HealingFinished)
-                {
-                    if (PatientPawn.needs.food != null)
+                    if (checkupPawn != null && PatientPawn != checkupPawn)
                     {
-                        PatientPawn.needs.food.CurLevelPercentage = 1f;
+                        checkupPawn = null;
+                    }
+
+                    if (!powerComp.PowerOn)
+                    {
+                        if (CheckupRequestedFor(PatientPawn))
+                        {
+                            Pawn abortedCheckupPawn = PatientPawn;
+                            checkupPawn = null;
+                            checkupFinishedPawn = abortedCheckupPawn;
+                            Messages.Message("LOHASMedPod_Message_CheckupInterrupted".Translate(abortedCheckupPawn.LabelShort), abortedCheckupPawn, MessageTypeDefOf.NegativeEvent, false);
+                            if (abortedCheckupPawn.CurJobDef == LOHASMedPodDef.LOHAS_PatientGoToMedPod)
+                            {
+                                abortedCheckupPawn.jobs.EndCurrentJob(JobCondition.InterruptForced, true);
+                            }
+                            if (abortedCheckupPawn.GetPosture().InBed())
+                            {
+                                RestUtility.KickOutOfBed(abortedCheckupPawn, this);
+                            }
+                            Reset();
+                        }
+                        else
+                        {
+                            DischargePatient(PatientPawn, false);
+                        }
+                    }
+                    else
+                    {
+                        // 治疗/扫描期间从同电网膳坊营养池补给
+                        if (this.IsHashIntervalTick(250))
+                        {
+                            LOHASFoodUtility.TryFeedFromGrid(PatientPawn, this);
+                        }
+
+                        switch (status)
+                        {
+                            case LOHASMedPodStatus.Idle:
+                                DiagnosingTicks = PatientBodySizeScaledMaxDiagnosingTicks;
+                                SwitchState();
+                                break;
+
+                            case LOHASMedPodStatus.DiagnosisStarted:
+                                DiagnosingTicks--;
+                                if (DiagnosingTicks <= 0)
+                                {
+                                    SwitchState();
+                                }
+                                break;
+
+                            case LOHASMedPodStatus.DiagnosisFinished:
+                                if (CheckupRequestedFor(PatientPawn))
+                                {
+                                    CompleteCheckup(PatientPawn);
+                                    break;
+                                }
+                                DiagnosePatient(PatientPawn);
+                                if (patientTreatableHediffs.NullOrEmpty())
+                                {
+                                    status = LOHASMedPodStatus.PatientDischarged;
+                                }
+                                else
+                                {
+                                    HealingTicks = (int)Math.Ceiling(GetHediffNormalizedSeverity() * PatientBodySizeScaledMaxHealingTicks);
+                                    SwitchState();
+                                }
+                                break;
+
+                            case LOHASMedPodStatus.HealingStarted:
+                                HealingTicks--;
+                                ProgressHealingTicks++;
+                                if (HealingTicks <= 0)
+                                {
+                                    SwitchState();
+                                }
+                                break;
+
+                            case LOHASMedPodStatus.HealingFinished:
+                                if (!patientTreatableHediffs.First().def.isBad && !AlwaysTreatableHediffs.Contains(patientTreatableHediffs.First().def) && !NonCriticalTreatableHediffs.Contains(patientTreatableHediffs.First().def))
+                                {
+                                    patientTreatableHediffs.First().Tended(1, 1);
+                                }
+                                else
+                                {
+                                    PatientPawn.health.hediffSet.hediffs.Remove(patientTreatableHediffs.First());
+                                }
+                                patientTreatableHediffs.RemoveAt(0);
+                                if (!patientTreatableHediffs.NullOrEmpty())
+                                {
+                                    HealingTicks = (int)Math.Ceiling(GetHediffNormalizedSeverity() * PatientBodySizeScaledMaxHealingTicks);
+                                    status = LOHASMedPodStatus.HealingStarted;
+                                }
+                                else
+                                {
+                                    DischargePatient(PatientPawn);
+                                    SwitchState();
+                                }
+                                break;
+
+                            case LOHASMedPodStatus.PatientDischarged:
+                                SwitchState();
+                                Reset();
+                                break;
+                        }
                     }
                 }
             }
             else
             {
+                checkupFinishedPawn = null;
                 Reset();
                 Aborted = false;
+                TickCheckupState();
             }
 
             // 蓝光扫描特效驱动（由Comp_LOHASRotatingGlow读取状态）

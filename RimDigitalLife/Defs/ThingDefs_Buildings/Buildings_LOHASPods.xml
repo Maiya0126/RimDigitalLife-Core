@@ -76,6 +76,9 @@
 		</researchPrerequisites>
 		<constructionSkillPrerequisite>10</constructionSkillPrerequisite>
 		<techLevel>Spacer</techLevel>
+		<inspectorTabs>
+			<li>RimDigitalLife.LOHAS.ITab_LOHASHealthReport</li>
+		</inspectorTabs>
 	</ThingDef>
 
 	<!-- 乐活康复舱（人用） -->

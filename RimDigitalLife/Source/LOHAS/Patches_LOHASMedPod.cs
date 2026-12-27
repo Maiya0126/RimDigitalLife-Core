@@ -161,6 +161,26 @@ namespace RimDigitalLife.LOHAS
         {
             if (bedThing is Building_LOHASMedPod bedMedPod)
             {
+                if (bedMedPod.CheckupPending)
+                {
+                    if (bedMedPod.CheckupRequestedFor(sleeper))
+                    {
+                        __result = bedMedPod.Spawned
+                            && !bedMedPod.IsBurning()
+                            && sleeper.MapHeld == bedMedPod.Map
+                            && bedMedPod.powerComp.PowerOn
+                            && !bedMedPod.IsForbidden(sleeper)
+                            && LOHASMedPodHealthAIUtility.IsValidRaceForMedPod(sleeper, bedMedPod.DisallowedRaces)
+                            && LOHASMedPodHealthAIUtility.IsValidXenotypeForMedPod(sleeper, bedMedPod.DisallowedXenotypes)
+                            && LOHASMedPodRestUtility.IsValidBedForUserType(bedMedPod, sleeper)
+                            && !bedMedPod.Aborted;
+                    }
+                    else
+                    {
+                        __result = false;
+                    }
+                    return;
+                }
                 __result = __result
                     && bedMedPod.powerComp.PowerOn
                     && !bedMedPod.IsForbidden(sleeper)

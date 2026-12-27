@@ -3,7 +3,7 @@
 	<!-- LOHAS FoodFab DefInjected (English) -->
 	<ThingDef>
 		<LOHAS_FoodProcessor.label>LOHAS FoodFab Processor</LOHAS_FoodProcessor.label>
-		<LOHAS_FoodProcessor.description>The heart of the LOHAS FoodFab system. Place raw food or meals on top and it dematerializes them into pure nutrition stored inside, shared with every connected FoodFab terminal on the grid.\n\nPowered by LOHAS - Live Well, Live Smart.</LOHAS_FoodProcessor.description>
+		<LOHAS_FoodProcessor.description>The heart of the LOHAS FoodFab system. Place raw food or meals on the platform and the processor absorbs them into its internal hopper, keeping them fresh, then slowly converts them into pure nutrition. The stored nutrition is shared on the same power grid with FoodFab terminals, LOHAS care pods and the BabyHub, which top up hunger from the grid when needed. Adjust the auto-convert threshold to stop intake at your target level.\n\nPowered by LOHAS - Live Well, Live Smart.</LOHAS_FoodProcessor.description>
 		<LOHAS_FoodTerminal.label>LOHAS FoodFab Terminal</LOHAS_FoodTerminal.label>
 		<LOHAS_FoodTerminal.description>A food dispenser from LOHAS. Colonists take meals directly from it, always getting their favourite dish, paid from the grid's stored nutrition.\n\nPowered by LOHAS - Live Well, Live Smart.</LOHAS_FoodTerminal.description>
 		<LOHAS_FoodTerminalWall.label>LOHAS FoodFab Terminal (wall)</LOHAS_FoodTerminalWall.label>

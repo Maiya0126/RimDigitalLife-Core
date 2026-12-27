@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RimWorld-ConflictableDefs>
+	<!-- LOHAS体检报告 Keyed（简体中文） -->
+	<LOHAS_HealthTab_Label>体检报告</LOHAS_HealthTab_Label>
+	<LOHAS_HealthReport_Title>乐活健康检测报告</LOHAS_HealthReport_Title>
+	<LOHAS_HealthReport_Subtitle>LOHAS HEALTH CHECK REPORT</LOHAS_HealthReport_Subtitle>
+	<LOHAS_HealthReport_Empty>尚未体检。\n可在医疗舱命令中手动发起「健康检测」，或等待空闲时自动巡检。</LOHAS_HealthReport_Empty>
+	<LOHAS_HealthReport_Footer>乐活出品：活得健康，活得聪明</LOHAS_HealthReport_Footer>
+	<LOHAS_HealthReport_ListHeader>体检记录</LOHAS_HealthReport_ListHeader>
+	<LOHAS_HealthReport_Patient>受检者：{0}</LOHAS_HealthReport_Patient>
+	<LOHAS_HealthReport_Date>体检时间：{0}</LOHAS_HealthReport_Date>
+	<LOHAS_HealthReport_NoFindings>未发现需处置异常。</LOHAS_HealthReport_NoFindings>
+	<LOHAS_HealthReport_Summary>可入舱治疗 {0} 项 · 需手术或特殊治疗 {1} 项 · 舱内无法治疗 {2} 项</LOHAS_HealthReport_Summary>
+	<LOHAS_HealthReport_ScheduleBtn>预约送舱治疗</LOHAS_HealthReport_ScheduleBtn>
+	<LOHAS_HealthReport_ScheduleOk>已预约{0}前往{1}接受治疗。</LOHAS_HealthReport_ScheduleOk>
+	<LOHAS_HealthReport_ScheduleNoActionable>{0}没有可入舱治疗的异常。</LOHAS_HealthReport_ScheduleNoActionable>
+	<LOHAS_HealthReport_ScheduleBusy>{0}当前正忙或未接通电力，无法接诊。</LOHAS_HealthReport_ScheduleBusy>
+	<LOHAS_HealthReport_ScheduleUnreachable>无法安排{0}前往治疗（不可达、倒地或不在场）。</LOHAS_HealthReport_ScheduleUnreachable>
+	<LOHAS_HealthFinding_TreatableInPod>舱内可治疗</LOHAS_HealthFinding_TreatableInPod>
+	<LOHAS_HealthFinding_NeedsSurgery>需手术或特殊治疗</LOHAS_HealthFinding_NeedsSurgery>
+	<LOHAS_HealthFinding_Untreatable>舱内无法治疗</LOHAS_HealthFinding_Untreatable>
+	<LOHAS_HealthFinding_TreatableInPod_Advice>建议：预约送舱治疗。</LOHAS_HealthFinding_TreatableInPod_Advice>
+	<LOHAS_HealthFinding_NeedsSurgery_Advice>建议：安排外科手术或相应治疗。</LOHAS_HealthFinding_NeedsSurgery_Advice>
+	<LOHAS_HealthFinding_Untreatable_Advice>建议：日常照护与观察，舱内无法处理。</LOHAS_HealthFinding_Untreatable_Advice>
+</RimWorld-ConflictableDefs>

@@ -7,7 +7,7 @@
 	<ThingDef ParentName="BuildingBase">
 		<defName>LOHAS_FoodProcessor</defName>
 		<label>LOHAS FoodFab Processor</label>
-		<description>The heart of the LOHAS FoodFab system. Place raw food or meals on top and it dematerializes them into pure nutrition, distributed to every NutriTank on the grid.\n\nPowered by LOHAS - Live Well, Live Smart.</description>
+		<description>The heart of the LOHAS FoodFab system. Place raw food or meals on the platform and the processor absorbs them into its internal hopper, keeping them fresh, then slowly converts them into pure nutrition. The stored nutrition is shared on the same power grid with FoodFab terminals, LOHAS care pods and the BabyHub. Adjust the auto-convert threshold to stop intake at your target level.\n\nPowered by LOHAS - Live Well, Live Smart.</description>
 		<thingClass>RimDigitalLife.LOHAS.Building_LOHASFoodProcessor</thingClass>
 		<graphicData>
 			<texPath>Things/Building/LOHAS/LOHAS_FoodProcessor</texPath>
@@ -26,7 +26,7 @@
 		<hasInteractionCell>true</hasInteractionCell>
 		<interactionCellOffset>(0,0,1)</interactionCellOffset>
 		<tickerType>Normal</tickerType>
-		<drawerType>MapMeshOnly</drawerType>
+		<drawerType>MapMeshAndRealTime</drawerType>
 		<terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
 		<statBases>
 			<MarketValue>4200</MarketValue>
@@ -51,6 +51,7 @@
 			<li Class="CompProperties_Storage">
 				<priority>Important</priority>
 			</li>
+			<li Class="RimDigitalLife.LOHAS.CompProperties_LOHASBreathRing"/>
 		</comps>
 		<building>
 			<defaultStorageSettings>

@@ -148,6 +148,9 @@
     <Compile Include="Source\LOHAS\Building_LOHASFoodTerminal.cs" />
     <Compile Include="Source\LOHAS\LOHASFoodUtility.cs" />
     <Compile Include="Source\LOHAS\Building_LOHASBabyHub.cs" />
+    <Compile Include="Source\LOHAS\Comp_LOHASBreathRing.cs" />
+    <Compile Include="Source\LOHAS\LOHASHealthCheckUtility.cs" />
+    <Compile Include="Source\LOHAS\ITab_LOHASHealthReport.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="About\About.xml" />

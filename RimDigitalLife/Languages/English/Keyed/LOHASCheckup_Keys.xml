@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RimWorld-ConflictableDefs>
+	<!-- LOHAS Checkup Report Keyed (English) -->
+	<LOHAS_HealthTab_Label>Checkup report</LOHAS_HealthTab_Label>
+	<LOHAS_HealthReport_Title>LOHAS Health Check Report</LOHAS_HealthReport_Title>
+	<LOHAS_HealthReport_Subtitle>LOHAS HEALTH CHECK REPORT</LOHAS_HealthReport_Subtitle>
+	<LOHAS_HealthReport_Empty>No checkup yet.\nStart a Health Check from the pod's commands, or wait for the idle automatic scan.</LOHAS_HealthReport_Empty>
+	<LOHAS_HealthReport_Footer>Powered by LOHAS - Live Well, Live Smart</LOHAS_HealthReport_Footer>
+	<LOHAS_HealthReport_ListHeader>Records</LOHAS_HealthReport_ListHeader>
+	<LOHAS_HealthReport_Patient>Patient: {0}</LOHAS_HealthReport_Patient>
+	<LOHAS_HealthReport_Date>Date: {0}</LOHAS_HealthReport_Date>
+	<LOHAS_HealthReport_NoFindings>No actionable findings.</LOHAS_HealthReport_NoFindings>
+	<LOHAS_HealthReport_Summary>Treatable in pod {0} · Surgery or special care {1} · Untreatable in pod {2}</LOHAS_HealthReport_Summary>
+	<LOHAS_HealthReport_ScheduleBtn>Book pod treatment</LOHAS_HealthReport_ScheduleBtn>
+	<LOHAS_HealthReport_ScheduleOk>Scheduled {0} for treatment in {1}.</LOHAS_HealthReport_ScheduleOk>
+	<LOHAS_HealthReport_ScheduleNoActionable>{0} has no condition treatable in the pod.</LOHAS_HealthReport_ScheduleNoActionable>
+	<LOHAS_HealthReport_ScheduleBusy>{0} is busy or unpowered and cannot admit patients.</LOHAS_HealthReport_ScheduleBusy>
+	<LOHAS_HealthReport_ScheduleUnreachable>Cannot schedule {0} for treatment (unreachable, downed, or not present).</LOHAS_HealthReport_ScheduleUnreachable>
+	<LOHAS_HealthFinding_TreatableInPod>Treatable in pod</LOHAS_HealthFinding_TreatableInPod>
+	<LOHAS_HealthFinding_NeedsSurgery>Needs surgery</LOHAS_HealthFinding_NeedsSurgery>
+	<LOHAS_HealthFinding_Untreatable>Not treatable in pod</LOHAS_HealthFinding_Untreatable>
+	<LOHAS_HealthFinding_TreatableInPod_Advice>Advice: book pod treatment.</LOHAS_HealthFinding_TreatableInPod_Advice>
+	<LOHAS_HealthFinding_NeedsSurgery_Advice>Advice: arrange surgery or appropriate care.</LOHAS_HealthFinding_NeedsSurgery_Advice>
+	<LOHAS_HealthFinding_Untreatable_Advice>Advice: supportive care and monitoring; not treatable in the pod.</LOHAS_HealthFinding_Untreatable_Advice>
+</RimWorld-ConflictableDefs>

@@ -13,8 +13,6 @@ namespace RimDigitalLife.LOHAS
     /// </summary>
     public class Building_LOHASBabyHub : Building_Bed
     {
-        private const float FeedHungerThreshold = 0.45f;
-        private const float FeedTargetLevel = 0.92f;
         private const float NutritionPerFuelUnit = 0.2f; // 1单位燃料=10份BabyFood（每份0.05）
         private const float PlayGainPerTick = 0.0002f;
 
@@ -42,18 +40,22 @@ namespace RimDigitalLife.LOHAS
                 {
                     continue;
                 }
-                // 自动喂养：饥饿低于阈值时消耗库存加营养（数值路径同原版瓶喂）
+                // 自动喂养：先吃同电网膳坊营养，不足再消耗内置库存（离网后备）
                 Need_Food foodNeed = baby.needs.food;
-                if (foodNeed != null && foodNeed.CurLevel < FeedHungerThreshold && StoredNutrition > 0f)
+                if (foodNeed != null && foodNeed.CurLevel < LOHASFoodUtility.FeedHungerThreshold)
                 {
-                    float need = foodNeed.MaxLevel * FeedTargetLevel - foodNeed.CurLevel;
-                    float give = Mathf.Min(need, StoredNutrition);
-                    if (give > 0f)
+                    LOHASFoodUtility.TryFeedFromGrid(baby, this);
+                    if (foodNeed.CurLevel < LOHASFoodUtility.FeedHungerThreshold && StoredNutrition > 0f)
                     {
-                        foodNeed.CurLevel += give;
-                        FuelComp.ConsumeFuel(give / NutritionPerFuelUnit);
-                        baby.records.AddTo(RecordDefOf.NutritionEaten, give);
-                        baby.needs.mood?.thoughts?.memories?.TryGainMemory(ThoughtDefOf.FedMe, null);
+                        float need = foodNeed.MaxLevel * LOHASFoodUtility.FeedTargetLevel - foodNeed.CurLevel;
+                        float give = Mathf.Min(need, StoredNutrition);
+                        if (give > 0f)
+                        {
+                            foodNeed.CurLevel += give;
+                            FuelComp.ConsumeFuel(give / NutritionPerFuelUnit);
+                            baby.records.AddTo(RecordDefOf.NutritionEaten, give);
+                            baby.needs.mood?.thoughts?.memories?.TryGainMemory(ThoughtDefOf.FedMe, null);
+                        }
                     }
                 }
                 // 自动玩乐+学习：按BabyPlayGainFactor直改需求（绕开Job系统，参考BabyPlayUtility.PlayTickCheckEnd数值）
@@ -67,7 +69,9 @@ namespace RimDigitalLife.LOHAS
         {
             string baseStr = base.GetInspectString();
             string line = "LOHAS_BabyHub_Stock".Translate(StoredNutrition.ToString("0.#"));
-            return string.IsNullOrEmpty(baseStr) ? line : baseStr + "\n" + line;
+            string gridLine = "LOHAS_NetworkNutrition".Translate(Building_LOHASFoodProcessor.NetworkNutrition(this).ToString("0.#"));
+            string result = line + "\n" + gridLine;
+            return string.IsNullOrEmpty(baseStr) ? result : baseStr + "\n" + result;
         }
     }
 }

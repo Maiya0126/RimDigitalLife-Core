@@ -23,8 +23,20 @@
 	<LOHASMedPod_Letter_TraitRemoved_Label>{0}: trait removed</LOHASMedPod_Letter_TraitRemoved_Label>
 	<LOHASMedPod_Letter_TraitRemoved_Desc>{PAWN} has been cured of the following traits:</LOHASMedPod_Letter_TraitRemoved_Desc>
 	<!-- DreamPod -->
-	<LOHAS_DreamPod_Nutrient>Nutrient mode</LOHAS_DreamPod_Nutrient>
+	<LOHAS_DreamPod_NutrientMode>Nutrient mode</LOHAS_DreamPod_NutrientMode>
 	<LOHAS_DreamPod_NoEnergy>No power and nutrients depleted; usable as a plain bed</LOHAS_DreamPod_NoEnergy>
 	<LOHAS_DreamPod_Nutrient>Nutrient reserve</LOHAS_DreamPod_Nutrient>
 	<LOHAS_DreamPod_NutrientGizmo>Fill nutrients</LOHAS_DreamPod_NutrientGizmo>
+	<!-- Health check -->
+	<LOHASMedPod_InspectorStatus_CheckupProgress>Scanning... {0}s</LOHASMedPod_InspectorStatus_CheckupProgress>
+	<LOHASMedPod_InspectorStatus_CheckupPending>Waiting for {0} to arrive for a checkup.</LOHASMedPod_InspectorStatus_CheckupPending>
+	<LOHASMedPod_CommandGizmoHealthCheck_Label>Health check</LOHASMedPod_CommandGizmoHealthCheck_Label>
+	<LOHASMedPod_CommandGizmoHealthCheck_Desc>Choose a colonist or animal to come in for a checkup scan. Produces a paper health report without treatment.</LOHASMedPod_CommandGizmoHealthCheck_Desc>
+	<LOHASMedPod_CommandGizmoDisabled_CheckupUnavailable>Checkup unavailable right now (pod occupied, waiting for a checkup target, or no power).</LOHASMedPod_CommandGizmoDisabled_CheckupUnavailable>
+	<LOHASMedPod_Message_CheckupFindings>{0} checkup complete: {1} condition(s) need attention. See the checkup report.</LOHASMedPod_Message_CheckupFindings>
+	<LOHASMedPod_Message_CheckupClean>{0} checkup complete: no treatable conditions found.</LOHASMedPod_Message_CheckupClean>
+	<LOHASMedPod_Message_CheckupInterrupted>Power lost; {0}'s checkup was interrupted.</LOHASMedPod_Message_CheckupInterrupted>
+	<LOHASMedPod_Message_CheckupNoTarget>No colonist or animal available for a checkup.</LOHASMedPod_Message_CheckupNoTarget>
+	<LOHASMedPod_Message_CannotSchedule>Could not schedule {0} for a checkup.</LOHASMedPod_Message_CannotSchedule>
+	<LOHASMedPod_Message_AutoCheckupFindings>Auto checkup: {0} has treatable findings. See the checkup report in {1}.</LOHASMedPod_Message_AutoCheckupFindings>
 </RimWorld-ConflictableDefs>
