@@ -149,6 +149,7 @@
     <Compile Include="Source\TVStatPatches.cs" />
     <Compile Include="Source\TVSettingsPanel.cs" />
     <Compile Include="Source\HediffComp_GameSuite.cs" />
+    <Compile Include="Source\HediffComp_ArmWeapon.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="About\About.xml" />

@@ -14,7 +14,12 @@ namespace RimDigitalLife.TacticalVest
             if (attacker == null || attacker.Dead) return;
             if (attacker.health == null || attacker.health.hediffSet == null) return;
             if (attacker.health.hediffSet.GetFirstHediffOfDef(TVDefOf.TV_Hediff_EMPArm) == null) return;
+            ApplyStunAndEmp(attacker, target);
+        }
 
+        public static void ApplyStunAndEmp(Pawn attacker, Thing target)
+        {
+            if (attacker == null || attacker.Dead) return;
             Pawn victim = target as Pawn;
             if (victim == null || victim.Dead || !victim.HostileTo(attacker)) return;
 

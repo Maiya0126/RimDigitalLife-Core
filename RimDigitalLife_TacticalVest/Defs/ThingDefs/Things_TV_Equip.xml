@@ -99,7 +99,7 @@
   <ThingDef ParentName="TV_GearItemBase">
     <defName>TV_Equip_BladeArm</defName>
     <label>floating blade arm</label>
-    <description>A large floating mechanical arm fitted with a monomolecular blade, carried at the wearer's right side. Can be equipped together with the EMP strike arm.</description>
+    <description>A large floating mechanical arm on the wearer's right side, fitted with a monomolecular blade. Automatically slashes hostile targets within 2.2 cells for 18 cut damage with 30 armor penetration, and can be equipped together with the EMP strike arm.</description>
     <graphicData>
       <texPath>TV/TV_Equip_BladeArm</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -231,7 +231,7 @@
   <ThingDef ParentName="TV_GearItemBase">
     <defName>TV_Equip_EMPArm</defName>
     <label>floating EMP strike arm</label>
-    <description>A large floating armored arm carried at the wearer's left side. Hits stun the victim, and mechanoids take extra EMP damage. Can be equipped together with the blade arm.</description>
+    <description>A large floating armored arm on the wearer's left side. Automatically strikes hostile targets within 2.1 cells for 12 blunt damage with 20 armor penetration, stunning them and dealing extra EMP damage to mechanoids. Wearer melee hits also trigger the stun and EMP effect, and it can be equipped together with the blade arm.</description>
     <graphicData>
       <texPath>TV/TV_Equip_EMPArm</texPath>
       <graphicClass>Graphic_Single</graphicClass>

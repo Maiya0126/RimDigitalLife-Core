@@ -56,9 +56,14 @@ namespace RimDigitalLife.TacticalVest
             if (itemDef != null && itemDef.graphic != null)
             {
                 itemDef.graphic.DrawFromDef(drawLoc, Rot4.North, itemDef);
-                return;
             }
-            base.DynamicDrawPhaseAt(phase, drawLoc, flip);
+            else
+            {
+                base.DynamicDrawPhaseAt(phase, drawLoc, flip);
+            }
+            // 手工补画护盾罩：本类重写了 DynamicDrawPhaseAt，若不补调用则 CompProjectileInterceptor 的范围光环不会显示
+            CompProjectileInterceptor interceptor = GetComp<CompProjectileInterceptor>();
+            if (interceptor != null) interceptor.PostDraw();
         }
 
         public override IEnumerable<Gizmo> GetGizmos()

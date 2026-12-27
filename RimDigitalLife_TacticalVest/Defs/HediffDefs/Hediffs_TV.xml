@@ -56,7 +56,7 @@
   <HediffDef>
     <defName>TV_Hediff_BladeArm</defName>
     <label>blade arm</label>
-    <description>Floating melee blade arm.</description>
+    <description>Floating blade arm. Automatically slashes hostile targets within 2.2 cells every 1.5 seconds for 18 cut damage with 30 armor penetration.</description>
     <defaultLabelColor>(1, 0.48, 0.35)</defaultLabelColor>
     <hediffClass>HediffWithComps</hediffClass>
     <initialSeverity>10</initialSeverity>
@@ -75,6 +75,14 @@
     <comps>
       <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_TVGearQuality">
         <baseDurability>1200</baseDurability>
+      </li>
+      <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_ArmWeapon">
+        <damageDef>Cut</damageDef>
+        <damage>18</damage>
+        <armorPenetration>30</armorPenetration>
+        <cooldownTicks>90</cooldownTicks>
+        <range>2.2</range>
+        <isBlade>true</isBlade>
       </li>
     </comps>
   </HediffDef>
@@ -278,7 +286,7 @@
   <HediffDef>
     <defName>TV_Hediff_EMPArm</defName>
     <label>EMP strike arm</label>
-    <description>Floating electromagnetic strike arm. Melee hits stun the target; mechanoids also take EMP damage.</description>
+    <description>Floating electromagnetic strike arm. Automatically strikes hostile targets within 2.1 cells for 12 blunt damage with 20 armor penetration, stunning them and dealing extra EMP damage to mechanoids. Wearer melee hits also trigger the stun and EMP effect.</description>
     <defaultLabelColor>(1, 0.48, 0.35)</defaultLabelColor>
     <hediffClass>HediffWithComps</hediffClass>
     <initialSeverity>10</initialSeverity>
@@ -297,6 +305,14 @@
     <comps>
       <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_TVGearQuality">
         <baseDurability>1200</baseDurability>
+      </li>
+      <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_ArmWeapon">
+        <damageDef>Blunt</damageDef>
+        <damage>12</damage>
+        <armorPenetration>20</armorPenetration>
+        <cooldownTicks>150</cooldownTicks>
+        <range>2.1</range>
+        <isBlade>false</isBlade>
       </li>
     </comps>
   </HediffDef>

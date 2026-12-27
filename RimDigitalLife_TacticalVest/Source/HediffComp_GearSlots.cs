@@ -179,7 +179,8 @@ namespace RimDigitalLife.TacticalVest
             if (checkAccum < 30) return;
             checkAccum = 0;
 
-            if (pawn.Dead || pawn.Downed) RecoverAllEquips(true);
+            // 倒地或卧床时不再自动卸下装备，病人穿背心装套件会一直保留；死亡由 Kill 补丁处理
+            if (pawn.Dead) RecoverAllEquips(true);
         }
 
         public override IEnumerable<Gizmo> CompGetGizmos()

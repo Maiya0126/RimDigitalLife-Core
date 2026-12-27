@@ -124,7 +124,8 @@
         <interceptOutgoingProjectiles>false</interceptOutgoingProjectiles>
         <hitPoints>120</hitPoints>
         <disarmedByEmpForTicks>600</disarmedByEmpForTicks>
-        <minAlpha>0.10</minAlpha>
+        <drawWithNoSelection>true</drawWithNoSelection>
+        <minAlpha>0.15</minAlpha>
         <idlePulseSpeed>1.4</idlePulseSpeed>
         <minIdleAlpha>0.05</minIdleAlpha>
         <color>(0.45, 0.80, 0.85)</color>

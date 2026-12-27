@@ -199,14 +199,16 @@ namespace RimDigitalLife.TacticalVest
                         break;
                     }
                     state.flightProgress++;
-                    float t = state.flightTicks > 0 ? Mathf.Clamp01((float)state.flightProgress / state.flightTicks) : 1f;
+                    float raw = state.flightTicks > 0 ? Mathf.Clamp01((float)state.flightProgress / state.flightTicks) : 1f;
+                    // 平滑起停，避免弹出与急停
+                    float t = raw * raw * (3f - 2f * raw);
                     Vector3 end = GetAttackPos(state.target, state.index);
                     state.pos = Vector3.Lerp(state.flightStart, end, t);
-                    state.pos.y += Mathf.Sin(t * Mathf.PI) * 0.28f;
-                    if (t >= 1f)
+                    state.pos.y += Mathf.Sin(raw * Mathf.PI) * 0.34f;
+                    if (raw >= 1f)
                     {
                         state.phase = PhaseAttacking;
-                        state.timer = 3 + state.index * 2;
+                        state.timer = 6 + state.index * 3;
                     }
                     break;
 
@@ -254,9 +256,9 @@ namespace RimDigitalLife.TacticalVest
 
                 case PhaseReturning:
                     float dist = Vector3.Distance(state.pos, boxPos);
-                    state.pos = Vector3.MoveTowards(state.pos, boxPos, 0.45f);
+                    state.pos = Vector3.MoveTowards(state.pos, boxPos, 0.10f);
                     state.timer++;
-                    if (dist <= 0.14f || state.timer > 50)
+                    if (dist <= 0.14f || state.timer > 260)
                     {
                         state.phase = PhaseDone;
                     }
@@ -275,7 +277,7 @@ namespace RimDigitalLife.TacticalVest
             state.flightStart = state.pos;
             state.flightEnd = GetAttackPos(victim, state.index);
             float distance = Vector3.Distance(state.flightStart, state.flightEnd);
-            state.flightTicks = Mathf.Clamp(Mathf.RoundToInt(distance * 2.6f), 14, 42);
+            state.flightTicks = Mathf.Clamp(Mathf.RoundToInt(distance * 8f), 36, 220);
             state.flightProgress = 0;
             state.phase = PhaseFlying;
         }
@@ -298,11 +300,33 @@ namespace RimDigitalLife.TacticalVest
             state.flightEnd = boxPos;
         }
 
+        /// <summary>攻击悬停位：在目标朝佩戴者一侧约 3.1 格处扇形排开，保持中远距离射击。</summary>
         private Vector3 GetAttackPos(Thing victim, int index)
         {
             if (victim == null) return Vector3.zero;
-            float angle = (index / (float)Mathf.Max(1, petalCount)) * Mathf.PI * 2f - Mathf.PI * 0.5f;
-            return victim.DrawPos + new Vector3(Mathf.Cos(angle) * 0.55f, 0.55f + Mathf.Sin(angle * 2f) * 0.06f, Mathf.Sin(angle) * 0.34f);
+            Vector3 victimPos = victim.DrawPos;
+            Vector3 baseDir = new Vector3(0f, 0f, 1f);
+            if (owner != null)
+            {
+                Vector3 toOwner = owner.DrawPos - victimPos;
+                toOwner.y = 0f;
+                if (toOwner.sqrMagnitude > 0.01f) baseDir = toOwner.normalized;
+            }
+            float span = Mathf.Deg2Rad * 26f;
+            float offset = petalCount > 1 ? ((index / (float)(petalCount - 1)) - 0.5f) * 2f * span : 0f;
+            float yaw = Mathf.Atan2(baseDir.x, baseDir.z) + offset;
+            Vector3 dir = new Vector3(Mathf.Sin(yaw), 0f, Mathf.Cos(yaw));
+            const float standoff = 3.1f;
+            return victimPos + dir * standoff + new Vector3(0f, 0.55f + (index % 2) * 0.08f, 0f);
+        }
+
+        private static float PetalYaw(Vector3 from, Vector3 to)
+        {
+            float dx = to.x - from.x;
+            float dz = to.z - from.z;
+            if (dx * dx + dz * dz < 0.0004f) return 0f;
+            // 贴图尖端在本地 (0,0,-1)，绕 Y 轴旋转后让尖端指向目标
+            return Mathf.Atan2(-dx, -dz) * Mathf.Rad2Deg;
         }
 
         private Thing FindNextTarget(Vector3 center)
@@ -331,7 +355,9 @@ namespace RimDigitalLife.TacticalVest
 
         private void FireLaser(PetalState state, Thing victim)
         {
-            state.beamFrom = state.pos + new Vector3(0f, 0.12f, -0.05f);
+            float yaw = PetalYaw(state.pos, victim.DrawPos);
+            Vector3 tipLocal = Quaternion.Euler(0f, yaw, 0f) * new Vector3(0f, 0f, -0.16f);
+            state.beamFrom = state.pos + tipLocal;
             state.beamTo = victim.DrawPos + new Vector3(0f, 0.35f, 0f);
             state.beamAge = 0;
             state.hitPos = state.beamTo;
@@ -366,9 +392,28 @@ namespace RimDigitalLife.TacticalVest
 
                 Vector3 bob = new Vector3(0f, Mathf.Sin(now * 0.09f + state.index * 1.9f) * 0.03f, 0f);
                 Vector3 drawPos = state.pos + bob;
+                float yaw;
+                if (TargetValid(state.target))
+                {
+                    yaw = PetalYaw(state.pos, state.target.DrawPos);
+                }
+                else if (state.phase == PhaseFlying || state.phase == PhaseReturning)
+                {
+                    Vector3 dest = state.phase == PhaseFlying ? state.flightEnd : TV_GearSlotLayer.GetFunnelBoxPos(owner);
+                    yaw = PetalYaw(state.pos, dest);
+                }
+                else
+                {
+                    yaw = 0f;
+                }
                 bool firing = state.beamAge < 3;
+                if (firing)
+                {
+                    // 开火瞬间轻微后坐，枪口位置与光束保持一致
+                    drawPos -= Quaternion.Euler(0f, yaw, 0f) * new Vector3(0f, 0f, -0.03f);
+                }
                 Graphic graphic = firing && pulseGraphic != null ? pulseGraphic : normalGraphic;
-                if (graphic != null) graphic.DrawFromDef(drawPos, Rot4.North, def, 0f);
+                if (graphic != null) graphic.DrawFromDef(drawPos, Rot4.North, def, yaw);
 
                 if (state.beamAge < BeamLifeTicks)
                 {
