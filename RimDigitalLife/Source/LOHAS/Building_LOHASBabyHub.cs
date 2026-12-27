@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using RimWorld;
 using UnityEngine;
@@ -8,7 +8,7 @@ namespace RimDigitalLife.LOHAS
 {
     /// <summary>
     /// 乐活育婴舱：Building_Bed子类（保留原版婴儿床全部互动链，bed_crib+bed_maxBodySize限定婴儿）。
-    /// Normal tick：躺舱婴儿饥饿时自动消耗内置BabyFood库存加营养；同时自动陪玩/学习。
+    /// Normal tick：躺舱婴儿饥饿时自动消耗内置BabyFood库存加营养；同时自动玩乐/学习。
     /// 参考：原版JobDriver_BottleFeedBaby数值路径（反编译核对）。
     /// </summary>
     public class Building_LOHASBabyHub : Building_Bed
@@ -24,7 +24,7 @@ namespace RimDigitalLife.LOHAS
 
         public float StoredNutrition => (FuelComp?.Fuel ?? 0f) * NutritionPerFuelUnit;
 
-        public override void TickInterval(int delta)
+        protected override void TickInterval(int delta)
         {
             base.TickInterval(delta);
             if (!Spawned)
@@ -43,21 +43,21 @@ namespace RimDigitalLife.LOHAS
                     continue;
                 }
                 // 自动喂养：饥饿低于阈值时消耗库存加营养（数值路径同原版瓶喂）
-                Need_Food food = baby.needs.food;
-                if (food != null && food.CurLevel < FeedHungerThreshold && StoredNutrition > 0f)
+                Need_Food foodNeed = baby.needs.food;
+                if (foodNeed != null && foodNeed.CurLevel < FeedHungerThreshold && StoredNutrition > 0f)
                 {
-                    float need = food.MaxLevel * FeedTargetLevel - food.CurLevel;
+                    float need = foodNeed.MaxLevel * FeedTargetLevel - foodNeed.CurLevel;
                     float give = Mathf.Min(need, StoredNutrition);
                     if (give > 0f)
                     {
-                        food.CurLevel += give;
+                        foodNeed.CurLevel += give;
                         FuelComp.ConsumeFuel(give / NutritionPerFuelUnit);
                         baby.records.AddTo(RecordDefOf.NutritionEaten, give);
                         baby.needs.mood?.thoughts?.memories?.TryGainMemory(ThoughtDefOf.FedMe, null);
                     }
                 }
                 // 自动玩乐+学习：按BabyPlayGainFactor直改需求（绕开Job系统，参考BabyPlayUtility.PlayTickCheckEnd数值）
-                float gainFactor = def.GetStatValue(StatDefOf.BabyPlayGainFactor);
+                float gainFactor = def.GetStatValueAbstract(StatDefOf.BabyPlayGainFactor);
                 baby.needs.play?.Play(PlayGainPerTick * delta * gainFactor);
                 baby.needs.learning?.Learn(PlayGainPerTick * 0.8f * delta * gainFactor);
             }

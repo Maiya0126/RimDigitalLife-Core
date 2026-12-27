@@ -141,6 +141,12 @@
     <Compile Include="Source\LOHAS\LOHASMedPodRestUtility.cs" />
     <Compile Include="Source\LOHAS\Patches_LOHASMedPod.cs" />
     <Compile Include="Source\LOHAS\WorkGivers_LOHASMedPod.cs" />
+    <Compile Include="Source\LOHAS\Building_LOHASDreamPod.cs" />
+    <Compile Include="Source\LOHAS\Patches_LOHASDreamPod.cs" />
+    <Compile Include="Source\LOHAS\Building_LOHASFoodProcessor.cs" />
+    <Compile Include="Source\LOHAS\Building_LOHASFoodTerminal.cs" />
+    <Compile Include="Source\LOHAS\LOHASFoodUtility.cs" />
+    <Compile Include="Source\LOHAS\Building_LOHASBabyHub.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="About\About.xml" />

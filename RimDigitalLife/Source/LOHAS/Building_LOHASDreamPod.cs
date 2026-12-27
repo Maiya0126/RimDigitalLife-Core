@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
@@ -18,7 +18,7 @@ namespace RimDigitalLife.LOHAS
         private CompPowerTrader powerTrader;
         private CompRefuelable refuelable;
 
-        private const int CHECK_INTERVAL = 30;         // 每30tick执行一次温控
+        private const int CHECK_INTERVAL = 30;          // 每30tick执行一次温控
         private const float MAX_DEGREE_PER_CHECK = 1.5f; // 单次最多变化1.5℃，与原版空调效率同级
         // 每改变1℃对应的PushHeat能量（参考原版加热器 energyPerSecond 换算）
         private const float HEAT_PER_DEGREE = 21f;
@@ -33,7 +33,7 @@ namespace RimDigitalLife.LOHAS
             refuelable = GetComp<CompRefuelable>();
         }
 
-        public override void Tick()
+        protected override void Tick()
         {
             base.Tick();
             if (!this.IsHashIntervalTick(CHECK_INTERVAL))
@@ -114,9 +114,9 @@ namespace RimDigitalLife.LOHAS
         private const float SPACE_NEED_PER_TICK = 0.02f;
         private const float EQUIP_REPAIR_PER_TICK = 0.5f; // 每次恢复耐久点数
 
-        public override void Tick()
+        public override void CompTick()
         {
-            base.Tick();
+            base.CompTick();
             if (!parent.IsHashIntervalTick(CARE_INTERVAL))
             {
                 return;
@@ -142,12 +142,12 @@ namespace RimDigitalLife.LOHAS
             }
 
             // 环境需求直补（美观/空间，模拟虚拟房间的洁净环境收益）
-            Need beauty = pawn.needs.TryGetNeed(NeedDefOf.Beauty);
+            Need beauty = pawn.needs.TryGetNeed(DefDatabase<NeedDef>.GetNamed("Beauty"));
             if (beauty != null)
             {
                 beauty.CurLevel = Mathf.Min(beauty.MaxLevel, beauty.CurLevel + BEAUTY_NEED_PER_TICK);
             }
-            Need space = pawn.needs.TryGetNeed(NeedDefOf.Space);
+            Need space = pawn.needs.TryGetNeed(DefDatabase<NeedDef>.GetNamed("RoomSize"));
             if (space != null)
             {
                 space.CurLevel = Mathf.Min(space.MaxLevel, space.CurLevel + SPACE_NEED_PER_TICK);
@@ -160,9 +160,8 @@ namespace RimDigitalLife.LOHAS
                 {
                     if (apparel.HitPoints < apparel.MaxHitPoints)
                     {
-                        apparel.HitPoints = Mathf.Min(apparel.MaxHitPoints, apparel.HitPoints + EQUIP_REPAIR_PER_TICK);
-                    }
-                }
+                        apparel.HitPoints = Mathf.Min(apparel.MaxHitPoints, apparel.HitPoints + (int)EQUIP_REPAIR_PER_TICK);
+                    }                }
             }
         }
     }

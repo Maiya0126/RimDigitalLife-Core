@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using Verse;
@@ -16,11 +16,11 @@ namespace RimDigitalLife.LOHAS
 
         private CompPowerTrader PowerComp => powerComp ?? (powerComp = GetComp<CompPowerTrader>());
 
-        public override bool CanDispenseNow => powerComp?.PowerOn ?? false;
+        public new bool CanDispenseNow => powerComp?.PowerOn ?? false;
 
         public bool HasEnoughNutrition(float nutrition)
         {
-            return Building_LOHASFoodTank.TanksOnNetwork(this).Sum(t => t.StoredNutrition) >= nutrition;
+            return Building_LOHASFoodProcessor.NetworkHasNutrition(this, nutrition);
         }
 
         public override Thing TryDispenseFood()
@@ -36,7 +36,7 @@ namespace RimDigitalLife.LOHAS
             {
                 return null;
             }
-            float cost = mealDef.BaseMass * (mealDef.ingestible?.nutrition ?? 0.85f);
+            float cost = mealDef.ingestible?.CachedNutrition ?? 0.85f;
             if (!HasEnoughNutrition(cost))
             {
                 return null;
@@ -45,13 +45,7 @@ namespace RimDigitalLife.LOHAS
             meal.stackCount = 1;
             // 配料表随机填充（让餐有真实成分，参考Replimat GenerateIngredients简化版）
             LOHASFoodUtility.FillIngredients(meal, eater);
-            foreach (var tank in Building_LOHASFoodTank.TanksOnNetwork(this))
-            {
-                if (cost <= 0f) break;
-                float take = System.Math.Min(cost, tank.StoredNutrition);
-                tank.DrawNutrition(take);
-                cost -= take;
-            }
+            Building_LOHASFoodProcessor.DrawNetworkNutrition(this, cost);
             if (def.building.soundDispense != null)
             {
                 def.building.soundDispense.PlayOneShot(new TargetInfo(Position, Map));
@@ -59,19 +53,10 @@ namespace RimDigitalLife.LOHAS
             return meal;
         }
 
-        public override IEnumerable<Gizmo> GetGizmos()
-        {
-            foreach (var g in base.GetGizmos())
-            {
-                yield return g;
-            }
-            yield break;
-        }
-
         public override string GetInspectString()
         {
             string baseStr = base.GetInspectString();
-            float total = Building_LOHASFoodTank.TanksOnNetwork(this).Sum(t => t.StoredNutrition);
+            float total = Building_LOHASFoodProcessor.NetworkNutrition(this);
             string line = "LOHAS_Terminal_NetworkNutrition".Translate(total.ToString("0.#"));
             return string.IsNullOrEmpty(baseStr) ? line : baseStr + "\n" + line;
         }

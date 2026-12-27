@@ -1,8 +1,9 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
 using RimWorld;
 using Verse;
+using Verse.AI;
 
 namespace RimDigitalLife.LOHAS
 {
@@ -33,7 +34,7 @@ namespace RimDigitalLife.LOHAS
             float bestScore = float.MinValue;
             foreach (ThingDef food in ThingCategoryDefOf.Foods.DescendantThingDefs)
             {
-                if (!food.IsMeal || food.ingestible == null)
+                if (food.ingestible == null || food.ingestible.CachedNutrition <= 0f)
                 {
                     continue;
                 }
@@ -49,16 +50,17 @@ namespace RimDigitalLife.LOHAS
                 {
                     continue;
                 }
-                if (!FoodUtility.WillEat(eater, food, getter, careCategory: true))
+                if (!FoodUtility.WillEat(eater, food, getter))
                 {
                     continue;
                 }
-                float cost = food.BaseMass * (food.ingestible.nutrition > 0f ? food.ingestible.nutrition : 0.85f);
+                float cost = food.GetStatValueAbstract(StatDefOf.Nutrition);
+                if (cost <= 0f) cost = 0.85f;
                 if (!terminal.HasEnoughNutrition(cost))
                 {
                     continue;
                 }
-                float score = FoodUtility.FoodOptimality(eater, food, null, 0f);
+                float score = FoodUtility.FoodOptimality(eater, null, food, 0f);
                 if (score > bestScore)
                 {
                     bestScore = score;
@@ -76,7 +78,7 @@ namespace RimDigitalLife.LOHAS
             {
                 return;
             }
-            var candidates = ThingCategoryDefOf.FoodRaw.DescendantThingDefs
+            var candidates = ThingCategoryDefOf.PlantFoodRaw.DescendantThingDefs
                 .Where(x => !x.thingCategories.Contains(ThingCategoryDefOf.EggsFertilized)
                             && FoodUtility.GetMeatSourceCategory(x) != MeatSourceCategory.Humanlike
                             && (eater?.foodRestriction?.CurrentFoodPolicy?.Allows(x) ?? true))
@@ -89,7 +91,7 @@ namespace RimDigitalLife.LOHAS
     }
 
     /// <summary>
-    /// Harmony桥三件套（参考Replimat Harmony patches，CC BY-SA 4.0）：
+    /// Harmony桥（参考Replimat Harmony patches，CC BY-SA 4.0）：
     /// 1) BestFoodSourceOnMap前缀缓存eater/getter（否则终端"没有实物"被原版选源跳过）；
     /// 2) TakeMealFromDispenser前缀拦截我们的终端走自定义取餐；
     /// 3) isFoodDispenser已由原版building.isMealSource覆盖，无需patch。
@@ -133,17 +135,20 @@ namespace RimDigitalLife.LOHAS
                 }
                 var toil = new Toil();
                 TargetIndex windex = ind;
+                Pawn eaterLocal = eater;
                 toil.initAction = delegate
                 {
                     Pawn actor = toil.actor;
                     Job curJob = actor.jobs.curJob;
                     var terminal = (Building_LOHASFoodTerminal)curJob.GetTarget(windex).Thing;
-                    Pawn actualEater = eater;
+                    Pawn actualEater = eaterLocal;
                     var target2 = curJob.GetTarget(TargetIndex.A);
                     if (target2.Thing is Pawn feeder)
                     {
                         actualEater = feeder;
                     }
+                    LOHASFoodUtility.CurrentEater = actualEater;
+                    LOHASFoodUtility.CurrentGetter = actor;
                     Thing meal = terminal.TryDispenseFood();
                     if (meal == null)
                     {
