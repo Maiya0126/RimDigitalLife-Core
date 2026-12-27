@@ -31,6 +31,8 @@
 			<bed_DisplayOwnerType>false</bed_DisplayOwnerType>
 			<claimable>true</claimable>
 		</building>
+		<!-- 清除 BedBase 继承的 PlaceWorker_ShowFacilitiesConnections：此舱体无 CompFacility，建造幽灵时会空引用 -->
+		<placeWorkers Inherit="False" />
 		<statBases>
 			<MarketValue>3800</MarketValue>
 			<MaxHitPoints>120</MaxHitPoints>

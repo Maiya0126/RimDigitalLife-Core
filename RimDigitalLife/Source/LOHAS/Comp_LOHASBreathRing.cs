@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -5,20 +6,21 @@ using Verse;
 namespace RimDigitalLife.LOHAS
 {
     /// <summary>
-    /// 乐活建筑外圈呼吸灯公共绘制工具：程序生成整圈圆环mesh，单个透明DrawMesh/帧。
-    /// 各建筑组件只在“工作中”调用，停工时完全不绘制。
+    /// 乐活建筑轮廓呼吸灯公共绘制工具：使用按素材轮廓预生成的发光贴图（EdgeGlow，384x384 原图居中留边），
+    /// 与原建筑同位置、同 drawSize（按 1.5 倍画布换算）叠加，紧贴机身外缘发光。
+    /// 各建筑组件只在通电/待机或工作时调用，完全不绘制圆环。
     /// </summary>
+    [StaticConstructorOnStartup]
     internal static class LOHASRingGlowUtil
     {
-        private static Material glowMat;
-        private static Mesh ringMesh;
+        private static readonly Dictionary<string, Material> GlowMats = new Dictionary<string, Material>();
 
-        private const float STANDBY_PERIOD_TICKS = 180f; // 待机3秒一次呼吸
-        private const float WORKING_PERIOD_TICKS = 90f;  // 工作/治疗1.5秒一次呼吸
-        private const int SEGMENTS = 48;
+        private const float STANDBY_PERIOD_TICKS = 480f; // 待机8秒一次呼吸（放慢）
+        private const float WORKING_PERIOD_TICKS = 120f; // 工作/治疗2秒一次呼吸
+        private const float EdgeCanvasRatio = 1.5f;      // 384 / 256，原图居中留 64px 外发光
         public const float WorkingIntensity = 1.4f;
 
-        private static readonly Color GLOW_COLOR = new Color(0.35f, 0.65f, 1f, 1f);
+        private static readonly Color GLOW_COLOR = new Color(0.45f, 0.78f, 1f, 1f);
 
         public static void DrawThingRing(Thing thing, float intensity = 1f)
         {
@@ -26,15 +28,20 @@ namespace RimDigitalLife.LOHAS
             {
                 return;
             }
-            if (glowMat == null)
+            string texPath = ResolveGlowPath(thing);
+            if (texPath == null)
             {
-                Texture2D tex = ContentFinder<Texture2D>.Get("Things/Building/LOHAS/LOHAS_RingGlow", false)
-                    ?? BaseContent.WhiteTex;
-                glowMat = MaterialPool.MatFrom(new MaterialRequest(tex, ShaderDatabase.MoteGlow));
+                return;
             }
-            if (ringMesh == null)
+            if (!GlowMats.TryGetValue(texPath, out Material glowMat) || glowMat == null)
             {
-                ringMesh = BuildRingMesh(0.54f, 0.64f, SEGMENTS);
+                Texture2D tex = ContentFinder<Texture2D>.Get(texPath, false);
+                if (tex == null)
+                {
+                    return;
+                }
+                glowMat = MaterialPool.MatFrom(new MaterialRequest(tex, ShaderDatabase.MoteGlow));
+                GlowMats[texPath] = glowMat;
             }
 
             float level = Mathf.InverseLerp(0.4f, WorkingIntensity, intensity);
@@ -42,49 +49,44 @@ namespace RimDigitalLife.LOHAS
             float phase = (Find.TickManager.TicksGame % period) / period;
             float pulse = 0.5f - 0.5f * Mathf.Cos(phase * 2f * Mathf.PI);
             Color c = GLOW_COLOR;
-            c.a = Mathf.Lerp(Mathf.Lerp(0.16f, 0.4f, level), Mathf.Lerp(0.5f, 1f, level), pulse);
+            c.a = Mathf.Lerp(Mathf.Lerp(0.18f, 0.55f, level), Mathf.Lerp(0.5f, 1f, level), pulse);
+
+            Vector2 drawSize = thing.def.graphicData != null
+                ? thing.def.graphicData.drawSize
+                : new Vector2(thing.def.size.x, thing.def.size.z);
 
             Vector3 pos = thing.DrawPos;
             pos.y = AltitudeLayer.BuildingOnTop.AltitudeFor() + 0.1f;
-            float scale = Mathf.Max(1f, (float)thing.def.size.x);
-
-            Matrix4x4 matrix = Matrix4x4.TRS(pos, Quaternion.identity, new Vector3(scale, 1f, scale));
+            Matrix4x4 matrix = Matrix4x4.TRS(
+                pos,
+                Quaternion.identity,
+                new Vector3(drawSize.x * EdgeCanvasRatio, 1f, drawSize.y * EdgeCanvasRatio));
             glowMat.color = c;
-            Graphics.DrawMesh(ringMesh, matrix, glowMat, 0);
+            Graphics.DrawMesh(MeshPool.plane10, matrix, glowMat, 0);
         }
 
-        /// <summary>生成单位圆整环mesh（XZ平面，uv横向环向、纵向内外）。</summary>
-        private static Mesh BuildRingMesh(float innerR, float outerR, int segments)
+        /// <summary>把建筑贴图路径映射到 EdgeGlow 子目录下的轮廓发光贴图（四向建筑按当前朝向取对应图）。</summary>
+        private static string ResolveGlowPath(Thing thing)
         {
-            Mesh mesh = new Mesh();
-            int cols = segments + 1;
-            Vector3[] verts = new Vector3[cols * 2];
-            Vector2[] uvs = new Vector2[cols * 2];
-            int[] tris = new int[segments * 6];
-
-            for (int i = 0; i < cols; i++)
+            GraphicData gd = thing.def?.graphicData;
+            if (gd == null || string.IsNullOrEmpty(gd.texPath))
             {
-                float a = -Mathf.PI + 2f * Mathf.PI * i / segments;
-                float sin = Mathf.Sin(a), cos = Mathf.Cos(a);
-                verts[i * 2] = new Vector3(cos * innerR, 0f, sin * innerR);
-                verts[i * 2 + 1] = new Vector3(cos * outerR, 0f, sin * outerR);
-                float u = (float)i / segments;
-                uvs[i * 2] = new Vector2(u, 0f);
-                uvs[i * 2 + 1] = new Vector2(u, 1f);
+                return null;
             }
-
-            for (int i = 0; i < segments; i++)
+            string src = gd.texPath;
+            int slash = src.LastIndexOf('/');
+            string file = slash >= 0 ? src.Substring(slash + 1) : src;
+            if (thing.Graphic is Graphic_Multi)
             {
-                int i0 = i * 2, i1 = i * 2 + 1, i2 = i * 2 + 2, i3 = i * 2 + 3;
-                tris[i * 6] = i0; tris[i * 6 + 1] = i2; tris[i * 6 + 2] = i1;
-                tris[i * 6 + 3] = i1; tris[i * 6 + 4] = i2; tris[i * 6 + 5] = i3;
+                switch (thing.Rotation.AsInt)
+                {
+                    case 0: file += "_north"; break;
+                    case 1: file += "_east"; break;
+                    case 2: file += "_south"; break;
+                    default: file += "_west"; break;
+                }
             }
-
-            mesh.vertices = verts;
-            mesh.uv = uvs;
-            mesh.triangles = tris;
-            mesh.RecalculateNormals();
-            return mesh;
+            return "Things/Building/LOHAS/EdgeGlow/" + file;
         }
     }
 

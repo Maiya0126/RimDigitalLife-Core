@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
@@ -13,11 +12,12 @@ namespace RimDigitalLife
     /// </summary>
     public class ITab_XDriveStorage : ITab_Storage
     {
-        private static readonly Vector2 ExtraAreaSize = new Vector2(464f, 260f);
+        private const float BaseWinHeight = 480f;
+        private static readonly Vector2 ExtraAreaSize = new Vector2(300f, 280f);
 
+        private Vector2 extraScroll = Vector2.zero;
         private Vector2 modListScroll = Vector2.zero;
         private bool showModList;
-        private Dictionary<string, bool> modSelectionCache = new Dictionary<string, bool>();
 
         public override bool IsVisible => SelVault != null;
 
@@ -27,12 +27,12 @@ namespace RimDigitalLife
         {
             labelKey = "TabStorage";
             tutorTag = "Storage";
+            size = new Vector2(300f, BaseWinHeight + ExtraAreaSize.y);
         }
 
         public override void OnOpen()
         {
             base.OnOpen();
-            size = new Vector2(size.x, size.y + ExtraAreaSize.y);
         }
 
         protected override void FillTab()
@@ -51,9 +51,21 @@ namespace RimDigitalLife
                 return;
             }
 
-            Rect extra = new Rect(0f, size.y - ExtraAreaSize.y, ExtraAreaSize.x, ExtraAreaSize.y).ContractedBy(10f);
+            XDriveThingFilter xfilter = vault.settings?.filter as XDriveThingFilter;
+            if (xfilter == null)
+            {
+                vault.InjectModFilter();
+                xfilter = vault.settings?.filter as XDriveThingFilter;
+            }
+            bool modFilterOn = xfilter != null && xfilter.ModFilterActive;
+
+            Rect viewport = new Rect(0f, BaseWinHeight, ExtraAreaSize.x, ExtraAreaSize.y).ContractedBy(10f);
+            const float contentHeight = 520f;
+            Rect content = new Rect(0f, 0f, viewport.width - 16f, contentHeight);
+
+            Widgets.BeginScrollView(viewport, ref extraScroll, content);
             Listing_Standard list = new Listing_Standard();
-            list.Begin(extra);
+            list.Begin(content);
 
             Text.Font = GameFont.Small;
 
@@ -66,7 +78,7 @@ namespace RimDigitalLife
                 int nextTier = comp.Tier + 1;
                 int nextCap = comp.Props.tierCapacities[nextTier - 1];
                 List<ThingDefCountClass> cost = comp.Props.upgradeCosts[comp.Tier - 1].items;
-                string costText = string.Join(", ", cost.Select(c => $"{c.thingDef.label} x{c.count}").ToArray());
+                string costText = cost == null ? string.Empty : string.Join(", ", cost.Select(c => $"{DefLabel(c?.thingDef)} x{c?.count ?? 0}").ToArray());
                 list.Label("RDL_XDrive_NextTier".Translate(Comp_XDriveUpgrade.TierName(nextTier), nextCap));
                 list.Label("RDL_XDrive_Cost".Translate(costText));
 
@@ -79,7 +91,7 @@ namespace RimDigitalLife
                 if (!canAfford)
                 {
                     GUI.color = Color.yellow;
-                    list.Label("RDL_XDrive_Missing".Translate(string.Join(", ", missing.Select(m => $"{m.thingDef.label} x{m.count}").ToArray())));
+                    list.Label("RDL_XDrive_Missing".Translate(string.Join(", ", missing.Select(m => $"{DefLabel(m?.thingDef)} x{m?.count ?? 0}").ToArray())));
                     GUI.color = Color.white;
                 }
             }
@@ -92,30 +104,27 @@ namespace RimDigitalLife
             list.GapLine();
 
             // 按模组归档
-            XDriveThingFilter xfilter = vault.settings?.filter as XDriveThingFilter;
-            if (xfilter == null)
-            {
-                vault.InjectModFilter();
-                xfilter = vault.settings?.filter as XDriveThingFilter;
-            }
-            bool modFilterOn = xfilter != null && xfilter.ModFilterActive;
             bool newModFilterOn = modFilterOn;
             list.CheckboxLabeled("RDL_XDrive_ModFilter".Translate(), ref newModFilterOn, "RDL_XDrive_ModFilterDesc".Translate());
             if (newModFilterOn != modFilterOn)
             {
-                if (newModFilterOn && xfilter != null)
+                modFilterOn = newModFilterOn;
+                if (xfilter != null)
                 {
-                    // 首次开启：默认全选
-                    if (xfilter.allowedMods.Count == 0)
+                    if (modFilterOn)
                     {
-                        xfilter.SetAllowedMods(AllModNames());
+                        // 首次开启：默认全选
+                        if (xfilter.allowedMods.Count == 0)
+                        {
+                            xfilter.SetAllowedMods(AllModNames());
+                        }
+                        showModList = true;
                     }
-                    showModList = true;
-                }
-                else if (xfilter != null)
-                {
-                    xfilter.SetAllowedMods(new List<string>());
-                    showModList = false;
+                    else
+                    {
+                        xfilter.SetAllowedMods(new List<string>());
+                        showModList = false;
+                    }
                 }
             }
 
@@ -161,6 +170,12 @@ namespace RimDigitalLife
             }
 
             list.End();
+            Widgets.EndScrollView();
+        }
+
+        private static string DefLabel(ThingDef def)
+        {
+            return def != null ? def.label : "?";
         }
 
         private static List<string> AllModNames()

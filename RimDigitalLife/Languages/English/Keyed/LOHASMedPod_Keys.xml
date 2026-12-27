@@ -12,7 +12,7 @@
 	<LOHASMedPod_FloatMenu_PatientWithHediffNotAllowed>(patient condition {0} not treatable)</LOHASMedPod_FloatMenu_PatientWithHediffNotAllowed>
 	<LOHASMedPod_FloatMenu_PatientWithTraitNotAllowed>(patient trait {0} not treatable)</LOHASMedPod_FloatMenu_PatientWithTraitNotAllowed>
 	<LOHASMedPod_FloatMenu_RaceNotAllowed>(can't treat {0})</LOHASMedPod_FloatMenu_RaceNotAllowed>
-	<LOHASMedPod_CommandGizmoAllowGuests_Label>Allow guests ({0})</LOHASMedPod_CommandGizmoAllowGuests_Label>
+	<LOHASMedPod_CommandGizmoAllowGuests_Label>Allow guests</LOHASMedPod_CommandGizmoAllowGuests_Label>
 	<LOHASMedPod_CommandGizmoAllowGuests_Desc>Allow non-colonist guests and visitors to use this pod for treatment.</LOHASMedPod_CommandGizmoAllowGuests_Desc>
 	<LOHASMedPod_CommandGizmoAbortTreatment_Label>Abort treatment</LOHASMedPod_CommandGizmoAbortTreatment_Label>
 	<LOHASMedPod_CommandGizmoAbortTreatment_Desc>Abort the ongoing treatment and discharge the patient.</LOHASMedPod_CommandGizmoAbortTreatment_Desc>

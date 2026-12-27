@@ -74,14 +74,14 @@ namespace RimDigitalLife
             }
         }
 
-        /// <summary>冷藏是否生效（3档起，需接电）</summary>
+        /// <summary>冷藏是否生效（3档起，需内置电池有电）</summary>
         public bool RefrigerationActive
         {
             get
             {
                 if (tier < 3) return false;
-                CompPowerTrader power = parent.GetComp<CompPowerTrader>();
-                return power == null || power.PowerOn;
+                CompPowerBattery battery = parent.GetComp<CompPowerBattery>();
+                return battery != null && battery.StoredEnergy > 0.01f;
             }
         }
 
@@ -94,10 +94,6 @@ namespace RimDigitalLife
         {
             base.PostExposeData();
             Scribe_Values.Look(ref tier, "xdriveTier", 1);
-            if (Scribe.mode == LoadSaveMode.PostLoadInit)
-            {
-                UpdatePowerDraw();
-            }
         }
 
         public override void PostSpawnSetup(bool respawningAfterLoad)
@@ -107,20 +103,17 @@ namespace RimDigitalLife
             {
                 tier = 1;
             }
-            UpdatePowerDraw();
         }
 
-        /// <summary>3档起冷藏需要 200W，低档零功耗；运行时改写 PowerOutput。</summary>
-        public void UpdatePowerDraw()
+        /// <summary>3档起冷藏持续消耗 200W，由云窖内置电池承担（电池空闲时由电网自动充电）。</summary>
+        public override void CompTick()
         {
-            CompPowerTrader power = parent.GetComp<CompPowerTrader>();
-            if (power == null) return;
-            float want = tier >= 3 ? 200f : 0f;
-            float current = -power.PowerOutput;
-            if (!Mathf.Approximately(current, want))
-            {
-                power.PowerOutput = -want;
-            }
+            base.CompTick();
+            if (tier < 3) return;
+            CompPowerBattery battery = parent.GetComp<CompPowerBattery>();
+            if (battery == null) return;
+            float need = 200f * CompPower.WattsToWattDaysPerTick;
+            battery.DrawPower(Mathf.Min(need, battery.StoredEnergy));
         }
 
         public override void PostDraw()
@@ -131,10 +124,12 @@ namespace RimDigitalLife
         public bool CanAffordUpgrade(out List<ThingDefCountClass> missing, Map map)
         {
             missing = new List<ThingDefCountClass>();
-            if (!CanUpgrade) return false;
+            if (!CanUpgrade || map == null) return false;
+            if (tier - 1 < 0 || tier - 1 >= Props.upgradeCosts.Count) return false;
             List<ThingDefCountClass> cost = Props.upgradeCosts[tier - 1].items; // tier-1 = 升到 tier+1 的索引
             foreach (ThingDefCountClass c in cost)
             {
+                if (c?.thingDef == null) continue;
                 int have = map.resourceCounter.GetCount(c.thingDef);
                 if (have < c.count)
                 {
@@ -147,19 +142,21 @@ namespace RimDigitalLife
         public void DoUpgrade()
         {
             Map map = parent.MapHeld;
+            if (map == null || tier - 1 < 0 || tier - 1 >= Props.upgradeCosts.Count) return;
             List<ThingDefCountClass> cost = Props.upgradeCosts[tier - 1].items;
             foreach (ThingDefCountClass c in cost)
             {
+                if (c?.thingDef == null) continue;
                 ConsumeFromMap(c.thingDef, c.count, map);
             }
             tier++;
             parent.Notify_ColorChanged();
-            UpdatePowerDraw();
             Messages.Message("RDL_XDrive_Upgraded".Translate(TierLabel, CurCapacity), parent, MessageTypeDefOf.PositiveEvent, false);
         }
 
         private static void ConsumeFromMap(ThingDef def, int count, Map map)
         {
+            if (def == null) return;
             int debt = count;
             List<Thing> all = map.listerThings.ThingsInGroup(ThingRequestGroup.HaulableAlways);
             foreach (Thing t in all)
@@ -182,7 +179,7 @@ namespace RimDigitalLife
             {
                 yield return new Command_Action
                 {
-                    defaultLabel = "DEV: XDrive upgrade",
+                    defaultLabel = "RDL_XDrive_DevUpgrade".Translate(),
                     action = delegate
                     {
                         tier++;

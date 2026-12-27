@@ -6,16 +6,17 @@ using Verse;
 namespace RimDigitalLife
 {
     /// <summary>
-    /// XDrive呼吸灯：叠加发光纹路overlay，alpha随ticksGame正弦脉动（周期约3秒）。
+    /// XDrive呼吸灯：叠加发光纹路overlay，alpha随ticksGame正弦脉动（周期6秒）。
     /// 动态材质在Draw阶段生成，不走MapMesh静态缓存，性能与原版SunLamp同级。
     /// </summary>
+    [StaticConstructorOnStartup]
     public class Comp_XDriveBreathGlow : ThingComp
     {
         private static Material breathMat;
 
-        private static readonly float PULSE_PERIOD_TICKS = 180f; // 3秒
-        private static readonly float ALPHA_MIN = 0.25f;
-        private static readonly float ALPHA_MAX = 0.85f;
+        private static readonly float PULSE_PERIOD_TICKS = 360f; // 6秒
+        private static readonly float ALPHA_MIN = 0.2f;
+        private static readonly float ALPHA_MAX = 1f;
 
         public override void PostDraw()
         {
@@ -32,13 +33,13 @@ namespace RimDigitalLife
 
             Vector3 pos = parent.DrawPos;
             pos.y = AltitudeLayer.BuildingOnTop.AltitudeFor() + 0.1f;
+            // 先更新材质颜色再绘制，避免当帧仍使用上一帧alpha
+            breathMat.color = new Color(1f, 1f, 1f, alpha);
             Graphics.DrawMesh(
-                MeshPool.plane08,
+                MeshPool.plane10,
                 Matrix4x4.TRS(pos, Quaternion.identity, new Vector3(2f, 1f, 2f)),
                 breathMat, 0
             );
-            // alpha脉动通过缓存材质颜色块实现（避免每帧new Material）
-            breathMat.color = new Color(1f, 1f, 1f, alpha);
         }
     }
 

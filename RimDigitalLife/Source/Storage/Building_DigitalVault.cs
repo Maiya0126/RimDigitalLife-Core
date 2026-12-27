@@ -84,6 +84,64 @@ namespace RimDigitalLife
             base.ExposeData();
         }
 
+        public override void SpawnSetup(Map map, bool respawningAfterLoad)
+        {
+            base.SpawnSetup(map, respawningAfterLoad);
+            if (!Spawned || Map == null) return;
+            foreach (IntVec3 cell in AllSlotCells())
+            {
+                foreach (Thing t in Map.thingGrid.ThingsAt(cell))
+                {
+                    if (t != this && t.def != null && t.def.category == ThingCategory.Item)
+                    {
+                        SetItemDrawing(t, false);
+                    }
+                }
+            }
+        }
+
+        public override void Notify_ReceivedThing(Thing newItem)
+        {
+            base.Notify_ReceivedThing(newItem);
+            if (newItem == null || newItem == this || newItem.def == null || newItem.def.category != ThingCategory.Item)
+            {
+                return;
+            }
+            if (newItem.Spawned && newItem.Map == Map)
+            {
+                SetItemDrawing(newItem, false);
+            }
+        }
+
+        public override void Notify_LostThing(Thing newItem)
+        {
+            base.Notify_LostThing(newItem);
+            if (newItem == null || newItem.def == null || newItem.def.category != ThingCategory.Item)
+            {
+                return;
+            }
+            if (newItem.Spawned && newItem.Map == Map)
+            {
+                SetItemDrawing(newItem, true);
+            }
+        }
+
+        private void SetItemDrawing(Thing t, bool show)
+        {
+            if (t == null || t.def == null || t.def.drawerType == DrawerType.MapMeshOnly || Map == null)
+            {
+                return;
+            }
+            if (show)
+            {
+                Map.dynamicDrawManager.RegisterDrawable(t);
+            }
+            else
+            {
+                Map.dynamicDrawManager.DeRegisterDrawable(t);
+            }
+        }
+
         /// <summary>
         /// 把 settings.filter 包装成 XDriveThingFilter（保留原版过滤设定），仅在尚未包装时替换。
         /// </summary>

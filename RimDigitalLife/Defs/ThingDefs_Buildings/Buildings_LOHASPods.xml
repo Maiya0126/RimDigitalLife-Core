@@ -187,6 +187,8 @@
 			<bed_maxBodySize>1.5</bed_maxBodySize>
 			<bed_UseSheetColor>false</bed_UseSheetColor>
 		</building>
+		<!-- 清除 BedBase 继承的 PlaceWorker_ShowFacilitiesConnections：睡眠舱无 CompFacility，建造幽灵时会空引用 -->
+		<placeWorkers Inherit="False" />
 		<statBases>
 			<MarketValue>12500</MarketValue>
 			<MaxHitPoints>220</MaxHitPoints>

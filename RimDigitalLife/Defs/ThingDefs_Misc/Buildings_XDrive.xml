@@ -34,6 +34,7 @@
     </thingCategories>
     <blockPlants>true</blockPlants>
     <defaultPlacingRot>South</defaultPlacingRot>
+    <tickerType>Normal</tickerType>
     <building>
       <storageGroupTag>Store</storageGroupTag>
       <ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
@@ -58,7 +59,6 @@
       <li>RimDigitalLife.ITab_XDriveStorage</li>
     </inspectorTabs>
     <comps>
-      <li Class="CompProperties_Flickable"/>
       <li Class="RimDigitalLife.CompProperties_XDriveUpgrade">
         <tierCapacities>
           <li>30</li>
@@ -73,70 +73,37 @@
           <!-- 升2档(70组) -->
           <li>
             <items>
-              <li>
-                <thingDef>Steel</thingDef>
-                <count>100</count>
-              </li>
-              <li>
-                <thingDef>ComponentIndustrial</thingDef>
-                <count>4</count>
-              </li>
+              <Steel>100</Steel>
+              <ComponentIndustrial>4</ComponentIndustrial>
             </items>
           </li>
           <!-- 升3档(110组)：冷藏上线 -->
           <li>
             <items>
-              <li>
-                <thingDef>Plasteel</thingDef>
-                <count>40</count>
-              </li>
-              <li>
-                <thingDef>ComponentIndustrial</thingDef>
-                <count>6</count>
-              </li>
+              <Plasteel>40</Plasteel>
+              <ComponentIndustrial>6</ComponentIndustrial>
             </items>
           </li>
           <!-- 升4档(170组) -->
           <li>
             <items>
-              <li>
-                <thingDef>Plasteel</thingDef>
-                <count>60</count>
-              </li>
-              <li>
-                <thingDef>ComponentIndustrial</thingDef>
-                <count>8</count>
-              </li>
+              <Plasteel>60</Plasteel>
+              <ComponentIndustrial>8</ComponentIndustrial>
             </items>
           </li>
           <!-- 升5档(230组)：保鲜强化 -->
           <li>
             <items>
-              <li>
-                <thingDef>Plasteel</thingDef>
-                <count>90</count>
-              </li>
-              <li>
-                <thingDef>ComponentIndustrial</thingDef>
-                <count>10</count>
-              </li>
-              <li>
-                <thingDef>ComponentSpacer</thingDef>
-                <count>2</count>
-              </li>
+              <Plasteel>90</Plasteel>
+              <ComponentIndustrial>10</ComponentIndustrial>
+              <ComponentSpacer>2</ComponentSpacer>
             </items>
           </li>
           <!-- 升6档(300组)：满级 -->
           <li>
             <items>
-              <li>
-                <thingDef>Plasteel</thingDef>
-                <count>150</count>
-              </li>
-              <li>
-                <thingDef>ComponentSpacer</thingDef>
-                <count>5</count>
-              </li>
+              <Plasteel>150</Plasteel>
+              <ComponentSpacer>5</ComponentSpacer>
             </items>
           </li>
         </upgradeCosts>
@@ -147,11 +114,11 @@
     </researchPrerequisites>
   </ThingDef>
 
-  <!-- 建造档：Tier 1（30组），不含冷藏 comp 功耗（3档后需要电由代码判定；这里直接挂 CompPowerTrader 但 0 功耗，3档以上运行时改功耗） -->
+  <!-- 建造档：Tier 1（30组）。内置蓄电，不发电；3档起冷藏消耗自身/电网电量。 -->
   <ThingDef ParentName="RDL_XDriveBase">
     <defName>RDL_XDrive</defName>
     <label>XDrive Vault One</label>
-    <description>Built on a nano storage matrix, XDrive Vault compresses vast supplies into a single glowing floor tile. Drop your goods in, take them out whenever, one tile holds an entire lifetime.\n\nTier 1-2 run with zero power, with per-mod category filtering plus one-click value and item-class presets; Tier 3 unlocks active refrigeration and requires grid power; Tier 5 keeps stored goods fresh even longer; Tier 6 grants a golden grille finish at max tier.\n\nThe surface is fully walkable, with haulers able to load and retrieve from four sides at once.\n\nExpanding tiers consumes steel, components, plasteel and advanced components in rising amounts, but unlocks ever greater capacity and features.</description>
+    <description>Built on a nano storage matrix, XDrive Vault compresses vast supplies into a single glowing floor tile. Drop your goods in, take them out whenever, one tile holds an entire lifetime.\n\nTier 1-2 run with zero power draw, with per-mod category filtering plus one-click value and item-class presets; Tier 3 unlocks active refrigeration powered by its built-in battery (charged from the grid); Tier 5 keeps stored goods fresh even longer; Tier 6 grants a golden grille finish at max tier.\n\nThe surface is fully walkable, with haulers able to load and retrieve from four sides at once, and stored goods stay out of sight inside the vault.\n\nExpanding tiers consumes steel, components, plasteel and advanced components in rising amounts, but unlocks ever greater capacity and features.</description>
     <costList>
       <Steel>150</Steel>
       <ComponentIndustrial>8</ComponentIndustrial>
@@ -159,9 +126,10 @@
     <comps>
       <li Class="RimDigitalLife.CompProperties_XDriveBreathGlow"/>
       <li Class="CompProperties_Breakdownable"/>
-      <li Class="CompProperties_Power">
-        <compClass>RimWorld.CompPowerTrader</compClass>
-        <basePowerConsumption>0</basePowerConsumption>
+      <li Class="CompProperties_Battery">
+        <storedEnergyMax>1000</storedEnergyMax>
+        <efficiency>0.8</efficiency>
+        <transmitsPower>true</transmitsPower>
       </li>
     </comps>
   </ThingDef>

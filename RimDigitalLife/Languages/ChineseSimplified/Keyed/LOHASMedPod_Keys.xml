@@ -12,9 +12,9 @@
 	<LOHASMedPod_FloatMenu_PatientWithHediffNotAllowed>（健康状况{0}无法治疗）</LOHASMedPod_FloatMenu_PatientWithHediffNotAllowed>
 	<LOHASMedPod_FloatMenu_PatientWithTraitNotAllowed>（特性{0}无法治疗）</LOHASMedPod_FloatMenu_PatientWithTraitNotAllowed>
 	<LOHASMedPod_FloatMenu_RaceNotAllowed>（无法治疗{0}）</LOHASMedPod_FloatMenu_RaceNotAllowed>
-	<LOHASMedPod_CommandGizmoAllowGuests_Label>允许访客使用 ({0})</LOHASMedPod_CommandGizmoAllowGuests_Label>
+	<LOHASMedPod_CommandGizmoAllowGuests_Label>允许访客使用</LOHASMedPod_CommandGizmoAllowGuests_Label>
 	<LOHASMedPod_CommandGizmoAllowGuests_Desc>允许非殖民者的访客使用此舱体接受治疗。</LOHASMedPod_CommandGizmoAllowGuests_Desc>
-	<LOHASMedPod_CommandGizmoAbortTreatment_Label>中止治疗 (Abort Treatment)</LOHASMedPod_CommandGizmoAbortTreatment_Label>
+	<LOHASMedPod_CommandGizmoAbortTreatment_Label>中止治疗</LOHASMedPod_CommandGizmoAbortTreatment_Label>
 	<LOHASMedPod_CommandGizmoAbortTreatment_Desc>中止当前治疗并将病人送出舱体。</LOHASMedPod_CommandGizmoAbortTreatment_Desc>
 	<LOHASMedPod_CommandGizmoDisabled_MedPodInUse>{0}正在使用中。</LOHASMedPod_CommandGizmoDisabled_MedPodInUse>
 	<LOHASMedPod_CommandGizmoDisabled_PatientReceivingTreatment>{0}正在{1}接受治疗。</LOHASMedPod_CommandGizmoDisabled_PatientReceivingTreatment>
@@ -30,7 +30,7 @@
 	<!-- 健康体检 -->
 	<LOHASMedPod_InspectorStatus_CheckupProgress>体检扫描中… {0}秒</LOHASMedPod_InspectorStatus_CheckupProgress>
 	<LOHASMedPod_InspectorStatus_CheckupPending>等待{0}前来体检。</LOHASMedPod_InspectorStatus_CheckupPending>
-	<LOHASMedPod_CommandGizmoHealthCheck_Label>健康检测 (Health Check)</LOHASMedPod_CommandGizmoHealthCheck_Label>
+	<LOHASMedPod_CommandGizmoHealthCheck_Label>健康检测</LOHASMedPod_CommandGizmoHealthCheck_Label>
 	<LOHASMedPod_CommandGizmoHealthCheck_Desc>选择一名殖民者或动物前来体检扫描，生成纸质体检报告，不进行治疗。</LOHASMedPod_CommandGizmoHealthCheck_Desc>
 	<LOHASMedPod_CommandGizmoDisabled_CheckupUnavailable>当前无法体检（舱体被占用、正在等待体检对象或无电力）。</LOHASMedPod_CommandGizmoDisabled_CheckupUnavailable>
 	<LOHASMedPod_Message_CheckupFindings>{0}体检完成：发现{1}项需处置异常，详见体检报告。</LOHASMedPod_Message_CheckupFindings>
