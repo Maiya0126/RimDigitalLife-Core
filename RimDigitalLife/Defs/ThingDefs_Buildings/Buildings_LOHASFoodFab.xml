@@ -1,62 +1,9 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
 
-	<!-- LOHAS膳坊：参考Replimat（sumghai，CC BY-SA 4.0）简化移植：储罐+中央处理设备+出餐终端（普通/挂墙），无电脑中枢 -->
+	<!-- LOHAS膳坊：参考Replimat（sumghai，CC BY-SA 4.0）简化移植：中央处理设备（转化+储存）+出餐终端（普通/挂墙），无电脑中枢 -->
 
-	<!-- 营养储罐（1x1，同电网共享营养值） -->
-	<ThingDef ParentName="BuildingBase">
-		<defName>LOHAS_FoodTank</defName>
-		<label>LOHAS NutriTank</label>
-		<description>A sealed nutrient storage tank from LOHAS. It holds converted nutrition shared across the power grid, feeding all connected LOHAS FoodFab terminals.\n\nPowered by LOHAS - Live Well, Live Smart.</description>
-		<thingClass>RimDigitalLife.LOHAS.Building_LOHASFoodTank</thingClass>
-		<graphicData>
-			<texPath>Things/Building/LOHAS/LOHAS_FoodTank</texPath>
-			<graphicClass>Graphic_Single</graphicClass>
-			<drawSize>(1.4,1.4)</drawSize>
-		</graphicData>
-		<uiIconPath>Things/Building/LOHAS/LOHAS_FoodTank</uiIconPath>
-		<altitudeLayer>Building</altitudeLayer>
-		<passability>Impassable</passability>
-		<fillPercent>0.85</fillPercent>
-		<pathCost>70</pathCost>
-		<blockWind>true</blockWind>
-		<castEdgeShadows>true</castEdgeShadows>
-		<rotatable>false</rotatable>
-		<selectable>true</selectable>
-		<tickerType>Never</tickerType>
-		<drawerType>MapMeshOnly</drawerType>
-		<terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
-		<statBases>
-			<MarketValue>1800</MarketValue>
-			<MaxHitPoints>150</MaxHitPoints>
-			<WorkToBuild>3400</WorkToBuild>
-			<Mass>45</Mass>
-			<Flammability>0.5</Flammability>
-		</statBases>
-		<costList>
-			<Steel>150</Steel>
-			<ComponentIndustrial>4</ComponentIndustrial>
-		</costList>
-		<comps>
-			<li Class="CompProperties_Power">
-				<compClass>CompPowerTrader</compClass>
-				<basePowerConsumption>100</basePowerConsumption>
-			</li>
-			<li Class="CompProperties_Flickable"/>
-			<li Class="CompProperties_Breakdownable"/>
-		</comps>
-		<researchPrerequisites>
-			<li>LOHAS_FoodFabrication</li>
-		</researchPrerequisites>
-		<techLevel>Spacer</techLevel>
-		<modExtensions>
-			<li Class="RimDigitalLife.LOHAS.LOHASFoodTankExtension">
-				<nutritionCapacity>500</nutritionCapacity>
-			</li>
-		</modExtensions>
-	</ThingDef>
-
-	<!-- 中央处理设备（2x2）：放入营养材料自动转化为营养值灌入同电网储罐 -->
+	<!-- 中央处理设备（2x2）：放入营养材料自动转化为营养值本机储存，同电网出餐终端共享 -->
 	<ThingDef ParentName="BuildingBase">
 		<defName>LOHAS_FoodProcessor</defName>
 		<label>LOHAS FoodFab Processor</label>
