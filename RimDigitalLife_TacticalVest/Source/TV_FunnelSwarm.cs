@@ -13,11 +13,11 @@ namespace RimDigitalLife.TacticalVest
     /// </summary>
     public class TV_FunnelSwarm : ThingWithComps
     {
-        private const int PulseInterval = 8;
+        private const int PulseInterval = 36;
         private const int SearchWaitTicks = 120;
         private const float SearchRadius = 10f;
-        private const int BeamLifeTicks = 6;
-        private const int HitLifeTicks = 6;
+        private const int BeamLifeTicks = 28;
+        private const int HitLifeTicks = 28;
 
         private const int PhaseWaiting = 0;
         private const int PhaseFlying = 1;
@@ -109,6 +109,19 @@ namespace RimDigitalLife.TacticalVest
         public bool OwnedBy(Pawn pawn)
         {
             return pawn != null && owner == pawn;
+        }
+
+        /// <summary>小人离开地图时只回收仍在旧地图上的浮游炮实体，装备本体保留在身上。</summary>
+        public static void DismissFor(Pawn pawn)
+        {
+            if (pawn == null || pawn.Map == null) return;
+            List<Thing> active = pawn.Map.listerThings.ThingsOfDef(TVDefOf.TV_FunnelSwarm);
+            if (active == null) return;
+            for (int i = active.Count - 1; i >= 0; i--)
+            {
+                TV_FunnelSwarm swarm = active[i] as TV_FunnelSwarm;
+                if (swarm != null && swarm.OwnedBy(pawn)) swarm.Destroy(DestroyMode.Vanish);
+            }
         }
 
         private bool OwnerValid

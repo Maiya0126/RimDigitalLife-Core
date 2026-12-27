@@ -35,13 +35,14 @@ namespace RimDigitalLife.TacticalVest
         }
     }
 
+    /// <summary>更换地图时保留悬浮装备，只收起旧地图上仍在活动的浮游炮。</summary>
     [HarmonyPatch(typeof(Pawn), nameof(Pawn.ExitMap))]
     public static class Patch_Pawn_ExitMap
     {
         [HarmonyPrefix]
         public static void Prefix(Pawn __instance)
         {
-            TVGearRecovery.RecoverAll(__instance, true);
+            TV_FunnelSwarm.DismissFor(__instance);
         }
     }
 
