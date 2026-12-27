@@ -6,7 +6,7 @@ using Verse;
 namespace RimDigitalLife.TacticalVest
 {
     /// <summary>
-    /// 悬浮装备绘制层。所有悬浮件都在小人图层之下，按屏幕深度从远到近排序绘制。
+    /// 悬浮装备绘制层。常驻悬浮件都在小人图层之下，睡眠、卧床或倒地时护理与康复套件改由 RenderPawnAt 后置补画在小人图层之前。
     /// 飞行单元以脚下圆盘贴脚并跟随悬浮，货箱按朝向悬浮在背后，斩击臂在右、电磁打击臂在左，
     /// 悬浮炮箱在右后、掩体投射器箱在左后；三组辅助套件与力场投射器共四个单元在身后沿椭圆轨道绕圈。
     /// </summary>
@@ -112,6 +112,8 @@ namespace RimDigitalLife.TacticalVest
         {
             if (pawn == null || pawn.health == null || pawn.health.hediffSet == null) return;
             if (IsGearHidden(pawn)) return;
+            // 睡眠、卧床或倒地时只保留护理与康复套件，并由 RenderPawnAt 后置补画到小人图层之前
+            if (IsRestingOrSleeping(pawn)) return;
 
             HediffComp_GearSlots comp = null;
             List<Hediff> hediffs = pawn.health.hediffSet.hediffs;
@@ -129,7 +131,6 @@ namespace RimDigitalLife.TacticalVest
             float ticks = GenTicks.TicksAbs;
             float bob = BobFor(pawn, ticks, 0, HoverPeriodTicks, HoverBobAmplitude);
             Rot4 rot = pawn.Rotation;
-            bool resting = IsRestingOrSleeping(pawn);
 
             bool carryDrawn = false;
             bool fieldDrawn = false;
@@ -150,7 +151,6 @@ namespace RimDigitalLife.TacticalVest
                 if (slot == null || slot.IsEmpty) continue;
                 Hediff equipped = slot.EquipHediff;
                 if (equipped == null) continue;
-                if (resting && equipped.def != TVDefOf.TV_Hediff_CareKit && equipped.def != TVDefOf.TV_Hediff_SuiteRecovery) continue;
                 ThingDef itemDef = TVGearRegistry.ItemFor(equipped.def);
                 if (itemDef == null || itemDef.graphic == null) continue;
 
@@ -283,23 +283,21 @@ namespace RimDigitalLife.TacticalVest
             }
         }
 
-        /// <summary>小人渲染完成后补画悬浮货箱（朝北时货箱在背部正面，需画在小人上层）与近战攻击特效。</summary>
+        /// <summary>小人渲染完成后补画悬浮货箱（朝北时货箱在背部正面，需画在小人上层）、近战攻击特效，以及睡眠、卧床或倒地时的护理与康复套件。</summary>
         public static void DrawCarryPodOverlay(Pawn pawn, Vector3 basePos)
         {
             if (pawn == null || !pawn.Spawned || pawn.Map == null || Find.CurrentMap != pawn.Map) return;
             DrawArmStrikeOverlay(pawn, basePos);
+            if (IsRestingOrSleeping(pawn))
+            {
+                DrawRestingCareOverlay(pawn, basePos);
+                return;
+            }
             Rot4 rot = pawn.Rotation;
             if (rot != Rot4.North) return;
-            if (pawn.health == null || pawn.health.hediffSet == null || IsGearHidden(pawn) || IsRestingOrSleeping(pawn)) return;
+            if (pawn.health == null || pawn.health.hediffSet == null || IsGearHidden(pawn)) return;
 
-            HediffComp_GearSlots comp = null;
-            List<Hediff> hediffs = pawn.health.hediffSet.hediffs;
-            for (int i = 0; i < hediffs.Count; i++)
-            {
-                if (hediffs[i] == null || hediffs[i].def != TVDefOf.TV_Hediff_GearSlots) continue;
-                comp = HediffUtility.TryGetComp<HediffComp_GearSlots>(hediffs[i]);
-                break;
-            }
+            HediffComp_GearSlots comp = FindGearSlotsComp(pawn);
             if (comp == null || comp.slots == null) return;
 
             for (int i = 0; i < comp.slots.Count; i++)
@@ -327,6 +325,67 @@ namespace RimDigitalLife.TacticalVest
                 }
                 return;
             }
+        }
+
+        /// <summary>睡眠、卧床或倒地时，在小人图层之前绘制仍持续生效的护理与康复套件。</summary>
+        private static void DrawRestingCareOverlay(Pawn pawn, Vector3 basePos)
+        {
+            if (pawn == null || !pawn.Spawned || pawn.Map == null || Find.CurrentMap != pawn.Map) return;
+            if (pawn.health == null || pawn.health.hediffSet == null || IsGearHidden(pawn)) return;
+
+            HediffComp_GearSlots comp = FindGearSlotsComp(pawn);
+            if (comp == null || comp.slots == null) return;
+
+            bool hasCare = false;
+            bool hasRecovery = false;
+            for (int i = 0; i < comp.slots.Count; i++)
+            {
+                GearSlot slot = comp.slots[i];
+                if (slot == null || slot.IsEmpty) continue;
+                Hediff equipped = slot.EquipHediff;
+                if (equipped == null) continue;
+                if (equipped.def == TVDefOf.TV_Hediff_CareKit) hasCare = true;
+                else if (equipped.def == TVDefOf.TV_Hediff_SuiteRecovery) hasRecovery = true;
+            }
+            if (!hasCare && !hasRecovery) return;
+
+            float ticks = GenTicks.TicksAbs;
+            float bob = BobFor(pawn, ticks, 0, HoverPeriodTicks, HoverBobAmplitude);
+            float baseAngle = (ticks / RingPeriodTicks + pawn.thingIDNumber * 0.137f) * Mathf.PI * 2f;
+            float angle = baseAngle + (int)AuxUnit.CareRecovery * (Mathf.PI * 2f / 4f);
+            float cx = basePos.x + Mathf.Cos(angle) * RingRadiusX;
+            float cz = basePos.z + RingCenterZ + Mathf.Sin(angle) * RingRadiusZ;
+            float cy = basePos.y + bob + Mathf.Sin(angle) * 0.04f;
+
+            if (hasCare)
+            {
+                ThingDef care = ItemForHediff(TVDefOf.TV_Hediff_CareKit);
+                if (care != null && care.graphic != null)
+                {
+                    DrawScaled(care, new Vector3(cx - RingPairHalfSpacing, cy, cz), AuxScale);
+                }
+            }
+            if (hasRecovery)
+            {
+                ThingDef recovery = ItemForHediff(TVDefOf.TV_Hediff_SuiteRecovery);
+                if (recovery != null && recovery.graphic != null)
+                {
+                    DrawScaled(recovery, new Vector3(cx + RingPairHalfSpacing, cy, cz), AuxScale);
+                }
+            }
+        }
+
+        private static HediffComp_GearSlots FindGearSlotsComp(Pawn pawn)
+        {
+            if (pawn == null || pawn.health == null || pawn.health.hediffSet == null) return null;
+            List<Hediff> hediffs = pawn.health.hediffSet.hediffs;
+            for (int i = 0; i < hediffs.Count; i++)
+            {
+                Hediff hediff = hediffs[i];
+                if (hediff == null || hediff.def != TVDefOf.TV_Hediff_GearSlots) continue;
+                return HediffUtility.TryGetComp<HediffComp_GearSlots>(hediff);
+            }
+            return null;
         }
 
         /// <summary>战斗臂攻击时在小人上层绘制挥击或电磁爆闪动画。</summary>
