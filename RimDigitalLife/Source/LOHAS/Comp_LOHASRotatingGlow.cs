@@ -15,7 +15,7 @@ namespace RimDigitalLife.LOHAS
             base.PostDraw();
             if (parent is Building_LOHASMedPod medPod && medPod.IsPowered)
             {
-                LOHASRingGlowUtil.DrawThingRing(parent, medPod.IsOperating ? 1f : 0.45f);
+                LOHASRingGlowUtil.DrawThingRing(parent, medPod.IsOperating ? LOHASRingGlowUtil.WorkingIntensity : 0.4f);
             }
         }
     }

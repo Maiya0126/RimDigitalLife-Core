@@ -13,8 +13,10 @@ namespace RimDigitalLife.LOHAS
         private static Material glowMat;
         private static Mesh ringMesh;
 
-        private const float PERIOD_TICKS = 180f; // 3秒一次呼吸
+        private const float STANDBY_PERIOD_TICKS = 180f; // 待机3秒一次呼吸
+        private const float WORKING_PERIOD_TICKS = 90f;  // 工作/治疗1.5秒一次呼吸
         private const int SEGMENTS = 48;
+        public const float WorkingIntensity = 1.4f;
 
         private static readonly Color GLOW_COLOR = new Color(0.35f, 0.65f, 1f, 1f);
 
@@ -35,10 +37,12 @@ namespace RimDigitalLife.LOHAS
                 ringMesh = BuildRingMesh(0.54f, 0.64f, SEGMENTS);
             }
 
-            float phase = (Find.TickManager.TicksGame % PERIOD_TICKS) / PERIOD_TICKS;
+            float level = Mathf.InverseLerp(0.4f, WorkingIntensity, intensity);
+            float period = Mathf.Lerp(STANDBY_PERIOD_TICKS, WORKING_PERIOD_TICKS, level);
+            float phase = (Find.TickManager.TicksGame % period) / period;
             float pulse = 0.5f - 0.5f * Mathf.Cos(phase * 2f * Mathf.PI);
             Color c = GLOW_COLOR;
-            c.a = Mathf.Lerp(0.18f, 0.7f, pulse) * Mathf.Clamp(intensity, 0.2f, 1f);
+            c.a = Mathf.Lerp(Mathf.Lerp(0.16f, 0.4f, level), Mathf.Lerp(0.5f, 1f, level), pulse);
 
             Vector3 pos = thing.DrawPos;
             pos.y = AltitudeLayer.BuildingOnTop.AltitudeFor() + 0.1f;
@@ -93,17 +97,17 @@ namespace RimDigitalLife.LOHAS
         {
             if (parent is Building_LOHASFoodProcessor processor)
             {
-                if (processor.IsConverting) return 1f;
+                if (processor.IsConverting) return LOHASRingGlowUtil.WorkingIntensity;
                 return processor.PoweredOn ? 0.4f : 0f;
             }
             if (parent is Building_LOHASDreamPod dreamPod)
             {
-                if (dreamPod.IsOperating) return 1f;
+                if (dreamPod.IsOperating) return LOHASRingGlowUtil.WorkingIntensity;
                 return dreamPod.HasEnergy ? 0.4f : 0f;
             }
             if (parent is Building_LOHASBabyHub babyHub)
             {
-                if (babyHub.IsOperating) return 1f;
+                if (babyHub.IsOperating) return LOHASRingGlowUtil.WorkingIntensity;
                 return babyHub.IsPowered ? 0.4f : 0f;
             }
             return 0f;
