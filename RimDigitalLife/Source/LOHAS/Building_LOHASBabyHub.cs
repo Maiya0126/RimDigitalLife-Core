@@ -22,8 +22,8 @@ namespace RimDigitalLife.LOHAS
 
         public float StoredNutrition => (FuelComp?.Fuel ?? 0f) * NutritionPerFuelUnit;
 
-        /// <summary>育婴舱是否运行中（有电且舱内有婴儿），用于外圈呼吸灯。</summary>
-        public bool IsOperating
+        /// <summary>是否通电（用于外圈呼吸灯待机微光）。</summary>
+        public bool IsPowered
         {
             get
             {
@@ -32,7 +32,16 @@ namespace RimDigitalLife.LOHAS
                     return false;
                 }
                 CompPowerTrader power = GetComp<CompPowerTrader>();
-                if (power != null && !power.PowerOn)
+                return power == null || power.PowerOn;
+            }
+        }
+
+        /// <summary>育婴舱是否运行中（有电且舱内有婴儿），用于外圈呼吸灯。</summary>
+        public bool IsOperating
+        {
+            get
+            {
+                if (!IsPowered)
                 {
                     return false;
                 }

@@ -10,6 +10,7 @@
 		<building>
 			<bed_showSleeperBody>true</bed_showSleeperBody>
 			<bed_defaultMedical>true</bed_defaultMedical>
+			<bed_UseSheetColor>false</bed_UseSheetColor>
 		</building>
 		<castEdgeShadows>false</castEdgeShadows>
 		<statBases>
@@ -127,7 +128,7 @@
 		<graphicData>
 			<texPath>Things/Building/LOHAS/LOHAS_VetPod</texPath>
 			<graphicClass>Graphic_Multi</graphicClass>
-			<drawSize>(2,2)</drawSize>
+			<drawSize>(3,3)</drawSize>
 		</graphicData>
 		<uiIconPath>Things/Building/LOHAS/LOHAS_VetPod_east</uiIconPath>
 		<statBases>
@@ -141,7 +142,7 @@
 			<Comfort>0.80</Comfort>
 		</statBases>
 		<constructEffect>ConstructMetal</constructEffect>
-		<size>(2,2)</size>
+		<size>(3,3)</size>
 		<rotatable>true</rotatable>
 		<defaultPlacingRot>East</defaultPlacingRot>
 		<costList>
@@ -184,6 +185,7 @@
 			<bed_showSleeperBody>true</bed_showSleeperBody>
 			<bed_healPerDay>18</bed_healPerDay>
 			<bed_maxBodySize>1.5</bed_maxBodySize>
+			<bed_UseSheetColor>false</bed_UseSheetColor>
 		</building>
 		<statBases>
 			<MarketValue>12500</MarketValue>

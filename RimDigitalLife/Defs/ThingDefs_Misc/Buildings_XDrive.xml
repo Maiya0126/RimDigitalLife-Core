@@ -26,7 +26,7 @@
     <castEdgeShadows>false</castEdgeShadows>
     <canOverlapZones>false</canOverlapZones>
     <constructEffect>ConstructMetal</constructEffect>
-    <designationCategory>Storage</designationCategory>
+    <designationCategory>Furniture</designationCategory>
     <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
     <minifiedDef>MinifiedThing</minifiedDef>
     <thingCategories>
@@ -59,7 +59,7 @@
     </inspectorTabs>
     <comps>
       <li Class="CompProperties_Flickable"/>
-      <li Class="CompProperties_XDriveUpgrade">
+      <li Class="RimDigitalLife.CompProperties_XDriveUpgrade">
         <tierCapacities>
           <li>30</li>
           <li>70</li>

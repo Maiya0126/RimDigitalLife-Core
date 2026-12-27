@@ -6,15 +6,15 @@ namespace RimDigitalLife.LOHAS
 {
     public class CompProperties_LOHASTreatmentRestrictions : CompProperties
     {
-        public List<HediffDef> alwaysTreatableHediffs = null;
-        public List<HediffDef> neverTreatableHediffs = null;
-        public List<HediffDef> nonCriticalTreatableHediffs = null;
-        public List<TraitDef> alwaysTreatableTraits = null;
-        public List<HediffDef> usageBlockingHediffs = null;
-        public List<TraitDef> usageBlockingTraits = null;
-        public List<string> disallowedRaces = null;
+        public List<HediffDef> alwaysTreatableHediffs = new List<HediffDef>();
+        public List<HediffDef> neverTreatableHediffs = new List<HediffDef>();
+        public List<HediffDef> nonCriticalTreatableHediffs = new List<HediffDef>();
+        public List<TraitDef> alwaysTreatableTraits = new List<TraitDef>();
+        public List<HediffDef> usageBlockingHediffs = new List<HediffDef>();
+        public List<TraitDef> usageBlockingTraits = new List<TraitDef>();
+        public List<string> disallowedRaces = new List<string>();
         [MayRequireBiotech]
-        public List<XenotypeDef> disallowedXenotypes = null;
+        public List<XenotypeDef> disallowedXenotypes = new List<XenotypeDef>();
 
         public CompProperties_LOHASTreatmentRestrictions()
         {

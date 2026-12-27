@@ -76,8 +76,11 @@ namespace RimDigitalLife.LOHAS
         /// <summary>是否可接诊治疗（空闲、有电、无体检占用）。</summary>
         public bool ProcessReady => powerComp != null && powerComp.PowerOn && PatientPawn == null && checkupPawn == null && !Aborted;
 
+        /// <summary>是否通电（用于外圈呼吸灯待机微光）。</summary>
+        public bool IsPowered => powerComp != null && powerComp.PowerOn;
+
         /// <summary>舱体是否运转中（通电且正在诊断/治疗/体征扫描），用于外圈呼吸灯。</summary>
-        public bool IsOperating => powerComp != null && powerComp.PowerOn && GantryMoving();
+        public bool IsOperating => IsPowered && GantryMoving();
 
         /// <summary>是否正在等待/进行手动体检。</summary>
         public bool CheckupPending => checkupPawn != null;
@@ -100,14 +103,14 @@ namespace RimDigitalLife.LOHAS
             DiagnosingPowerConsumption = medpodSettings.Props.diagnosisModePowerConsumption;
             HealingPowerConsumption = medpodSettings.Props.healingModePowerConsumption;
 
-            AlwaysTreatableHediffs = treatmentRestrictions.Props.alwaysTreatableHediffs;
-            NeverTreatableHediffs = treatmentRestrictions.Props.neverTreatableHediffs;
-            NonCriticalTreatableHediffs = treatmentRestrictions.Props.nonCriticalTreatableHediffs;
-            UsageBlockingHediffs = treatmentRestrictions.Props.usageBlockingHediffs;
-            UsageBlockingTraits = treatmentRestrictions.Props.usageBlockingTraits;
-            AlwaysTreatableTraits = treatmentRestrictions.Props.alwaysTreatableTraits;
-            DisallowedRaces = treatmentRestrictions.Props.disallowedRaces;
-            DisallowedXenotypes = treatmentRestrictions.Props.disallowedXenotypes;
+            AlwaysTreatableHediffs = treatmentRestrictions.Props.alwaysTreatableHediffs ?? new List<HediffDef>();
+            NeverTreatableHediffs = treatmentRestrictions.Props.neverTreatableHediffs ?? new List<HediffDef>();
+            NonCriticalTreatableHediffs = treatmentRestrictions.Props.nonCriticalTreatableHediffs ?? new List<HediffDef>();
+            UsageBlockingHediffs = treatmentRestrictions.Props.usageBlockingHediffs ?? new List<HediffDef>();
+            UsageBlockingTraits = treatmentRestrictions.Props.usageBlockingTraits ?? new List<TraitDef>();
+            AlwaysTreatableTraits = treatmentRestrictions.Props.alwaysTreatableTraits ?? new List<TraitDef>();
+            DisallowedRaces = treatmentRestrictions.Props.disallowedRaces ?? new List<string>();
+            DisallowedXenotypes = treatmentRestrictions.Props.disallowedXenotypes ?? new List<XenotypeDef>();
 
             if (nextAutoCheckupTick <= 0)
             {
@@ -340,7 +343,7 @@ namespace RimDigitalLife.LOHAS
                         Reset();
                     }
                 },
-                icon = ContentFinder<Texture2D>.Get("UI/Buttons/AbortTreatment", false) ?? BaseContent.WhiteTex,
+                icon = ContentFinder<Texture2D>.Get("UI/Buttons/LOHAS_AbortTreatment", false) ?? BaseContent.WhiteTex,
                 activateSound = SoundDefOf.Click
             };
             if (PatientPawn == null)
@@ -354,9 +357,7 @@ namespace RimDigitalLife.LOHAS
                 defaultLabel = "LOHASMedPod_CommandGizmoHealthCheck_Label".Translate(),
                 defaultDesc = "LOHASMedPod_CommandGizmoHealthCheck_Desc".Translate(),
                 action = delegate { OpenHealthCheckMenu(); },
-                icon = ContentFinder<Texture2D>.Get("UI/Commands/Medical", false)
-                    ?? ContentFinder<Texture2D>.Get("UI/Buttons/HealthCard", false)
-                    ?? ContentFinder<Texture2D>.Get("Things/Building/LOHAS/LOHAS_MediPod_south", true),
+                icon = ContentFinder<Texture2D>.Get("UI/Buttons/LOHAS_HealthCheck", false) ?? BaseContent.WhiteTex,
                 activateSound = SoundDefOf.Tick_Tiny
             };
             if (PatientPawn != null || checkupPawn != null || !powerComp.PowerOn)

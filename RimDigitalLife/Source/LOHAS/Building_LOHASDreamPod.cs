@@ -25,12 +25,15 @@ namespace RimDigitalLife.LOHAS
 
         public CompTempControl TempControl => tempControl;
 
+        /// <summary>是否具备可用能源（电网或营养燃料），用于外圈呼吸灯。</summary>
+        public bool HasEnergy => (powerTrader != null && powerTrader.PowerOn) || (refuelable != null && refuelable.HasFuel);
+
         /// <summary>睡眠舱是否运行中（有能源且有人在内，或正在调节舱温），用于外圈呼吸灯。</summary>
         public bool IsOperating
         {
             get
             {
-                bool hasEnergy = (powerTrader != null && powerTrader.PowerOn) || (refuelable != null && refuelable.HasFuel);
+                bool hasEnergy = HasEnergy;
                 if (!hasEnergy || !Spawned || Map == null)
                 {
                     return false;

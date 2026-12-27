@@ -213,7 +213,7 @@ namespace RimDigitalLife.LOHAS
     }
 
     /// <summary>
-    /// 膳坊营养储存条gizmo：显示储存量/上限、待转化量与阈值刻度，点击弹出阈值滑条。
+    /// 膳坊营养储存条gizmo：显示储存量/上限、待转化量与阈值刻度，面板内直接拖动阈值滑条。
     /// </summary>
     public class Gizmo_LOHASNutritionBar : Gizmo
     {
@@ -227,7 +227,7 @@ namespace RimDigitalLife.LOHAS
 
         public override float GetWidth(float maxWidth)
         {
-            return 200f;
+            return 232f;
         }
 
         public override GizmoResult GizmoOnGUI(Vector2 topLeft, float maxWidth, GizmoRenderParms parms)
@@ -235,13 +235,7 @@ namespace RimDigitalLife.LOHAS
             Rect rect = new Rect(topLeft.x, topLeft.y, GetWidth(maxWidth), Height);
             Widgets.DrawBoxSolid(rect, new Color(0.12f, 0.14f, 0.17f, 0.9f));
             Widgets.DrawBoxSolid(new Rect(rect.x, rect.y, rect.width, 1f), new Color(0.4f, 0.45f, 0.5f, 0.8f));
-            TooltipHandler.TipRegion(rect, "LOHAS_Processor_Gizmo_Desc".Translate());
-
-            bool clicked = Widgets.ButtonInvisible(rect);
-            if (clicked)
-            {
-                OpenThresholdDialog();
-            }
+            TooltipHandler.TipRegion(new Rect(rect.x, rect.y, rect.width, rect.height - 24f), "LOHAS_Processor_Gizmo_Desc".Translate());
 
             Color prevColor = GUI.color;
             TextAnchor prevAnchor = Text.Anchor;
@@ -252,15 +246,15 @@ namespace RimDigitalLife.LOHAS
                 Text.Anchor = TextAnchor.UpperLeft;
                 Text.Font = GameFont.Tiny;
                 GUI.color = new Color(0.78f, 0.86f, 0.95f, 1f);
-                Widgets.Label(new Rect(rect.x + pad, rect.y + 4f, rect.width - pad * 2f, 16f), "LOHAS_Processor_Gizmo_Label".Translate());
+                Widgets.Label(new Rect(rect.x + pad, rect.y + 3f, rect.width - pad * 2f, 14f), "LOHAS_Processor_Gizmo_Label".Translate());
                 Text.Anchor = TextAnchor.UpperRight;
                 GUI.color = Color.white;
-                Widgets.Label(new Rect(rect.x + pad, rect.y + 4f, rect.width - pad * 2f, 16f),
+                Widgets.Label(new Rect(rect.x + pad, rect.y + 3f, rect.width - pad * 2f, 14f),
                     processor.StoredNutrition.ToString("0") + " / " + processor.StoredNutritionMax.ToString("0"));
 
                 // 储存条
-                float barY = rect.y + 24f;
-                Rect barRect = new Rect(rect.x + pad, barY, rect.width - pad * 2f, 14f);
+                float barY = rect.y + 18f;
+                Rect barRect = new Rect(rect.x + pad, barY, rect.width - pad * 2f, 12f);
                 Widgets.DrawBoxSolid(barRect, new Color(0.28f, 0.31f, 0.35f, 1f));
                 float fillPct = Mathf.Clamp01(processor.StoredNutritionPct);
                 if (fillPct > 0f)
@@ -278,16 +272,33 @@ namespace RimDigitalLife.LOHAS
                 float thX = barRect.x + 1f + (barRect.width - 2f) * Mathf.Clamp01(processor.ThresholdPct);
                 Widgets.DrawBoxSolid(new Rect(thX, barRect.y - 1f, 2f, barRect.height + 2f), new Color(1f, 0.85f, 0.3f, 1f));
 
-                // 底部文字：待转化 + 阈值
+                // 待转化 + 阈值文字
                 Text.Anchor = TextAnchor.UpperLeft;
-                Text.Font = GameFont.Tiny;
                 GUI.color = new Color(0.7f, 0.78f, 0.86f, 1f);
-                Widgets.Label(new Rect(rect.x + pad, barY + 18f, rect.width - pad * 2f, 16f),
+                Widgets.Label(new Rect(rect.x + pad, barY + 13f, rect.width - pad * 2f, 14f),
                     "LOHAS_Processor_Gizmo_PendingShort".Translate(processor.PendingNutrition.ToString("0.#")));
                 Text.Anchor = TextAnchor.UpperRight;
                 GUI.color = new Color(1f, 0.85f, 0.3f, 1f);
-                Widgets.Label(new Rect(rect.x + pad, barY + 18f, rect.width - pad * 2f, 16f),
+                Widgets.Label(new Rect(rect.x + pad, barY + 13f, rect.width - pad * 2f, 14f),
                     "LOHAS_Processor_Threshold".Translate(Mathf.RoundToInt(processor.ThresholdPct * 100f).ToString()));
+
+                // 面板内阈值滑条
+                float sliderY = rect.y + 51f;
+                Text.Anchor = TextAnchor.MiddleLeft;
+                GUI.color = new Color(0.78f, 0.86f, 0.95f, 1f);
+                Widgets.Label(new Rect(rect.x + pad, sliderY, 46f, 20f), "LOHAS_Processor_Gizmo_Slider".Translate());
+                float curPct = processor.ThresholdPct * 100f;
+                float newPct = Widgets.HorizontalSlider(
+                    new Rect(rect.x + pad + 46f, sliderY, rect.width - pad * 2f - 46f - 38f, 20f),
+                    curPct, 0f, 100f, false, null, null, null, 1f);
+                if (Mathf.Abs(newPct - curPct) > 0.001f)
+                {
+                    processor.SetAutoConvertThreshold(newPct / 100f * processor.StoredNutritionMax);
+                }
+                Text.Anchor = TextAnchor.MiddleRight;
+                GUI.color = Color.white;
+                Widgets.Label(new Rect(rect.x + rect.width - pad - 36f, sliderY, 36f, 20f),
+                    Mathf.RoundToInt(processor.ThresholdPct * 100f) + "%");
             }
             finally
             {
@@ -296,21 +307,7 @@ namespace RimDigitalLife.LOHAS
                 Text.Font = prevFont;
             }
 
-            if (clicked)
-            {
-                return new GizmoResult(GizmoState.Interacted, Event.current);
-            }
             return new GizmoResult(GizmoState.Clear);
-        }
-
-        private void OpenThresholdDialog()
-        {
-            int startPct = Mathf.RoundToInt(processor.ThresholdPct * 100f);
-            Find.WindowStack.Add(new Dialog_Slider("LOHAS_Processor_ThresholdDialog".Translate(), 0, 100,
-                delegate (int v)
-                {
-                    processor.SetAutoConvertThreshold(v / 100f * processor.StoredNutritionMax);
-                }, startPct, 5f));
         }
     }
 }

@@ -13,9 +13,9 @@ namespace RimDigitalLife.LOHAS
         public override void PostDraw()
         {
             base.PostDraw();
-            if (parent is Building_LOHASMedPod medPod && medPod.IsOperating)
+            if (parent is Building_LOHASMedPod medPod && medPod.IsPowered)
             {
-                LOHASRingGlowUtil.DrawThingRing(parent);
+                LOHASRingGlowUtil.DrawThingRing(parent, medPod.IsOperating ? 1f : 0.45f);
             }
         }
     }

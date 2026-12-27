@@ -14,11 +14,11 @@ namespace RimDigitalLife.LOHAS
             patientPawn.health.hediffSet.GetHediffs(ref patientHediffs);
 
             var props = bedMedPod.treatmentRestrictions.Props;
-            List<HediffDef> alwaysTreatableHediffs = props.alwaysTreatableHediffs;
-            List<HediffDef> neverTreatableHediffs = props.neverTreatableHediffs;
-            List<HediffDef> nonCriticalTreatableHediffs = props.nonCriticalTreatableHediffs;
-            List<HediffDef> usageBlockingHediffs = props.usageBlockingHediffs;
-            List<TraitDef> usageBlockingTraits = props.usageBlockingTraits;
+            List<HediffDef> alwaysTreatableHediffs = props.alwaysTreatableHediffs ?? new List<HediffDef>();
+            List<HediffDef> neverTreatableHediffs = props.neverTreatableHediffs ?? new List<HediffDef>();
+            List<HediffDef> nonCriticalTreatableHediffs = props.nonCriticalTreatableHediffs ?? new List<HediffDef>();
+            List<HediffDef> usageBlockingHediffs = props.usageBlockingHediffs ?? new List<HediffDef>();
+            List<TraitDef> usageBlockingTraits = props.usageBlockingTraits ?? new List<TraitDef>();
 
             bool isDowned = (patientPawn.Downed && !LifeStageUtility.AlwaysDowned(patientPawn));
             bool hasTendableHediffs = patientHediffs.Any(x => x.Visible && x.TendableNow() && !neverTreatableHediffs.Contains(x.def) && !nonCriticalTreatableHediffs.Contains(x.def));
@@ -69,6 +69,10 @@ namespace RimDigitalLife.LOHAS
 
         public static bool HasUsageBlockingHediffs(Pawn patientPawn, List<HediffDef> usageBlockingHediffs)
         {
+            if (usageBlockingHediffs.NullOrEmpty())
+            {
+                return false;
+            }
             List<Hediff> patientHediffs = new List<Hediff>();
             patientPawn.health.hediffSet.GetHediffs(ref patientHediffs);
             return patientHediffs.Any(x => usageBlockingHediffs.Contains(x.def));
@@ -76,6 +80,10 @@ namespace RimDigitalLife.LOHAS
 
         public static bool HasUsageBlockingTraits(Pawn patientPawn, List<TraitDef> usageBlockingTraits)
         {
+            if (usageBlockingTraits.NullOrEmpty())
+            {
+                return false;
+            }
             return patientPawn.story?.traits.allTraits.Any(x => usageBlockingTraits.Contains(x.def)) ?? false;
         }
     }

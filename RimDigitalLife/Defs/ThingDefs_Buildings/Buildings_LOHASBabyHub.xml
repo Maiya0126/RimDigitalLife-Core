@@ -3,7 +3,7 @@
 
 	<!-- 乐活育婴舱：原版Crib互动链基础上加自动喂养（内置BabyFood库存）+自动玩乐/学习，1x1，参考反编译确认的原版婴儿机制 -->
 
-	<ThingDef ParentName="FurnitureBase">
+	<ThingDef ParentName="BedBase">
 		<defName>LOHAS_BabyHub</defName>
 		<label>LOHAS BabyHub</label>
 		<description>A smart nursery pod from LOHAS. Babies sleep in it like a crib, and while inside it automatically bottle-feeds them from its built-in BabyFood stock and keeps them entertained and learning, no caregiver needed.\n\nPowered by LOHAS - Live Well, Live Smart.</description>
@@ -26,6 +26,7 @@
 			<bed_healPerDay>10</bed_healPerDay>
 			<bed_crib>true</bed_crib>
 			<bed_maxBodySize>0.25</bed_maxBodySize>
+			<bed_UseSheetColor>false</bed_UseSheetColor>
 			<bed_emptyCountsForBarracks>false</bed_emptyCountsForBarracks>
 			<bed_DisplayOwnerType>false</bed_DisplayOwnerType>
 			<claimable>true</claimable>

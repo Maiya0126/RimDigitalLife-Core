@@ -23,8 +23,6 @@
 		<castEdgeShadows>true</castEdgeShadows>
 		<rotatable>false</rotatable>
 		<selectable>true</selectable>
-		<hasInteractionCell>true</hasInteractionCell>
-		<interactionCellOffset>(0,0,1)</interactionCellOffset>
 		<tickerType>Normal</tickerType>
 		<drawerType>MapMeshAndRealTime</drawerType>
 		<terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
@@ -62,6 +60,9 @@
 				</filter>
 			</defaultStorageSettings>
 		</building>
+		<inspectorTabs>
+			<li>ITab_Storage</li>
+		</inspectorTabs>
 		<researchPrerequisites>
 			<li>LOHAS_FoodFabrication</li>
 		</researchPrerequisites>
@@ -77,9 +78,9 @@
 		<graphicData>
 			<texPath>Things/Building/LOHAS/LOHAS_FoodTerminal</texPath>
 			<graphicClass>Graphic_Multi</graphicClass>
-			<drawSize>(3,3)</drawSize>
+			<drawSize>(2.2,2.2)</drawSize>
 			<shadowData>
-				<volume>(1,1,0.5)</volume>
+				<volume>(0.8,0.8,0.5)</volume>
 				<offset>(0,0,0.25)</offset>
 			</shadowData>
 		</graphicData>
@@ -158,7 +159,6 @@
 		<defaultPlacingRot>North</defaultPlacingRot>
 		<selectable>true</selectable>
 		<hasInteractionCell>true</hasInteractionCell>
-		<interactionCellOffset>(0,0,-1)</interactionCellOffset>
 		<tickerType>Normal</tickerType>
 		<drawerType>MapMeshAndRealTime</drawerType>
 		<terrainAffordanceNeeded IsNull="True" />

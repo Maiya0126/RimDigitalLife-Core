@@ -18,9 +18,9 @@ namespace RimDigitalLife.LOHAS
 
         private static readonly Color GLOW_COLOR = new Color(0.35f, 0.65f, 1f, 1f);
 
-        public static void DrawThingRing(Thing thing)
+        public static void DrawThingRing(Thing thing, float intensity = 1f)
         {
-            if (thing == null || !thing.Spawned)
+            if (thing == null || !thing.Spawned || intensity <= 0f)
             {
                 return;
             }
@@ -32,13 +32,13 @@ namespace RimDigitalLife.LOHAS
             }
             if (ringMesh == null)
             {
-                ringMesh = BuildRingMesh(0.56f, 0.63f, SEGMENTS);
+                ringMesh = BuildRingMesh(0.54f, 0.64f, SEGMENTS);
             }
 
             float phase = (Find.TickManager.TicksGame % PERIOD_TICKS) / PERIOD_TICKS;
             float pulse = 0.5f - 0.5f * Mathf.Cos(phase * 2f * Mathf.PI);
             Color c = GLOW_COLOR;
-            c.a = Mathf.Lerp(0.12f, 0.55f, pulse);
+            c.a = Mathf.Lerp(0.18f, 0.7f, pulse) * Mathf.Clamp(intensity, 0.2f, 1f);
 
             Vector3 pos = thing.DrawPos;
             pos.y = AltitudeLayer.BuildingOnTop.AltitudeFor() + 0.1f;
@@ -89,29 +89,33 @@ namespace RimDigitalLife.LOHAS
     /// </summary>
     public class Comp_LOHASBreathRing : ThingComp
     {
-        private bool IsWorking()
+        private float GlowIntensity()
         {
             if (parent is Building_LOHASFoodProcessor processor)
             {
-                return processor.IsConverting;
+                if (processor.IsConverting) return 1f;
+                return processor.PoweredOn ? 0.4f : 0f;
             }
             if (parent is Building_LOHASDreamPod dreamPod)
             {
-                return dreamPod.IsOperating;
+                if (dreamPod.IsOperating) return 1f;
+                return dreamPod.HasEnergy ? 0.4f : 0f;
             }
             if (parent is Building_LOHASBabyHub babyHub)
             {
-                return babyHub.IsOperating;
+                if (babyHub.IsOperating) return 1f;
+                return babyHub.IsPowered ? 0.4f : 0f;
             }
-            return false;
+            return 0f;
         }
 
         public override void PostDraw()
         {
             base.PostDraw();
-            if (IsWorking())
+            float intensity = GlowIntensity();
+            if (intensity > 0f)
             {
-                LOHASRingGlowUtil.DrawThingRing(parent);
+                LOHASRingGlowUtil.DrawThingRing(parent, intensity);
             }
         }
     }
