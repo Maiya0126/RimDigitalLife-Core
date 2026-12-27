@@ -29,7 +29,9 @@ namespace RimDigitalLife.LOHAS
         {
             if (__instance.def.thingClass == typeof(Building_LOHASMedPod))
             {
-                __result = __instance.Position;
+                // 2x2 保持原来的左下角语义；3x3 兽用舱取正中心格，避免动物睡在角上
+                IntVec2 size = __instance.def.size;
+                __result = __instance.Position + new IntVec3((size.x - 1) / 2, 0, (size.z - 1) / 2);
             }
         }
     }
@@ -41,7 +43,9 @@ namespace RimDigitalLife.LOHAS
         {
             if (__instance.def.thingClass == typeof(Building_LOHASMedPod))
             {
-                __result = __instance.Position + __instance.Rotation.FacingCell;
+                IntVec2 size = __instance.def.size;
+                IntVec3 center = __instance.Position + new IntVec3((size.x - 1) / 2, 0, (size.z - 1) / 2);
+                __result = center + __instance.Rotation.FacingCell;
             }
         }
     }

@@ -21,7 +21,7 @@ namespace RimDigitalLife.LOHAS
             public static readonly Graphic Floor = GraphicDatabase.Get<Graphic_Multi>(
                 "Things/Building/LOHAS/FX/LOHAS_FoodTerminalGlow",
                 ShaderDatabase.MoteGlow,
-                new Vector2(2.2f, 2.2f),
+                new Vector2(2f, 2f),
                 Color.white);
 
             public static readonly Graphic Wall = GraphicDatabase.Get<Graphic_Multi>(
