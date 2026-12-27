@@ -43,8 +43,8 @@ namespace RimDigitalLife.TacticalVest
         // 侧面视角：只显示朝向镜头一侧的战斗臂，位置在身侧略靠后；两根柱子都收到身后
         private const float SideArmRearOffset = 0.42f;
         private const float SideArmNearOffset = -0.10f;
-        private const float SideColumnBackOffset = 0.52f;
-        private const float SideColumnSpreadZ = 0.27f;
+        private const float SideColumnBackOffset = 0.78f;
+        private const float SideColumnSpreadZ = 0.30f;
 
         private static readonly Dictionary<string, Graphic> ScaledGraphics = new Dictionary<string, Graphic>();
         private static Material fxGlowMat;
@@ -490,8 +490,9 @@ namespace RimDigitalLife.TacticalVest
 
         private static void DrawArmSwing(Pawn pawn, Vector3 basePos, HediffComp_ArmWeapon comp, bool isBlade)
         {
-            float p = comp.SwingProgress;
-            float arc = Mathf.Sin(Mathf.Clamp01(p) * Mathf.PI);
+            float p = Mathf.Clamp01(comp.SwingProgress);
+            float strike = ArmSwingCurve(p);
+            float fx = Mathf.Clamp01(strike);
             float ticks = GenTicks.TicksAbs;
             float bob = isBlade ? BobFor(pawn, ticks, 0, 112f, 0.05f) : BobFor(pawn, ticks, 47, 134f, 0.055f);
             Vector3 armPos = ArmPosition(pawn, basePos, isBlade, bob);
@@ -499,32 +500,33 @@ namespace RimDigitalLife.TacticalVest
 
             Vector3 flat = new Vector3(target.x - armPos.x, 0f, target.z - armPos.z);
             Vector3 dir = flat.sqrMagnitude > 0.0001f ? flat.normalized : new Vector3(0f, 0f, 1f);
-            Vector3 lunge = dir * (arc * 0.20f);
+            Vector3 lunge = dir * (strike * 0.36f);
             float baseAngle = isBlade ? ArmAngle : -ArmAngle;
-            float rotation = baseAngle + arc * (isBlade ? -32f : 24f);
+            float rotation = baseAngle + strike * (isBlade ? -42f : 34f);
+            float armScale = BigArmScale * (1f + 0.07f * fx);
             ThingDef armDef = TVGearRegistry.ItemFor(isBlade ? TVDefOf.TV_Hediff_BladeArm : TVDefOf.TV_Hediff_EMPArm);
             if (armDef != null && armDef.graphic != null)
             {
-                DrawScaled(armDef, armPos + lunge, BigArmScale, rotation);
+                DrawScaled(armDef, armPos + lunge, armScale, rotation);
             }
 
             Vector3 targetWorld = target;
             if (isBlade)
             {
                 Vector3 perp = new Vector3(-dir.z, 0f, dir.x);
-                float half = 0.42f + 0.12f * arc;
-                float width = 0.035f + 0.04f * arc;
+                float half = 0.42f + 0.14f * fx;
+                float width = 0.035f + 0.045f * fx;
                 Vector3 from = targetWorld - perp * half - dir * 0.08f;
                 Vector3 to = targetWorld + perp * half + dir * 0.02f;
-                DrawFxLine(from, to, width * 2.6f, new Color(0.18f, 0.88f, 1f, 0.55f * arc));
-                DrawFxLine(from, to, width, new Color(0.88f, 1f, 1f, 0.95f * arc));
+                DrawFxLine(from, to, width * 2.6f, new Color(0.18f, 0.88f, 1f, 0.55f * fx));
+                DrawFxLine(from, to, width, new Color(0.88f, 1f, 1f, 0.95f * fx));
                 Vector3 from2 = targetWorld - perp * half * 0.6f + dir * 0.16f;
                 Vector3 to2 = targetWorld + perp * half * 0.6f + dir * 0.24f;
-                DrawFxLine(from2, to2, width * 0.7f, new Color(0.88f, 1f, 1f, 0.75f * arc));
+                DrawFxLine(from2, to2, width * 0.7f, new Color(0.88f, 1f, 1f, 0.75f * fx));
             }
             else
             {
-                float size = 0.18f + 0.30f * arc;
+                float size = 0.18f + 0.32f * fx;
                 Vector3[] dirs = new[]
                 {
                     new Vector3(1f, 0f, 1f).normalized,
@@ -534,14 +536,44 @@ namespace RimDigitalLife.TacticalVest
                 {
                     Vector3 a = targetWorld - dirs[i] * size;
                     Vector3 b = targetWorld + dirs[i] * size;
-                    DrawFxLine(a, b, 0.10f * arc + 0.025f, new Color(0.20f, 0.88f, 1f, 0.55f * arc));
-                    DrawFxLine(a, b, 0.035f * arc + 0.01f, new Color(0.88f, 1f, 1f, 0.90f * arc));
+                    DrawFxLine(a, b, 0.10f * fx + 0.025f, new Color(0.20f, 0.88f, 1f, 0.55f * fx));
+                    DrawFxLine(a, b, 0.035f * fx + 0.01f, new Color(0.88f, 1f, 1f, 0.90f * fx));
                 }
                 float ringSize = size * 1.1f;
                 Vector3 top = targetWorld + new Vector3(0f, ringSize, 0f);
                 Vector3 bottom = targetWorld + new Vector3(0f, -ringSize, 0f);
-                DrawFxLine(top, bottom, 0.07f * arc + 0.02f, new Color(0.20f, 0.80f, 1f, 0.5f * arc));
+                DrawFxLine(top, bottom, 0.07f * fx + 0.02f, new Color(0.20f, 0.80f, 1f, 0.5f * fx));
             }
+
+            // 命中瞬间在目标处叠加一次白芯爆闪，强化打击感
+            float impact = p > 0.40f && p < 0.68f ? Mathf.Sin((p - 0.40f) / 0.28f * Mathf.PI) : 0f;
+            if (impact > 0.01f)
+            {
+                float flash = 0.12f + 0.22f * impact;
+                Vector3 d1 = new Vector3(1f, 0f, 1f).normalized;
+                Vector3 d2 = new Vector3(1f, 0f, -1f).normalized;
+                DrawFxLine(targetWorld - d1 * flash, targetWorld + d1 * flash, 0.06f * impact + 0.02f, new Color(0.88f, 1f, 1f, 0.9f * impact));
+                DrawFxLine(targetWorld - d2 * flash, targetWorld + d2 * flash, 0.06f * impact + 0.02f, new Color(0.88f, 1f, 1f, 0.9f * impact));
+            }
+        }
+
+        /// <summary>挥击曲线：先前拉蓄力，再加速前冲，最后较慢平滑收回，避免来回完全对称缺乏顿挫。</summary>
+        private static float ArmSwingCurve(float p)
+        {
+            p = Mathf.Clamp01(p);
+            if (p < 0.18f)
+            {
+                float k = p / 0.18f;
+                return -0.12f * (1f - (1f - k) * (1f - k));
+            }
+            if (p < 0.46f)
+            {
+                float k = (p - 0.18f) / 0.28f;
+                return Mathf.Lerp(-0.12f, 1f, k * k);
+            }
+            float r = (p - 0.46f) / 0.54f;
+            float s = r * r * (3f - 2f * r);
+            return Mathf.Lerp(1f, 0f, s);
         }
 
         private static Material EnsureFxMaterial(ref Material mat, Color color)
@@ -646,34 +678,19 @@ namespace RimDigitalLife.TacticalVest
             return Mathf.Sin(p) * amplitude;
         }
 
-        /// <summary>货箱按朝向悬浮在背后：南面（正面朝屏幕）藏到头肩后方，东/西面移到对应背侧，北面留在背上。</summary>
+        /// <summary>货箱按朝向贴在背后：四个朝向统一使用背面高度，正面与侧面由本层画在小人图层之下并被小人遮挡，北面改由后置 overlay 盖在背上。</summary>
         private static Vector3 CarryPos(Vector3 basePos, Rot4 rot, float bob)
         {
-            float xOffset;
-            float zOffset;
-            float yOffset = 0.32f;
+            float xOffset = 0f;
+            float zOffset = -0.08f;
+            float yOffset = 0.55f;
             if (rot == Rot4.East)
             {
                 xOffset = -0.42f;
-                zOffset = 0.02f;
             }
             else if (rot == Rot4.West)
             {
                 xOffset = 0.42f;
-                zOffset = 0.02f;
-            }
-            else if (rot == Rot4.North)
-            {
-                xOffset = 0f;
-                zOffset = -0.08f;
-                yOffset = 0.55f;
-            }
-            else
-            {
-                // 正面朝屏幕时货箱真正挪到身后北侧，避免贴脸
-                xOffset = 0f;
-                zOffset = 0.74f;
-                yOffset = 0.28f;
             }
             return new Vector3(basePos.x + xOffset, basePos.y + yOffset + bob * 0.4f, basePos.z + zOffset);
         }

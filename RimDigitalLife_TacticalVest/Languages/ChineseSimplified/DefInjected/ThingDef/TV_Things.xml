@@ -7,7 +7,7 @@
   <TV_Equip_FieldProjector.label>悬浮力场投射器</TV_Equip_FieldProjector.label>
   <TV_Equip_FieldProjector.description>悬浮在穿戴者身旁的防御力场投射器。穿戴时在佩戴者周围形成贴身能量护盾，也可掷出部署为靠数码终端供能的范围护盾。</TV_Equip_FieldProjector.description>
   <TV_Equip_BladeArm.label>悬浮斩击臂</TV_Equip_BladeArm.label>
-  <TV_Equip_BladeArm.description>悬浮在佩戴者右侧的巨型机械臂，装有单分子刀刃。会自动斩击 2.2 格内的敌对目标，每次造成 18 点切割伤害与 30 点护甲穿透，可与电磁打击臂同时装备。</TV_Equip_BladeArm.description>
+  <TV_Equip_BladeArm.description>悬浮在佩戴者右侧的巨型机械臂，装有单分子刀刃。会自动斩击3.5格内的敌对目标，每次造成 18 点切割伤害与 30 点护甲穿透，可与电磁打击臂同时装备。</TV_Equip_BladeArm.description>
   <TV_Equip_RailPistol.label>悬浮炮</TV_Equip_RailPistol.label>
   <TV_Equip_RailPistol.description>背负在身后的大型悬浮炮箱。下达攻击指令后会从箱中放出三瓣悬浮炮，每瓣连续发射三道青色激光，目标倒下后会自动寻找 10 格内的下一个敌对目标，打完后返回炮箱。每次出击消耗 40 点耐久。</TV_Equip_RailPistol.description>
   <TV_Equip_FlightUnit.label>悬浮飞行单元</TV_Equip_FlightUnit.label>
@@ -25,7 +25,7 @@
   <TV_SuppressVest.label>悬浮抑制背心</TV_SuppressVest.label>
   <TV_SuppressVest.description>发给奴隶与囚犯的管控服。像奴隶项圈一样维持压制，并缓慢消磨囚犯的招募抵抗。</TV_SuppressVest.description>
   <TV_Equip_EMPArm.label>悬浮电磁打击臂</TV_Equip_EMPArm.label>
-  <TV_Equip_EMPArm.description>悬浮在佩戴者左侧的巨型机械臂，带电磁脉冲发生器。会自动打击 2.1 格内的敌对目标，造成 12 点钝击伤害与 20 点护甲穿透，眩晕目标并对机械族额外造成EMP伤害；佩戴者近战命中也会触发眩晕与EMP效果，可与斩击臂同时装备。</TV_Equip_EMPArm.description>
+  <TV_Equip_EMPArm.description>悬浮在佩戴者左侧的巨型机械臂，带电磁脉冲发生器。会自动打击3.3格内的敌对目标，造成 12 点钝击伤害与 20 点护甲穿透，眩晕目标并对机械族额外造成EMP伤害；佩戴者近战命中也会触发眩晕与EMP效果，可与斩击臂同时装备。</TV_Equip_EMPArm.description>
   <TV_Equip_SuiteFarming.label>悬浮农业套件</TV_Equip_SuiteFarming.label>
   <TV_Equip_SuiteFarming.description>提升种植速度与收获产量的悬浮农业模块。启用奥德赛时还会提升捕鱼效率与渔获。</TV_Equip_SuiteFarming.description>
   <TV_Equip_SuiteIndustry.label>悬浮工业套件</TV_Equip_SuiteIndustry.label>

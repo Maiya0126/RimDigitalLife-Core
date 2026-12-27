@@ -11,7 +11,7 @@ namespace RimDigitalLife.TacticalVest
         public float damage = 18f;
         public float armorPenetration = 30f;
         public int cooldownTicks = 90;
-        public float range = 2.2f;
+        public float range = 3.5f;
         public bool isBlade = true;
 
         public HediffCompProperties_ArmWeapon()
@@ -26,7 +26,7 @@ namespace RimDigitalLife.TacticalVest
     /// </summary>
     public class HediffComp_ArmWeapon : HediffComp
     {
-        public const int SwingDuration = 16;
+        public const int SwingDuration = 28;
 
         public int cooldownTicks;
         public int swingTicks;
