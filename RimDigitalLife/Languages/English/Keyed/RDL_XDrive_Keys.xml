@@ -38,5 +38,9 @@
   <RDL_XDrive_FeatureRefrigerated>Refrigerated {0}W</RDL_XDrive_FeatureRefrigerated>
   <RDL_XDrive_FeaturePreserve>Enhanced preservation</RDL_XDrive_FeaturePreserve>
   <RDL_XDrive_FeatureMax>Max tier</RDL_XDrive_FeatureMax>
+  <RDL_XDrive_CurrentFeatures>Current tier: {0}</RDL_XDrive_CurrentFeatures>
+  <RDL_XDrive_NextUnlock>Next tier unlocks: {0}</RDL_XDrive_NextUnlock>
+  <RDL_XDrive_OverviewShow>Show six-tier overview</RDL_XDrive_OverviewShow>
+  <RDL_XDrive_OverviewHide>Hide six-tier overview</RDL_XDrive_OverviewHide>
 
 </LanguageData>
