@@ -8,8 +8,8 @@ namespace RimDigitalLife.LOHAS
 {
     public class CompProperties_LOHASMedPodSettings : CompProperties
     {
-        public float maxDiagnosisTime = 5f;
-        public float maxPerHediffHealingTime = 10f;
+        public float maxDiagnosisTime = 20f;
+        public float maxPerHediffHealingTime = 90f;
         public float diagnosisModePowerConsumption = 8000f;
         public float healingModePowerConsumption = 32000f;
 
@@ -24,15 +24,15 @@ namespace RimDigitalLife.LOHAS
             {
                 yield return item;
             }
-            if (maxDiagnosisTime > 30f)
+            if (maxDiagnosisTime > 300f)
             {
-                yield return $"{nameof(CompProperties_LOHASMedPodSettings)}.{nameof(maxDiagnosisTime)} above allowed maximum; value capped at 30 seconds";
-                maxDiagnosisTime = 30f;
+                yield return $"{nameof(CompProperties_LOHASMedPodSettings)}.{nameof(maxDiagnosisTime)} above allowed maximum; value capped at 300 seconds";
+                maxDiagnosisTime = 300f;
             }
-            if (maxPerHediffHealingTime > 30f)
+            if (maxPerHediffHealingTime > 300f)
             {
-                yield return $"{nameof(CompProperties_LOHASMedPodSettings)}.{nameof(maxPerHediffHealingTime)} above allowed maximum; value capped at 30 seconds";
-                maxPerHediffHealingTime = 30f;
+                yield return $"{nameof(CompProperties_LOHASMedPodSettings)}.{nameof(maxPerHediffHealingTime)} above allowed maximum; value capped at 300 seconds";
+                maxPerHediffHealingTime = 300f;
             }
         }
     }

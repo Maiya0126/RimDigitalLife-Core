@@ -43,16 +43,29 @@ namespace RimDigitalLife
             get => TierName(tier);
         }
 
+        public static bool IsChineseActiveLanguage
+        {
+            get
+            {
+                string folderName = LanguageDatabase.activeLanguage?.folderName ?? "";
+                return folderName.StartsWith("ChineseSimplified") || folderName.StartsWith("ChineseTraditional");
+            }
+        }
+
         public static string TierName(int t)
         {
-            // 中文：云窖 壹..陆；英文：XDrive One..Six
-            if (LanguageDatabase.activeLanguage.folderName == "ChineseSimplified" ||
-                LanguageDatabase.activeLanguage.folderName == "ChineseTraditional")
+            // 中文：云窖 壹阶..陆阶；英文：XDrive Vault One..Six
+            if (IsChineseActiveLanguage)
             {
                 string[] cn = { "壹", "贰", "叁", "肆", "伍", "陆" };
                 string tierName = t >= 1 && t <= 6 ? cn[t - 1] : t.ToString();
-                return "RDL_XDrive_Product".Translate() + " " + tierName;
+                return "RDL_XDrive_Product".Translate() + " " + tierName + "阶";
             }
+            return TierNameEnglish(t);
+        }
+
+        public static string TierNameEnglish(int t)
+        {
             string[] en = { "One", "Two", "Three", "Four", "Five", "Six" };
             return "XDrive Vault " + (t >= 1 && t <= 6 ? en[t - 1] : t.ToString());
         }
@@ -191,7 +204,8 @@ namespace RimDigitalLife
 
         public override string CompInspectStringExtra()
         {
-            return "RDL_XDrive_Inspect".Translate(TierLabel, parent is Building_DigitalVault b ? b.CurrentStoredCount : 0, CurCapacity);
+            // 中文环境顶部标题显示“云窖 壹阶”，存储明细固定用英文档名，如“XDrive Vault One:0/30组”。
+            return "RDL_XDrive_Inspect".Translate(TierNameEnglish(tier), parent is Building_DigitalVault b ? b.CurrentStoredCount : 0, CurCapacity);
         }
     }
 }

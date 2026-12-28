@@ -63,4 +63,14 @@ namespace RimDigitalLife.LOHAS
             }
         }
     }
+
+    // 睡眠舱内只显示闭合舱盖，不显示小人头部与身体，避免睡下后脸从盖板边缘漏出。
+    [HarmonyPatch(typeof(PawnRenderer), nameof(PawnRenderer.RenderPawnAt))]
+    public static class LOHAS_Harmony_DreamPodHideSleeperRender
+    {
+        public static bool Prefix(Pawn ___pawn)
+        {
+            return ___pawn == null || !(___pawn.CurrentBed() is Building_LOHASDreamPod);
+        }
+    }
 }

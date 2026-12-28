@@ -23,6 +23,7 @@
     <fillPercent>0.10</fillPercent>
     <surfaceType>Item</surfaceType>
     <altitudeLayer>Building</altitudeLayer>
+    <drawerType>MapMeshAndRealTime</drawerType>
     <castEdgeShadows>false</castEdgeShadows>
     <canOverlapZones>false</canOverlapZones>
     <constructEffect>ConstructMetal</constructEffect>
@@ -47,7 +48,7 @@
         </filter>
       </fixedStorageSettings>
       <defaultStorageSettings>
-        <priority>Normal</priority>
+        <priority>Important</priority>
         <filter>
           <categories>
             <li>Root</li>

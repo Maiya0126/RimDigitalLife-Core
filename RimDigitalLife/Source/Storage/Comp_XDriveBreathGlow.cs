@@ -14,8 +14,8 @@ namespace RimDigitalLife
     {
         private static Material breathMat;
 
-        private static readonly float PULSE_PERIOD_TICKS = 360f; // 6秒
-        private static readonly float ALPHA_MIN = 0.2f;
+        private static readonly float PULSE_PERIOD_TICKS = 300f; // 5秒
+        private static readonly float ALPHA_MIN = 0.08f;
         private static readonly float ALPHA_MAX = 1f;
 
         public override void PostDraw()

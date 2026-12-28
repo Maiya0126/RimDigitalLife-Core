@@ -22,33 +22,8 @@ namespace RimDigitalLife.LOHAS
         }
     }
 
-    [HarmonyPatch(typeof(Building_Bed), nameof(Building_Bed.GetSleepingSlotPos))]
-    public static class LOHAS_Harmony_GetSleepingSlotPos
-    {
-        public static void Postfix(ref IntVec3 __result, ref Building_Bed __instance)
-        {
-            if (__instance.def.thingClass == typeof(Building_LOHASMedPod))
-            {
-                // 从 OccupiedRect 取中心格：偶数尺寸（1x2/2x2）的 Position 不是左下角。
-                CellRect rect = __instance.OccupiedRect();
-                __result = new IntVec3(rect.minX + (rect.Width - 1) / 2, 0, rect.minZ + (rect.Height - 1) / 2);
-            }
-        }
-    }
-
-    [HarmonyPatch(typeof(Building_Bed), nameof(Building_Bed.GetFootSlotPos))]
-    public static class LOHAS_Harmony_GetFootSlotPos
-    {
-        public static void Postfix(ref IntVec3 __result, ref Building_Bed __instance)
-        {
-            if (__instance.def.thingClass == typeof(Building_LOHASMedPod))
-            {
-                CellRect rect = __instance.OccupiedRect();
-                IntVec3 center = new IntVec3(rect.minX + (rect.Width - 1) / 2, 0, rect.minZ + (rect.Height - 1) / 2);
-                __result = center + __instance.Rotation.FacingCell;
-            }
-        }
-    }
+    // 睡位与脚位沿用原版 BedUtility：头端格是睡位、脚端格是床尾。
+    // 原版 PawnRenderer.GetBodyPos 会从睡位格沿床尾方向偏移出身体，若把睡位改到床中心/脚端会让人物画到床外。
 
     // ============ 病人躺姿：人仰卧、动物侧卧 ============
 
@@ -161,42 +136,60 @@ namespace RimDigitalLife.LOHAS
     [HarmonyPatch(typeof(RestUtility), nameof(RestUtility.CanUseBedNow))]
     public static class LOHAS_Harmony_RestUtility_CanUseBedNow
     {
-        public static void Postfix(ref bool __result, Thing bedThing, Pawn sleeper)
+        // 原版对 Medical 床强制要求 ShouldSeekMedicalRest，会把本模组可治的慢性病/成瘾/永久伤挡在门外；
+        // 这里对康复舱完整接管判定，用本模组自己的 ShouldSeekMedPodRest 与医疗等级规则。
+        public static bool Prefix(Thing bedThing, Pawn sleeper, bool checkSocialProperness, bool allowMedBedEvenIfSetToNoCare, GuestStatus? guestStatusOverride, ref bool __result)
         {
-            if (bedThing is Building_LOHASMedPod bedMedPod)
+            if (!(bedThing is Building_LOHASMedPod bedMedPod))
             {
-                if (bedMedPod.CheckupPending)
-                {
-                    if (bedMedPod.CheckupRequestedFor(sleeper))
-                    {
-                        __result = bedMedPod.Spawned
-                            && !bedMedPod.IsBurning()
-                            && sleeper.MapHeld == bedMedPod.Map
-                            && bedMedPod.powerComp != null
-                            && bedMedPod.powerComp.PowerOn
-                            && !bedMedPod.IsForbidden(sleeper)
-                            && LOHASMedPodHealthAIUtility.IsValidRaceForMedPod(sleeper, bedMedPod.DisallowedRaces)
-                            && LOHASMedPodHealthAIUtility.IsValidXenotypeForMedPod(sleeper, bedMedPod.DisallowedXenotypes)
-                            && LOHASMedPodRestUtility.IsValidBedForUserType(bedMedPod, sleeper)
-                            && !bedMedPod.Aborted;
-                    }
-                    else
-                    {
-                        __result = false;
-                    }
-                    return;
-                }
-                __result = __result
-                    && bedMedPod.powerComp != null
-                    && bedMedPod.powerComp.PowerOn
-                    && !bedMedPod.IsForbidden(sleeper)
-                    && LOHASMedPodHealthAIUtility.ShouldSeekMedPodRest(sleeper, bedMedPod)
-                    && LOHASMedPodHealthAIUtility.IsValidRaceForMedPod(sleeper, bedMedPod.DisallowedRaces)
-                    && LOHASMedPodHealthAIUtility.IsValidXenotypeForMedPod(sleeper, bedMedPod.DisallowedXenotypes)
-                    && LOHASMedPodHealthAIUtility.HasAllowedMedicalCareCategory(sleeper, bedMedPod)
-                    && LOHASMedPodRestUtility.IsValidBedForUserType(bedMedPod, sleeper)
-                    && !bedMedPod.Aborted;
+                return true;
             }
+            __result = CanUseLOHASMedPodNow(bedMedPod, sleeper, checkSocialProperness, allowMedBedEvenIfSetToNoCare, guestStatusOverride);
+            return false;
+        }
+
+        private static bool CanUseLOHASMedPodNow(Building_LOHASMedPod bedMedPod, Pawn sleeper, bool checkSocialProperness, bool allowMedBedEvenIfSetToNoCare, GuestStatus? guestStatusOverride)
+        {
+            if (!bedMedPod.Spawned) return false;
+            if (bedMedPod.Map != sleeper.MapHeld) return false;
+            if (bedMedPod.IsBurning()) return false;
+            if (sleeper.HarmedByVacuum && bedMedPod.Position.GetVacuum(bedMedPod.Map) >= 0.5f) return false;
+            if (!RestUtility.CanUseBedEver(sleeper, bedMedPod.def)) return false;
+            if (bedMedPod.CompAssignableToPawn.IdeoligionForbids(sleeper)) return false;
+
+            bool isOwner = bedMedPod.IsOwner(sleeper, out int? assignedSleepingSlot);
+            bool isInThisBed = sleeper.CurrentBed(out int? sleepingSlot) == bedMedPod;
+            if (!bedMedPod.AnyUnoccupiedSleepingSlot && !isOwner && !isInThisBed) return false;
+
+            GuestStatus? guestStatus = guestStatusOverride ?? sleeper.GuestStatus;
+            bool isPrisoner = guestStatus == GuestStatus.Prisoner;
+            bool isSlave = guestStatus == GuestStatus.Slave;
+            if (checkSocialProperness && !bedMedPod.IsSociallyProper(sleeper, isPrisoner)) return false;
+            if (bedMedPod.ForPrisoners != isPrisoner) return false;
+            if (bedMedPod.ForSlaves != isSlave) return false;
+            if (bedMedPod.ForPrisoners && !bedMedPod.Position.IsInPrisonCell(bedMedPod.Map)) return false;
+
+            if (bedMedPod.CheckupPending)
+            {
+                if (!bedMedPod.CheckupRequestedFor(sleeper)) return false;
+            }
+            else
+            {
+                if (!bedMedPod.IsPowered) return false;
+                if (bedMedPod.Aborted) return false;
+                if (!LOHASMedPodHealthAIUtility.IsValidRaceForMedPod(sleeper, bedMedPod.DisallowedRaces)) return false;
+                if (!LOHASMedPodHealthAIUtility.IsValidXenotypeForMedPod(sleeper, bedMedPod.DisallowedXenotypes)) return false;
+                if (!LOHASMedPodRestUtility.IsValidBedForUserType(bedMedPod, sleeper)) return false;
+                if (!LOHASMedPodHealthAIUtility.ShouldSeekMedPodRest(sleeper, bedMedPod)) return false;
+                if (!allowMedBedEvenIfSetToNoCare && !LOHASMedPodHealthAIUtility.HasAllowedMedicalCareCategory(sleeper, bedMedPod)) return false;
+            }
+
+            if (sleeper.IsColonist && !isPrisoner)
+            {
+                Job curJob = sleeper.CurJob;
+                if ((curJob == null || !curJob.ignoreForbidden) && !sleeper.Downed && bedMedPod.IsForbidden(sleeper)) return false;
+            }
+            return true;
         }
     }
 
