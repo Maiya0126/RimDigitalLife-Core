@@ -2,10 +2,11 @@
 <LanguageData>
 
   <RDL_XDrive_Product>云窖</RDL_XDrive_Product>
+  <RDL_XDriveMini_Product>微窖</RDL_XDriveMini_Product>
   <RDL_XDrive_TierLabel>云窖 {0}</RDL_XDrive_TierLabel>
   <RDL_XDrive_Inspect>{0}:{1}/{2}组</RDL_XDrive_Inspect>
   <RDL_XDrive_UpgradeHeader>{0}（容量 {1} 组，已存 {2} 组）</RDL_XDrive_UpgradeHeader>
-  <RDL_XDrive_NextTier>下一档：云窖 {0}（容量 {1} 组）</RDL_XDrive_NextTier>
+  <RDL_XDrive_NextTier>下一档：{0}（容量 {1} 组）</RDL_XDrive_NextTier>
   <RDL_XDrive_Cost>扩容消耗：{0}</RDL_XDrive_Cost>
   <RDL_XDrive_UpgradeBtn>扩容</RDL_XDrive_UpgradeBtn>
   <RDL_XDrive_CannotAfford>材料不足</RDL_XDrive_CannotAfford>
@@ -19,10 +20,23 @@
   <RDL_XDrive_SelectAll>全选</RDL_XDrive_SelectAll>
   <RDL_XDrive_SelectNone>全不选</RDL_XDrive_SelectNone>
   <RDL_XDrive_CoreGame>核心游戏</RDL_XDrive_CoreGame>
-  <RDL_XDrive_DevUpgrade>开发者：云窖扩容</RDL_XDrive_DevUpgrade>
-  <RDL_XDrive_ManagerGizmo>云窖管理</RDL_XDrive_ManagerGizmo>
-  <RDL_XDrive_ManagerGizmoDesc>打开云窖管理面板：原版分类筛选、按模组归档与扩容。</RDL_XDrive_ManagerGizmoDesc>
+  <RDL_XDrive_DevUpgrade>开发者：{0}扩容</RDL_XDrive_DevUpgrade>
+  <RDL_XDrive_ManagerGizmo>{0}管理</RDL_XDrive_ManagerGizmo>
+  <RDL_XDrive_ManagerGizmoDesc>打开{0}管理面板：原版分类筛选、按模组归档与扩容。</RDL_XDrive_ManagerGizmoDesc>
   <RDL_XDrive_SearchMod>搜索模组</RDL_XDrive_SearchMod>
   <RDL_XDrive_ModNoneHint>尚未勾选任何模组，当前不收纳任何物品。</RDL_XDrive_ModNoneHint>
+  <RDL_XDrive_OverviewTitle>六阶总览</RDL_XDrive_OverviewTitle>
+  <RDL_XDrive_ColTier>阶位</RDL_XDrive_ColTier>
+  <RDL_XDrive_ColCapacity>容量</RDL_XDrive_ColCapacity>
+  <RDL_XDrive_ColMaterials>所需材料</RDL_XDrive_ColMaterials>
+  <RDL_XDrive_ColFeatures>功能</RDL_XDrive_ColFeatures>
+  <RDL_XDrive_TableCapacity>{0}组</RDL_XDrive_TableCapacity>
+  <RDL_XDrive_BuildCost>建造：{0}</RDL_XDrive_BuildCost>
+  <RDL_XDrive_ListSeparator>、</RDL_XDrive_ListSeparator>
+  <RDL_XDrive_FeatureBasic>基础存储</RDL_XDrive_FeatureBasic>
+  <RDL_XDrive_FeatureGlow>自发光</RDL_XDrive_FeatureGlow>
+  <RDL_XDrive_FeatureRefrigerated>冷藏{0}W</RDL_XDrive_FeatureRefrigerated>
+  <RDL_XDrive_FeaturePreserve>保鲜强化</RDL_XDrive_FeaturePreserve>
+  <RDL_XDrive_FeatureMax>满级</RDL_XDrive_FeatureMax>
 
 </LanguageData>

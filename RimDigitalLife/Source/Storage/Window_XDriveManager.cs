@@ -8,7 +8,7 @@ using Verse;
 namespace RimDigitalLife
 {
     /// <summary>
-    /// 云窖专用管理窗口：原版分类勾选筛选 + 按模组筛选（带顶部搜索）+ 扩容，一处完成。
+    /// 云窖/微窖专用管理窗口：原版分类勾选筛选 + 按模组筛选（带顶部搜索）+ 扩容，一处完成。
     /// 原版筛选树直接使用 XDriveThingFilter（实际保存“原版勾选 ∩ 模组白名单”），
     /// 因此不属于所选模组的项目会自动显示为未勾选，而用户原本的武器/食物等分类勾选仍保留在 baseSelected 中。
     /// </summary>
@@ -19,7 +19,7 @@ namespace RimDigitalLife
         private string modSearch = "";
         private Vector2 modScroll = Vector2.zero;
 
-        public override Vector2 InitialSize => new Vector2(920f, 720f);
+        public override Vector2 InitialSize => new Vector2(920f, 860f);
 
         public Window_XDriveManager(Building_DigitalVault vault)
         {
@@ -93,11 +93,10 @@ namespace RimDigitalLife
                 {
                     int nextTier = comp.Tier + 1;
                     int nextCap = comp.Props.tierCapacities[nextTier - 1];
-                    Widgets.Label(new Rect(rect.x, y, rect.width, 24f), "RDL_XDrive_NextTier".Translate(Comp_XDriveUpgrade.TierName(nextTier), nextCap));
+                    Widgets.Label(new Rect(rect.x, y, rect.width, 24f), "RDL_XDrive_NextTier".Translate(comp.TierName(nextTier), nextCap));
                     y += 26f;
                     List<ThingDefCountClass> cost = comp.Props.upgradeCosts[comp.Tier - 1].items;
-                    string costText = cost == null ? "" : string.Join(", ", cost.Where(c => c != null).Select(c => (c.thingDef != null ? c.thingDef.label : "?") + " x" + c.count).ToArray());
-                    Widgets.Label(new Rect(rect.x, y, rect.width, 24f), "RDL_XDrive_Cost".Translate(costText));
+                    Widgets.Label(new Rect(rect.x, y, rect.width, 24f), "RDL_XDrive_Cost".Translate(JoinCosts(cost)));
                     y += 28f;
                     bool canAfford = comp.CanAffordUpgrade(out List<ThingDefCountClass> missing, vault.Map);
                     if (Widgets.ButtonText(new Rect(rect.x, y, 140f, 30f), canAfford ? "RDL_XDrive_UpgradeBtn".Translate() : "RDL_XDrive_CannotAfford".Translate()))
@@ -113,10 +112,9 @@ namespace RimDigitalLife
                     }
                     if (!canAfford && missing != null && missing.Count > 0)
                     {
-                        string miss = string.Join(", ", missing.Where(m => m != null).Select(m => (m.thingDef != null ? m.thingDef.label : "?") + " x" + m.count).ToArray());
                         Color old = GUI.color;
                         GUI.color = Color.yellow;
-                        Widgets.Label(new Rect(rect.x + 148f, y + 3f, rect.width - 148f, 26f), "RDL_XDrive_Missing".Translate(miss));
+                        Widgets.Label(new Rect(rect.x + 148f, y + 3f, rect.width - 148f, 26f), "RDL_XDrive_Missing".Translate(JoinCosts(missing)));
                         GUI.color = old;
                     }
                     y += 40f;
@@ -126,6 +124,8 @@ namespace RimDigitalLife
                     Widgets.Label(new Rect(rect.x, y, rect.width, 24f), "RDL_XDrive_MaxTier".Translate());
                     y += 30f;
                 }
+                y += 4f;
+                y = DrawTierOverview(rect, y, comp);
             }
             Widgets.DrawLineHorizontal(rect.x, y, rect.width);
             y += 10f;
@@ -197,6 +197,91 @@ namespace RimDigitalLife
             {
                 xfilter.SetAllowedMods(selected.ToList());
             }
+        }
+
+        private static string JoinCosts(List<ThingDefCountClass> items)
+        {
+            if (items == null || items.Count == 0) return "";
+            string sep = "RDL_XDrive_ListSeparator".Translate();
+            return string.Join(sep, items.Where(c => c != null).Select(c => (c.thingDef != null ? c.thingDef.label : "?") + " x" + c.count).ToArray());
+        }
+
+        private static string FeatureText(Comp_XDriveUpgrade comp, int tier, string sep)
+        {
+            string basic = "RDL_XDrive_FeatureBasic".Translate();
+            string glow = "RDL_XDrive_FeatureGlow".Translate();
+            if (tier <= 2)
+            {
+                return basic + sep + glow;
+            }
+            string text = "RDL_XDrive_FeatureRefrigerated".Translate(comp.Props.refrigerationPower.ToString("F0"));
+            if (tier >= 5) text += sep + "RDL_XDrive_FeaturePreserve".Translate();
+            if (tier >= 6) text += sep + "RDL_XDrive_FeatureMax".Translate();
+            return text;
+        }
+
+        /// <summary>六阶总览表：阶位、容量、材料、功能，当前阶高亮。返回绘制结束后的 y。</summary>
+        private float DrawTierOverview(Rect rect, float y, Comp_XDriveUpgrade comp)
+        {
+            List<int> caps = comp.Props.tierCapacities;
+            if (caps == null || caps.Count == 0) return y;
+            Widgets.Label(new Rect(rect.x, y, rect.width, 24f), "RDL_XDrive_OverviewTitle".Translate());
+            y += 26f;
+
+            const float colTierW = 100f;
+            const float colCapW = 64f;
+            const float colMatW = 268f;
+            float colFeatW = Mathf.Max(60f, rect.width - colTierW - colCapW - colMatW - 12f);
+            float xTier = rect.x;
+            float xCap = xTier + colTierW + 4f;
+            float xMat = xCap + colCapW + 4f;
+            float xFeat = xMat + colMatW + 4f;
+
+            Widgets.Label(new Rect(xTier, y, colTierW, 22f), "RDL_XDrive_ColTier".Translate());
+            Widgets.Label(new Rect(xCap, y, colCapW, 22f), "RDL_XDrive_ColCapacity".Translate());
+            Widgets.Label(new Rect(xMat, y, colMatW, 22f), "RDL_XDrive_ColMaterials".Translate());
+            Widgets.Label(new Rect(xFeat, y, colFeatW, 22f), "RDL_XDrive_ColFeatures".Translate());
+            y += 22f;
+            Widgets.DrawLineHorizontal(rect.x, y, rect.width);
+            y += 4f;
+
+            string sep = "RDL_XDrive_ListSeparator".Translate();
+            for (int t = 1; t <= caps.Count; t++)
+            {
+                string tierName = comp.TierName(t);
+                string capText = "RDL_XDrive_TableCapacity".Translate(caps[t - 1]);
+                string matText;
+                if (t == 1)
+                {
+                    matText = "RDL_XDrive_BuildCost".Translate(JoinCosts(comp.parent.def.costList));
+                }
+                else
+                {
+                    List<ThingDefCountClass> items = comp.Props.upgradeCosts != null && t - 2 >= 0 && t - 2 < comp.Props.upgradeCosts.Count
+                        ? comp.Props.upgradeCosts[t - 2].items
+                        : null;
+                    matText = JoinCosts(items);
+                }
+                string featText = FeatureText(comp, t, sep);
+                float rowH = Mathf.Max(24f, Mathf.Max(
+                    Mathf.Max(Text.CalcHeight(tierName, colTierW), Text.CalcHeight(capText, colCapW)),
+                    Mathf.Max(Text.CalcHeight(matText, colMatW), Text.CalcHeight(featText, colFeatW))
+                ));
+                bool current = t == comp.Tier;
+                if (current)
+                {
+                    Widgets.DrawBoxSolid(new Rect(rect.x - 2f, y - 1f, rect.width + 4f, rowH + 2f), new Color(1f, 1f, 1f, 0.08f));
+                }
+                Color old = GUI.color;
+                if (current) GUI.color = new Color(1f, 0.88f, 0.45f);
+                Widgets.Label(new Rect(xTier, y, colTierW, rowH), tierName);
+                Widgets.Label(new Rect(xCap, y, colCapW, rowH), capText);
+                Widgets.Label(new Rect(xMat, y, colMatW, rowH), matText);
+                Widgets.Label(new Rect(xFeat, y, colFeatW, rowH), featText);
+                GUI.color = old;
+                y += rowH + 2f;
+            }
+            return y;
         }
     }
 }

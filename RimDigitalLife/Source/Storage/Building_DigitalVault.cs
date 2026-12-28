@@ -6,8 +6,8 @@ using Verse;
 namespace RimDigitalLife
 {
     /// <summary>
-    /// 微硬云窖（XDrive）：2x2 数据地砖形态的数码仓储建筑。
-    /// 容量为全局共享记账（六档 30/70/110/170/230/300），四格并行取放。
+    /// 微硬云窖/微窖（XDrive）：数据地砖形态的数码仓储建筑（2x2 云窖 / 1x1 微窖）。
+    /// 容量为全局共享记账（档位容量由各建筑 XML 配置），单格内多格并行取放。
     /// </summary>
     public class Building_DigitalVault : Building_Storage
     {
@@ -95,10 +95,12 @@ namespace RimDigitalLife
             {
                 yield return g;
             }
+            Comp_XDriveUpgrade comp = VaultComp;
+            string productName = comp != null ? comp.ProductName : "";
             yield return new Command_Action
             {
-                defaultLabel = "RDL_XDrive_ManagerGizmo".Translate(),
-                defaultDesc = "RDL_XDrive_ManagerGizmoDesc".Translate(),
+                defaultLabel = "RDL_XDrive_ManagerGizmo".Translate(productName),
+                defaultDesc = "RDL_XDrive_ManagerGizmoDesc".Translate(productName),
                 icon = ContentFinder<Texture2D>.Get("Things/Building/RDL_XDrive", false),
                 action = () => Find.WindowStack.Add(new Window_XDriveManager(this))
             };

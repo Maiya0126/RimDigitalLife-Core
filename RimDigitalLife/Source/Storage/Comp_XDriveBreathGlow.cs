@@ -35,9 +35,11 @@ namespace RimDigitalLife
             pos.y = AltitudeLayer.BuildingOnTop.AltitudeFor() + 0.1f;
             // 先更新材质颜色再绘制，避免当帧仍使用上一帧alpha
             breathMat.color = new Color(1f, 1f, 1f, alpha);
+            // 缩放跟随建筑占地：2x2 云窖 (2,1,2)，1x1 微窖 (1,1,1)
+            Vector3 scale = new Vector3(parent.def.size.x, 1f, parent.def.size.z);
             Graphics.DrawMesh(
                 MeshPool.plane10,
-                Matrix4x4.TRS(pos, Quaternion.identity, new Vector3(2f, 1f, 2f)),
+                Matrix4x4.TRS(pos, Quaternion.identity, scale),
                 breathMat, 0
             );
         }

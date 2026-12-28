@@ -168,7 +168,7 @@
 	<ThingDef ParentName="BedBase">
 		<defName>LOHAS_DreamPod</defName>
 		<label>LOHAS DreamPod</label>
-		<description>A sleep pod from LOHAS. One occupant sleeps inside the ergonomic massage cocoon while the integrated power unit keeps the interior at any chosen temperature, shields the sleeper from the elements and gently cares for their apparel. Works on grid power, or on stored nutrients when off-grid.\n\nPowered by LOHAS - Live Well, Live Smart.</description>
+		<description>A sleep pod from LOHAS. One occupant sleeps inside the ergonomic massage cocoon while the integrated power unit keeps the interior at any chosen temperature, shields the sleeper from the elements and gently cares for their apparel. Works on grid power, or on stored nutrients when off-grid. While powered, it can also briefly shield the sleeper from vacuum hazards.\n\nPowered by LOHAS - Live Well, Live Smart.</description>
 		<thingClass>RimDigitalLife.LOHAS.Building_LOHASDreamPod</thingClass>
 		<graphicData>
 			<texPath>Things/Building/LOHAS/LOHAS_DreamPod</texPath>

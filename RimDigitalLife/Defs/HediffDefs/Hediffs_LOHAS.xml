@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+	<!-- 睡眠舱供氧：仅奥德赛DLC真空环境下由通电的乐活睡眠舱临时附加，默认隐藏于健康面板 -->
+	<HediffDef>
+		<defName>LOHAS_PodLifeSupport</defName>
+		<label>Pod Life Support</label>
+		<description>Life support provided while sleeping inside a powered LOHAS DreamPod. Briefly shields the sleeper from vacuum hazards.</description>
+		<hediffClass>RimDigitalLife.LOHAS.Hediff_LOHASPodLifeSupport</hediffClass>
+		<isBad>false</isBad>
+		<makesSickThought>false</makesSickThought>
+		<makesAlert>false</makesAlert>
+		<tendable>false</tendable>
+		<everCurableByItem>false</everCurableByItem>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<stages>
+			<li>
+				<statOffsets>
+					<VacuumResistance>1</VacuumResistance>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+
+</Defs>

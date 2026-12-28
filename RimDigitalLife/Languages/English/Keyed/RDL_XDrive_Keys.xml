@@ -2,10 +2,11 @@
 <LanguageData>
 
   <RDL_XDrive_Product>XDrive</RDL_XDrive_Product>
+  <RDL_XDriveMini_Product>XDrive Mini</RDL_XDriveMini_Product>
   <RDL_XDrive_TierLabel>XDrive {0}</RDL_XDrive_TierLabel>
   <RDL_XDrive_Inspect>{0}: {1}/{2} stacks</RDL_XDrive_Inspect>
   <RDL_XDrive_UpgradeHeader>{0} (capacity {1}, stored {2})</RDL_XDrive_UpgradeHeader>
-  <RDL_XDrive_NextTier>Next tier: XDrive {0} (capacity {1})</RDL_XDrive_NextTier>
+  <RDL_XDrive_NextTier>Next tier: {0} (capacity {1})</RDL_XDrive_NextTier>
   <RDL_XDrive_Cost>Upgrade cost: {0}</RDL_XDrive_Cost>
   <RDL_XDrive_UpgradeBtn>Expand</RDL_XDrive_UpgradeBtn>
   <RDL_XDrive_CannotAfford>Not enough materials</RDL_XDrive_CannotAfford>
@@ -19,10 +20,23 @@
   <RDL_XDrive_SelectAll>Select all</RDL_XDrive_SelectAll>
   <RDL_XDrive_SelectNone>Select none</RDL_XDrive_SelectNone>
   <RDL_XDrive_CoreGame>Core game</RDL_XDrive_CoreGame>
-  <RDL_XDrive_DevUpgrade>DEV: XDrive upgrade</RDL_XDrive_DevUpgrade>
-  <RDL_XDrive_ManagerGizmo>Manage XDrive</RDL_XDrive_ManagerGizmo>
-  <RDL_XDrive_ManagerGizmoDesc>Open the XDrive manager: vanilla category filters, mod-based filtering and expansion.</RDL_XDrive_ManagerGizmoDesc>
+  <RDL_XDrive_DevUpgrade>DEV: {0} upgrade</RDL_XDrive_DevUpgrade>
+  <RDL_XDrive_ManagerGizmo>Manage {0}</RDL_XDrive_ManagerGizmo>
+  <RDL_XDrive_ManagerGizmoDesc>Open the {0} manager: vanilla category filters, mod-based filtering and expansion.</RDL_XDrive_ManagerGizmoDesc>
   <RDL_XDrive_SearchMod>Search mods</RDL_XDrive_SearchMod>
   <RDL_XDrive_ModNoneHint>No mods selected; nothing will be stored.</RDL_XDrive_ModNoneHint>
+  <RDL_XDrive_OverviewTitle>Six-tier overview</RDL_XDrive_OverviewTitle>
+  <RDL_XDrive_ColTier>Tier</RDL_XDrive_ColTier>
+  <RDL_XDrive_ColCapacity>Capacity</RDL_XDrive_ColCapacity>
+  <RDL_XDrive_ColMaterials>Required materials</RDL_XDrive_ColMaterials>
+  <RDL_XDrive_ColFeatures>Features</RDL_XDrive_ColFeatures>
+  <RDL_XDrive_TableCapacity>{0} stacks</RDL_XDrive_TableCapacity>
+  <RDL_XDrive_BuildCost>Build: {0}</RDL_XDrive_BuildCost>
+  <RDL_XDrive_ListSeparator>, </RDL_XDrive_ListSeparator>
+  <RDL_XDrive_FeatureBasic>Basic storage</RDL_XDrive_FeatureBasic>
+  <RDL_XDrive_FeatureGlow>Self-glow</RDL_XDrive_FeatureGlow>
+  <RDL_XDrive_FeatureRefrigerated>Refrigerated {0}W</RDL_XDrive_FeatureRefrigerated>
+  <RDL_XDrive_FeaturePreserve>Enhanced preservation</RDL_XDrive_FeaturePreserve>
+  <RDL_XDrive_FeatureMax>Max tier</RDL_XDrive_FeatureMax>
 
 </LanguageData>

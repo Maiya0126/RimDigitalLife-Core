@@ -146,6 +146,7 @@
     <Compile Include="Source\LOHAS\WorkGivers_LOHASMedPod.cs" />
     <Compile Include="Source\LOHAS\Building_LOHASDreamPod.cs" />
     <Compile Include="Source\LOHAS\Patches_LOHASDreamPod.cs" />
+    <Compile Include="Source\LOHAS\Hediff_LOHASPodLifeSupport.cs" />
     <Compile Include="Source\LOHAS\Building_LOHASFoodProcessor.cs" />
     <Compile Include="Source\LOHAS\Building_LOHASFoodTerminal.cs" />
     <Compile Include="Source\LOHAS\LOHASFoodUtility.cs" />
@@ -163,6 +164,7 @@
     <Content Include="Defs\ThingDefs_Misc\Apparel_Layers.xml" />
     <Content Include="Defs\ThingDefs_Misc\Items_DigitalMobility.xml" />
     <Content Include="Defs\HediffDefs\Hediffs_Mobility.xml" />
+    <Content Include="Defs\HediffDefs\Hediffs_LOHAS.xml" />
     <Content Include="Defs\ThingDefs_Misc\Items_Digital_Comm.xml" />
     <Content Include="Defs\ThingDefs_Misc\Items_Digital_Gaming.xml" />
     <Content Include="Defs\ThingDefs_Misc\Items_Digital_Misc.xml" />
@@ -178,6 +180,8 @@
     <Content Include="Languages\ChineseSimplified\DefInjected\ApparelLayerDef\ApparelLayers_Digital.xml" />
     <Content Include="Languages\English\DefInjected\HediffDef\MobilityHediffs.xml" />
     <Content Include="Languages\ChineseSimplified\DefInjected\HediffDef\MobilityHediffs.xml" />
+    <Content Include="Languages\English\DefInjected\HediffDef\Hediffs_LOHAS.xml" />
+    <Content Include="Languages\ChineseSimplified\DefInjected\HediffDef\Hediffs_LOHAS.xml" />
     <Content Include="Languages\English\DefInjected\CompProperties_DigitalComms.xml" />
     <Content Include="Languages\ChineseSimplified\DefInjected\CompProperties_DigitalComms.xml" />
     <Content Include="Defs\ThingDefs_Misc\Buildings_XDrive.xml" />

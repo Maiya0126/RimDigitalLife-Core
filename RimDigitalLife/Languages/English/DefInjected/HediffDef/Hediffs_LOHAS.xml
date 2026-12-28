@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- Pod life support HediffDef DefInjected (English) -->
+	<LOHAS_PodLifeSupport.label>Pod Life Support</LOHAS_PodLifeSupport.label>
+	<LOHAS_PodLifeSupport.description>Life support provided while sleeping inside a powered LOHAS DreamPod. Briefly shields the sleeper from vacuum hazards.</LOHAS_PodLifeSupport.description>
+</LanguageData>

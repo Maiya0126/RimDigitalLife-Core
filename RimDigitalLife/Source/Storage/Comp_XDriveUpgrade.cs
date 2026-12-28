@@ -8,6 +8,18 @@ namespace RimDigitalLife
 {
     public class CompProperties_XDriveUpgrade : CompProperties
     {
+        /// <summary>中文产品名翻译键（云窖/微窖）</summary>
+        public string productNameKey = "RDL_XDrive_Product";
+
+        /// <summary>英文产品名（XDrive Vault / XDrive Mini Vault）</summary>
+        public string productNameEnglish = "XDrive Vault";
+
+        /// <summary>自发电功率（W），每tick涓流充入内置电池</summary>
+        public float selfChargeWatts = 5f;
+
+        /// <summary>冷藏功率（W），3档起生效</summary>
+        public float refrigerationPower = 200f;
+
         /// <summary>六档容量（组）</summary>
         public List<int> tierCapacities = new List<int> { 30, 70, 110, 170, 230, 300 };
 
@@ -69,20 +81,33 @@ namespace RimDigitalLife
             }
         }
 
-        public static string TierName(int t)
+        /// <summary>当前建筑的产品名：云窖/微窖，或英文 XDrive Vault / XDrive Mini Vault</summary>
+        public string ProductName
         {
-            // 中文：云窖 壹阶..陆阶；英文：XDrive Vault One..Six
+            get
+            {
+                if (IsChineseActiveLanguage)
+                {
+                    return Props.productNameKey.Translate();
+                }
+                return Props.productNameEnglish;
+            }
+        }
+
+        public string TierName(int t)
+        {
+            // 中文：云窖/微窖 壹阶..陆阶；英文：XDrive Vault / XDrive Mini Vault One..Six
             if (IsChineseActiveLanguage)
             {
                 string tierName = t >= 1 && t <= ChineseTierDigits.Length ? ChineseTierDigits[t - 1] : t.ToString();
-                return "RDL_XDrive_Product".Translate() + " " + tierName + "阶";
+                return Props.productNameKey.Translate() + " " + tierName + "阶";
             }
             return TierNameEnglish(t);
         }
 
-        public static string TierNameEnglish(int t)
+        public string TierNameEnglish(int t)
         {
-            return "XDrive Vault " + (t >= 1 && t <= EnglishTierNames.Length ? EnglishTierNames[t - 1] : t.ToString());
+            return Props.productNameEnglish + " " + (t >= 1 && t <= EnglishTierNames.Length ? EnglishTierNames[t - 1] : t.ToString());
         }
 
         public Color TierColor
@@ -135,14 +160,22 @@ namespace RimDigitalLife
             }
         }
 
-        /// <summary>3档起冷藏持续消耗 200W，由云窖内置电池承担（电池空闲时由电网自动充电）。</summary>
+        /// <summary>自发电涓流充入内置电池；3档起冷藏持续消耗 refrigerationPower，由内置电池承担（电池空闲时由电网自动充电）。</summary>
         public override void CompTick()
         {
             base.CompTick();
-            if (tier < 3) return;
             CompPowerBattery battery = BatteryComp;
             if (battery == null) return;
-            float need = 200f * CompPower.WattsToWattDaysPerTick;
+            if (Props.selfChargeWatts > 0f)
+            {
+                float generated = Props.selfChargeWatts * CompPower.WattsToWattDaysPerTick;
+                if (generated > 0f && battery.AmountCanAccept > 0f)
+                {
+                    battery.AddEnergy(generated);
+                }
+            }
+            if (tier < 3) return;
+            float need = Props.refrigerationPower * CompPower.WattsToWattDaysPerTick;
             battery.DrawPower(Mathf.Min(need, battery.StoredEnergy));
         }
 
@@ -204,7 +237,7 @@ namespace RimDigitalLife
             {
                 yield return new Command_Action
                 {
-                    defaultLabel = "RDL_XDrive_DevUpgrade".Translate(),
+                    defaultLabel = "RDL_XDrive_DevUpgrade".Translate(ProductName),
                     action = delegate
                     {
                         tier++;
@@ -216,7 +249,7 @@ namespace RimDigitalLife
 
         public override string CompInspectStringExtra()
         {
-            // 中文环境顶部标题显示“云窖 壹阶”，存储明细固定用英文档名，如“XDrive Vault One:0/30组”。
+            // 中文环境顶部标题显示“云窖/微窖 壹阶”，存储明细固定用英文档名，如“XDrive Vault One:0/30组”。
             return "RDL_XDrive_Inspect".Translate(TierNameEnglish(tier), parent is Building_DigitalVault b ? b.CurrentStoredCount : 0, CurCapacity);
         }
     }

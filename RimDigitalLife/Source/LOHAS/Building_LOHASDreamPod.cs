@@ -25,6 +25,9 @@ namespace RimDigitalLife.LOHAS
         // 每改变1℃对应的PushHeat能量（参考原版加热器 energyPerSecond 换算）
         private const float HEAT_PER_DEGREE = 21f;
 
+        private static HediffDef podLifeSupportDef;
+        private static HediffDef PodLifeSupportDef => podLifeSupportDef ?? (podLifeSupportDef = DefDatabase<HediffDef>.GetNamed("LOHAS_PodLifeSupport"));
+
         public CompTempControl TempControl => tempControl;
 
         /// <summary>空舱显示原透明舱盖图；有人入睡时切换为不透明闭合舱盖图。</summary>
@@ -48,6 +51,53 @@ namespace RimDigitalLife.LOHAS
 
         /// <summary>是否具备可用能源（电网或营养燃料），用于外圈呼吸灯。</summary>
         public bool HasEnergy => (powerTrader != null && powerTrader.PowerOn) || (refuelable != null && refuelable.HasFuel);
+
+        /// <summary>舱内真空保护是否生效：奥德赛DLC真空环境，殖民者睡在通电的睡眠舱内。</summary>
+        public static bool VacuumProtectionActive(Pawn pawn)
+        {
+            if (!ModsConfig.OdysseyActive || pawn == null || pawn.Dead || !pawn.Spawned)
+            {
+                return false;
+            }
+            if (!(pawn.CurrentBed() is Building_LOHASDreamPod pod) || !pod.HasEnergy)
+            {
+                return false;
+            }
+            return pawn.Position.GetVacuum(pawn.Map) >= 0.5f;
+        }
+
+        private void SyncVacuumProtection()
+        {
+            if (!ModsConfig.OdysseyActive)
+            {
+                return;
+            }
+            HediffDef def = PodLifeSupportDef;
+            if (def == null)
+            {
+                return;
+            }
+            for (int i = 0; i < SleepingSlotsCount; i++)
+            {
+                Pawn occupant = GetCurOccupant(i);
+                if (occupant == null)
+                {
+                    continue;
+                }
+                Hediff existing = occupant.health.hediffSet.GetFirstHediffOfDef(def);
+                if (VacuumProtectionActive(occupant))
+                {
+                    if (existing == null)
+                    {
+                        occupant.health.AddHediff(def);
+                    }
+                }
+                else if (existing != null)
+                {
+                    occupant.health.RemoveHediff(existing);
+                }
+            }
+        }
 
         /// <summary>睡眠舱是否运行中（有能源且有人在内，或正在调节舱温），用于外圈呼吸灯。</summary>
         public bool IsOperating
@@ -92,6 +142,7 @@ namespace RimDigitalLife.LOHAS
             {
                 return;
             }
+            SyncVacuumProtection();
 
             bool powered = powerTrader != null && powerTrader.PowerOn;
             if (!powered && refuelable != null && refuelable.HasFuel)

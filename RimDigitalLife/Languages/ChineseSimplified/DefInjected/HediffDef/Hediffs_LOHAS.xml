@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- 睡眠舱供氧 HediffDef DefInjected（简体中文） -->
+	<LOHAS_PodLifeSupport.label>舱内供氧</LOHAS_PodLifeSupport.label>
+	<LOHAS_PodLifeSupport.description>通电的乐活睡眠舱在真空环境下为舱内殖民者提供的生命维持。入睡期间可短暂隔绝真空危险。</LOHAS_PodLifeSupport.description>
+</LanguageData>

@@ -1,23 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- 微硬云窖 XDrive：2x2 数据地砖形态数码仓储（六档升级，3档起冷藏） -->
+  <!-- 微硬云窖/微窖 XDrive：数据地砖形态数码仓储（六档升级，3档起冷藏）公共基类 -->
   <ThingDef ParentName="BuildingBase" Name="RDL_XDriveBase" Abstract="True">
     <label>XDrive</label>
     <thingClass>RimDigitalLife.Building_DigitalVault</thingClass>
     <category>Building</category>
-    <graphicData>
-      <texPath>Things/Building/RDL_XDrive</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(2, 2)</drawSize>
-    </graphicData>
     <statBases>
       <WorkToBuild>4200</WorkToBuild>
       <MaxHitPoints>500</MaxHitPoints>
       <Flammability>0</Flammability>
       <Mass>30</Mass>
     </statBases>
-    <size>(2, 2)</size>
     <rotatable>false</rotatable>
     <passability>Standable</passability>
     <fillPercent>0.10</fillPercent>
@@ -59,8 +53,32 @@
     <inspectorTabs>
       <li>RimDigitalLife.ITab_XDriveStorage</li>
     </inspectorTabs>
+    <researchPrerequisites>
+      <li>MicroelectronicsBasics</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <!-- 云窖 2x2：建造档 Tier 1（30组）。5W自发电涓流充内置电池（1000），小范围发光；3档起冷藏消耗200W。 -->
+  <ThingDef ParentName="RDL_XDriveBase">
+    <defName>RDL_XDrive</defName>
+    <label>XDrive Vault One</label>
+    <graphicData>
+      <texPath>Things/Building/RDL_XDrive</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2, 2)</drawSize>
+    </graphicData>
+    <description>Built on a nano storage matrix, XDrive Vault compresses vast supplies into a single glowing floor tile. Drop your goods in, take them out whenever, one tile holds an entire lifetime.\n\nTier 1-2 run with zero power draw: the integrated micro-generator trickles 5W into the built-in battery (1000 Wd) and keeps a small glow lit at all times. Tier 3 unlocks active refrigeration (200W) powered by the built-in battery (charged from the grid); Tier 5 keeps stored goods fresh even longer; Tier 6 grants a golden grille finish at max tier.\n\nThe surface is fully walkable, with haulers able to load and retrieve from four sides at once, and stored goods stay out of sight inside the vault.\n\nExpanding tiers consumes steel, components, plasteel and advanced components in rising amounts, but unlocks ever greater capacity and features.</description>
+    <size>(2, 2)</size>
+    <costList>
+      <Steel>150</Steel>
+      <ComponentIndustrial>8</ComponentIndustrial>
+    </costList>
     <comps>
       <li Class="RimDigitalLife.CompProperties_XDriveUpgrade">
+        <productNameKey>RDL_XDrive_Product</productNameKey>
+        <productNameEnglish>XDrive Vault</productNameEnglish>
+        <selfChargeWatts>5</selfChargeWatts>
+        <refrigerationPower>200</refrigerationPower>
         <tierCapacities>
           <li>30</li>
           <li>70</li>
@@ -109,28 +127,99 @@
           </li>
         </upgradeCosts>
       </li>
-    </comps>
-    <researchPrerequisites>
-      <li>MicroelectronicsBasics</li>
-    </researchPrerequisites>
-  </ThingDef>
-
-  <!-- 建造档：Tier 1（30组）。内置蓄电，不发电；3档起冷藏消耗自身/电网电量。 -->
-  <ThingDef ParentName="RDL_XDriveBase">
-    <defName>RDL_XDrive</defName>
-    <label>XDrive Vault One</label>
-    <description>Built on a nano storage matrix, XDrive Vault compresses vast supplies into a single glowing floor tile. Drop your goods in, take them out whenever, one tile holds an entire lifetime.\n\nTier 1-2 run with zero power draw, with per-mod category filtering plus one-click value and item-class presets; Tier 3 unlocks active refrigeration powered by its built-in battery (charged from the grid); Tier 5 keeps stored goods fresh even longer; Tier 6 grants a golden grille finish at max tier.\n\nThe surface is fully walkable, with haulers able to load and retrieve from four sides at once, and stored goods stay out of sight inside the vault.\n\nExpanding tiers consumes steel, components, plasteel and advanced components in rising amounts, but unlocks ever greater capacity and features.</description>
-    <costList>
-      <Steel>150</Steel>
-      <ComponentIndustrial>8</ComponentIndustrial>
-    </costList>
-    <comps>
       <li Class="RimDigitalLife.CompProperties_XDriveBreathGlow"/>
       <li Class="CompProperties_Breakdownable"/>
       <li Class="CompProperties_Battery">
         <storedEnergyMax>1000</storedEnergyMax>
         <efficiency>0.8</efficiency>
         <transmitsPower>true</transmitsPower>
+      </li>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2</glowRadius>
+        <glowColor>(80, 200, 230, 0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- 微窖 1x1：建造档 Tier 1（18组）。1W自发电涓流充内置电池（100），小范围发光；3档起冷藏消耗100W。 -->
+  <ThingDef ParentName="RDL_XDriveBase">
+    <defName>RDL_XDriveMini</defName>
+    <label>XDrive Mini Vault One</label>
+    <graphicData>
+      <texPath>Things/Building/RDL_XDrive</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1, 1)</drawSize>
+    </graphicData>
+    <description>A compact 1x1 version of the XDrive Vault, built on the same nano storage matrix. Small footprint, same subscription: 18 stacks at tier 1, up to 68 stacks at tier 6.\n\nTier 1-2 run with zero power draw: the integrated micro-generator trickles 1W into the built-in battery (100 Wd) and keeps a small glow lit at all times. Tier 3 unlocks active refrigeration (100W) powered by the built-in battery (charged from the grid); Tier 5 keeps stored goods fresh even longer; Tier 6 reaches max capacity.\n\nThe surface is fully walkable, and stored goods stay out of sight inside the vault.\n\nExpanding tiers consumes steel, components, plasteel and advanced components, unlocked with Microelectronics Basics.</description>
+    <size>(1, 1)</size>
+    <costList>
+      <Steel>40</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <comps>
+      <li Class="RimDigitalLife.CompProperties_XDriveUpgrade">
+        <productNameKey>RDL_XDriveMini_Product</productNameKey>
+        <productNameEnglish>XDrive Mini Vault</productNameEnglish>
+        <selfChargeWatts>1</selfChargeWatts>
+        <refrigerationPower>100</refrigerationPower>
+        <tierCapacities>
+          <li>18</li>
+          <li>28</li>
+          <li>38</li>
+          <li>48</li>
+          <li>58</li>
+          <li>68</li>
+        </tierCapacities>
+        <!-- upgradeCosts[i] = 升到第 i+2 档的成本（共5项：2/3/4/5/6档） -->
+        <upgradeCosts>
+          <!-- 升2档(28组) -->
+          <li>
+            <items>
+              <Steel>25</Steel>
+              <ComponentIndustrial>1</ComponentIndustrial>
+            </items>
+          </li>
+          <!-- 升3档(38组)：冷藏上线 -->
+          <li>
+            <items>
+              <Plasteel>10</Plasteel>
+              <ComponentIndustrial>2</ComponentIndustrial>
+            </items>
+          </li>
+          <!-- 升4档(48组) -->
+          <li>
+            <items>
+              <Plasteel>15</Plasteel>
+              <ComponentIndustrial>2</ComponentIndustrial>
+            </items>
+          </li>
+          <!-- 升5档(58组)：保鲜强化 -->
+          <li>
+            <items>
+              <Plasteel>25</Plasteel>
+              <ComponentIndustrial>3</ComponentIndustrial>
+              <ComponentSpacer>1</ComponentSpacer>
+            </items>
+          </li>
+          <!-- 升6档(68组)：满级 -->
+          <li>
+            <items>
+              <Plasteel>40</Plasteel>
+              <ComponentSpacer>1</ComponentSpacer>
+            </items>
+          </li>
+        </upgradeCosts>
+      </li>
+      <li Class="RimDigitalLife.CompProperties_XDriveBreathGlow"/>
+      <li Class="CompProperties_Breakdownable"/>
+      <li Class="CompProperties_Battery">
+        <storedEnergyMax>100</storedEnergyMax>
+        <efficiency>0.8</efficiency>
+        <transmitsPower>true</transmitsPower>
+      </li>
+      <li Class="CompProperties_Glower">
+        <glowRadius>1</glowRadius>
+        <glowColor>(80, 200, 230, 0)</glowColor>
       </li>
     </comps>
   </ThingDef>
