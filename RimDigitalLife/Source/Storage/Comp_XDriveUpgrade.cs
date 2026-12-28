@@ -216,7 +216,8 @@ namespace RimDigitalLife
         {
             if (def == null) return;
             int debt = count;
-            List<Thing> all = map.listerThings.ThingsInGroup(ThingRequestGroup.HaulableAlways);
+            // 先复制快照：Destroy/SplitOff 会改动 listerThings 的内部集合，直接遍历会抛 Collection was modified
+            List<Thing> all = new List<Thing>(map.listerThings.ThingsInGroup(ThingRequestGroup.HaulableAlways));
             foreach (Thing t in all)
             {
                 if (debt <= 0) break;

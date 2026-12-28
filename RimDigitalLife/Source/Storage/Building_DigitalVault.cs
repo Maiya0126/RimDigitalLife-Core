@@ -65,19 +65,6 @@ namespace RimDigitalLife
             }
         }
 
-        public override Color DrawColor
-        {
-            get
-            {
-                Comp_XDriveUpgrade comp = VaultComp;
-                if (comp != null)
-                {
-                    return comp.TierColor;
-                }
-                return base.DrawColor;
-            }
-        }
-
         /// <summary>按总剩余空间判定（==0 表示满，供地图生成器等调用）。1.6 为 virtual 可覆写；1.7 非 virtual 用 new 隐藏。</summary>
         public new int SpaceRemainingFor(ThingDef _)
         {
@@ -91,10 +78,6 @@ namespace RimDigitalLife
 
         public override IEnumerable<Gizmo> GetGizmos()
         {
-            foreach (Gizmo g in base.GetGizmos())
-            {
-                yield return g;
-            }
             Comp_XDriveUpgrade comp = VaultComp;
             string productName = comp != null ? comp.ProductName : "";
             yield return new Command_Action
@@ -104,6 +87,10 @@ namespace RimDigitalLife
                 icon = ContentFinder<Texture2D>.Get("Things/Building/RDL_XDrive", false),
                 action = () => Find.WindowStack.Add(new Window_XDriveManager(this))
             };
+            foreach (Gizmo g in base.GetGizmos())
+            {
+                yield return g;
+            }
         }
 
         public override void SpawnSetup(Map map, bool respawningAfterLoad)

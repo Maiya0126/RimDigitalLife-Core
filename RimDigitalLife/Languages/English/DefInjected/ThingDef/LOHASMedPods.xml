@@ -7,4 +7,6 @@
 	<LOHAS_VetPod.description>A veterinary care pod from LOHAS, sized for animals. Automatic diagnosis and treatment for animal injuries and diseases, including regenerating missing body parts. Grid-connected: no exotic core required.\n\nPowered by LOHAS - Live Well, Live Smart.</LOHAS_VetPod.description>
 	<LOHAS_DreamPod.label>LOHAS DreamPod</LOHAS_DreamPod.label>
 	<LOHAS_DreamPod.description>A sleep pod from LOHAS. One occupant sleeps inside the ergonomic massage cocoon while the integrated power unit keeps the interior at any chosen temperature, shields the sleeper from the elements and gently cares for their apparel. Works on grid power, or on stored nutrients when off-grid. While powered, it can also briefly shield the sleeper from vacuum hazards.\n\nPowered by LOHAS - Live Well, Live Smart.</LOHAS_DreamPod.description>
+	<LOHAS_DreamPod.comps.CompProperties_Refuelable.fuelLabel>Nutrient reserve</LOHAS_DreamPod.comps.CompProperties_Refuelable.fuelLabel>
+	<LOHAS_DreamPod.comps.CompProperties_Refuelable.fuelGizmoLabel>Fill nutrients</LOHAS_DreamPod.comps.CompProperties_Refuelable.fuelGizmoLabel>
 </LanguageData>

@@ -55,8 +55,8 @@
 				<basePowerConsumption>150</basePowerConsumption>
 			</li>
 			<li Class="CompProperties_Refuelable">
-				<fuelLabel>LOHAS_BabyHub_BabyFood</fuelLabel>
-				<fuelGizmoLabel>LOHAS_BabyHub_BabyFoodGizmo</fuelGizmoLabel>
+				<fuelLabel>Baby food</fuelLabel>
+				<fuelGizmoLabel>Set baby food</fuelGizmoLabel>
 				<fuelIconPath>Things/Building/LOHAS/LOHAS_BabyHub</fuelIconPath>
 				<fuelFilter>
 					<thingDefs>

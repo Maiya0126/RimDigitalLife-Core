@@ -22,8 +22,33 @@ namespace RimDigitalLife.LOHAS
         }
     }
 
-    // 睡位与脚位沿用原版 BedUtility：头端格是睡位、脚端格是床尾。
-    // 原版 PawnRenderer.GetBodyPos 会从睡位格沿床尾方向偏移出身体，若把睡位改到床中心/脚端会让人物画到床外。
+    // 兽用康复舱（3x3）：睡位固定在正中心格，脚位落在外缘格。
+    // 动物渲染直接取 pawn.DrawPos，不做原版人形床尾偏移，所以睡位放中心即可居中。
+    [HarmonyPatch(typeof(Building_Bed), nameof(Building_Bed.GetSleepingSlotPos))]
+    public static class LOHAS_Harmony_MedPod_GetSleepingSlotPos
+    {
+        public static void Postfix(ref IntVec3 __result, Building_Bed __instance)
+        {
+            if (__instance is Building_LOHASMedPod && !__instance.def.building.bed_humanlike)
+            {
+                __result = __instance.Position;
+            }
+        }
+    }
+
+    [HarmonyPatch(typeof(Building_Bed), nameof(Building_Bed.GetFootSlotPos))]
+    public static class LOHAS_Harmony_MedPod_GetFootSlotPos
+    {
+        public static void Postfix(ref IntVec3 __result, Building_Bed __instance)
+        {
+            if (__instance is Building_LOHASMedPod && !__instance.def.building.bed_humanlike)
+            {
+                __result = __instance.Position + __instance.Rotation.FacingCell;
+            }
+        }
+    }
+
+    // 人形康复舱沿用原版 BedUtility 睡位/脚位。
 
     // ============ 病人躺姿：人仰卧、动物侧卧 ============
 
@@ -64,7 +89,7 @@ namespace RimDigitalLife.LOHAS
                 }
                 else if (rotation == Rot4.East)
                 {
-                    __result = 180f;
+                    __result = 0f;
                 }
                 else
                 {
@@ -164,7 +189,7 @@ namespace RimDigitalLife.LOHAS
             GuestStatus? guestStatus = guestStatusOverride ?? sleeper.GuestStatus;
             bool isPrisoner = guestStatus == GuestStatus.Prisoner;
             bool isSlave = guestStatus == GuestStatus.Slave;
-            if (checkSocialProperness && !bedMedPod.IsSociallyProper(sleeper, isPrisoner)) return false;
+            if (checkSocialProperness && !(bedMedPod.allowGuests && guestStatus == GuestStatus.Guest) && !bedMedPod.IsSociallyProper(sleeper, isPrisoner)) return false;
             if (bedMedPod.ForPrisoners != isPrisoner) return false;
             if (bedMedPod.ForSlaves != isSlave) return false;
             if (bedMedPod.ForPrisoners && !bedMedPod.Position.IsInPrisonCell(bedMedPod.Map)) return false;

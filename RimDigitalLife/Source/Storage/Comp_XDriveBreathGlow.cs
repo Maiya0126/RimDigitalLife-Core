@@ -33,8 +33,10 @@ namespace RimDigitalLife
 
             Vector3 pos = parent.DrawPos;
             pos.y = AltitudeLayer.BuildingOnTop.AltitudeFor() + 0.1f;
-            // 先更新材质颜色再绘制，避免当帧仍使用上一帧alpha
-            breathMat.color = new Color(1f, 1f, 1f, alpha);
+            // 只给呼吸灯overlay染档位色，建筑本体保持原贴图
+            Comp_XDriveUpgrade upgrade = parent.GetComp<Comp_XDriveUpgrade>();
+            Color tint = upgrade != null ? upgrade.TierColor : Color.white;
+            breathMat.color = new Color(tint.r, tint.g, tint.b, alpha);
             // 缩放跟随建筑占地：2x2 云窖 (2,1,2)，1x1 微窖 (1,1,1)
             Vector3 scale = new Vector3(parent.def.size.x, 1f, parent.def.size.z);
             Graphics.DrawMesh(

@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -79,6 +80,89 @@ namespace RimDigitalLife.LOHAS
             return meal;
         }
 
+        private static List<ThingDef> cachedCookableFoods;
+
+        /// <summary>原版可烹饪食物列表（核心烹饪配方产出的人食），按营养值从低到高排序。</summary>
+        private static List<ThingDef> CookableFoods()
+        {
+            if (cachedCookableFoods != null)
+            {
+                return cachedCookableFoods;
+            }
+            HashSet<ThingDef> seen = new HashSet<ThingDef>();
+            foreach (RecipeDef recipe in DefDatabase<RecipeDef>.AllDefs)
+            {
+                if (recipe == null || recipe.modContentPack == null || !recipe.modContentPack.IsCoreMod) continue;
+                if (recipe.workSkill != SkillDefOf.Cooking) continue;
+                if (recipe.recipeUsers == null || recipe.recipeUsers.Count == 0) continue;
+                if (recipe.products == null || recipe.products.Count != 1) continue;
+                ThingDef product = recipe.products[0].thingDef;
+                if (product == null || product.ingestible == null) continue;
+                if (!product.ingestible.HumanEdible || product.ingestible.CachedNutrition <= 0f) continue;
+                seen.Add(product);
+            }
+            cachedCookableFoods = new List<ThingDef>(seen);
+            cachedCookableFoods.Sort(delegate (ThingDef a, ThingDef b)
+            {
+                int cmp = a.ingestible.CachedNutrition.CompareTo(b.ingestible.CachedNutrition);
+                return cmp != 0 ? cmp : string.Compare(a.label, b.label, StringComparison.Ordinal);
+            });
+            return cachedCookableFoods;
+        }
+
+        private void OpenExtractFoodMenu()
+        {
+            List<FloatMenuOption> options = new List<FloatMenuOption>();
+            foreach (ThingDef food in CookableFoods())
+            {
+                ThingDef localFood = food;
+                float nutrition = localFood.ingestible.CachedNutrition;
+                options.Add(new FloatMenuOption(
+                    "LOHAS_Terminal_ExtractFoodOption".Translate(localFood.label, nutrition.ToString("0.#")),
+                    delegate { TryExtractFood(localFood); }));
+            }
+            if (options.Count == 0)
+            {
+                options.Add(new FloatMenuOption("LOHAS_Terminal_ExtractFoodNoFoods".Translate(), null));
+            }
+            Find.WindowStack.Add(new FloatMenu(options));
+        }
+
+        /// <summary>按指定食物出餐：扣除匹配营养值，在终端旁生成一份对应食物。</summary>
+        public bool TryExtractFood(ThingDef foodDef)
+        {
+            if (foodDef == null || foodDef.ingestible == null) return false;
+            if (!CanDispenseNow)
+            {
+                Messages.Message("LOHAS_Terminal_ExtractFoodUnavailable".Translate(), this, MessageTypeDefOf.RejectInput, false);
+                return false;
+            }
+            float cost = foodDef.ingestible.CachedNutrition;
+            if (cost <= 0f) return false;
+            if (!HasEnoughNutrition(cost))
+            {
+                float available = Building_LOHASFoodProcessor.NetworkNutrition(this);
+                Messages.Message("LOHAS_Terminal_ExtractFoodNotEnough".Translate(cost.ToString("0.#"), available.ToString("0.#")), this, MessageTypeDefOf.RejectInput, false);
+                return false;
+            }
+            Thing meal = ThingMaker.MakeThing(foodDef);
+            meal.stackCount = 1;
+            LOHASFoodUtility.FillIngredients(meal, null);
+            if (!GenPlace.TryPlaceThing(meal, Position, Map, ThingPlaceMode.Near))
+            {
+                meal.Destroy();
+                Messages.Message("LOHAS_Terminal_ExtractFoodNoSpace".Translate(), this, MessageTypeDefOf.RejectInput, false);
+                return false;
+            }
+            Building_LOHASFoodProcessor.DrawNetworkNutrition(this, cost);
+            if (def.building.soundDispense != null)
+            {
+                def.building.soundDispense.PlayOneShot(new TargetInfo(Position, Map));
+            }
+            dispenseTicks = DispenseGlowTicks;
+            return true;
+        }
+
         protected override void Tick()
         {
             base.Tick();
@@ -123,6 +207,18 @@ namespace RimDigitalLife.LOHAS
                 }
                 yield return gizmo;
             }
+            Command_Action extractGizmo = new Command_Action
+            {
+                defaultLabel = "LOHAS_Terminal_ExtractFood".Translate(),
+                defaultDesc = "LOHAS_Terminal_ExtractFoodDesc".Translate(),
+                icon = ThingDefOf.MealSimple.uiIcon,
+                action = OpenExtractFoodMenu
+            };
+            if (!CanDispenseNow)
+            {
+                extractGizmo.Disable("LOHAS_Terminal_ExtractFoodUnavailable".Translate());
+            }
+            yield return extractGizmo;
         }
 
         public override string GetInspectString()

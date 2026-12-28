@@ -215,8 +215,8 @@
 				<minTargetTemperature>-20</minTargetTemperature>
 			</li>
 			<li Class="CompProperties_Refuelable">
-				<fuelLabel>LOHAS_DreamPod_Nutrient</fuelLabel>
-				<fuelGizmoLabel>LOHAS_DreamPod_NutrientGizmo</fuelGizmoLabel>
+				<fuelLabel>Nutrient reserve</fuelLabel>
+				<fuelGizmoLabel>Fill nutrients</fuelGizmoLabel>
 				<fuelIconPath>Things/Building/LOHAS/LOHAS_DreamPod</fuelIconPath>
 				<fuelFilter>
 					<categories>
