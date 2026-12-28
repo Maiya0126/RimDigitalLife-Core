@@ -58,7 +58,7 @@
 				</nonCriticalTreatableHediffs>
 			</li>
 			<li Class="RimDigitalLife.LOHAS.CompProperties_LOHASMedPodSettings">
-				<!-- 默认值：maxDiagnosisTime 20s / maxPerHediffHealingTime 90s / 诊断8000W 治疗32000W -->
+				<!-- 默认值：maxDiagnosisTime 8s / maxPerHediffHealingTime 18s / 诊断8000W 治疗32000W -->
 			</li>
 			<li Class="RimDigitalLife.LOHAS.CompProperties_LOHASRotatingGlow"/>
 		</comps>

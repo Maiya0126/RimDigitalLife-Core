@@ -8,8 +8,8 @@ namespace RimDigitalLife.LOHAS
 {
     public class CompProperties_LOHASMedPodSettings : CompProperties
     {
-        public float maxDiagnosisTime = 20f;
-        public float maxPerHediffHealingTime = 90f;
+        public float maxDiagnosisTime = 8f;
+        public float maxPerHediffHealingTime = 18f;
         public float diagnosisModePowerConsumption = 8000f;
         public float healingModePowerConsumption = 32000f;
 
