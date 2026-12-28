@@ -166,7 +166,8 @@ namespace RimDigitalLife.TacticalVest
                 {
                     if (carryDrawn) continue;
                     carryDrawn = true;
-                    // 正面与侧面货箱回到辅助套件同一基础层，走统一排序与绘制；朝北货箱改由 RenderPawnAt 后置补画盖在背上
+                    // 正面不显示货箱，避免挡住小人头部；侧面留基础层，朝北货箱改由 RenderPawnAt 后置补画盖在背上
+                    if (rot == Rot4.South) continue;
                     if (rot == Rot4.North && pawn.Spawned) continue;
                     Vector3 carryPos = CarryPos(basePos, rot, BobFor(pawn, ticks, 0, HoverPeriodTicks, HoverBobAmplitude));
                     string suffix = rot == Rot4.North ? "North" : rot == Rot4.West ? "West" : rot == Rot4.East ? "East" : "South";
@@ -517,8 +518,8 @@ namespace RimDigitalLife.TacticalVest
         private static void DrawArmSwing(Pawn pawn, Vector3 basePos, HediffComp_ArmWeapon comp, bool isBlade)
         {
             float p = Mathf.Clamp01(comp.SwingProgress);
-            float strike = ArmSwingCurve(p);
-            float fx = Mathf.Clamp01(strike);
+            float fly = ArmFlyCurve(p);
+            float fx = Mathf.Clamp01(fly);
             float ticks = GenTicks.TicksAbs;
             float bob = isBlade ? BobFor(pawn, ticks, 0, 112f, 0.05f) : BobFor(pawn, ticks, 47, 134f, 0.055f);
             Vector3 armPos = ArmPosition(pawn, basePos, isBlade, bob);
@@ -526,15 +527,21 @@ namespace RimDigitalLife.TacticalVest
 
             Vector3 flat = new Vector3(target.x - armPos.x, 0f, target.z - armPos.z);
             Vector3 dir = flat.sqrMagnitude > 0.0001f ? flat.normalized : new Vector3(0f, 0f, 1f);
-            // 斩击臂原地大幅旋转挥砍，不再整条大臂前冲；电磁打击臂保持前冲动作
-            Vector3 lunge = isBlade ? Vector3.zero : dir * (strike * 0.36f);
+            // 战斗臂沿目标方向飞出攻击再收回，飞行距离略短于目标距离，避免整臂盖住目标中心
+            float flyDist = Mathf.Max(0f, flat.magnitude - 0.35f);
+            Vector3 flight = dir * (fly * flyDist);
+            float flyHeight = Mathf.Clamp01(fly);
+            Vector3 drawPos = new Vector3(
+                armPos.x + flight.x,
+                Mathf.Lerp(armPos.y, target.y, flyHeight),
+                armPos.z + flight.z);
             float baseAngle = isBlade ? ArmAngle : -ArmAngle;
-            float rotation = baseAngle + strike * (isBlade ? -64f : 34f);
+            float rotation = baseAngle + fly * (isBlade ? -64f : 34f);
             float armScale = BigArmScale * (1f + (isBlade ? 0.04f : 0.07f) * fx);
             ThingDef armDef = TVGearRegistry.ItemFor(isBlade ? TVDefOf.TV_Hediff_BladeArm : TVDefOf.TV_Hediff_EMPArm);
             if (armDef != null && armDef.graphic != null)
             {
-                DrawArmGraphic(pawn, armDef, isBlade, armPos + lunge, armScale, rotation);
+                DrawArmGraphic(pawn, armDef, isBlade, drawPos, armScale, rotation);
             }
 
             Vector3 targetWorld = target;
@@ -584,19 +591,19 @@ namespace RimDigitalLife.TacticalVest
             }
         }
 
-        /// <summary>挥击曲线：先前拉蓄力，再加速前冲，最后较慢平滑收回，避免来回完全对称缺乏顿挫。</summary>
-        private static float ArmSwingCurve(float p)
+        /// <summary>飞行曲线：先略微后收蓄力，再加速飞向目标，命中后平滑飞回原位。</summary>
+        private static float ArmFlyCurve(float p)
         {
             p = Mathf.Clamp01(p);
-            if (p < 0.18f)
+            if (p < 0.14f)
             {
-                float k = p / 0.18f;
-                return -0.12f * (1f - (1f - k) * (1f - k));
+                float k = p / 0.14f;
+                return -0.06f * (1f - (1f - k) * (1f - k));
             }
             if (p < 0.46f)
             {
-                float k = (p - 0.18f) / 0.28f;
-                return Mathf.Lerp(-0.12f, 1f, k * k);
+                float k = (p - 0.14f) / 0.32f;
+                return Mathf.Lerp(-0.06f, 1f, k * k);
             }
             float r = (p - 0.46f) / 0.54f;
             float s = r * r * (3f - 2f * r);
