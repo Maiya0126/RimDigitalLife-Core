@@ -17,13 +17,35 @@ namespace RimDigitalLife.LOHAS
         private CompTempControl tempControl;
         private CompPowerTrader powerTrader;
         private CompRefuelable refuelable;
+        private Graphic closedLidGraphic;
+        private bool lidClosed;
 
+        private const string CLOSED_LID_TEX_PATH = "Things/Building/LOHAS/LOHAS_DreamPod_Closed";
         private const int CHECK_INTERVAL = 30;          // 每30tick执行一次温控
         private const float MAX_DEGREE_PER_CHECK = 1.5f; // 单次最多变化1.5℃，与原版空调效率同级
         // 每改变1℃对应的PushHeat能量（参考原版加热器 energyPerSecond 换算）
         private const float HEAT_PER_DEGREE = 21f;
 
         public CompTempControl TempControl => tempControl;
+
+        /// <summary>空舱显示原透明舱盖图；有人入睡时切换为不透明闭合舱盖图。</summary>
+        public override Graphic Graphic
+        {
+            get
+            {
+                if (Spawned && AnyOccupants)
+                {
+                    if (closedLidGraphic == null)
+                    {
+                        GraphicData data = def.graphicData;
+                        Shader shader = data.shaderType?.Shader ?? ShaderDatabase.Cutout;
+                        closedLidGraphic = GraphicDatabase.Get<Graphic_Multi>(CLOSED_LID_TEX_PATH, shader, data.drawSize, data.color, data.colorTwo, data);
+                    }
+                    return closedLidGraphic;
+                }
+                return base.Graphic;
+            }
+        }
 
         /// <summary>是否具备可用能源（电网或营养燃料），用于外圈呼吸灯。</summary>
         public bool HasEnergy => (powerTrader != null && powerTrader.PowerOn) || (refuelable != null && refuelable.HasFuel);
@@ -53,11 +75,21 @@ namespace RimDigitalLife.LOHAS
             tempControl = GetComp<CompTempControl>();
             powerTrader = GetComp<CompPowerTrader>();
             refuelable = GetComp<CompRefuelable>();
+            lidClosed = AnyOccupants;
         }
 
         protected override void Tick()
         {
             base.Tick();
+            bool closedNow = Spawned && AnyOccupants;
+            if (closedNow != lidClosed)
+            {
+                lidClosed = closedNow;
+                if (Spawned && Map != null)
+                {
+                    DirtyMapMesh(Map);
+                }
+            }
             if (!this.IsHashIntervalTick(CHECK_INTERVAL))
             {
                 return;
