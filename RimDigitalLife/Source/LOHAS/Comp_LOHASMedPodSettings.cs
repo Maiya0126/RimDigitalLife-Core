@@ -13,6 +13,12 @@ namespace RimDigitalLife.LOHAS
         public float diagnosisModePowerConsumption = 8000f;
         public float healingModePowerConsumption = 32000f;
 
+        // 访客治疗结算：按已完成的归一化治疗量折算营养与好感
+        public float guestNutritionPerSeverity = 20f;
+        public float guestSilverPerNutrition = 2f;
+        public float guestGoodwillPerSeverity = 10f;
+        public int guestMaxGoodwill = 15;
+
         public CompProperties_LOHASMedPodSettings()
         {
             compClass = typeof(Comp_LOHASMedPodSettings);

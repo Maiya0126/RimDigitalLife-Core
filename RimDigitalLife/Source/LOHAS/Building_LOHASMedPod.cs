@@ -36,6 +36,10 @@ namespace RimDigitalLife.LOHAS
 
         private float totalNormalizedSeverities = 0f;
 
+        // 访客治疗结算：已完成的归一化治疗量与一次性结算标记
+        private float guestTreatmentSeverity = 0f;
+        private bool guestSettlementDone = false;
+
         public int DiagnosingTicks = 0;
         public int MaxDiagnosingTicks;
         public int PatientBodySizeScaledMaxDiagnosingTicks;
@@ -143,6 +147,8 @@ namespace RimDigitalLife.LOHAS
             Scribe_References.Look(ref checkupPawn, "LOHAS_checkupPawn");
             Scribe_Values.Look(ref checkupAssignedTick, "LOHAS_checkupAssignedTick", 0);
             Scribe_Values.Look(ref nextAutoCheckupTick, "LOHAS_nextAutoCheckupTick", 0);
+            Scribe_Values.Look(ref guestTreatmentSeverity, "LOHAS_guestTreatmentSeverity", 0f);
+            Scribe_Values.Look(ref guestSettlementDone, "LOHAS_guestSettlementDone", false);
             Scribe_Collections.Look(ref reports, "LOHAS_healthReports", LookMode.Deep);
             if (reports == null)
             {
@@ -661,6 +667,8 @@ namespace RimDigitalLife.LOHAS
         {
             if (patientPawn == null) return;
 
+            TrySettleGuestTreatment(patientPawn);
+
             if (patientPawn.InMentalState)
             {
                 patientPawn.MentalState.RecoverFromState();
@@ -692,6 +700,61 @@ namespace RimDigitalLife.LOHAS
             patientPawn.Notify_DisabledWorkTypesChanged();
             patientPawn.health.hediffSet.DirtyCache();
             patientPawn.health.CheckForStateChange(null, null);
+        }
+
+        private static bool IsGuestVisitor(Pawn pawn)
+        {
+            return pawn != null && pawn.RaceProps.Humanlike && pawn.GuestStatus == GuestStatus.Guest;
+        }
+
+        /// <summary>访客出院结算：按已完成治疗量扣除同电网营养，按消耗营养付银币并按治疗量提升其派系好感。</summary>
+        private void TrySettleGuestTreatment(Pawn patient)
+        {
+            if (!Spawned || Map == null || guestSettlementDone) return;
+            if (!IsGuestVisitor(patient)) return;
+            if (guestTreatmentSeverity <= 0.0001f) return;
+            guestSettlementDone = true;
+
+            CompProperties_LOHASMedPodSettings props = medpodSettings?.Props;
+            float nutritionPerSeverity = props != null ? props.guestNutritionPerSeverity : 20f;
+            float silverPerNutrition = props != null ? props.guestSilverPerNutrition : 2f;
+            float goodwillPerSeverity = props != null ? props.guestGoodwillPerSeverity : 10f;
+            int maxGoodwill = props != null ? props.guestMaxGoodwill : 15;
+
+            int goodwill = Mathf.Clamp(Mathf.CeilToInt(guestTreatmentSeverity * goodwillPerSeverity), 1, Mathf.Max(1, maxGoodwill));
+            if (patient.Faction != null && patient.Faction != Faction.OfPlayer && goodwill > 0)
+            {
+                patient.Faction.TryAffectGoodwillWith(Faction.OfPlayer, goodwill, canSendMessage: true, canSendHostilityLetter: true, reason: null);
+            }
+
+            float nutritionWanted = guestTreatmentSeverity * nutritionPerSeverity;
+            float available = Building_LOHASFoodProcessor.NetworkNutrition(this);
+            float nutritionUsed = Mathf.Min(nutritionWanted, available);
+            if (nutritionUsed <= 0.0001f)
+            {
+                Messages.Message("LOHASMedPod_Message_VisitorFeeNoNutrition".Translate(patient.LabelShort), patient, MessageTypeDefOf.NeutralEvent, false);
+                return;
+            }
+            Building_LOHASFoodProcessor.DrawNetworkNutrition(this, nutritionUsed);
+            int silverAmount = Mathf.Max(1, Mathf.RoundToInt(nutritionUsed * silverPerNutrition));
+            PaySilverToPlayer(silverAmount);
+            Messages.Message("LOHASMedPod_Message_VisitorFeePaid".Translate(patient.LabelShort, nutritionUsed.ToString("0.#"), silverAmount), patient, MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        private void PaySilverToPlayer(int amount)
+        {
+            Thing silver = ThingMaker.MakeThing(ThingDefOf.Silver);
+            silver.stackCount = amount;
+            if (GenPlace.TryPlaceThing(silver, Position, Map, ThingPlaceMode.Near))
+            {
+                return;
+            }
+            IntVec3 dropCell = DropCellFinder.TradeDropSpot(Map);
+            if (GenPlace.TryPlaceThing(silver, dropCell, Map, ThingPlaceMode.Near))
+            {
+                return;
+            }
+            GenSpawn.Spawn(silver, dropCell, Map, Rot4.North);
         }
 
         public void StartWickSustainer()
@@ -808,6 +871,7 @@ namespace RimDigitalLife.LOHAS
                                 break;
 
                             case LOHASMedPodStatus.HealingFinished:
+                                float treatedSeverity = GetHediffNormalizedSeverity(patientTreatableHediffs.First());
                                 if (!patientTreatableHediffs.First().def.isBad && !AlwaysTreatableHediffs.Contains(patientTreatableHediffs.First().def) && !NonCriticalTreatableHediffs.Contains(patientTreatableHediffs.First().def))
                                 {
                                     patientTreatableHediffs.First().Tended(1, 1);
@@ -815,6 +879,10 @@ namespace RimDigitalLife.LOHAS
                                 else
                                 {
                                     PatientPawn.health.hediffSet.hediffs.Remove(patientTreatableHediffs.First());
+                                }
+                                if (IsGuestVisitor(PatientPawn))
+                                {
+                                    guestTreatmentSeverity += treatedSeverity;
                                 }
                                 patientTreatableHediffs.RemoveAt(0);
                                 if (!patientTreatableHediffs.NullOrEmpty())
@@ -877,6 +945,8 @@ namespace RimDigitalLife.LOHAS
             ProgressHealingTicks = 0;
             TotalHealingTicks = 0;
             totalNormalizedSeverities = 0f;
+            guestTreatmentSeverity = 0f;
+            guestSettlementDone = false;
         }
     }
 }

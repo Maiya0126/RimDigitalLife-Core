@@ -13,13 +13,15 @@
 	<LOHASMedPod_FloatMenu_PatientWithTraitNotAllowed>(patient trait {0} not treatable)</LOHASMedPod_FloatMenu_PatientWithTraitNotAllowed>
 	<LOHASMedPod_FloatMenu_RaceNotAllowed>(can't treat {0})</LOHASMedPod_FloatMenu_RaceNotAllowed>
 	<LOHASMedPod_CommandGizmoAllowGuests_Label>Allow guests</LOHASMedPod_CommandGizmoAllowGuests_Label>
-	<LOHASMedPod_CommandGizmoAllowGuests_Desc>Allow non-colonist guests and visitors to use this pod for treatment.</LOHASMedPod_CommandGizmoAllowGuests_Desc>
+	<LOHASMedPod_CommandGizmoAllowGuests_Desc>Allow non-colonist guests and visitors to use this pod for treatment. After a visitor's treatment ends, grid nutrition is consumed based on the treatment amount, and you are paid silver for the nutrition used while the visitor's faction gains goodwill.</LOHASMedPod_CommandGizmoAllowGuests_Desc>
 	<LOHASMedPod_CommandGizmoAbortTreatment_Label>Abort treatment</LOHASMedPod_CommandGizmoAbortTreatment_Label>
 	<LOHASMedPod_CommandGizmoAbortTreatment_Desc>Abort the ongoing treatment and discharge the patient.</LOHASMedPod_CommandGizmoAbortTreatment_Desc>
 	<LOHASMedPod_CommandGizmoDisabled_MedPodInUse>{0} is in use.</LOHASMedPod_CommandGizmoDisabled_MedPodInUse>
 	<LOHASMedPod_CommandGizmoDisabled_PatientReceivingTreatment>{0} is currently receiving treatment in {1}.</LOHASMedPod_CommandGizmoDisabled_PatientReceivingTreatment>
 	<LOHASMedPod_Message_TreatmentComplete>{0} has been fully treated.</LOHASMedPod_Message_TreatmentComplete>
 	<LOHASMedPod_Message_TreatmentInterrupted>Treatment of {0} was interrupted.</LOHASMedPod_Message_TreatmentInterrupted>
+	<LOHASMedPod_Message_VisitorFeePaid>{0}'s visitor treatment settled: consumed {1} grid nutrition and paid you {2} silver.</LOHASMedPod_Message_VisitorFeePaid>
+	<LOHASMedPod_Message_VisitorFeeNoNutrition>{0}'s visitor treatment settled, but grid nutrition was insufficient: no nutrition consumed and no silver paid.</LOHASMedPod_Message_VisitorFeeNoNutrition>
 	<LOHASMedPod_Letter_TraitRemoved_Label>{0}: trait removed</LOHASMedPod_Letter_TraitRemoved_Label>
 	<LOHASMedPod_Letter_TraitRemoved_Desc>{PAWN} has been cured of the following traits:</LOHASMedPod_Letter_TraitRemoved_Desc>
 	<!-- DreamPod -->

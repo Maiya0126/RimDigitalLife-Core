@@ -13,13 +13,15 @@
 	<LOHASMedPod_FloatMenu_PatientWithTraitNotAllowed>（特性{0}无法治疗）</LOHASMedPod_FloatMenu_PatientWithTraitNotAllowed>
 	<LOHASMedPod_FloatMenu_RaceNotAllowed>（无法治疗{0}）</LOHASMedPod_FloatMenu_RaceNotAllowed>
 	<LOHASMedPod_CommandGizmoAllowGuests_Label>允许访客使用</LOHASMedPod_CommandGizmoAllowGuests_Label>
-	<LOHASMedPod_CommandGizmoAllowGuests_Desc>允许非殖民者的访客使用此舱体接受治疗。</LOHASMedPod_CommandGizmoAllowGuests_Desc>
+	<LOHASMedPod_CommandGizmoAllowGuests_Desc>允许非殖民者的访客使用此舱体接受治疗。访客治疗结束后按治疗量扣除同电网营养，并按消耗的营养向您支付银币、提高访客派系好感。</LOHASMedPod_CommandGizmoAllowGuests_Desc>
 	<LOHASMedPod_CommandGizmoAbortTreatment_Label>中止治疗</LOHASMedPod_CommandGizmoAbortTreatment_Label>
 	<LOHASMedPod_CommandGizmoAbortTreatment_Desc>中止当前治疗并将病人送出舱体。</LOHASMedPod_CommandGizmoAbortTreatment_Desc>
 	<LOHASMedPod_CommandGizmoDisabled_MedPodInUse>{0}正在使用中。</LOHASMedPod_CommandGizmoDisabled_MedPodInUse>
 	<LOHASMedPod_CommandGizmoDisabled_PatientReceivingTreatment>{0}正在{1}接受治疗。</LOHASMedPod_CommandGizmoDisabled_PatientReceivingTreatment>
 	<LOHASMedPod_Message_TreatmentComplete>{0}已完全康复。</LOHASMedPod_Message_TreatmentComplete>
 	<LOHASMedPod_Message_TreatmentInterrupted>{0}的治疗被中断。</LOHASMedPod_Message_TreatmentInterrupted>
+	<LOHASMedPod_Message_VisitorFeePaid>{0}的访客治疗已结算：消耗电网营养{1}，向您支付{2}银币。</LOHASMedPod_Message_VisitorFeePaid>
+	<LOHASMedPod_Message_VisitorFeeNoNutrition>{0}的访客治疗已结算，但电网营养不足，未扣除营养，也未支付银币。</LOHASMedPod_Message_VisitorFeeNoNutrition>
 	<LOHASMedPod_Letter_TraitRemoved_Label>{0}：特性已移除</LOHASMedPod_Letter_TraitRemoved_Label>
 	<LOHASMedPod_Letter_TraitRemoved_Desc>{PAWN}已被治愈以下特性：</LOHASMedPod_Letter_TraitRemoved_Desc>
 	<!-- 睡眠舱 -->
