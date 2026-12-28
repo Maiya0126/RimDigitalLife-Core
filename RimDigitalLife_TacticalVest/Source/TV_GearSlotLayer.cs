@@ -7,7 +7,7 @@ namespace RimDigitalLife.TacticalVest
 {
     /// <summary>
     /// 悬浮装备绘制层。常驻悬浮件都在小人图层之下，睡眠、卧床或倒地时护理与康复套件改由 RenderPawnAt 后置补画在小人图层之前。
-    /// 飞行单元以脚下圆盘贴脚并跟随悬浮，货箱按朝向悬浮在背后，斩击臂在右、电磁打击臂在左，
+    /// 飞行单元以脚下圆盘贴脚并跟随悬浮，货箱按朝向悬浮在背后，电磁打击臂在右手、斩击臂在左手，
     /// 悬浮炮箱在右后、掩体投射器箱在左后；三组辅助套件与力场投射器共四个单元在身后沿椭圆轨道绕圈。
     /// </summary>
     public class TV_GearSlotLayer : MapDrawLayer
@@ -285,8 +285,8 @@ namespace RimDigitalLife.TacticalVest
                 if (equipped.def == TVDefOf.TV_Hediff_BladeArm && !bladeDrawn)
                 {
                     bladeDrawn = true;
-                    // 朝西时镜头看到的是左侧，右侧斩击臂藏在背后，不绘制避免穿帮
-                    if (rot == Rot4.West) continue;
+                    // 斩击臂是左手：朝东时镜头看到右侧（电磁打击臂），左侧斩击臂藏在背后不绘制
+                    if (rot == Rot4.East) continue;
                     HediffComp_ArmWeapon armComp = FindArmComp(pawn, TVDefOf.TV_Hediff_BladeArm);
                     if (armComp != null && armComp.Swinging)
                     {
@@ -305,8 +305,8 @@ namespace RimDigitalLife.TacticalVest
                 else if (equipped.def == TVDefOf.TV_Hediff_EMPArm && !empDrawn)
                 {
                     empDrawn = true;
-                    // 朝东时镜头看到的是右侧，左侧电磁打击臂藏在背后，不绘制避免穿帮
-                    if (rot == Rot4.East) continue;
+                    // 电磁打击臂是右手：朝西时镜头看到左侧（斩击臂），右侧电磁打击臂藏在背后不绘制
+                    if (rot == Rot4.West) continue;
                     HediffComp_ArmWeapon armComp = FindArmComp(pawn, TVDefOf.TV_Hediff_EMPArm);
                     if (armComp != null && armComp.Swinging)
                     {
@@ -325,13 +325,13 @@ namespace RimDigitalLife.TacticalVest
             }
         }
 
-        /// <summary>侧面只绘制朝向镜头一侧的专用侧视贴图：朝东用右侧斩击臂，朝西用左侧电磁打击臂镜像向前的侧视图。</summary>
+        /// <summary>侧面只绘制朝向镜头一侧的专用侧视贴图：朝东看见右手电磁打击臂，朝西看见左手斩击臂。</summary>
         private static void DrawArmGraphic(Pawn pawn, ThingDef itemDef, bool isBlade, Vector3 pos, float scale, float rotation)
         {
             Rot4 rot = pawn != null ? pawn.Rotation : Rot4.South;
             string sideTex = null;
-            if (rot == Rot4.East && isBlade) sideTex = "TV/TV_Equip_BladeArm_East";
-            else if (rot == Rot4.West && !isBlade) sideTex = "TV/TV_Equip_EMPArm_West";
+            if (rot == Rot4.East && !isBlade) sideTex = "TV/TV_Equip_EMPArm_East";
+            else if (rot == Rot4.West && isBlade) sideTex = "TV/TV_Equip_BladeArm_West";
             if (sideTex != null)
             {
                 Graphic custom = GetCustomGraphic(sideTex, scale, itemDef != null && itemDef.graphic != null ? itemDef.graphic.Shader : null);
@@ -355,7 +355,9 @@ namespace RimDigitalLife.TacticalVest
             {
                 return new Vector3(basePos.x + SideArmRearOffset, basePos.y + BigArmY + bob, basePos.z + SideArmNearOffset);
             }
-            return new Vector3(basePos.x + (isBlade ? BigArmX : -BigArmX), basePos.y + BigArmY + bob, basePos.z + BigArmZ);
+            // 正面朝南时镜头看到小人正面，斩击臂（左手）在屏幕右侧；朝北从背后看，电磁打击臂（右手）在屏幕右侧
+            bool bladeOnRight = rot != Rot4.North;
+            return new Vector3(basePos.x + ((isBlade == bladeOnRight) ? BigArmX : -BigArmX), basePos.y + BigArmY + bob, basePos.z + BigArmZ);
         }
 
         private static void DrawColumnsOverlay(Pawn pawn, Vector3 basePos, HediffComp_GearSlots comp)

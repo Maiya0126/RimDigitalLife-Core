@@ -374,7 +374,7 @@
     <selectable>true</selectable>
     <rotatable>false</rotatable>
     <graphicData>
-      <texPath>TV/TV_Equip_GameSuite</texPath>
+      <texPath>TV/TV_Equip_ResearchSuite</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>1.0</drawSize>
     </graphicData>
@@ -399,7 +399,7 @@
     <defName>TV_Equip_GameSuite_Held</defName>
     <label>floating entertainment suite</label>
     <graphicData>
-      <texPath>TV/TV_Equip_GameSuite_Held</texPath>
+      <texPath>TV/TV_Equip_ResearchSuite_Held</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>0.8</drawSize>
     </graphicData>
