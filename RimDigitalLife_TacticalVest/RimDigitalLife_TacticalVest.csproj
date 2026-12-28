@@ -150,6 +150,7 @@
     <Compile Include="Source\TVSettingsPanel.cs" />
     <Compile Include="Source\HediffComp_GameSuite.cs" />
     <Compile Include="Source\HediffComp_ArmWeapon.cs" />
+    <Compile Include="Source\FloatMenuOptionProvider_InstallSwaddleGear.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="About\About.xml" />

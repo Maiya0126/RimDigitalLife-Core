@@ -6,6 +6,8 @@
   <TV_Command_UnequipSlotDesc>把该槽位的悬浮装备收回背包，背包满时落在脚边。</TV_Command_UnequipSlotDesc>
   <TV_NoEquipInInventory>背包和附近没有可装备的悬浮装备。</TV_NoEquipInInventory>
   <TV_EquipFromNearby>{0}（附近）</TV_EquipFromNearby>
+  <TV_InstallGearToSwaddle>把{0}装进{1}的包被</TV_InstallGearToSwaddle>
+  <TV_InstallGearToSwaddleFailed>无法安装：请确认包被有空槽，且装备还在背包或附近。</TV_InstallGearToSwaddleFailed>
   <TV_Tip_Durability>耐久：{0} / {1}</TV_Tip_Durability>
   <TV_Tip_DeviceSync>已穿戴数码设备：{0} 件，研究速度 +{1}%</TV_Tip_DeviceSync>
   <TV_Tip_NeedSoother>持续维持需求：{0}</TV_Tip_NeedSoother>

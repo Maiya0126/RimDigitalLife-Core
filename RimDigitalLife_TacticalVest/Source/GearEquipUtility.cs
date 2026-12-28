@@ -39,6 +39,60 @@ namespace RimDigitalLife.TacticalVest
             return EquipThing(pawn, slot, itemDef, thing, false);
         }
 
+        /// <summary>由另一名小人从自己背包或身边地面取出装备，安装到目标小人（如婴儿包被）的空槽。</summary>
+        public static bool EquipFromProvider(Pawn provider, Pawn target, ThingDef itemDef)
+        {
+            if (provider == null || target == null || itemDef == null) return false;
+            if (itemDef.IsApparel) return false;
+            if (provider.Map == null || target.Map == null || provider.Map != target.Map) return false;
+            if (!provider.Spawned || !target.Spawned) return false;
+            if (provider.Position.DistanceTo(target.Position) > NearbyEquipRadius) return false;
+
+            HediffDef hediffDef;
+            if (!TVGearRegistry.TryGetHediff(itemDef, out hediffDef)) return false;
+
+            HediffComp_GearSlots targetComp = FindGearSlots(target);
+            if (targetComp == null) return false;
+            if (!targetComp.CategoryAllowed(hediffDef)) return false;
+            if (HediffComp_GearSlots.IsFootOnly(hediffDef) && targetComp.HasFootOnlyGear()) return false;
+            if (!CanEquip(target, itemDef)) return false;
+
+            targetComp.EnsureSlots();
+            GearSlot slot = null;
+            if (targetComp.slots != null)
+            {
+                for (int i = 0; i < targetComp.slots.Count; i++)
+                {
+                    if (targetComp.slots[i] != null && targetComp.slots[i].IsEmpty)
+                    {
+                        slot = targetComp.slots[i];
+                        break;
+                    }
+                }
+            }
+            if (slot == null) return false;
+
+            Thing thing = FindInventoryItem(provider, itemDef);
+            bool fromInventory = thing != null;
+            if (fromInventory)
+            {
+                provider.inventory.innerContainer.Remove(thing);
+            }
+            else
+            {
+                thing = FindNearbyItem(provider, itemDef, NearbyEquipRadius);
+                if (thing == null) return false;
+            }
+            return EquipThing(target, slot, itemDef, thing, fromInventory);
+        }
+
+        public static HediffComp_GearSlots FindGearSlots(Pawn pawn)
+        {
+            if (pawn == null || pawn.health == null || pawn.health.hediffSet == null) return null;
+            Hediff hediff = pawn.health.hediffSet.GetFirstHediffOfDef(TVDefOf.TV_Hediff_GearSlots, false);
+            return hediff != null ? HediffUtility.TryGetComp<HediffComp_GearSlots>(hediff) : null;
+        }
+
         public static Thing FindInventoryItem(Pawn pawn, ThingDef itemDef)
         {
             if (pawn == null || itemDef == null || pawn.inventory == null || pawn.inventory.innerContainer == null) return null;
