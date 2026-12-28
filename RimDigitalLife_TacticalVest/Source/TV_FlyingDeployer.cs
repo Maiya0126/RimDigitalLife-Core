@@ -161,6 +161,10 @@ namespace RimDigitalLife.TacticalVest
             {
                 delivered = GearEquipUtility.DeliverToPawn(target, hediff, quality, stuff, durability);
             }
+            if (delivered)
+            {
+                Messages.Message("TV_RecallSuccess".Translate(hediff.LabelCap), MessageTypeDefOf.PositiveEvent, false);
+            }
             if (!delivered && hediff != null)
             {
                 ThingDef itemDef = TVGearRegistry.ItemFor(hediff);

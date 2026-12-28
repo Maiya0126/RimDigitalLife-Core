@@ -39,6 +39,8 @@ namespace RimDigitalLife.TacticalVest
             quality = q;
             stuffDef = stuff;
             durability = dur;
+            // 部署态建筑默认没有派系，必须设为玩家派系，回收按钮才会出现在 Gizmo 中
+            SetFaction(Faction.OfPlayer);
         }
 
         public void AddDurability(float delta)
@@ -72,7 +74,8 @@ namespace RimDigitalLife.TacticalVest
             {
                 yield return g;
             }
-            if (Faction == Faction.OfPlayer && gearHediff != null)
+            // 旧存档里已部署的件 Faction 为空，也放开回收按钮；新部署的件会设为玩家派系
+            if ((Faction == Faction.OfPlayer || Faction == null) && gearHediff != null)
             {
                 Command_Action cmd = new Command_Action();
                 cmd.defaultLabel = "TV_Command_RecallGear".Translate();

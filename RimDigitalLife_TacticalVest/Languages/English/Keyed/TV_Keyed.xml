@@ -25,6 +25,7 @@
   <TV_Command_RecallGear>Recall</TV_Command_RecallGear>
   <TV_Command_RecallGearDesc>Fly this deployed gear back to the nearest wearer with a free slot.</TV_Command_RecallGearDesc>
   <TV_RecallNoWearer>No wearer with a free slot nearby.</TV_RecallNoWearer>
+  <TV_RecallSuccess>Recalled {0} into a floating gear slot.</TV_RecallSuccess>
   <TV_CoverCountdown>Cover: {0}s</TV_CoverCountdown>
   <TV_FootGearAlreadyEquipped>Another foot-mounted floating gear is already equipped.</TV_FootGearAlreadyEquipped>
   <TV_Command_FireFunnels>Fire cannon pods</TV_Command_FireFunnels>

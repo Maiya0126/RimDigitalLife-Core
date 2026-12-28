@@ -40,11 +40,12 @@ namespace RimDigitalLife.TacticalVest
         private const float BigArmZ = 0.06f;
         private const float ArmAngle = 7f;
         private const float BoxAngle = 5f;
-        // 侧面视角：只显示朝向镜头一侧的战斗臂，位置在身侧略靠后；两根柱子都收到身后
+        // 侧面视角：只显示朝向镜头一侧的战斗臂，位置在身侧略靠后；两根柱子都收到身后并前后错开
         private const float SideArmRearOffset = 0.42f;
         private const float SideArmNearOffset = -0.10f;
-        private const float SideColumnBackOffset = 0.78f;
-        private const float SideColumnSpreadZ = 0.30f;
+        private const float SideColumnNearBack = 0.62f;
+        private const float SideColumnFarBack = 1.12f;
+        private const float SideColumnSpreadZ = 0.18f;
 
         private static readonly Dictionary<string, Graphic> ScaledGraphics = new Dictionary<string, Graphic>();
         private static Material fxGlowMat;
@@ -166,8 +167,8 @@ namespace RimDigitalLife.TacticalVest
                 {
                     if (carryDrawn) continue;
                     carryDrawn = true;
-                    // 朝北时货箱在正面可见的背上，由 PawnRenderer 渲染后补画；其余朝向走本层，置于小人身后或侧后方
-                    if (pawn.Spawned && rot != Rot4.South && rot != Rot4.East && rot != Rot4.West) continue;
+                    // 已生成的小人由 RenderPawnAt 前/后置分朝向补画（前置盖在小人身后，朝北后置盖在背上）；这里只为飞行中的小人保留补画
+                    if (pawn.Spawned) continue;
                     Vector3 carryPos = CarryPos(basePos, rot, BobFor(pawn, ticks, 0, HoverPeriodTicks, HoverBobAmplitude));
                     string suffix = rot == Rot4.North ? "North" : rot == Rot4.West ? "West" : rot == Rot4.East ? "East" : "South";
                     AddItem(items, ref order, carryPos.z, carryPos, itemDef, CarryScale, "TV/TV_Equip_CarryRack_" + suffix);
@@ -240,6 +241,42 @@ namespace RimDigitalLife.TacticalVest
             }
         }
 
+        /// <summary>小人渲染前补画正面与侧面的悬浮货箱，使用与普通贴图相同的 AlphaTest 队列，确保会被随后绘制的小人遮住。</summary>
+        public static void DrawCarryPodUnderlay(Pawn pawn, Vector3 basePos)
+        {
+            if (pawn == null || !pawn.Spawned || pawn.Map == null || Find.CurrentMap != pawn.Map) return;
+            if (pawn.health == null || pawn.health.hediffSet == null || IsGearHidden(pawn)) return;
+            if (IsRestingOrSleeping(pawn)) return;
+            Rot4 rot = pawn.Rotation;
+            if (rot == Rot4.North) return;
+
+            HediffComp_GearSlots comp = FindGearSlotsComp(pawn);
+            if (comp == null || comp.slots == null) return;
+            for (int i = 0; i < comp.slots.Count; i++)
+            {
+                GearSlot slot = comp.slots[i];
+                if (slot == null || slot.IsEmpty) continue;
+                Hediff equipped = slot.EquipHediff;
+                if (equipped == null || equipped.def != TVDefOf.TV_Hediff_CarryRack) continue;
+
+                ThingDef itemDef = TVGearRegistry.ItemFor(equipped.def);
+                if (itemDef == null || itemDef.graphic == null) return;
+                float ticks = GenTicks.TicksAbs;
+                Vector3 carryPos = CarryPos(basePos, rot, BobFor(pawn, ticks, 0, HoverPeriodTicks, HoverBobAmplitude));
+                string suffix = rot == Rot4.West ? "West" : rot == Rot4.East ? "East" : "South";
+                Graphic custom = GetCustomGraphic("TV/TV_Equip_CarryRack_" + suffix, CarryScale);
+                if (custom != null)
+                {
+                    custom.DrawFromDef(carryPos, Rot4.North, itemDef, 0f);
+                }
+                else
+                {
+                    DrawScaled(itemDef, carryPos, CarryScale, 0f);
+                }
+                return;
+            }
+        }
+
         /// <summary>小人渲染完成后补画主要悬浮件：朝北时柱子最高并遮住货箱，其他朝向两臂最前；休息时改画护理与康复套件。</summary>
         public static void DrawCarryPodOverlay(Pawn pawn, Vector3 basePos)
         {
@@ -299,7 +336,7 @@ namespace RimDigitalLife.TacticalVest
                         float bob = BobFor(pawn, ticks, 0, 112f, 0.05f);
                         float sway = Mathf.Sin((ticks + pawn.thingIDNumber * 31f) / 96f * Mathf.PI * 2f) * 2.5f;
                         Vector3 armPos = ArmPosition(pawn, basePos, true, bob);
-                        DrawScaled(itemDef, armPos, BigArmScale, ArmAngle + sway);
+                        DrawArmGraphic(pawn, itemDef, true, armPos, BigArmScale, ArmAngle + sway);
                     }
                 }
                 else if (equipped.def == TVDefOf.TV_Hediff_EMPArm && !empDrawn)
@@ -319,10 +356,29 @@ namespace RimDigitalLife.TacticalVest
                         float bob = BobFor(pawn, ticks, 47, 134f, 0.055f);
                         float sway = Mathf.Sin((ticks + pawn.thingIDNumber * 67f) / 118f * Mathf.PI * 2f) * 2.5f;
                         Vector3 armPos = ArmPosition(pawn, basePos, false, bob);
-                        DrawScaled(itemDef, armPos, BigArmScale, -ArmAngle - sway);
+                        DrawArmGraphic(pawn, itemDef, false, armPos, BigArmScale, -ArmAngle - sway);
                     }
                 }
             }
+        }
+
+        /// <summary>侧面只绘制朝向镜头一侧的专用侧视贴图：朝东用右侧斩击臂，朝西用左侧电磁打击臂镜像向前的侧视图。</summary>
+        private static void DrawArmGraphic(Pawn pawn, ThingDef itemDef, bool isBlade, Vector3 pos, float scale, float rotation)
+        {
+            Rot4 rot = pawn != null ? pawn.Rotation : Rot4.South;
+            string sideTex = null;
+            if (rot == Rot4.East && isBlade) sideTex = "TV/TV_Equip_BladeArm_East";
+            else if (rot == Rot4.West && !isBlade) sideTex = "TV/TV_Equip_EMPArm_West";
+            if (sideTex != null)
+            {
+                Graphic custom = GetCustomGraphic(sideTex, scale);
+                if (custom != null)
+                {
+                    custom.DrawFromDef(pos, Rot4.North, itemDef, rotation);
+                    return;
+                }
+            }
+            DrawScaled(itemDef, pos, scale, rotation);
         }
 
         private static Vector3 ArmPosition(Pawn pawn, Vector3 basePos, bool isBlade, float bob)
@@ -379,8 +435,9 @@ namespace RimDigitalLife.TacticalVest
             Rot4 rot = pawn != null ? pawn.Rotation : Rot4.South;
             if (rot == Rot4.East || rot == Rot4.West)
             {
-                // 侧面时两根柱子都移到小人身后，沿纵深错开，不再站在身前
-                float rearX = rot == Rot4.East ? -SideColumnBackOffset : SideColumnBackOffset;
+                // 侧面时两根柱子都移到身后，一根靠近背后、一根更靠后并上下错开，避免竖着叠成一根
+                float dir = rot == Rot4.East ? -1f : 1f;
+                float rearX = dir * (isCover ? SideColumnNearBack : SideColumnFarBack);
                 float spreadZ = isCover ? -SideColumnSpreadZ : SideColumnSpreadZ;
                 return new Vector3(basePos.x + rearX, basePos.y + BigBoxY + bob, basePos.z + spreadZ);
             }
@@ -507,7 +564,7 @@ namespace RimDigitalLife.TacticalVest
             ThingDef armDef = TVGearRegistry.ItemFor(isBlade ? TVDefOf.TV_Hediff_BladeArm : TVDefOf.TV_Hediff_EMPArm);
             if (armDef != null && armDef.graphic != null)
             {
-                DrawScaled(armDef, armPos + lunge, armScale, rotation);
+                DrawArmGraphic(pawn, armDef, isBlade, armPos + lunge, armScale, rotation);
             }
 
             Vector3 targetWorld = target;
@@ -734,7 +791,7 @@ namespace RimDigitalLife.TacticalVest
             Graphic cached;
             if (ScaledGraphics.TryGetValue(key, out cached) && cached != null) return cached;
             if (ContentFinder<Texture2D>.Get(texPath, false) == null) return null;
-            Graphic baseGraphic = GraphicDatabase.Get<Graphic_Single>(texPath, ShaderDatabase.Transparent);
+            Graphic baseGraphic = GraphicDatabase.Get<Graphic_Single>(texPath, ShaderDatabase.Cutout);
             if (baseGraphic == null) return null;
             Graphic graphic = baseGraphic.GetCopy(baseGraphic.drawSize * scale);
             ScaledGraphics[key] = graphic;
