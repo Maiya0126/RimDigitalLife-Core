@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using RimWorld;
 using Verse;
 
@@ -230,7 +229,18 @@ namespace RimDigitalLife.TacticalVest
                 if (itemDef == null || itemDef.IsApparel) continue;
                 if (!CategoryAllowed(pair.Value)) continue;
                 if (IsFootOnly(pair.Value) && HasFootOnlyGear()) continue;
-                if (!pawn.inventory.innerContainer.Any((Thing t) => t.def == itemDef)) continue;
+                ThingOwner<Thing> container = pawn.inventory.innerContainer;
+                bool hasItem = false;
+                for (int i = 0; i < container.Count; i++)
+                {
+                    Thing item = container[i];
+                    if (item != null && item.def == itemDef)
+                    {
+                        hasItem = true;
+                        break;
+                    }
+                }
+                if (!hasItem) continue;
                 ThingDef captured = itemDef;
                 options.Add(new FloatMenuOption(captured.LabelCap, delegate { GearEquipUtility.EquipFromInventory(pawn, target, captured); }));
             }

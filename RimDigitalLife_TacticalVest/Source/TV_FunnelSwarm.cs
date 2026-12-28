@@ -38,7 +38,7 @@ namespace RimDigitalLife.TacticalVest
         private static Material beamMidMat;
         private static Material beamCoreMat;
         private static Material hitMat;
-        private static readonly Dictionary<string, Graphic> PetalGraphicCache = new Dictionary<string, Graphic>();
+        private static Graphic pulsePetalGraphic;
 
         private class PetalState : IExposable
         {
@@ -178,20 +178,20 @@ namespace RimDigitalLife.TacticalVest
             }
 
             bool anyActive = false;
+            Vector3 boxPos = TV_GearSlotLayer.GetFunnelBoxPos(owner);
             for (int i = 0; i < petalStates.Count; i++)
             {
                 PetalState state = petalStates[i];
                 if (state.beamAge < 999) state.beamAge++;
                 if (state.hitAge < 999) state.hitAge++;
-                TickPetal(state);
+                TickPetal(state, boxPos);
                 if (state.phase != PhaseDone) anyActive = true;
             }
             if (!anyActive) Destroy(DestroyMode.Vanish);
         }
 
-        private void TickPetal(PetalState state)
+        private void TickPetal(PetalState state, Vector3 boxPos)
         {
-            Vector3 boxPos = TV_GearSlotLayer.GetFunnelBoxPos(owner);
             switch (state.phase)
             {
                 case PhaseWaiting:
@@ -395,8 +395,9 @@ namespace RimDigitalLife.TacticalVest
             if (petalStates == null || petalStates.Count == 0) return;
 
             Graphic normalGraphic = def.graphic;
-            Graphic pulseGraphic = GetPetalGraphic(1.06f);
+            Graphic pulseGraphic = GetPulsePetalGraphic();
             float now = GenTicks.TicksAbs;
+            Vector3 ownBoxPos = TV_GearSlotLayer.GetFunnelBoxPos(owner);
 
             for (int i = 0; i < petalStates.Count; i++)
             {
@@ -412,7 +413,7 @@ namespace RimDigitalLife.TacticalVest
                 }
                 else if (state.phase == PhaseFlying || state.phase == PhaseReturning)
                 {
-                    Vector3 dest = state.phase == PhaseFlying ? state.flightEnd : TV_GearSlotLayer.GetFunnelBoxPos(owner);
+                    Vector3 dest = state.phase == PhaseFlying ? state.flightEnd : ownBoxPos;
                     yaw = PetalYaw(state.pos, dest);
                 }
                 else
@@ -443,17 +444,13 @@ namespace RimDigitalLife.TacticalVest
             }
         }
 
-        private static Graphic GetPetalGraphic(float scale)
+        private static Graphic GetPulsePetalGraphic()
         {
-            string key = scale.ToString("F2");
-            Graphic graphic;
-            if (PetalGraphicCache.TryGetValue(key, out graphic) && graphic != null) return graphic;
+            if (pulsePetalGraphic != null) return pulsePetalGraphic;
             ThingDef swarmDef = TVDefOf.TV_FunnelSwarm;
             if (swarmDef == null || swarmDef.graphic == null) return null;
-            if (Mathf.Approximately(scale, 1f)) return swarmDef.graphic;
-            graphic = swarmDef.graphic.GetCopy(swarmDef.graphic.drawSize * scale);
-            PetalGraphicCache[key] = graphic;
-            return graphic;
+            pulsePetalGraphic = swarmDef.graphic.GetCopy(swarmDef.graphic.drawSize * 1.06f);
+            return pulsePetalGraphic;
         }
 
         private static Material EnsureMaterial(ref Material mat, Color color)

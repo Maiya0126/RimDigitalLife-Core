@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
@@ -46,7 +47,9 @@ namespace RimDigitalLife.TacticalVest
         private const float SideColumnNearBack = 0.78f;
         private const float SideColumnFarBack = 1.28f;
 
-        private static readonly Dictionary<string, Graphic> ScaledGraphics = new Dictionary<string, Graphic>();
+        private static readonly List<RenderItem> RenderItems = new List<RenderItem>(16);
+        private static readonly Dictionary<ThingDef, Dictionary<int, Graphic>> ScaledDefGraphics = new Dictionary<ThingDef, Dictionary<int, Graphic>>();
+        private static readonly Dictionary<CustomGraphicKey, Graphic> CustomGraphics = new Dictionary<CustomGraphicKey, Graphic>();
         private static Material fxGlowMat;
 
         private enum AuxUnit
@@ -57,7 +60,37 @@ namespace RimDigitalLife.TacticalVest
             FieldProjector = 3,
         }
 
-        private class RenderItem
+        private struct CustomGraphicKey : IEquatable<CustomGraphicKey>
+        {
+            public string texPath;
+            public int scale;
+            public string shaderName;
+
+            public bool Equals(CustomGraphicKey other)
+            {
+                return scale == other.scale
+                    && string.Equals(texPath, other.texPath, StringComparison.Ordinal)
+                    && string.Equals(shaderName, other.shaderName, StringComparison.Ordinal);
+            }
+
+            public override bool Equals(object obj)
+            {
+                return obj is CustomGraphicKey && Equals((CustomGraphicKey)obj);
+            }
+
+            public override int GetHashCode()
+            {
+                unchecked
+                {
+                    int hash = texPath != null ? StringComparer.Ordinal.GetHashCode(texPath) : 0;
+                    hash = hash * 397 ^ scale;
+                    hash = hash * 397 ^ (shaderName != null ? StringComparer.Ordinal.GetHashCode(shaderName) : 0);
+                    return hash;
+                }
+            }
+        }
+
+        private struct RenderItem
         {
             public float depth;
             public int order;
@@ -116,19 +149,11 @@ namespace RimDigitalLife.TacticalVest
         private static void DrawPawnGear(Pawn pawn, Vector3 basePos)
         {
             if (pawn == null || pawn.health == null || pawn.health.hediffSet == null) return;
+            HediffComp_GearSlots comp = FindGearSlotsComp(pawn);
+            if (comp == null || comp.slots == null) return;
             if (IsGearHidden(pawn)) return;
             // 睡眠、卧床或倒地时只保留护理与康复套件，并由 RenderPawnAt 后置补画到小人图层之前
             if (IsRestingOrSleeping(pawn)) return;
-
-            HediffComp_GearSlots comp = null;
-            List<Hediff> hediffs = pawn.health.hediffSet.hediffs;
-            for (int i = 0; i < hediffs.Count; i++)
-            {
-                if (hediffs[i] == null || hediffs[i].def != TVDefOf.TV_Hediff_GearSlots) continue;
-                comp = HediffUtility.TryGetComp<HediffComp_GearSlots>(hediffs[i]);
-                break;
-            }
-            if (comp == null || comp.slots == null) return;
 
             int count = comp.slots.Count;
             if (count <= 0) return;
@@ -143,7 +168,8 @@ namespace RimDigitalLife.TacticalVest
             bool hasCare = false, hasRecovery = false;
             List<HediffDef> fallbackAux = null;
 
-            List<RenderItem> items = new List<RenderItem>();
+            List<RenderItem> items = RenderItems;
+            items.Clear();
             int order = 0;
 
             for (int i = 0; i < count; i++)
@@ -170,8 +196,7 @@ namespace RimDigitalLife.TacticalVest
                     if (rot == Rot4.South) continue;
                     if (rot == Rot4.North && pawn.Spawned) continue;
                     Vector3 carryPos = CarryPos(basePos, rot, BobFor(pawn, ticks, 0, HoverPeriodTicks, HoverBobAmplitude));
-                    string suffix = rot == Rot4.North ? "North" : rot == Rot4.West ? "West" : rot == Rot4.East ? "East" : "South";
-                    AddItem(items, ref order, carryPos.z, carryPos, itemDef, CarryScale, "TV/TV_Equip_CarryRack_" + suffix);
+                    AddItem(items, ref order, carryPos.z, carryPos, itemDef, CarryScale, CarryTexPath(rot));
                     continue;
                 }
 
@@ -245,15 +270,15 @@ namespace RimDigitalLife.TacticalVest
         public static void DrawCarryPodOverlay(Pawn pawn, Vector3 basePos)
         {
             if (pawn == null || !pawn.Spawned || pawn.Map == null || Find.CurrentMap != pawn.Map) return;
-            if (pawn.health == null || pawn.health.hediffSet == null || IsGearHidden(pawn)) return;
+            if (pawn.health == null || pawn.health.hediffSet == null) return;
+            HediffComp_GearSlots comp = FindGearSlotsComp(pawn);
+            if (comp == null || comp.slots == null) return;
+            if (IsGearHidden(pawn)) return;
             if (IsRestingOrSleeping(pawn))
             {
                 DrawRestingCareOverlay(pawn, basePos);
                 return;
             }
-
-            HediffComp_GearSlots comp = FindGearSlotsComp(pawn);
-            if (comp == null || comp.slots == null) return;
 
             if (pawn.Rotation == Rot4.North)
             {
@@ -695,15 +720,24 @@ namespace RimDigitalLife.TacticalVest
 
         private static void AddItem(List<RenderItem> items, ref int order, float depth, Vector3 pos, ThingDef itemDef, float scale, string customTexPath, float rotation = 0f)
         {
-            RenderItem item = new RenderItem();
-            item.depth = depth;
-            item.order = order++;
-            item.pos = pos;
-            item.itemDef = itemDef;
-            item.scale = scale;
-            item.customTexPath = customTexPath;
-            item.rotation = rotation;
-            items.Add(item);
+            items.Add(new RenderItem
+            {
+                depth = depth,
+                order = order++,
+                pos = pos,
+                itemDef = itemDef,
+                scale = scale,
+                customTexPath = customTexPath,
+                rotation = rotation
+            });
+        }
+
+        private static string CarryTexPath(Rot4 rot)
+        {
+            if (rot == Rot4.North) return "TV/TV_Equip_CarryRack_North";
+            if (rot == Rot4.West) return "TV/TV_Equip_CarryRack_West";
+            if (rot == Rot4.East) return "TV/TV_Equip_CarryRack_East";
+            return "TV/TV_Equip_CarryRack_South";
         }
 
         private static float BobFor(Pawn pawn, float ticks, int seed, float period, float amplitude)
@@ -739,9 +773,15 @@ namespace RimDigitalLife.TacticalVest
         private static Graphic ScaledGraphic(ThingDef itemDef, float scale)
         {
             if (itemDef == null || itemDef.graphic == null) return null;
-            string key = itemDef.defName + "|" + scale.ToString("F2");
+            int scaleKey = Mathf.RoundToInt(scale * 100f);
+            Dictionary<int, Graphic> perDef;
+            if (!ScaledDefGraphics.TryGetValue(itemDef, out perDef))
+            {
+                perDef = new Dictionary<int, Graphic>();
+                ScaledDefGraphics[itemDef] = perDef;
+            }
             Graphic cached;
-            if (ScaledGraphics.TryGetValue(key, out cached) && cached != null) return cached;
+            if (perDef.TryGetValue(scaleKey, out cached) && cached != null) return cached;
             Graphic graphic;
             if (scale == 1f)
             {
@@ -757,7 +797,7 @@ namespace RimDigitalLife.TacticalVest
                 }
                 graphic = source.GetCopy(source.drawSize * scale);
             }
-            ScaledGraphics[key] = graphic;
+            perDef[scaleKey] = graphic;
             return graphic;
         }
 
@@ -765,29 +805,29 @@ namespace RimDigitalLife.TacticalVest
         {
             if (string.IsNullOrEmpty(texPath)) return null;
             Shader useShader = shader != null ? shader : ShaderDatabase.Cutout;
-            string key = texPath + "|" + scale.ToString("F2") + "|" + useShader.name;
+            CustomGraphicKey key = new CustomGraphicKey
+            {
+                texPath = texPath,
+                scale = Mathf.RoundToInt(scale * 100f),
+                shaderName = useShader.name
+            };
             Graphic cached;
-            if (ScaledGraphics.TryGetValue(key, out cached) && cached != null) return cached;
+            if (CustomGraphics.TryGetValue(key, out cached) && cached != null) return cached;
             if (ContentFinder<Texture2D>.Get(texPath, false) == null) return null;
             Graphic baseGraphic = GraphicDatabase.Get<Graphic_Single>(texPath, useShader);
             if (baseGraphic == null) return null;
             Graphic graphic = baseGraphic.GetCopy(baseGraphic.drawSize * scale);
-            ScaledGraphics[key] = graphic;
+            CustomGraphics[key] = graphic;
             return graphic;
         }
 
         /// <summary>死亡、被搬运、游泳或洗澡等状态时隐藏悬浮装备。</summary>
         private static bool IsGearHidden(Pawn pawn)
         {
+            if (pawn == null) return false;
             if (pawn.Dead || pawn.CarriedBy != null) return true;
             if (pawn.Swimming) return true;
-            JobDef jobDef = pawn.CurJobDef;
-            if (jobDef != null && !string.IsNullOrEmpty(jobDef.defName))
-            {
-                string name = jobDef.defName.ToLowerInvariant();
-                if (name.Contains("bath") || name.Contains("shower") || name.Contains("wash")) return true;
-            }
-            return false;
+            return JobDefNameContains(pawn.CurJobDef, "bath", "shower", "wash");
         }
 
         /// <summary>倒地、卧床、睡觉或休息中。此时只显示仍持续生效的护理与康复套件。</summary>
@@ -797,12 +837,17 @@ namespace RimDigitalLife.TacticalVest
             if (pawn.Downed) return true;
             if (PawnUtility.GetPosture(pawn) != PawnPosture.Standing) return true;
             if (pawn.jobs != null && pawn.jobs.curDriver != null && pawn.jobs.curDriver.asleep) return true;
-            JobDef jobDef = pawn.CurJobDef;
-            if (jobDef != null && !string.IsNullOrEmpty(jobDef.defName))
-            {
-                string name = jobDef.defName.ToLowerInvariant();
-                if (name.Contains("sleep") || name.Contains("rest") || name.Contains("laydown") || name.Contains("bed")) return true;
-            }
+            return JobDefNameContains(pawn.CurJobDef, "sleep", "rest", "laydown", "bed");
+        }
+
+        private static bool JobDefNameContains(JobDef jobDef, string a, string b = null, string c = null, string d = null)
+        {
+            if (jobDef == null || string.IsNullOrEmpty(jobDef.defName)) return false;
+            string name = jobDef.defName;
+            if (name.IndexOf(a, StringComparison.OrdinalIgnoreCase) >= 0) return true;
+            if (b != null && name.IndexOf(b, StringComparison.OrdinalIgnoreCase) >= 0) return true;
+            if (c != null && name.IndexOf(c, StringComparison.OrdinalIgnoreCase) >= 0) return true;
+            if (d != null && name.IndexOf(d, StringComparison.OrdinalIgnoreCase) >= 0) return true;
             return false;
         }
     }
