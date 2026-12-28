@@ -39,58 +39,91 @@ namespace RimDigitalLife.TacticalVest
             return EquipThing(pawn, slot, itemDef, thing, false);
         }
 
-        /// <summary>由另一名小人从自己背包或身边地面取出装备，安装到目标小人（如婴儿包被）的空槽。</summary>
-        public static bool EquipFromProvider(Pawn provider, Pawn target, ThingDef itemDef)
+        /// <summary>殖民地有可用的护理或康复悬浮套件时，自动装进婴儿包被的空槽。</summary>
+        public static bool AutoEquipSwaddleCare(Pawn pawn, HediffComp_GearSlots comp)
         {
-            if (provider == null || target == null || itemDef == null) return false;
-            if (itemDef.IsApparel) return false;
-            if (provider.Map == null || target.Map == null || provider.Map != target.Map) return false;
-            if (!provider.Spawned || !target.Spawned) return false;
-            if (provider.Position.DistanceTo(target.Position) > NearbyEquipRadius) return false;
+            if (pawn == null || comp == null) return false;
+            if (pawn.Map == null || !pawn.Spawned) return false;
+            if (pawn.health == null || pawn.health.hediffSet == null) return false;
+            comp.EnsureSlots();
+            if (!comp.HasFreeSlot) return false;
 
-            HediffDef hediffDef;
-            if (!TVGearRegistry.TryGetHediff(itemDef, out hediffDef)) return false;
-
-            HediffComp_GearSlots targetComp = FindGearSlots(target);
-            if (targetComp == null) return false;
-            if (!targetComp.CategoryAllowed(hediffDef)) return false;
-            if (HediffComp_GearSlots.IsFootOnly(hediffDef) && targetComp.HasFootOnlyGear()) return false;
-            if (!CanEquip(target, itemDef)) return false;
-
-            targetComp.EnsureSlots();
-            GearSlot slot = null;
-            if (targetComp.slots != null)
+            bool installed = false;
+            foreach (KeyValuePair<ThingDef, HediffDef> pair in TVGearRegistry.ItemToHediff)
             {
-                for (int i = 0; i < targetComp.slots.Count; i++)
-                {
-                    if (targetComp.slots[i] != null && targetComp.slots[i].IsEmpty)
-                    {
-                        slot = targetComp.slots[i];
-                        break;
-                    }
-                }
-            }
-            if (slot == null) return false;
+                ThingDef itemDef = pair.Key;
+                HediffDef hediffDef = pair.Value;
+                if (itemDef == null || itemDef.IsApparel) continue;
+                if (TVGearRegistry.CategoryOf(hediffDef) != "care") continue;
+                if (!comp.CategoryAllowed(hediffDef)) continue;
+                if (IsEquipped(comp, hediffDef)) continue;
 
-            Thing thing = FindInventoryItem(provider, itemDef);
-            bool fromInventory = thing != null;
-            if (fromInventory)
-            {
-                provider.inventory.innerContainer.Remove(thing);
+                GearSlot slot = FindFreeSlot(comp);
+                if (slot == null) break;
+                if (!CanEquip(pawn, itemDef)) continue;
+
+                ThingOwner<Thing> owner;
+                Thing thing = FindColonyCareItem(pawn, itemDef, out owner);
+                if (thing == null) continue;
+
+                if (owner != null) owner.Remove(thing);
+                if (EquipThing(pawn, slot, itemDef, thing, owner != null)) installed = true;
             }
-            else
-            {
-                thing = FindNearbyItem(provider, itemDef, NearbyEquipRadius);
-                if (thing == null) return false;
-            }
-            return EquipThing(target, slot, itemDef, thing, fromInventory);
+            return installed;
         }
 
-        public static HediffComp_GearSlots FindGearSlots(Pawn pawn)
+        private static bool IsEquipped(HediffComp_GearSlots comp, HediffDef hediffDef)
         {
-            if (pawn == null || pawn.health == null || pawn.health.hediffSet == null) return null;
-            Hediff hediff = pawn.health.hediffSet.GetFirstHediffOfDef(TVDefOf.TV_Hediff_GearSlots, false);
-            return hediff != null ? HediffUtility.TryGetComp<HediffComp_GearSlots>(hediff) : null;
+            if (comp.slots == null) return false;
+            for (int i = 0; i < comp.slots.Count; i++)
+            {
+                GearSlot slot = comp.slots[i];
+                if (slot != null && slot.EquipHediff != null && slot.EquipHediff.def == hediffDef) return true;
+            }
+            return false;
+        }
+
+        private static GearSlot FindFreeSlot(HediffComp_GearSlots comp)
+        {
+            if (comp.slots == null) return null;
+            for (int i = 0; i < comp.slots.Count; i++)
+            {
+                if (comp.slots[i] != null && comp.slots[i].IsEmpty) return comp.slots[i];
+            }
+            return null;
+        }
+
+        /// <summary>在当前地图或玩家殖民者背包里找一件可用的护理类悬浮装备。</summary>
+        private static Thing FindColonyCareItem(Pawn pawn, ThingDef itemDef, out ThingOwner<Thing> owner)
+        {
+            owner = null;
+            Map map = pawn.Map;
+            List<Thing> things = map.listerThings.ThingsOfDef(itemDef);
+            if (things != null)
+            {
+                for (int i = 0; i < things.Count; i++)
+                {
+                    Thing thing = things[i];
+                    if (thing == null || !thing.Spawned || thing.Map != map) continue;
+                    if (thing.IsForbidden(pawn) || thing.IsBurning()) continue;
+                    if (thing.Position.Fogged(map)) continue;
+                    return thing;
+                }
+            }
+
+            List<Pawn> colonists = map.mapPawns.FreeColonists;
+            for (int i = 0; i < colonists.Count; i++)
+            {
+                Pawn colonist = colonists[i];
+                if (colonist == null || colonist.inventory == null || colonist.inventory.innerContainer == null) continue;
+                Thing thing = FindInventoryItem(colonist, itemDef);
+                if (thing != null)
+                {
+                    owner = colonist.inventory.innerContainer;
+                    return thing;
+                }
+            }
+            return null;
         }
 
         public static Thing FindInventoryItem(Pawn pawn, ThingDef itemDef)

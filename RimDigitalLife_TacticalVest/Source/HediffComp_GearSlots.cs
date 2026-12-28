@@ -18,6 +18,7 @@ namespace RimDigitalLife.TacticalVest
         public List<string> allowedCategories = new List<string>();
 
         private int checkAccum;
+        private int autoEquipAccum;
 
         public HediffCompProperties_GearSlots Props => (HediffCompProperties_GearSlots)props;
 
@@ -179,7 +180,43 @@ namespace RimDigitalLife.TacticalVest
             checkAccum = 0;
 
             // 倒地或卧床时不再自动卸下装备，病人穿背心装套件会一直保留；死亡由 Kill 补丁处理
-            if (pawn.Dead) RecoverAllEquips(true);
+            if (pawn.Dead)
+            {
+                RecoverAllEquips(true);
+                return;
+            }
+
+            // 殖民地有可用的护理或康复套件时，自动帮穿包被的婴儿装上
+            autoEquipAccum += 30;
+            if (autoEquipAccum < 250) return;
+            autoEquipAccum = 0;
+            TryAutoInstallSwaddleGear(pawn);
+        }
+
+        private void TryAutoInstallSwaddleGear(Pawn pawn)
+        {
+            if (pawn == null || pawn.Dead) return;
+            if (pawn.Faction != Faction.OfPlayer) return;
+            if (!TVPawnUtility.IsBabyStage(pawn)) return;
+            if (!HasSwaddle(pawn)) return;
+            EnsureSlots();
+            if (!HasFreeSlot) return;
+            GearEquipUtility.AutoEquipSwaddleCare(pawn, this);
+        }
+
+        private static bool HasSwaddle(Pawn pawn)
+        {
+            if (pawn == null || pawn.apparel == null) return false;
+            List<Apparel> worn = pawn.apparel.WornApparel;
+            if (worn == null) return false;
+            for (int i = 0; i < worn.Count; i++)
+            {
+                Apparel apparel = worn[i];
+                if (apparel == null || apparel.def == null || apparel.def.defName == null) continue;
+                if (!apparel.def.defName.StartsWith("TV_Swaddle")) continue;
+                if (apparel.TryGetComp<ThingComp_GearVest>() != null) return true;
+            }
+            return false;
         }
 
         public override IEnumerable<Gizmo> CompGetGizmos()

@@ -147,11 +147,11 @@
     </comps>
   </ThingDef>
 
-  <!-- ============ 新生儿包被（婴儿专用，单槽，只装护理类） ============ -->
+  <!-- ============ 新生儿包被（婴儿专用，两个槽位，只装悬浮护理套件与悬浮康复套件） ============ -->
   <ThingDef ParentName="ApparelNoQualityBase">
     <defName>TV_Swaddle_Newborn</defName>
     <label>newborn swaddle</label>
-    <description>A soft digital swaddle for infants of any species. Holds a single care module, so babies can be kept soothed or fed without a nurse standing by.</description>
+    <description>A soft digital swaddle for infants of any species. Holds two care modules: the floating care kit and the floating recovery suite, so babies can be kept soothed, fed and cared for without a nurse standing by.</description>
     <graphicData>
       <texPath>TV/TV_Swaddle_Newborn</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -206,7 +206,7 @@
     </apparel>
     <comps>
       <li Class="RimDigitalLife.TacticalVest.ThingCompProperties_GearVest">
-        <slotCount>1</slotCount>
+        <slotCount>2</slotCount>
         <allowedCategories>
           <li>care</li>
         </allowedCategories>

@@ -15,7 +15,7 @@
   <TV_Equip_ResearchSuite.label>悬浮研究套件</TV_Equip_ResearchSuite.label>
   <TV_Equip_ResearchSuite.description>提升研究速度的悬浮辅助模块。穿戴的数码设备越多，加成越高。</TV_Equip_ResearchSuite.description>
   <TV_Swaddle_Newborn.label>新生儿包被</TV_Swaddle_Newborn.label>
-  <TV_Swaddle_Newborn.description>各种族婴儿都能用的柔软数码包被，只有一个槽位，可装入护理类套件，让婴儿不必时刻有人照看。</TV_Swaddle_Newborn.description>
+  <TV_Swaddle_Newborn.description>各种族婴儿都能用的柔软数码包被，有两个槽位，可分别装入悬浮护理套件与悬浮康复套件，让婴儿不必时刻有人照看。</TV_Swaddle_Newborn.description>
   <TV_Equip_CareKit.label>悬浮护理套件</TV_Equip_CareKit.label>
   <TV_Equip_CareKit.description>维持佩戴者玩耍与食物需求的护理模块，适合婴儿、儿童以及需要照顾的人佩戴。</TV_Equip_CareKit.description>
   <TV_Equip_CoverProjector.label>悬浮掩体投射器</TV_Equip_CoverProjector.label>
