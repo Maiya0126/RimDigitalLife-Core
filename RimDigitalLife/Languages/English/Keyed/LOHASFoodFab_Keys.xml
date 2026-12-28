@@ -12,10 +12,10 @@
 	<LOHAS_Processor_ThresholdDialog>Auto-convert threshold (%)</LOHAS_Processor_ThresholdDialog>
 	<LOHAS_NetworkNutrition>Grid nutrition: {0}</LOHAS_NetworkNutrition>
 	<LOHAS_Terminal_ExtractFood>Extract food</LOHAS_Terminal_ExtractFood>
-	<LOHAS_Terminal_ExtractFoodDesc>Dispense a chosen vanilla cookable food from grid nutrition, deducting its nutrition value.</LOHAS_Terminal_ExtractFoodDesc>
+	<LOHAS_Terminal_ExtractFoodDesc>Dispense a chosen cookable food from grid nutrition, deducting its nutrition value.</LOHAS_Terminal_ExtractFoodDesc>
 	<LOHAS_Terminal_ExtractFoodOption>{0} ({1} nutrition)</LOHAS_Terminal_ExtractFoodOption>
 	<LOHAS_Terminal_ExtractFoodUnavailable>The terminal cannot dispense right now (needs power and nutrition)</LOHAS_Terminal_ExtractFoodUnavailable>
 	<LOHAS_Terminal_ExtractFoodNotEnough>Not enough grid nutrition: need {0}, have {1}</LOHAS_Terminal_ExtractFoodNotEnough>
 	<LOHAS_Terminal_ExtractFoodNoSpace>No space to place food near the terminal</LOHAS_Terminal_ExtractFoodNoSpace>
-	<LOHAS_Terminal_ExtractFoodNoFoods>No vanilla cookable foods available</LOHAS_Terminal_ExtractFoodNoFoods>
+	<LOHAS_Terminal_ExtractFoodNoFoods>No cookable foods available</LOHAS_Terminal_ExtractFoodNoFoods>
 </LanguageData>

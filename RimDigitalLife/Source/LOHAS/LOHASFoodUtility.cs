@@ -128,7 +128,6 @@ namespace RimDigitalLife.LOHAS
             Building_LOHASFoodProcessor.DrawNetworkNutrition(building, give);
             food.CurLevel += give;
             pawn.records?.AddTo(RecordDefOf.NutritionEaten, give);
-            pawn.needs.mood?.thoughts?.memories?.TryGainMemory(ThoughtDefOf.FedMe, null);
             return give;
         }
     }

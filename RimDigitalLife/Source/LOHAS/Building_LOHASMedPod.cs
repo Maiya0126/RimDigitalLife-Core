@@ -176,7 +176,7 @@ namespace RimDigitalLife.LOHAS
                         stringBuilder.AppendInNewLine("ForSlaveUse".Translate());
                         break;
                     case BedOwnerType.Colonist:
-                        stringBuilder.AppendInNewLine("ForColonistUse".Translate());
+                        stringBuilder.AppendInNewLine(allowGuests ? "LOHASMedPod_Inspect_ColonistAndGuests".Translate() : "ForColonistUse".Translate());
                         break;
                 }
             }

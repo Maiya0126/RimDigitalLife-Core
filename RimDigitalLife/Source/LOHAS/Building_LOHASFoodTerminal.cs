@@ -82,7 +82,7 @@ namespace RimDigitalLife.LOHAS
 
         private static List<ThingDef> cachedCookableFoods;
 
-        /// <summary>原版可烹饪食物列表（核心烹饪配方产出的人食），按营养值从低到高排序。</summary>
+        /// <summary>可烹饪食物列表（烹饪配方产出的可食用食物，排除特殊配方），按营养值从低到高排序。</summary>
         private static List<ThingDef> CookableFoods()
         {
             if (cachedCookableFoods != null)
@@ -92,13 +92,18 @@ namespace RimDigitalLife.LOHAS
             HashSet<ThingDef> seen = new HashSet<ThingDef>();
             foreach (RecipeDef recipe in DefDatabase<RecipeDef>.AllDefs)
             {
-                if (recipe == null || recipe.modContentPack == null || !recipe.modContentPack.IsCoreMod) continue;
+                if (recipe == null || recipe.modContentPack == null) continue;
                 if (recipe.workSkill != SkillDefOf.Cooking) continue;
                 if (recipe.recipeUsers == null || recipe.recipeUsers.Count == 0) continue;
                 if (recipe.products == null || recipe.products.Count != 1) continue;
+                if (recipe.isViolation) continue;
+                if (recipe.specialProducts != null && recipe.specialProducts.Count > 0) continue;
+                if (!recipe.memePrerequisitesAny.NullOrEmpty() || recipe.fromIdeoBuildingPreceptOnly) continue;
+                if (!recipe.factionPrerequisiteTags.NullOrEmpty() || recipe.mechanitorOnlyRecipe) continue;
                 ThingDef product = recipe.products[0].thingDef;
                 if (product == null || product.ingestible == null) continue;
                 if (!product.ingestible.HumanEdible || product.ingestible.CachedNutrition <= 0f) continue;
+                if (product.IsDrug || product == ThingDefOf.BabyFood) continue;
                 seen.Add(product);
             }
             cachedCookableFoods = new List<ThingDef>(seen);

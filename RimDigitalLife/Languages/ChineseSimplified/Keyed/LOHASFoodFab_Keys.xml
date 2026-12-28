@@ -12,10 +12,10 @@
 	<LOHAS_Processor_ThresholdDialog>自动转化阈值（%）</LOHAS_Processor_ThresholdDialog>
 	<LOHAS_NetworkNutrition>电网营养：{0}</LOHAS_NetworkNutrition>
 	<LOHAS_Terminal_ExtractFood>提取食物</LOHAS_Terminal_ExtractFood>
-	<LOHAS_Terminal_ExtractFoodDesc>从电网营养里提取指定的原版可烹饪食物，扣除对应营养值并出餐。</LOHAS_Terminal_ExtractFoodDesc>
+	<LOHAS_Terminal_ExtractFoodDesc>从电网营养里提取指定的可烹饪食物，扣除对应营养值并出餐。</LOHAS_Terminal_ExtractFoodDesc>
 	<LOHAS_Terminal_ExtractFoodOption>{0}（营养{1}）</LOHAS_Terminal_ExtractFoodOption>
 	<LOHAS_Terminal_ExtractFoodUnavailable>终端当前无法出餐（需要通电且有营养）</LOHAS_Terminal_ExtractFoodUnavailable>
 	<LOHAS_Terminal_ExtractFoodNotEnough>电网营养不足：需要{0}，当前{1}</LOHAS_Terminal_ExtractFoodNotEnough>
 	<LOHAS_Terminal_ExtractFoodNoSpace>终端旁没有空间放置食物</LOHAS_Terminal_ExtractFoodNoSpace>
-	<LOHAS_Terminal_ExtractFoodNoFoods>没有可提取的原版烹饪食物</LOHAS_Terminal_ExtractFoodNoFoods>
+	<LOHAS_Terminal_ExtractFoodNoFoods>没有可提取的烹饪食物</LOHAS_Terminal_ExtractFoodNoFoods>
 </LanguageData>

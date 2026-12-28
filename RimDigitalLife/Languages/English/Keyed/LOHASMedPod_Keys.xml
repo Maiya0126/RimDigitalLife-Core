@@ -2,6 +2,7 @@
 <LanguageData>
 	<!-- LOHAS医疗舱 Keyed（英文） -->
 	<LOHASMedPod_InspectorStatus_NoPower>No power.</LOHASMedPod_InspectorStatus_NoPower>
+	<LOHASMedPod_Inspect_ColonistAndGuests>Colonists and guests</LOHASMedPod_Inspect_ColonistAndGuests>
 	<LOHASMedPod_InspectorStatus_Idle>Idle. Awaiting patient.</LOHASMedPod_InspectorStatus_Idle>
 	<LOHASMedPod_InspectorStatus_DiagnosisProgress>Diagnosing... {0}s</LOHASMedPod_InspectorStatus_DiagnosisProgress>
 	<LOHASMedPod_InspectorStatus_DiagnosisComplete>Diagnosis complete.</LOHASMedPod_InspectorStatus_DiagnosisComplete>
