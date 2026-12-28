@@ -39,6 +39,8 @@ namespace RimDigitalLife.TacticalVest
 
         protected override void DrawAt(Vector3 drawLoc, bool flip = false)
         {
+            // 睡觉、卧床或倒地时收起护盾罩子，但拦截器继续生效
+            if (target != null && TV_GearSlotLayer.IsRestingOrSleeping(target)) return;
             Comps_PostDraw();
         }
     }

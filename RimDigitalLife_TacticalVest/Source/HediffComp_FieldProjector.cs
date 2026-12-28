@@ -31,7 +31,6 @@ namespace RimDigitalLife.TacticalVest
             if (def == null) return;
             shield = GenSpawn.Spawn(def, pawn.Position, pawn.Map, WipeMode.Vanish) as TV_PersonalField;
             if (shield == null) return;
-            if (shield.Faction != Faction.OfPlayer) shield.SetFaction(Faction.OfPlayer);
             shield.SetTarget(pawn);
         }
 
