@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- Thoughts DefInjected (English) -->
+	<RimDigital_ConsultedAI.stages.0.label>consulted AI</RimDigital_ConsultedAI.stages.0.label>
+	<RimDigital_ConsultedAI.stages.0.description>Consulted with the digital assistant.</RimDigital_ConsultedAI.stages.0.description>
+	<RimDigital_DigitalComfort.stages.0.label>digital life</RimDigital_DigitalComfort.stages.0.label>
+	<RimDigital_DigitalComfort.stages.0.description>I carry smart devices with me. Being able to check information or play games on the go puts my mind at ease.</RimDigital_DigitalComfort.stages.0.description>
+	<RimDigital_PhoneChatMemory.stages.0.label>phone chat</RimDigital_PhoneChatMemory.stages.0.label>
+	<RimDigital_PhoneChatMemory.stages.0.description>I just chatted with a friend via RimTalk, and I feel a little less lonely.</RimDigital_PhoneChatMemory.stages.0.description>
+	<RimDigital_SlackingOff.stages.0.label>slacking off at work</RimDigital_SlackingOff.stages.0.label>
+	<RimDigital_SlackingOff.stages.0.description>Heh, the boss is not around. Time for some phone games.</RimDigital_SlackingOff.stages.0.description>
+	<RimDigital_CaughtSlacking.stages.0.label>caught slacking off</RimDigital_CaughtSlacking.stages.0.label>
+	<RimDigital_CaughtSlacking.stages.0.description>How embarrassing! A coworker saw me playing games at work.</RimDigital_CaughtSlacking.stages.0.description>
+</LanguageData>

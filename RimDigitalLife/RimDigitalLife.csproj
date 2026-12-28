@@ -182,6 +182,9 @@
     <Content Include="Languages\ChineseSimplified\DefInjected\HediffDef\MobilityHediffs.xml" />
     <Content Include="Languages\English\DefInjected\HediffDef\Hediffs_LOHAS.xml" />
     <Content Include="Languages\ChineseSimplified\DefInjected\HediffDef\Hediffs_LOHAS.xml" />
+    <Content Include="Languages\ChineseSimplified\DefInjected\ThoughtDef\Thoughts_Digital.xml" />
+    <Content Include="Languages\English\DefInjected\ThoughtDef\Thoughts_Digital.xml" />
+    <Content Include="Languages\ChineseSimplified\DefInjected\InteractionDef\Interactions_Phone.xml" />
     <Content Include="Defs\ThingDefs_Misc\Buildings_XDrive.xml" />
     <Content Include="Defs\ThingDefs_Buildings\Buildings_LOHASPods.xml" />
     <Content Include="Defs\JobDefs\Jobs_LOHASMedPod.xml" />

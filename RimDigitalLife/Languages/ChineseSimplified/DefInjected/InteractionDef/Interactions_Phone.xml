@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- 电话闲聊 InteractionDef DefInjected（简体中文） -->
+	<RimDigital_PhoneCall.label>电话闲聊</RimDigital_PhoneCall.label>
+	<RimDigital_PhoneCall.logRulesInitiator.rulesStrings.0>r_logentry->[INITIATOR_nameDef]通过RimTalk给[RECIPIENT_nameDef]打了电话。</RimDigital_PhoneCall.logRulesInitiator.rulesStrings.0>
+	<RimDigital_PhoneCall.logRulesInitiator.rulesStrings.1>r_logentry->[INITIATOR_nameDef]和[RECIPIENT_nameDef]聊了聊数码生活。</RimDigital_PhoneCall.logRulesInitiator.rulesStrings.1>
+	<RimDigital_PhoneCall.logRulesInitiator.rulesStrings.2>r_logentry->[INITIATOR_nameDef]给[RECIPIENT_nameDef]分享了一个梗。</RimDigital_PhoneCall.logRulesInitiator.rulesStrings.2>
+</LanguageData>
