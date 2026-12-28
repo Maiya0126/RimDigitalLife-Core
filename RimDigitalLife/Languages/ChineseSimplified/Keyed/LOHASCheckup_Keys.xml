@@ -3,7 +3,7 @@
 	<!-- LOHAS体检报告 Keyed（简体中文） -->
 	<LOHAS_HealthTab_Label>体检报告</LOHAS_HealthTab_Label>
 	<LOHAS_HealthReport_Title>乐活健康检测报告</LOHAS_HealthReport_Title>
-	<LOHAS_HealthReport_Subtitle>LOHAS HEALTH CHECK REPORT</LOHAS_HealthReport_Subtitle>
+	<LOHAS_HealthReport_Subtitle>乐活健康检测报告</LOHAS_HealthReport_Subtitle>
 	<LOHAS_HealthReport_Empty>尚未体检。\n可在医疗舱命令中手动发起「健康检测」，或等待空闲时自动巡检。</LOHAS_HealthReport_Empty>
 	<LOHAS_HealthReport_Footer>乐活出品：活得健康，活得聪明</LOHAS_HealthReport_Footer>
 	<LOHAS_HealthReport_ListHeader>体检记录</LOHAS_HealthReport_ListHeader>

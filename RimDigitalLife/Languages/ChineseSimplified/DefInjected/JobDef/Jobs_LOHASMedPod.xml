@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <LOHAS_CarryToMedPod.reportString>正在将TargetA搬往TargetB。</LOHAS_CarryToMedPod.reportString>
+  <LOHAS_PatientGoToMedPod.reportString>正在TargetA接受治疗。</LOHAS_PatientGoToMedPod.reportString>
+  <LOHAS_RescueToMedPod.reportString>正在将TargetA救援至TargetB。</LOHAS_RescueToMedPod.reportString>
+</LanguageData>

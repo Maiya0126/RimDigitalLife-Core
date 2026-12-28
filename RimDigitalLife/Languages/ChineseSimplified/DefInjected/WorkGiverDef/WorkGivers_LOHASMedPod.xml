@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <LOHASPatientGoToMedPodEmergency.label>前往乐活康复舱接受紧急治疗</LOHASPatientGoToMedPodEmergency.label>
+  <LOHASPatientGoToMedPodEmergency.verb>接受治疗于</LOHASPatientGoToMedPodEmergency.verb>
+  <LOHASPatientGoToMedPodEmergency.gerund>接受治疗于</LOHASPatientGoToMedPodEmergency.gerund>
+  <LOHASDoctorRescueToMedPod.label>救援倒地殖民者至乐活康复舱</LOHASDoctorRescueToMedPod.label>
+  <LOHASDoctorRescueToMedPod.verb>救援</LOHASDoctorRescueToMedPod.verb>
+  <LOHASDoctorRescueToMedPod.gerund>救援</LOHASDoctorRescueToMedPod.gerund>
+  <LOHASDoctorCarryFromBedToMedPod.label>将病人从病床搬往乐活康复舱</LOHASDoctorCarryFromBedToMedPod.label>
+  <LOHASDoctorCarryFromBedToMedPod.verb>搬运</LOHASDoctorCarryFromBedToMedPod.verb>
+  <LOHASDoctorCarryFromBedToMedPod.gerund>搬运</LOHASDoctorCarryFromBedToMedPod.gerund>
+  <LOHASPatientGoToMedPodTreatment.label>前往乐活康复舱接受治疗</LOHASPatientGoToMedPodTreatment.label>
+  <LOHASPatientGoToMedPodTreatment.verb>接受治疗于</LOHASPatientGoToMedPodTreatment.verb>
+  <LOHASPatientGoToMedPodTreatment.gerund>接受治疗于</LOHASPatientGoToMedPodTreatment.gerund>
+  <LOHASWardenRescueToMedPod.label>救援倒地囚犯至乐活康复舱</LOHASWardenRescueToMedPod.label>
+  <LOHASWardenRescueToMedPod.verb>救援</LOHASWardenRescueToMedPod.verb>
+  <LOHASWardenRescueToMedPod.gerund>救援</LOHASWardenRescueToMedPod.gerund>
+  <LOHASWardenCarryFromBedToMedPod.label>将囚犯从病床搬往乐活康复舱</LOHASWardenCarryFromBedToMedPod.label>
+  <LOHASWardenCarryFromBedToMedPod.verb>搬运</LOHASWardenCarryFromBedToMedPod.verb>
+  <LOHASWardenCarryFromBedToMedPod.gerund>搬运</LOHASWardenCarryFromBedToMedPod.gerund>
+</LanguageData>
