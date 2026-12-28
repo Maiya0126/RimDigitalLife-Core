@@ -90,7 +90,7 @@
 		<graphicData>
 			<texPath>Things/Building/LOHAS/LOHAS_MediPod</texPath>
 			<graphicClass>Graphic_Multi</graphicClass>
-			<drawSize>(2,2)</drawSize>
+			<drawSize>(1,2)</drawSize>
 		</graphicData>
 		<uiIconPath>Things/Building/LOHAS/LOHAS_MediPod_south</uiIconPath>
 		<statBases>
@@ -104,7 +104,7 @@
 			<Comfort>0.80</Comfort>
 		</statBases>
 		<constructEffect>ConstructMetal</constructEffect>
-		<size>(2,2)</size>
+		<size>(1,2)</size>
 		<costList>
 			<ComponentIndustrial>10</ComponentIndustrial>
 			<ComponentSpacer>6</ComponentSpacer>
@@ -153,7 +153,7 @@
 		</costList>
 		<building>
 			<bed_humanlike>false</bed_humanlike>
-			<bed_maxBodySize>5</bed_maxBodySize>
+			<bed_maxBodySize>20</bed_maxBodySize>
 		</building>
 		<comps>
 			<li Class="CompProperties_Power">
@@ -182,7 +182,7 @@
 		<soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
 		<castEdgeShadows>false</castEdgeShadows>
 		<building>
-			<bed_showSleeperBody>true</bed_showSleeperBody>
+			<bed_showSleeperBody>false</bed_showSleeperBody>
 			<bed_healPerDay>18</bed_healPerDay>
 			<bed_maxBodySize>1.5</bed_maxBodySize>
 			<bed_UseSheetColor>false</bed_UseSheetColor>

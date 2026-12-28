@@ -29,9 +29,9 @@ namespace RimDigitalLife.LOHAS
         {
             if (__instance.def.thingClass == typeof(Building_LOHASMedPod))
             {
-                // 2x2 保持原来的左下角语义；3x3 兽用舱取正中心格，避免动物睡在角上
-                IntVec2 size = __instance.def.size;
-                __result = __instance.Position + new IntVec3((size.x - 1) / 2, 0, (size.z - 1) / 2);
+                // 从 OccupiedRect 取中心格：偶数尺寸（1x2/2x2）的 Position 不是左下角。
+                CellRect rect = __instance.OccupiedRect();
+                __result = new IntVec3(rect.minX + (rect.Width - 1) / 2, 0, rect.minZ + (rect.Height - 1) / 2);
             }
         }
     }
@@ -43,8 +43,8 @@ namespace RimDigitalLife.LOHAS
         {
             if (__instance.def.thingClass == typeof(Building_LOHASMedPod))
             {
-                IntVec2 size = __instance.def.size;
-                IntVec3 center = __instance.Position + new IntVec3((size.x - 1) / 2, 0, (size.z - 1) / 2);
+                CellRect rect = __instance.OccupiedRect();
+                IntVec3 center = new IntVec3(rect.minX + (rect.Width - 1) / 2, 0, rect.minZ + (rect.Height - 1) / 2);
                 __result = center + __instance.Rotation.FacingCell;
             }
         }
@@ -193,7 +193,7 @@ namespace RimDigitalLife.LOHAS
                     && LOHASMedPodHealthAIUtility.ShouldSeekMedPodRest(sleeper, bedMedPod)
                     && LOHASMedPodHealthAIUtility.IsValidRaceForMedPod(sleeper, bedMedPod.DisallowedRaces)
                     && LOHASMedPodHealthAIUtility.IsValidXenotypeForMedPod(sleeper, bedMedPod.DisallowedXenotypes)
-                    && LOHASMedPodHealthAIUtility.HasAllowedMedicalCareCategory(sleeper)
+                    && LOHASMedPodHealthAIUtility.HasAllowedMedicalCareCategory(sleeper, bedMedPod)
                     && LOHASMedPodRestUtility.IsValidBedForUserType(bedMedPod, sleeper)
                     && !bedMedPod.Aborted;
             }

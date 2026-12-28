@@ -20,5 +20,9 @@
   <RDL_XDrive_SelectNone>全不选</RDL_XDrive_SelectNone>
   <RDL_XDrive_CoreGame>核心游戏</RDL_XDrive_CoreGame>
   <RDL_XDrive_DevUpgrade>开发者：云窖扩容</RDL_XDrive_DevUpgrade>
+  <RDL_XDrive_ManagerGizmo>云窖管理</RDL_XDrive_ManagerGizmo>
+  <RDL_XDrive_ManagerGizmoDesc>打开云窖管理面板：原版分类筛选、按模组归档与扩容。</RDL_XDrive_ManagerGizmoDesc>
+  <RDL_XDrive_SearchMod>搜索模组</RDL_XDrive_SearchMod>
+  <RDL_XDrive_ModNoneHint>尚未勾选任何模组，当前不收纳任何物品。</RDL_XDrive_ModNoneHint>
 
 </LanguageData>

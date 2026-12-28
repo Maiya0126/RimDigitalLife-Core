@@ -17,6 +17,7 @@
 		<uiIconPath>Things/Building/LOHAS/LOHAS_FoodProcessor</uiIconPath>
 		<altitudeLayer>Building</altitudeLayer>
 		<passability>PassThroughOnly</passability>
+		<surfaceType>Item</surfaceType>
 		<pathCost>60</pathCost>
 		<fillPercent>0.4</fillPercent>
 		<blockWind>false</blockWind>

@@ -67,6 +67,19 @@ namespace RimDigitalLife.LOHAS
             return hasAllowedCareCategory || isGuest;
         }
 
+        /// <summary>
+        /// 兽用舱不看人类那套“医疗护理等级必须≥普通药物”的门槛：
+        /// 动物默认医疗护理是 NoMeds，只需没有被设为 NoCare 即可（与 ShouldEverReceiveMedicalCareFromPlayer 一致）。
+        /// </summary>
+        public static bool HasAllowedMedicalCareCategory(Pawn patientPawn, Building_LOHASMedPod bedMedPod)
+        {
+            if (patientPawn.RaceProps.Animal && bedMedPod != null && !bedMedPod.def.building.bed_humanlike)
+            {
+                return patientPawn.playerSettings == null || patientPawn.playerSettings.medCare != MedicalCareCategory.NoCare;
+            }
+            return HasAllowedMedicalCareCategory(patientPawn);
+        }
+
         public static bool HasUsageBlockingHediffs(Pawn patientPawn, List<HediffDef> usageBlockingHediffs)
         {
             if (usageBlockingHediffs.NullOrEmpty())

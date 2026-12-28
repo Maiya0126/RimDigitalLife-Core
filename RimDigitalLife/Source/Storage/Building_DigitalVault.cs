@@ -84,9 +84,33 @@ namespace RimDigitalLife
             base.ExposeData();
         }
 
+        public override IEnumerable<Gizmo> GetGizmos()
+        {
+            foreach (Gizmo g in base.GetGizmos())
+            {
+                yield return g;
+            }
+            yield return new Command_Action
+            {
+                defaultLabel = "RDL_XDrive_ManagerGizmo".Translate(),
+                defaultDesc = "RDL_XDrive_ManagerGizmoDesc".Translate(),
+                icon = ContentFinder<Texture2D>.Get("Things/Building/RDL_XDrive", false),
+                action = () => Find.WindowStack.Add(new Window_XDriveManager(this))
+            };
+        }
+
         public override void SpawnSetup(Map map, bool respawningAfterLoad)
         {
             base.SpawnSetup(map, respawningAfterLoad);
+            InjectModFilter();
+            if (settings?.filter is XDriveThingFilter xfilter)
+            {
+                xfilter.owner = settings;
+                if (xfilter.ModFilterActive)
+                {
+                    xfilter.ApplyModFilter();
+                }
+            }
             if (!Spawned || Map == null) return;
             foreach (IntVec3 cell in AllSlotCells())
             {
@@ -151,15 +175,20 @@ namespace RimDigitalLife
             {
                 return;
             }
-            ThingFilter old = settings.filter;
-            XDriveThingFilter wrapped = new XDriveThingFilter();
-            wrapped.CopyAllowancesFrom(old);
-            if (old is XDriveThingFilter oldX)
+            StorageSettings localSettings = settings;
+            ThingFilter old = localSettings.filter;
+            XDriveThingFilter wrapped = new XDriveThingFilter(delegate
             {
-                wrapped.allowedMods = new List<string>(oldX.allowedMods);
+                localSettings?.owner?.Notify_SettingsChanged();
+            });
+            wrapped.CopyAllowancesFrom(old);
+            wrapped.owner = localSettings;
+            wrapped.InitBaseFromCurrent(old);
+            localSettings.filter = wrapped;
+            if (wrapped.ModFilterActive)
+            {
+                wrapped.ApplyModFilter();
             }
-            wrapped.owner = settings;
-            settings.filter = wrapped;
         }
     }
 }

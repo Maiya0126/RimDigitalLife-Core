@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using RimWorld;
 using UnityEngine;
@@ -81,7 +81,6 @@ namespace RimDigitalLife.LOHAS
                             foodNeed.CurLevel += give;
                             FuelComp.ConsumeFuel(give / NutritionPerFuelUnit);
                             baby.records.AddTo(RecordDefOf.NutritionEaten, give);
-                            baby.needs.mood?.thoughts?.memories?.TryGainMemory(ThoughtDefOf.FedMe, null);
                         }
                     }
                 }

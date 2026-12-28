@@ -50,7 +50,7 @@ namespace RimDigitalLife.LOHAS
                 return false;
             }
             Building_LOHASMedPod bedMedPod = LOHASMedPodRestUtility.FindBestMedPod(pawn, patient);
-            if (bedMedPod != null && LOHASMedPodHealthAIUtility.ShouldSeekMedPodRest(patient, bedMedPod) && LOHASMedPodHealthAIUtility.HasAllowedMedicalCareCategory(patient) && patient.CanReserve(bedMedPod))
+            if (bedMedPod != null && LOHASMedPodHealthAIUtility.ShouldSeekMedPodRest(patient, bedMedPod) && LOHASMedPodHealthAIUtility.HasAllowedMedicalCareCategory(patient, bedMedPod) && patient.CanReserve(bedMedPod))
             {
                 return true;
             }
@@ -137,7 +137,7 @@ namespace RimDigitalLife.LOHAS
                 return null;
             }
             Building_LOHASMedPod bedMedPod = LOHASMedPodRestUtility.FindBestMedPod(warden, prisoner);
-            if (bedMedPod != null && LOHASMedPodHealthAIUtility.ShouldSeekMedPodRest(prisoner, bedMedPod) && LOHASMedPodHealthAIUtility.HasAllowedMedicalCareCategory(prisoner) && prisoner.CanReserve(bedMedPod))
+            if (bedMedPod != null && LOHASMedPodHealthAIUtility.ShouldSeekMedPodRest(prisoner, bedMedPod) && LOHASMedPodHealthAIUtility.HasAllowedMedicalCareCategory(prisoner, bedMedPod) && prisoner.CanReserve(bedMedPod))
             {
                 Job job = JobMaker.MakeJob(LOHASMedPodDef.LOHAS_CarryToMedPod, prisoner, bedMedPod);
                 job.count = 1;

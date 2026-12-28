@@ -104,7 +104,7 @@ namespace RimDigitalLife.LOHAS
             {
                 return false;
             }
-            if (!LOHASMedPodHealthAIUtility.HasAllowedMedicalCareCategory(patientPawn))
+            if (!LOHASMedPodHealthAIUtility.HasAllowedMedicalCareCategory(patientPawn, bedMedPod))
             {
                 return false;
             }

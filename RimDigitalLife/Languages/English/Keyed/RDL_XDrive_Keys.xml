@@ -20,5 +20,9 @@
   <RDL_XDrive_SelectNone>Select none</RDL_XDrive_SelectNone>
   <RDL_XDrive_CoreGame>Core game</RDL_XDrive_CoreGame>
   <RDL_XDrive_DevUpgrade>DEV: XDrive upgrade</RDL_XDrive_DevUpgrade>
+  <RDL_XDrive_ManagerGizmo>Manage XDrive</RDL_XDrive_ManagerGizmo>
+  <RDL_XDrive_ManagerGizmoDesc>Open the XDrive manager: vanilla category filters, mod-based filtering and expansion.</RDL_XDrive_ManagerGizmoDesc>
+  <RDL_XDrive_SearchMod>Search mods</RDL_XDrive_SearchMod>
+  <RDL_XDrive_ModNoneHint>No mods selected; nothing will be stored.</RDL_XDrive_ModNoneHint>
 
 </LanguageData>

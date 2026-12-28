@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using HarmonyLib;
 using RimWorld;
 using UnityEngine;
@@ -25,7 +26,7 @@ namespace RimDigitalLife
                 prefix: new HarmonyMethod(typeof(Patch_XDriveHideStored), nameof(HideThingPrefix)));
             harmony.Patch(
                 AccessTools.Method(typeof(ThingWithComps), "DrawAt", new[] { typeof(Vector3), typeof(bool) }),
-                prefix: new HarmonyMethod(typeof(Patch_XDriveHideStored), nameof(HideThingPrefix)));
+                prefix: new HarmonyMethod(typeof(Patch_XDriveHideStored), nameof(HideDrawAtPrefix)));
             harmony.Patch(
                 AccessTools.Method(typeof(ThingSelectionUtility), "MultiSelectableThingsInScreenRectDistinct"),
                 postfix: new HarmonyMethod(typeof(Patch_XDriveHideStored), nameof(MultiSelectPostfix)));
@@ -49,35 +50,29 @@ namespace RimDigitalLife
             return !IsStoredInVault(t);
         }
 
-        public static IEnumerable<Thing> MultiSelectPostfix(IEnumerable<Thing> values)
+        // DrawAt 的参数表里没有名为 t 的参数，前缀必须用 __instance（否则 WPP 会拒绝挂载）。
+        public static bool HideDrawAtPrefix(ThingWithComps __instance)
         {
-            if (values == null)
-            {
-                yield break;
-            }
-            foreach (Thing t in values)
-            {
-                if (!IsStoredInVault(t))
-                {
-                    yield return t;
-                }
-            }
+            return !IsStoredInVault(__instance);
         }
 
-        public static IEnumerable<object> SelectableUnderMousePostfix(IEnumerable<object> values)
+        // 两个过滤方法都没有原参数，必须通过 __result 改写返回序列（写成 values 参数会被 WPP 拒绝挂载）。
+        public static void MultiSelectPostfix(ref IEnumerable<Thing> __result)
         {
-            if (values == null)
+            if (__result == null)
             {
-                yield break;
+                return;
             }
-            foreach (object value in values)
+            __result = __result.Where(t => !IsStoredInVault(t)).ToList();
+        }
+
+        public static void SelectableUnderMousePostfix(ref IEnumerable<object> __result)
+        {
+            if (__result == null)
             {
-                if (value is Thing t && IsStoredInVault(t))
-                {
-                    continue;
-                }
-                yield return value;
+                return;
             }
+            __result = __result.Where(o => !(o is Thing t) || !IsStoredInVault(t)).ToList();
         }
     }
 }

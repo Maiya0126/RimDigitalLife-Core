@@ -28,22 +28,25 @@ namespace RimDigitalLife.LOHAS
         {
             if (__instance.def.thingClass == typeof(Building_LOHASDreamPod))
             {
+                // 站位格必须取自 OccupiedRect：偶数尺寸在 South/West 时 Position 是右上角，
+                // 不能直接对 Position 加偏移，否则睡位落到占用格之外，LayDown 会报红。
+                CellRect rect = __instance.OccupiedRect();
                 Rot4 rot = __instance.Rotation;
                 if (rot == Rot4.South)
                 {
-                    __result = __instance.Position + new IntVec3(0, 0, 1);
+                    __result = new IntVec3(rect.minX, 0, rect.maxZ);
                 }
                 else if (rot == Rot4.East)
                 {
-                    __result = __instance.Position;
+                    __result = new IntVec3(rect.minX, 0, rect.minZ);
                 }
                 else if (rot == Rot4.North)
                 {
-                    __result = __instance.Position + new IntVec3(1, 0, 0);
+                    __result = new IntVec3(rect.maxX, 0, rect.minZ);
                 }
                 else
                 {
-                    __result = __instance.Position + new IntVec3(1, 0, 1);
+                    __result = new IntVec3(rect.maxX, 0, rect.maxZ);
                 }
             }
         }
