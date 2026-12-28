@@ -717,8 +717,8 @@ namespace RimDigitalLife.LOHAS
 
             CompProperties_LOHASMedPodSettings props = medpodSettings?.Props;
             float nutritionPerSeverity = props != null ? props.guestNutritionPerSeverity : 20f;
-            float silverPerNutrition = props != null ? props.guestSilverPerNutrition : 2f;
-            float goodwillPerSeverity = props != null ? props.guestGoodwillPerSeverity : 2f;
+            float silverPerNutrition = props != null ? props.guestSilverPerNutrition : 1f;
+            float goodwillPerSeverity = props != null ? props.guestGoodwillPerSeverity : 1f;
             int maxGoodwill = props != null ? props.guestMaxGoodwill : 5;
 
             int goodwill = Mathf.Clamp(Mathf.CeilToInt(guestTreatmentSeverity * goodwillPerSeverity), 1, Mathf.Max(1, maxGoodwill));
