@@ -139,11 +139,11 @@
     </graphicData>
   </ThingDef>
 
-  <!-- ============ 悬浮飞行单元 ============ -->
+  <!-- ============ 悬浮推进单元 ============ -->
   <ThingDef ParentName="TV_GearItemBase">
     <defName>TV_Equip_FlightUnit</defName>
-    <label>floating flight unit</label>
-    <description>A floating thruster pack that lets its wearer stay airborne.</description>
+    <label>floating thruster unit</label>
+    <description>A floating thruster unit that lets its wearer stay airborne and move faster.</description>
     <graphicData>
       <texPath>TV/TV_Equip_FlightUnit</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -153,7 +153,7 @@
 
   <ThingDef ParentName="TV_GearHeldBase">
     <defName>TV_Equip_FlightUnit_Held</defName>
-    <label>floating flight unit</label>
+    <label>floating thruster unit</label>
     <graphicData>
       <texPath>TV/TV_Equip_FlightUnit_Held</texPath>
       <graphicClass>Graphic_Single</graphicClass>

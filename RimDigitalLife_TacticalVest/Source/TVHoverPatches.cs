@@ -6,7 +6,7 @@ using Verse;
 namespace RimDigitalLife.TacticalVest
 {
     /// <summary>
-    /// 悬浮飞行单元的穿戴视觉：佩戴者身上挂有飞行单元 hediff 时，把它整体上浮并做正弦悬浮，
+    /// 悬浮推进单元的穿戴视觉：佩戴者身上挂有推进单元 hediff 时，把它整体上浮并做正弦悬浮，
     /// 同时把影子拉回地面，形成悬浮错觉。只改渲染位置，不动 pawn.Position 等逻辑数据。
     /// </summary>
     internal static class TVHoverUtility

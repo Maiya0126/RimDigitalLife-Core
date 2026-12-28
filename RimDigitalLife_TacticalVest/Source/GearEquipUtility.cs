@@ -8,12 +8,73 @@ namespace RimDigitalLife.TacticalVest
     /// <summary>背包物品与悬浮装备 Hediff 之间的装备与卸下流转。</summary>
     public static class GearEquipUtility
     {
+        /// <summary>婴儿等无法拾取物品的小人可以直接从身边这个范围内取用装备。</summary>
+        public const float NearbyEquipRadius = 12f;
+
         public static bool EquipFromInventory(Pawn pawn, GearSlot slot, ThingDef itemDef)
         {
             if (pawn == null || slot == null || itemDef == null) return false;
             if (itemDef.IsApparel) return false;
             if (!slot.IsEmpty) return false;
             if (pawn.inventory == null || pawn.inventory.innerContainer == null) return false;
+
+            Thing thing = FindInventoryItem(pawn, itemDef);
+            if (thing == null) return false;
+            if (!CanEquip(pawn, itemDef)) return false;
+
+            pawn.inventory.innerContainer.Remove(thing);
+            return EquipThing(pawn, slot, itemDef, thing, true);
+        }
+
+        public static bool EquipFromNearby(Pawn pawn, GearSlot slot, ThingDef itemDef)
+        {
+            if (pawn == null || slot == null || itemDef == null) return false;
+            if (itemDef.IsApparel) return false;
+            if (!slot.IsEmpty) return false;
+
+            Thing thing = FindNearbyItem(pawn, itemDef, NearbyEquipRadius);
+            if (thing == null) return false;
+            if (!CanEquip(pawn, itemDef)) return false;
+
+            return EquipThing(pawn, slot, itemDef, thing, false);
+        }
+
+        public static Thing FindInventoryItem(Pawn pawn, ThingDef itemDef)
+        {
+            if (pawn == null || itemDef == null || pawn.inventory == null || pawn.inventory.innerContainer == null) return null;
+            ThingOwner<Thing> container = pawn.inventory.innerContainer;
+            for (int i = 0; i < container.Count; i++)
+            {
+                if (container[i] != null && container[i].def == itemDef) return container[i];
+            }
+            return null;
+        }
+
+        public static Thing FindNearbyItem(Pawn pawn, ThingDef itemDef, float radius)
+        {
+            if (pawn == null || itemDef == null || pawn.Map == null || !pawn.Spawned) return null;
+            Map map = pawn.Map;
+            List<Thing> things = map.listerThings.ThingsOfDef(itemDef);
+            if (things == null) return null;
+
+            Thing best = null;
+            float bestDist = radius;
+            for (int i = 0; i < things.Count; i++)
+            {
+                Thing thing = things[i];
+                if (thing == null || !thing.Spawned || thing.Map != map) continue;
+                if (thing.IsForbidden(pawn) || thing.IsBurning()) continue;
+                if (thing.Position.Fogged(map)) continue;
+                float dist = pawn.Position.DistanceTo(thing.Position);
+                if (dist > radius || dist >= bestDist) continue;
+                best = thing;
+                bestDist = dist;
+            }
+            return best;
+        }
+
+        private static bool CanEquip(Pawn pawn, ThingDef itemDef)
+        {
             if (pawn.health == null || pawn.health.hediffSet == null) return false;
 
             HediffDef hediffDef;
@@ -32,25 +93,20 @@ namespace RimDigitalLife.TacticalVest
                     }
                 }
             }
+            return true;
+        }
 
-            ThingOwner<Thing> container = pawn.inventory.innerContainer;
-            Thing thing = null;
-            for (int i = 0; i < container.Count; i++)
-            {
-                if (container[i] != null && container[i].def == itemDef)
-                {
-                    thing = container[i];
-                    break;
-                }
-            }
-            if (thing == null) return false;
+        private static bool EquipThing(Pawn pawn, GearSlot slot, ThingDef itemDef, Thing thing, bool alreadyRemoved)
+        {
+            HediffDef hediffDef;
+            if (!TVGearRegistry.TryGetHediff(itemDef, out hediffDef)) return false;
 
             int itemHp = thing.HitPoints;
             QualityCategory quality = QualityCategory.Normal;
             QualityUtility.TryGetQuality(thing, out quality);
             ThingDef stuff = thing.Stuff;
 
-            container.Remove(thing);
+            if (!alreadyRemoved && thing.Spawned) thing.DeSpawn(DestroyMode.Vanish);
             thing.Destroy(DestroyMode.Vanish);
 
             Hediff hediff = HediffMaker.MakeHediff(hediffDef, pawn, null);

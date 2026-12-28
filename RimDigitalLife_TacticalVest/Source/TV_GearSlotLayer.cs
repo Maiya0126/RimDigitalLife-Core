@@ -8,7 +8,7 @@ namespace RimDigitalLife.TacticalVest
 {
     /// <summary>
     /// 悬浮装备绘制层。常驻悬浮件都在小人图层之下，睡眠、卧床或倒地时护理与康复套件改由 RenderPawnAt 后置补画在小人图层之前。
-    /// 飞行单元以脚下圆盘贴脚并跟随悬浮，货箱按朝向悬浮在背后，电磁打击臂在右手、斩击臂在左手，
+    /// 悬浮推进单元以脚下圆盘贴脚并跟随悬浮，货箱按朝向悬浮在背后，电磁打击臂在右手、斩击臂在左手，
     /// 悬浮炮箱在右后、掩体投射器箱在左后；三组辅助套件与力场投射器共四个单元在身后沿椭圆轨道绕圈。
     /// </summary>
     public class TV_GearSlotLayer : MapDrawLayer

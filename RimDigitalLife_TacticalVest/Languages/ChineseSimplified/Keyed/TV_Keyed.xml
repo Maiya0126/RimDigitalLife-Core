@@ -4,7 +4,8 @@
   <TV_Command_EquipSlotDesc>从背包里选一件悬浮装备装到该槽位。</TV_Command_EquipSlotDesc>
   <TV_Command_UnequipSlot>卸下悬浮装备 {0}</TV_Command_UnequipSlot>
   <TV_Command_UnequipSlotDesc>把该槽位的悬浮装备收回背包，背包满时落在脚边。</TV_Command_UnequipSlotDesc>
-  <TV_NoEquipInInventory>背包里没有可装备的悬浮装备。</TV_NoEquipInInventory>
+  <TV_NoEquipInInventory>背包和附近没有可装备的悬浮装备。</TV_NoEquipInInventory>
+  <TV_EquipFromNearby>{0}（附近）</TV_EquipFromNearby>
   <TV_Tip_Durability>耐久：{0} / {1}</TV_Tip_Durability>
   <TV_Tip_DeviceSync>已穿戴数码设备：{0} 件，研究速度 +{1}%</TV_Tip_DeviceSync>
   <TV_Tip_NeedSoother>持续维持需求：{0}</TV_Tip_NeedSoother>
@@ -41,7 +42,7 @@
   <TV_Window_GearSlots_Subtitle>{0} · {1} · 共{2}个槽位</TV_Window_GearSlots_Subtitle>
   <TV_Window_GearSlots_Slot>槽位{0}</TV_Window_GearSlots_Slot>
   <TV_Window_GearSlots_Empty>空槽位</TV_Window_GearSlots_Empty>
-  <TV_Window_GearSlots_EmptyHint>点击下方按钮选择背包中的悬浮装备</TV_Window_GearSlots_EmptyHint>
+  <TV_Window_GearSlots_EmptyHint>点击下方按钮选择背包或附近储存区中的悬浮装备</TV_Window_GearSlots_EmptyHint>
   <TV_Window_GearSlots_Equip>装备</TV_Window_GearSlots_Equip>
   <TV_Window_GearSlots_Unequip>卸下</TV_Window_GearSlots_Unequip>
   <TV_Window_GearSlots_Quality>品质：{0}</TV_Window_GearSlots_Quality>
@@ -92,7 +93,7 @@
   <TV_Settings_RangeTip>可调范围 {0} 到 {1}，默认 {2}。</TV_Settings_RangeTip>
   <TV_Settings_Group_Funnel>悬浮炮套件</TV_Settings_Group_Funnel>
   <TV_Settings_Group_Aux>辅助套件</TV_Settings_Group_Aux>
-  <TV_Settings_Group_Flight>飞行单元</TV_Settings_Group_Flight>
+  <TV_Settings_Group_Flight>悬浮推进单元</TV_Settings_Group_Flight>
   <TV_Settings_Group_EMP>电磁打击臂</TV_Settings_Group_EMP>
   <TV_Settings_Group_Ops>配置操作</TV_Settings_Group_Ops>
   <TV_Settings_Reset>恢复默认</TV_Settings_Reset>

@@ -218,7 +218,7 @@ namespace RimDigitalLife.TacticalVest
         public void OpenEquipMenu(int index)
         {
             Pawn pawn = GearPawn;
-            if (pawn == null || pawn.inventory == null || pawn.inventory.innerContainer == null) return;
+            if (pawn == null) return;
             if (slots == null || index < 0 || index >= slots.Count) return;
 
             GearSlot target = slots[index];
@@ -229,20 +229,21 @@ namespace RimDigitalLife.TacticalVest
                 if (itemDef == null || itemDef.IsApparel) continue;
                 if (!CategoryAllowed(pair.Value)) continue;
                 if (IsFootOnly(pair.Value) && HasFootOnlyGear()) continue;
-                ThingOwner<Thing> container = pawn.inventory.innerContainer;
-                bool hasItem = false;
-                for (int i = 0; i < container.Count; i++)
-                {
-                    Thing item = container[i];
-                    if (item != null && item.def == itemDef)
-                    {
-                        hasItem = true;
-                        break;
-                    }
-                }
-                if (!hasItem) continue;
+
+                bool inInventory = GearEquipUtility.FindInventoryItem(pawn, itemDef) != null;
+                Thing nearby = inInventory ? null : GearEquipUtility.FindNearbyItem(pawn, itemDef, GearEquipUtility.NearbyEquipRadius);
+                if (!inInventory && nearby == null) continue;
+
                 ThingDef captured = itemDef;
-                options.Add(new FloatMenuOption(captured.LabelCap, delegate { GearEquipUtility.EquipFromInventory(pawn, target, captured); }));
+                if (inInventory)
+                {
+                    options.Add(new FloatMenuOption(captured.LabelCap, delegate { GearEquipUtility.EquipFromInventory(pawn, target, captured); }));
+                }
+                else
+                {
+                    string label = "TV_EquipFromNearby".Translate(captured.LabelCap.ToString()).ToString();
+                    options.Add(new FloatMenuOption(label, delegate { GearEquipUtility.EquipFromNearby(pawn, target, captured); }));
+                }
             }
 
             if (options.Count == 0)

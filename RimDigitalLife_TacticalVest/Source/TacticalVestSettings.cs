@@ -4,7 +4,7 @@ using Verse;
 
 namespace RimDigitalLife.TacticalVest
 {
-    /// <summary>模组设置：悬浮货箱负重、浮游炮、飞行单元、电磁打击臂与辅助套件的可调参数。</summary>
+    /// <summary>模组设置：悬浮货箱负重、浮游炮、悬浮推进单元、电磁打击臂与辅助套件的可调参数。</summary>
     public class TacticalVestSettings : ModSettings
     {
         public const float MinCarryBonus = 10f;

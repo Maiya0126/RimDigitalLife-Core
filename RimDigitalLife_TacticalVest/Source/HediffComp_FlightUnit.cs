@@ -24,7 +24,7 @@ namespace RimDigitalLife.TacticalVest
     }
 
     /// <summary>
-    /// 悬浮飞行单元：点选地面后借原版跳跃机制（JumpUtility + PawnFlyer）把佩戴者送到落点，
+    /// 悬浮推进单元：点选地面后借原版跳跃机制（JumpUtility + PawnFlyer）把佩戴者送到落点，
     /// 复用原版跳包的起飞/落地特效与音效，每次跳跃消耗耐久，耐久耗尽则装备损毁。
     /// </summary>
     public class HediffComp_FlightUnit : HediffComp

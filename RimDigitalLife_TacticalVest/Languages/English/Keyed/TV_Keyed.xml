@@ -4,7 +4,8 @@
   <TV_Command_EquipSlotDesc>Choose a floating gear item from the inventory for this slot.</TV_Command_EquipSlotDesc>
   <TV_Command_UnequipSlot>Unequip floating gear {0}</TV_Command_UnequipSlot>
   <TV_Command_UnequipSlotDesc>Return the gear in this slot to the inventory. Drops on the ground if the inventory is full.</TV_Command_UnequipSlotDesc>
-  <TV_NoEquipInInventory>No floating gear in the inventory.</TV_NoEquipInInventory>
+  <TV_NoEquipInInventory>No floating gear in the inventory or nearby.</TV_NoEquipInInventory>
+  <TV_EquipFromNearby>{0} (nearby)</TV_EquipFromNearby>
   <TV_Tip_Durability>Durability: {0} / {1}</TV_Tip_Durability>
   <TV_Tip_DeviceSync>Digital devices worn: {0}, research speed +{1}%</TV_Tip_DeviceSync>
   <TV_Tip_NeedSoother>Keeping needs topped up: {0}</TV_Tip_NeedSoother>
@@ -41,7 +42,7 @@
   <TV_Window_GearSlots_Subtitle>{0} · {1} · {2} slots</TV_Window_GearSlots_Subtitle>
   <TV_Window_GearSlots_Slot>Slot {0}</TV_Window_GearSlots_Slot>
   <TV_Window_GearSlots_Empty>Empty slot</TV_Window_GearSlots_Empty>
-  <TV_Window_GearSlots_EmptyHint>Click the button below to choose floating gear from the inventory.</TV_Window_GearSlots_EmptyHint>
+  <TV_Window_GearSlots_EmptyHint>Click the button below to choose floating gear from the inventory or nearby stockpiles.</TV_Window_GearSlots_EmptyHint>
   <TV_Window_GearSlots_Equip>Equip</TV_Window_GearSlots_Equip>
   <TV_Window_GearSlots_Unequip>Unequip</TV_Window_GearSlots_Unequip>
   <TV_Window_GearSlots_Quality>Quality: {0}</TV_Window_GearSlots_Quality>
@@ -92,7 +93,7 @@
   <TV_Settings_RangeTip>Range {0} to {1}, default {2}.</TV_Settings_RangeTip>
   <TV_Settings_Group_Funnel>Cannon pods</TV_Settings_Group_Funnel>
   <TV_Settings_Group_Aux>Support suites</TV_Settings_Group_Aux>
-  <TV_Settings_Group_Flight>Flight unit</TV_Settings_Group_Flight>
+  <TV_Settings_Group_Flight>Thruster unit</TV_Settings_Group_Flight>
   <TV_Settings_Group_EMP>EMP strike arm</TV_Settings_Group_EMP>
   <TV_Settings_Group_Ops>Operations</TV_Settings_Group_Ops>
   <TV_Settings_Reset>Reset to defaults</TV_Settings_Reset>
