@@ -41,7 +41,8 @@ namespace RimDigitalLife
             float contentHeight = inRect.height - 52f;
             Rect contentRect = new Rect(0f, 0f, inRect.width, contentHeight);
             Text.Font = GameFont.Medium;
-            Widgets.Label(new Rect(0f, 0f, contentRect.width, 34f), "RDL_XDrive_UpgradeHeader".Translate(vault.VaultComp?.TierLabel ?? "", vault.VaultComp != null ? vault.VaultComp.CurCapacity : 0, vault.CurrentStoredCount));
+            Comp_XDriveUpgrade vaultComp = vault.VaultComp;
+            Widgets.Label(new Rect(0f, 0f, contentRect.width, 34f), "RDL_XDrive_UpgradeHeader".Translate(vaultComp?.TierLabel ?? "", vaultComp != null ? vaultComp.CurCapacity : 0, vault.CurrentStoredCount));
             Text.Font = GameFont.Small;
 
             Rect leftRect = new Rect(0f, 42f, 300f, contentRect.height - 42f);

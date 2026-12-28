@@ -1,5 +1,3 @@
-using System;
-using System.Linq;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -17,8 +15,22 @@ namespace RimDigitalLife.LOHAS
         private const float PlayGainPerTick = 0.0002f;
 
         private CompRefuelable fuelComp;
+        private CompPowerTrader powerComp;
+        private float playGainFactor = -1f;
 
         private CompRefuelable FuelComp => fuelComp ?? (fuelComp = GetComp<CompRefuelable>());
+        private CompPowerTrader TraderPowerComp => powerComp ?? (powerComp = GetComp<CompPowerTrader>());
+        private float PlayGainFactor
+        {
+            get
+            {
+                if (playGainFactor < 0f)
+                {
+                    playGainFactor = def.GetStatValueAbstract(StatDefOf.BabyPlayGainFactor);
+                }
+                return playGainFactor;
+            }
+        }
 
         public float StoredNutrition => (FuelComp?.Fuel ?? 0f) * NutritionPerFuelUnit;
 
@@ -31,7 +43,7 @@ namespace RimDigitalLife.LOHAS
                 {
                     return false;
                 }
-                CompPowerTrader power = GetComp<CompPowerTrader>();
+                CompPowerTrader power = TraderPowerComp;
                 return power == null || power.PowerOn;
             }
         }
@@ -45,7 +57,7 @@ namespace RimDigitalLife.LOHAS
                 {
                     return false;
                 }
-                return CurOccupants != null && CurOccupants.Any(b => b != null);
+                return AnyOccupants;
             }
         }
 
@@ -56,13 +68,15 @@ namespace RimDigitalLife.LOHAS
             {
                 return;
             }
-            var power = GetComp<CompPowerTrader>();
+            var power = TraderPowerComp;
             if (power != null && !power.PowerOn)
             {
                 return;
             }
-            foreach (Pawn baby in CurOccupants.ToList())
+            float gainFactor = PlayGainFactor;
+            for (int i = 0; i < SleepingSlotsCount; i++)
             {
+                Pawn baby = GetCurOccupant(i);
                 if (baby == null || baby.needs == null)
                 {
                     continue;
@@ -85,7 +99,6 @@ namespace RimDigitalLife.LOHAS
                     }
                 }
                 // 自动玩乐+学习：按BabyPlayGainFactor直改需求（绕开Job系统，参考BabyPlayUtility.PlayTickCheckEnd数值）
-                float gainFactor = def.GetStatValueAbstract(StatDefOf.BabyPlayGainFactor);
                 baby.needs.play?.Play(PlayGainPerTick * delta * gainFactor);
                 baby.needs.learning?.Learn(PlayGainPerTick * 0.8f * delta * gainFactor);
             }

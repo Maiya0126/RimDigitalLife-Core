@@ -1,6 +1,5 @@
 using RimWorld;
 using System.Collections.Generic;
-using System.Linq;
 using Verse;
 using Verse.AI;
 
@@ -116,14 +115,6 @@ namespace RimDigitalLife.LOHAS
             {
                 return false;
             }
-            if (LOHASMedPodHealthAIUtility.HasUsageBlockingHediffs(patientPawn, bedMedPod.UsageBlockingHediffs))
-            {
-                return false;
-            }
-            if (LOHASMedPodHealthAIUtility.HasUsageBlockingTraits(patientPawn, bedMedPod.UsageBlockingTraits))
-            {
-                return false;
-            }
             if (bedMedPod.Aborted)
             {
                 return false;
@@ -141,7 +132,7 @@ namespace RimDigitalLife.LOHAS
 
         public static Building_LOHASMedPod FindBestMedPod(Pawn pawn, Pawn patient)
         {
-            if (!medPodDefsBestToWorst.Any())
+            if (medPodDefsBestToWorst.Count == 0)
             {
                 return null;
             }

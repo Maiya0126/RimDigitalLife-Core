@@ -14,6 +14,7 @@ namespace RimDigitalLife.LOHAS
     internal static class LOHASRingGlowUtil
     {
         private static readonly Dictionary<string, Material> GlowMats = new Dictionary<string, Material>();
+        private static readonly Dictionary<ThingDef, string[]> GlowPathCache = new Dictionary<ThingDef, string[]>();
 
         private const float STANDBY_PERIOD_TICKS = 480f; // 待机8秒一次呼吸（放慢）
         private const float WORKING_PERIOD_TICKS = 120f; // 工作/治疗2秒一次呼吸
@@ -68,25 +69,30 @@ namespace RimDigitalLife.LOHAS
         /// <summary>把建筑贴图路径映射到 EdgeGlow 子目录下的轮廓发光贴图（四向建筑按当前朝向取对应图）。</summary>
         private static string ResolveGlowPath(Thing thing)
         {
-            GraphicData gd = thing.def?.graphicData;
+            ThingDef def = thing?.def;
+            GraphicData gd = def?.graphicData;
             if (gd == null || string.IsNullOrEmpty(gd.texPath))
             {
                 return null;
             }
-            string src = gd.texPath;
-            int slash = src.LastIndexOf('/');
-            string file = slash >= 0 ? src.Substring(slash + 1) : src;
-            if (thing.Graphic is Graphic_Multi)
+            if (!GlowPathCache.TryGetValue(def, out string[] paths))
             {
-                switch (thing.Rotation.AsInt)
+                string src = gd.texPath;
+                int slash = src.LastIndexOf('/');
+                string file = slash >= 0 ? src.Substring(slash + 1) : src;
+                string basePath = "Things/Building/LOHAS/EdgeGlow/" + file;
+                paths = new[]
                 {
-                    case 0: file += "_north"; break;
-                    case 1: file += "_east"; break;
-                    case 2: file += "_south"; break;
-                    default: file += "_west"; break;
-                }
+                    basePath + "_north",
+                    basePath + "_east",
+                    basePath + "_south",
+                    basePath + "_west",
+                    basePath
+                };
+                GlowPathCache[def] = paths;
             }
-            return "Things/Building/LOHAS/EdgeGlow/" + file;
+            int slot = thing.Graphic is Graphic_Multi ? (thing.Rotation.AsInt & 3) : 4;
+            return paths[slot];
         }
     }
 

@@ -1,6 +1,5 @@
 using RimWorld;
 using System.Collections.Generic;
-using System.Linq;
 using Verse;
 
 namespace RimDigitalLife.LOHAS
@@ -10,28 +9,86 @@ namespace RimDigitalLife.LOHAS
     {
         public static bool ShouldSeekMedPodRest(Pawn patientPawn, Building_LOHASMedPod bedMedPod)
         {
-            List<Hediff> patientHediffs = new List<Hediff>();
-            patientPawn.health.hediffSet.GetHediffs(ref patientHediffs);
-
             var props = bedMedPod.treatmentRestrictions.Props;
-            List<HediffDef> alwaysTreatableHediffs = props.alwaysTreatableHediffs ?? new List<HediffDef>();
-            List<HediffDef> neverTreatableHediffs = props.neverTreatableHediffs ?? new List<HediffDef>();
-            List<HediffDef> nonCriticalTreatableHediffs = props.nonCriticalTreatableHediffs ?? new List<HediffDef>();
-            List<HediffDef> usageBlockingHediffs = props.usageBlockingHediffs ?? new List<HediffDef>();
-            List<TraitDef> usageBlockingTraits = props.usageBlockingTraits ?? new List<TraitDef>();
+            List<HediffDef> alwaysTreatableHediffs = props.alwaysTreatableHediffs;
+            List<HediffDef> neverTreatableHediffs = props.neverTreatableHediffs;
+            List<HediffDef> nonCriticalTreatableHediffs = props.nonCriticalTreatableHediffs;
+            List<HediffDef> usageBlockingHediffs = props.usageBlockingHediffs;
+            List<TraitDef> usageBlockingTraits = props.usageBlockingTraits;
 
             bool isDowned = (patientPawn.Downed && !LifeStageUtility.AlwaysDowned(patientPawn));
-            bool hasTendableHediffs = patientHediffs.Any(x => x.Visible && x.TendableNow() && !neverTreatableHediffs.Contains(x.def) && !nonCriticalTreatableHediffs.Contains(x.def));
+            bool hasTendableHediffs = false;
+            bool hasSickThoughtHediffs = false;
+            bool hasPermanentInjuries = false;
+            bool hasChronicDiseases = false;
+            bool hasAddictions = false;
+            bool hasAlwaysTreatableHediffs = false;
+            bool hasNonCriticalHediffs = false;
+            bool hasUsageBlockingHediff = false;
+            List<Hediff> patientHediffs = patientPawn.health.hediffSet.hediffs;
+            for (int i = 0; i < patientHediffs.Count; i++)
+            {
+                Hediff hediff = patientHediffs[i];
+                if (hediff == null)
+                {
+                    continue;
+                }
+                HediffDef hediffDef = hediff.def;
+                bool isNever = neverTreatableHediffs != null && neverTreatableHediffs.Contains(hediffDef);
+                bool isNonCritical = nonCriticalTreatableHediffs != null && nonCriticalTreatableHediffs.Contains(hediffDef);
+                if (isNonCritical)
+                {
+                    hasNonCriticalHediffs = true;
+                }
+                if (usageBlockingHediffs != null && usageBlockingHediffs.Contains(hediffDef))
+                {
+                    hasUsageBlockingHediff = true;
+                }
+                if (!isNever && !isNonCritical)
+                {
+                    if (hediff.Visible && hediff.TendableNow())
+                    {
+                        hasTendableHediffs = true;
+                    }
+                    if (hediffDef.makesSickThought && hediff.Visible)
+                    {
+                        hasSickThoughtHediffs = true;
+                    }
+                    if (hediffDef.chronic)
+                    {
+                        hasChronicDiseases = true;
+                    }
+                    if (hediffDef.IsAddiction)
+                    {
+                        hasAddictions = true;
+                    }
+                }
+                if (!isNever && hediff.IsPermanent())
+                {
+                    hasPermanentInjuries = true;
+                }
+                if (alwaysTreatableHediffs != null && alwaysTreatableHediffs.Contains(hediffDef))
+                {
+                    hasAlwaysTreatableHediffs = true;
+                }
+            }
             bool hasTendedAndHealingInjuries = patientPawn.health.hediffSet.HasTendedAndHealingInjury();
             bool hasImmunizableNotImmuneHediffs = patientPawn.health.hediffSet.HasImmunizableNotImmuneHediff();
-            bool hasSickThoughtHediffs = patientHediffs.Any(x => x.def.makesSickThought && x.Visible && !neverTreatableHediffs.Contains(x.def) && !nonCriticalTreatableHediffs.Contains(x.def));
-            bool hasMissingBodyParts = !patientPawn.health.hediffSet.GetMissingPartsCommonAncestors().Where(x => x.def.isBad).ToList().NullOrEmpty() && !neverTreatableHediffs.Contains(HediffDefOf.MissingBodyPart);
-            bool hasPermanentInjuries = patientHediffs.Any(x => x.IsPermanent() && !neverTreatableHediffs.Contains(x.def));
-            bool hasChronicDiseases = patientHediffs.Any(x => x.def.chronic && !neverTreatableHediffs.Contains(x.def) && !nonCriticalTreatableHediffs.Contains(x.def));
-            bool hasAddictions = patientHediffs.Any(x => x.def.IsAddiction && !neverTreatableHediffs.Contains(x.def) && !nonCriticalTreatableHediffs.Contains(x.def));
-            bool hasAlwaysTreatableHediffs = patientHediffs.Any(x => alwaysTreatableHediffs.Contains(x.def));
-            bool hasGreylistedHediffsDuringTreatment = patientPawn.CurrentBed() == bedMedPod && patientHediffs.Any(x => nonCriticalTreatableHediffs.Contains(x.def));
-            bool hasNoBlockingHediffsOrTraits = !HasUsageBlockingHediffs(patientPawn, usageBlockingHediffs) && !HasUsageBlockingTraits(patientPawn, usageBlockingTraits);
+            bool hasMissingBodyParts = false;
+            if (neverTreatableHediffs == null || !neverTreatableHediffs.Contains(HediffDefOf.MissingBodyPart))
+            {
+                List<Hediff_MissingPart> missingParts = patientPawn.health.hediffSet.GetMissingPartsCommonAncestors();
+                for (int i = 0; i < missingParts.Count; i++)
+                {
+                    if (missingParts[i].def.isBad)
+                    {
+                        hasMissingBodyParts = true;
+                        break;
+                    }
+                }
+            }
+            bool hasGreylistedHediffsDuringTreatment = hasNonCriticalHediffs && patientPawn.CurrentBed() == bedMedPod;
+            bool hasNoBlockingHediffsOrTraits = !hasUsageBlockingHediff && !HasUsageBlockingTraits(patientPawn, usageBlockingTraits);
 
             return (isDowned || hasTendableHediffs || hasTendedAndHealingInjuries || hasImmunizableNotImmuneHediffs || hasSickThoughtHediffs || hasMissingBodyParts || hasPermanentInjuries || hasChronicDiseases || hasAddictions || hasAlwaysTreatableHediffs || hasGreylistedHediffsDuringTreatment) && hasNoBlockingHediffsOrTraits;
         }
@@ -86,9 +143,16 @@ namespace RimDigitalLife.LOHAS
             {
                 return false;
             }
-            List<Hediff> patientHediffs = new List<Hediff>();
-            patientPawn.health.hediffSet.GetHediffs(ref patientHediffs);
-            return patientHediffs.Any(x => usageBlockingHediffs.Contains(x.def));
+            List<Hediff> patientHediffs = patientPawn.health.hediffSet.hediffs;
+            for (int i = 0; i < patientHediffs.Count; i++)
+            {
+                Hediff hediff = patientHediffs[i];
+                if (hediff != null && usageBlockingHediffs.Contains(hediff.def))
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         public static bool HasUsageBlockingTraits(Pawn patientPawn, List<TraitDef> usageBlockingTraits)
@@ -97,7 +161,20 @@ namespace RimDigitalLife.LOHAS
             {
                 return false;
             }
-            return patientPawn.story?.traits.allTraits.Any(x => usageBlockingTraits.Contains(x.def)) ?? false;
+            List<Trait> allTraits = patientPawn.story?.traits?.allTraits;
+            if (allTraits == null)
+            {
+                return false;
+            }
+            for (int i = 0; i < allTraits.Count; i++)
+            {
+                Trait trait = allTraits[i];
+                if (trait != null && usageBlockingTraits.Contains(trait.def))
+                {
+                    return true;
+                }
+            }
+            return false;
         }
     }
 }

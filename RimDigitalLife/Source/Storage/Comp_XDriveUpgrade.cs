@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -29,11 +28,29 @@ namespace RimDigitalLife
 
     public class Comp_XDriveUpgrade : ThingComp
     {
+        private static readonly string[] ChineseTierDigits = { "壹", "贰", "叁", "肆", "伍", "陆" };
+        private static readonly string[] EnglishTierNames = { "One", "Two", "Three", "Four", "Five", "Six" };
+
         public CompProperties_XDriveUpgrade Props => (CompProperties_XDriveUpgrade)props;
 
         private int tier = 1;
         private bool refrigerationActive;
         private int refrigerationCooldown;
+        private CompPowerBattery batteryComp;
+        private bool batteryResolved;
+
+        private CompPowerBattery BatteryComp
+        {
+            get
+            {
+                if (!batteryResolved)
+                {
+                    batteryComp = parent.GetComp<CompPowerBattery>();
+                    batteryResolved = true;
+                }
+                return batteryComp;
+            }
+        }
 
         public int Tier => tier;
         public int CurCapacity => Mathf.Clamp(Props.tierCapacities[Mathf.Clamp(tier - 1, 0, Props.tierCapacities.Count - 1)], 1, int.MaxValue);
@@ -57,8 +74,7 @@ namespace RimDigitalLife
             // 中文：云窖 壹阶..陆阶；英文：XDrive Vault One..Six
             if (IsChineseActiveLanguage)
             {
-                string[] cn = { "壹", "贰", "叁", "肆", "伍", "陆" };
-                string tierName = t >= 1 && t <= 6 ? cn[t - 1] : t.ToString();
+                string tierName = t >= 1 && t <= ChineseTierDigits.Length ? ChineseTierDigits[t - 1] : t.ToString();
                 return "RDL_XDrive_Product".Translate() + " " + tierName + "阶";
             }
             return TierNameEnglish(t);
@@ -66,8 +82,7 @@ namespace RimDigitalLife
 
         public static string TierNameEnglish(int t)
         {
-            string[] en = { "One", "Two", "Three", "Four", "Five", "Six" };
-            return "XDrive Vault " + (t >= 1 && t <= 6 ? en[t - 1] : t.ToString());
+            return "XDrive Vault " + (t >= 1 && t <= EnglishTierNames.Length ? EnglishTierNames[t - 1] : t.ToString());
         }
 
         public Color TierColor
@@ -93,7 +108,7 @@ namespace RimDigitalLife
             get
             {
                 if (tier < 3) return false;
-                CompPowerBattery battery = parent.GetComp<CompPowerBattery>();
+                CompPowerBattery battery = BatteryComp;
                 return battery != null && battery.StoredEnergy > 0.01f;
             }
         }
@@ -112,6 +127,8 @@ namespace RimDigitalLife
         public override void PostSpawnSetup(bool respawningAfterLoad)
         {
             base.PostSpawnSetup(respawningAfterLoad);
+            batteryComp = null;
+            batteryResolved = false;
             if (!respawningAfterLoad && Props.tierCapacities.Count > 0 && tier < 1)
             {
                 tier = 1;
@@ -123,15 +140,10 @@ namespace RimDigitalLife
         {
             base.CompTick();
             if (tier < 3) return;
-            CompPowerBattery battery = parent.GetComp<CompPowerBattery>();
+            CompPowerBattery battery = BatteryComp;
             if (battery == null) return;
             float need = 200f * CompPower.WattsToWattDaysPerTick;
             battery.DrawPower(Mathf.Min(need, battery.StoredEnergy));
-        }
-
-        public override void PostDraw()
-        {
-            base.PostDraw();
         }
 
         public bool CanAffordUpgrade(out List<ThingDefCountClass> missing, Map map)

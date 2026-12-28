@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -24,6 +23,7 @@ namespace RimDigitalLife.LOHAS
         private float autoConvertThreshold = StoredNutritionMaxConst;
 
         private CompPowerTrader powerComp;
+        private readonly List<Thing> absorbBuffer = new List<Thing>();
 
         public float StoredNutrition => storedNutrition;
 
@@ -72,7 +72,7 @@ namespace RimDigitalLife.LOHAS
             foreach (var t in net.Map.listerThings.ThingsInGroup(ThingRequestGroup.BuildingArtificial))
             {
                 if (t is Building_LOHASFoodProcessor p && p.PoweredOn
-                    && p.GetComp<CompPower>()?.PowerNet == net)
+                    && p.TraderPowerComp?.PowerNet == net)
                 {
                     yield return p;
                 }
@@ -81,7 +81,12 @@ namespace RimDigitalLife.LOHAS
 
         public static float NetworkNutrition(Building b)
         {
-            return ProcessorsOnNetwork(b).Sum(p => p.StoredNutrition);
+            float total = 0f;
+            foreach (Building_LOHASFoodProcessor p in ProcessorsOnNetwork(b))
+            {
+                total += p.StoredNutrition;
+            }
+            return total;
         }
 
         public static bool NetworkHasNutrition(Building b, float amount)
@@ -142,7 +147,8 @@ namespace RimDigitalLife.LOHAS
                 return;
             }
 
-            List<Thing> items = new List<Thing>();
+            List<Thing> items = absorbBuffer;
+            items.Clear();
             foreach (IntVec3 cell in GenAdj.OccupiedRect(this))
             {
                 items.AddRange(Map.thingGrid.ThingsListAtFast(cell));

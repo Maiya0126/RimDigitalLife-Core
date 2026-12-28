@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -60,8 +59,7 @@ namespace RimDigitalLife.LOHAS
                 {
                     return false;
                 }
-                bool occupied = CurOccupants != null && CurOccupants.Any(p => p != null);
-                if (occupied)
+                if (AnyOccupants)
                 {
                     return true;
                 }
@@ -168,6 +166,11 @@ namespace RimDigitalLife.LOHAS
         private const float SPACE_NEED_PER_TICK = 0.02f;
         private const float EQUIP_REPAIR_PER_TICK = 0.5f; // 每次恢复耐久点数
 
+        private static NeedDef beautyDef;
+        private static NeedDef roomSizeDef;
+        private static NeedDef BeautyDef => beautyDef ?? (beautyDef = DefDatabase<NeedDef>.GetNamed("Beauty"));
+        private static NeedDef RoomSizeDef => roomSizeDef ?? (roomSizeDef = DefDatabase<NeedDef>.GetNamed("RoomSize"));
+
         public override void CompTick()
         {
             base.CompTick();
@@ -176,15 +179,19 @@ namespace RimDigitalLife.LOHAS
                 return;
             }
 
-            var pod = parent as Building_Bed;
-            if (pod == null || pod.CurOccupants == null)
+            Building_Bed pod = parent as Building_Bed;
+            if (pod == null)
             {
                 return;
             }
 
-            foreach (Pawn occupant in pod.CurOccupants.ToList())
+            for (int i = 0; i < pod.SleepingSlotsCount; i++)
             {
-                ApplyCare(occupant);
+                Pawn occupant = pod.GetCurOccupant(i);
+                if (occupant != null)
+                {
+                    ApplyCare(occupant);
+                }
             }
         }
 
@@ -196,12 +203,12 @@ namespace RimDigitalLife.LOHAS
             }
 
             // 环境需求直补（美观/空间，模拟虚拟房间的洁净环境收益）
-            Need beauty = pawn.needs.TryGetNeed(DefDatabase<NeedDef>.GetNamed("Beauty"));
+            Need beauty = pawn.needs.TryGetNeed(BeautyDef);
             if (beauty != null)
             {
                 beauty.CurLevel = Mathf.Min(beauty.MaxLevel, beauty.CurLevel + BEAUTY_NEED_PER_TICK);
             }
-            Need space = pawn.needs.TryGetNeed(DefDatabase<NeedDef>.GetNamed("RoomSize"));
+            Need space = pawn.needs.TryGetNeed(RoomSizeDef);
             if (space != null)
             {
                 space.CurLevel = Mathf.Min(space.MaxLevel, space.CurLevel + SPACE_NEED_PER_TICK);

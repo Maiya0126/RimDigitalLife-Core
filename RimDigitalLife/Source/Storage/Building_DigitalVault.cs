@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -25,9 +24,13 @@ namespace RimDigitalLife
                 int count = 0;
                 if (Spawned)
                 {
-                    foreach (IntVec3 cell in AllSlotCells())
+                    List<IntVec3> cells = AllSlotCellsList();
+                    for (int i = 0; i < cells.Count; i++)
                     {
-                        foreach (Thing t in Map.thingGrid.ThingsAt(cell))                        {
+                        List<Thing> things = Map.thingGrid.ThingsListAtFast(cells[i]);
+                        for (int j = 0; j < things.Count; j++)
+                        {
+                            Thing t = things[j];
                             if (t != this && t.def.EverStorable(willMinifyIfPossible: false))
                             {
                                 count++;
@@ -53,11 +56,12 @@ namespace RimDigitalLife
         {
             get
             {
-                if (VaultComp == null)
+                Comp_XDriveUpgrade comp = VaultComp;
+                if (comp == null)
                 {
                     return base.LabelNoCount;
                 }
-                return VaultComp.TierLabel;
+                return comp.TierLabel;
             }
         }
 
@@ -65,9 +69,10 @@ namespace RimDigitalLife
         {
             get
             {
-                if (VaultComp != null)
+                Comp_XDriveUpgrade comp = VaultComp;
+                if (comp != null)
                 {
-                    return VaultComp.TierColor;
+                    return comp.TierColor;
                 }
                 return base.DrawColor;
             }
@@ -112,10 +117,13 @@ namespace RimDigitalLife
                 }
             }
             if (!Spawned || Map == null) return;
-            foreach (IntVec3 cell in AllSlotCells())
+            List<IntVec3> cells = AllSlotCellsList();
+            for (int i = 0; i < cells.Count; i++)
             {
-                foreach (Thing t in Map.thingGrid.ThingsAt(cell))
+                List<Thing> things = Map.thingGrid.ThingsListAtFast(cells[i]);
+                for (int j = 0; j < things.Count; j++)
                 {
+                    Thing t = things[j];
                     if (t != this && t.def != null && t.def.category == ThingCategory.Item)
                     {
                         SetItemDrawing(t, false);
