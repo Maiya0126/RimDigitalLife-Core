@@ -116,12 +116,12 @@ namespace RimDigitalLife
             {
                 switch (tier)
                 {
-                    case 1: return new Color(0.85f, 0.85f, 0.85f); // 灰白 Basic
-                    case 2: return new Color(0.62f, 0.78f, 0.95f); // 淡蓝
-                    case 3: return new Color(0.30f, 0.55f, 0.90f); // 蓝（冷藏上线）
-                    case 4: return new Color(0.15f, 0.35f, 0.75f); // 深蓝
-                    case 5: return new Color(0.45f, 0.35f, 0.85f); // 蓝紫（保鲜强化）
-                    case 6: return new Color(1.00f, 0.84f, 0.30f); // 金（满级）
+                    case 1: return new Color(0.96f, 0.98f, 1.00f); // 白 Basic
+                    case 2: return new Color(0.35f, 0.92f, 0.55f); // 绿
+                    case 3: return new Color(0.25f, 0.55f, 1.00f); // 蓝（冷藏上线）
+                    case 4: return new Color(0.67f, 0.35f, 0.96f); // 紫
+                    case 5: return new Color(1.00f, 0.49f, 0.16f); // 橙（保鲜强化）
+                    case 6: return new Color(1.00f, 0.84f, 0.27f); // 金（满级）
                     default: return Color.white;
                 }
             }

@@ -5,38 +5,38 @@ using Verse;
 namespace RimDigitalLife
 {
     /// <summary>
-    /// XDrive呼吸灯：叠加发光纹路overlay，alpha随ticksGame正弦脉动（周期5秒）。
-    /// 按档位+透明度步进向原版材质池取独立材质，避免多个储存建筑共用同一材质导致颜色互相覆盖。
+    /// XDrive呼吸灯：叠加贴合电路纹路的发光overlay，alpha随ticksGame正弦脉动（周期5秒）。
+    /// 使用透明混合着色，让档位颜色在脉动高峰覆盖底图青色纹路；每个建筑通过MaterialPropertyBlock单独传色，互不干扰。
     /// </summary>
     [StaticConstructorOnStartup]
     public class Comp_XDriveBreathGlow : ThingComp
     {
-        private const int ALPHA_STEPS = 30;
-        private static readonly Material[,] fadeMats = new Material[7, ALPHA_STEPS];
+        private static Material overlayMat;
+        private static readonly MaterialPropertyBlock MatPropertyBlock = new MaterialPropertyBlock();
 
         private static readonly float PULSE_PERIOD_TICKS = 300f; // 5秒
         private static readonly float ALPHA_MIN = 0.08f;
         private static readonly float ALPHA_MAX = 1f;
 
-        private static Material GetFadeMaterial(int tier, Color tint, int alphaIndex)
+        private static Material OverlayMat
         {
-            int t = Mathf.Clamp(tier, 1, fadeMats.GetLength(0) - 1);
-            int a = Mathf.Clamp(alphaIndex, 0, ALPHA_STEPS - 1);
-            Material mat = fadeMats[t, a];
-            if (mat == null)
+            get
             {
-                Texture2D tex = ContentFinder<Texture2D>.Get("Things/Building/RDL_XDrive_Overlay", false);
-                if (tex == null) return null;
-                float alpha = Mathf.Lerp(ALPHA_MIN, ALPHA_MAX, a / (float)(ALPHA_STEPS - 1));
-                mat = MaterialPool.MatFrom(tex, ShaderDatabase.MoteGlow, new Color(tint.r, tint.g, tint.b, alpha));
-                fadeMats[t, a] = mat;
+                if (overlayMat == null)
+                {
+                    Texture2D tex = ContentFinder<Texture2D>.Get("Things/Building/RDL_XDrive_Overlay", false);
+                    if (tex == null) return null;
+                    overlayMat = MaterialPool.MatFrom(tex, ShaderDatabase.TransparentPostLight, Color.white);
+                }
+                return overlayMat;
             }
-            return mat;
         }
 
         public override void PostDraw()
         {
             base.PostDraw();
+            Material mat = OverlayMat;
+            if (mat == null) return;
             Comp_XDriveUpgrade upgrade = parent.GetComp<Comp_XDriveUpgrade>();
             int tier = upgrade != null ? upgrade.Tier : 1;
             // 只给呼吸灯overlay染档位色，建筑本体保持原贴图
@@ -44,9 +44,8 @@ namespace RimDigitalLife
 
             float t = (Find.TickManager.TicksGame % PULSE_PERIOD_TICKS) / PULSE_PERIOD_TICKS;
             float alpha = Mathf.Lerp(ALPHA_MIN, ALPHA_MAX, 0.5f - 0.5f * Mathf.Cos(t * 2f * Mathf.PI));
-            int alphaIndex = Mathf.RoundToInt((alpha - ALPHA_MIN) / (ALPHA_MAX - ALPHA_MIN) * (ALPHA_STEPS - 1));
-            Material mat = GetFadeMaterial(tier, tint, alphaIndex);
-            if (mat == null) return;
+            tint.a = alpha;
+            MatPropertyBlock.SetColor(ShaderPropertyIDs.Color, tint);
 
             Vector3 pos = parent.DrawPos;
             pos.y = AltitudeLayer.BuildingOnTop.AltitudeFor() + 0.1f;
@@ -55,7 +54,7 @@ namespace RimDigitalLife
             Graphics.DrawMesh(
                 MeshPool.plane10,
                 Matrix4x4.TRS(pos, Quaternion.identity, scale),
-                mat, 0
+                mat, 0, null, 0, MatPropertyBlock
             );
         }
     }
