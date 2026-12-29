@@ -487,11 +487,17 @@ namespace RimDigitalLife.TacticalVest
             }
             TooltipHandler.TipRegion(repairButton, new TipSignal("TV_Window_RepairTip".Translate(), 88101));
 
+            Apparel provider = FindProvider();
             Rect slotDisplayButton = new Rect(x + rowW + rowGap, rowY, rowW, 32f);
             bool slotVisible = slot == null || slot.showFloating;
             if (DrawTechButton(slotDisplayButton, slotVisible ? "TV_Window_HideSlot".Translate() : "TV_Window_ShowSlot".Translate(), Cyan))
             {
-                if (slot != null) slot.showFloating = !slot.showFloating;
+                if (slot != null)
+                {
+                    slot.showFloating = !slot.showFloating;
+                    ThingComp_GearVest slotVest = provider != null ? provider.TryGetComp<ThingComp_GearVest>() : null;
+                    if (slotVest != null) slotVest.SetSlotVisible(idx, slot.showFloating);
+                }
             }
             TooltipHandler.TipRegion(slotDisplayButton, new TipSignal("TV_Window_SlotDisplayTip".Translate(), 88102));
 
@@ -503,7 +509,6 @@ namespace RimDigitalLife.TacticalVest
             TooltipHandler.TipRegion(presetButton, new TipSignal("TV_Window_PresetsTip".Translate(), 88103));
 
             Rect displayButton = new Rect(x + (rowW + rowGap) * 3f, rowY, rowW, 32f);
-            Apparel provider = FindProvider();
             string displayLabel = provider == null || provider.TryGetComp<ThingComp_GearVest>().FloatingGearVisible
                 ? "TV_Window_HideAll".Translate()
                 : "TV_Window_ShowAll".Translate();

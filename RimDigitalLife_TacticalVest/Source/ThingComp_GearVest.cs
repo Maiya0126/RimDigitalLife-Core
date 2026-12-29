@@ -27,17 +27,46 @@ namespace RimDigitalLife.TacticalVest
         /// <summary>是否显示这件背心环绕的悬浮装备。仅影响绘制，不影响任何功能。</summary>
         public bool showFloatingGear = true;
 
+        /// <summary>每个槽位各自的显示开关，随背心存档保存。</summary>
+        public List<bool> slotShowFloating = new List<bool>();
+
         public bool FloatingGearVisible => showFloatingGear;
 
         public override void PostExposeData()
         {
             base.PostExposeData();
             Scribe_Values.Look(ref showFloatingGear, "TV_showFloatingGear", true);
+            Scribe_Collections.Look(ref slotShowFloating, "TV_slotVisibility", LookMode.Value);
+            if (slotShowFloating == null) slotShowFloating = new List<bool>();
         }
 
         public void ToggleFloatingGear()
         {
             showFloatingGear = !showFloatingGear;
+        }
+
+        public bool GetSlotVisible(int index)
+        {
+            if (slotShowFloating == null || index < 0 || index >= slotShowFloating.Count) return true;
+            return slotShowFloating[index];
+        }
+
+        public void SetSlotVisible(int index, bool visible)
+        {
+            if (index < 0) return;
+            if (slotShowFloating == null) slotShowFloating = new List<bool>();
+            while (slotShowFloating.Count <= index) slotShowFloating.Add(true);
+            slotShowFloating[index] = visible;
+        }
+
+        private void ApplySlotVisibility(HediffComp_GearSlots comp)
+        {
+            if (comp == null || comp.slots == null) return;
+            for (int i = 0; i < comp.slots.Count; i++)
+            {
+                GearSlot slot = comp.slots[i];
+                if (slot != null) slot.showFloating = GetSlotVisible(i);
+            }
         }
 
         /// <summary>当前穿戴的背心是否允许显示悬浮装备；未穿背心时默认显示。</summary>
@@ -84,6 +113,7 @@ namespace RimDigitalLife.TacticalVest
             comp.slotCount = Props.slotCount;
             ApplyCategories(comp);
             comp.EnsureSlots();
+            ApplySlotVisibility(comp);
         }
 
         /// <summary>把背心的分类白名单写进槽位容器，穿另一件背心时以当前这件为准。</summary>
@@ -111,8 +141,9 @@ namespace RimDigitalLife.TacticalVest
                 if (comp != null)
                 {
                     comp.slotCount = other.Props.slotCount;
-                    ApplyCategories(comp);
+                    other.ApplyCategories(comp);
                     comp.EnsureSlots();
+                    other.ApplySlotVisibility(comp);
                 }
                 return;
             }
