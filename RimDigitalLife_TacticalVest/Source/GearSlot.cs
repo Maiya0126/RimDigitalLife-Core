@@ -19,6 +19,9 @@ namespace RimDigitalLife.TacticalVest
         /// <summary>本轮低耐久已经提示过，修复或耐久回升后重置，避免反复刷屏。</summary>
         public bool lowDurabilityWarned;
 
+        /// <summary>是否显示该槽位的悬浮装备，仅影响绘制。</summary>
+        public bool showFloating = true;
+
         private Hediff equipHediff;
 
         public Hediff EquipHediff => equipHediff;
@@ -43,6 +46,7 @@ namespace RimDigitalLife.TacticalVest
         {
             Scribe_Values.Look(ref state, "TV_slotState", GearSlotState.Empty);
             Scribe_Values.Look(ref equipHediffLoadId, "TV_slotHediffLoadId", -1);
+            Scribe_Values.Look(ref showFloating, "TV_slotShowFloating", true);
         }
     }
 }

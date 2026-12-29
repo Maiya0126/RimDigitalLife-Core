@@ -175,7 +175,7 @@ namespace RimDigitalLife.TacticalVest
             for (int i = 0; i < count; i++)
             {
                 GearSlot slot = comp.slots[i];
-                if (slot == null || slot.IsEmpty) continue;
+                if (slot == null || slot.IsEmpty || !slot.showFloating) continue;
                 Hediff equipped = slot.EquipHediff;
                 if (equipped == null) continue;
                 ThingDef itemDef = TVGearRegistry.ItemFor(equipped.def);
@@ -276,7 +276,8 @@ namespace RimDigitalLife.TacticalVest
             for (int i = 0; i < comp.slots.Count; i++)
             {
                 GearSlot slot = comp.slots[i];
-                Hediff hediff = slot != null ? slot.EquipHediff : null;
+                if (slot == null || !slot.showFloating) continue;
+                Hediff hediff = slot.EquipHediff;
                 if (hediff == null) continue;
                 if (TVGearRegistry.ItemFor(hediff.def) != itemDef) continue;
                 HediffComp_TVGearQuality quality = HediffUtility.TryGetComp<HediffComp_TVGearQuality>(hediff);
@@ -323,7 +324,7 @@ namespace RimDigitalLife.TacticalVest
             for (int i = 0; i < comp.slots.Count; i++)
             {
                 GearSlot slot = comp.slots[i];
-                if (slot == null || slot.IsEmpty) continue;
+                if (slot == null || slot.IsEmpty || !slot.showFloating) continue;
                 Hediff equipped = slot.EquipHediff;
                 if (equipped == null) continue;
 
@@ -420,7 +421,7 @@ namespace RimDigitalLife.TacticalVest
             for (int i = 0; i < comp.slots.Count; i++)
             {
                 GearSlot slot = comp.slots[i];
-                if (slot == null || slot.IsEmpty) continue;
+                if (slot == null || slot.IsEmpty || !slot.showFloating) continue;
                 Hediff equipped = slot.EquipHediff;
                 if (equipped == null) continue;
 
@@ -467,7 +468,7 @@ namespace RimDigitalLife.TacticalVest
             for (int i = 0; i < comp.slots.Count; i++)
             {
                 GearSlot slot = comp.slots[i];
-                if (slot == null || slot.IsEmpty) continue;
+                if (slot == null || slot.IsEmpty || !slot.showFloating) continue;
                 Hediff equipped = slot.EquipHediff;
                 if (equipped == null || equipped.def != TVDefOf.TV_Hediff_CarryRack) continue;
 
@@ -503,7 +504,7 @@ namespace RimDigitalLife.TacticalVest
             for (int i = 0; i < comp.slots.Count; i++)
             {
                 GearSlot slot = comp.slots[i];
-                if (slot == null || slot.IsEmpty) continue;
+                if (slot == null || slot.IsEmpty || !slot.showFloating) continue;
                 Hediff equipped = slot.EquipHediff;
                 if (equipped == null) continue;
                 if (equipped.def == TVDefOf.TV_Hediff_CareKit) hasCare = true;

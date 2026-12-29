@@ -111,4 +111,46 @@ namespace RimDigitalLife.TacticalVest
             }
         }
     }
+
+    /// <summary>非高科技派系生成小人时不携带本模组的背心与悬浮装备。</summary>
+    [HarmonyPatch(typeof(PawnGenerator), "GenerateGearFor")]
+    public static class Patch_PawnGenerator_GenerateGearFor
+    {
+        [HarmonyPostfix]
+        public static void Postfix(Pawn pawn, PawnGenerationRequest request)
+        {
+            if (pawn == null) return;
+            Faction faction = request.Faction ?? pawn.Faction ?? pawn.HomeFaction;
+            if (faction != null && faction.def != null && faction.def.techLevel >= TechLevel.Spacer) return;
+
+            if (pawn.apparel != null && pawn.apparel.WornApparel != null)
+            {
+                List<Apparel> worn = pawn.apparel.WornApparel;
+                for (int i = worn.Count - 1; i >= 0; i--)
+                {
+                    Apparel apparel = worn[i];
+                    if (apparel == null || apparel.def == null || string.IsNullOrEmpty(apparel.def.defName)) continue;
+                    if (!apparel.def.defName.StartsWith("TV_GearVest") && !apparel.def.defName.StartsWith("TV_Swaddle")) continue;
+                    ThingComp_GearVest vest = apparel.TryGetComp<ThingComp_GearVest>();
+                    pawn.apparel.Remove(apparel);
+                    if (vest != null) vest.Notify_Unequipped(pawn);
+                    apparel.Destroy(DestroyMode.Vanish);
+                }
+            }
+
+            if (pawn.inventory != null && pawn.inventory.innerContainer != null)
+            {
+                ThingOwner<Thing> container = pawn.inventory.innerContainer;
+                for (int i = container.Count - 1; i >= 0; i--)
+                {
+                    Thing thing = container[i];
+                    if (thing == null || thing.def == null || string.IsNullOrEmpty(thing.def.defName)) continue;
+                    string defName = thing.def.defName;
+                    if (!defName.StartsWith("TV_GearVest") && !defName.StartsWith("TV_Swaddle") && !defName.StartsWith("TV_Equip_")) continue;
+                    container.Remove(thing);
+                    thing.Destroy(DestroyMode.Vanish);
+                }
+            }
+        }
+    }
 }

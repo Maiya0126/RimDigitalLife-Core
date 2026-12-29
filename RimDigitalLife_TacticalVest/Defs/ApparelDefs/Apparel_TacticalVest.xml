@@ -59,6 +59,13 @@
       <bodyPartGroups>
         <li>Torso</li>
       </bodyPartGroups>
+        <tags>
+          <li>IndustrialBasic</li>
+          <li>IndustrialAdvanced</li>
+          <li>IndustrialMilitaryBasic</li>
+          <li>IndustrialMilitaryAdvanced</li>
+          <li>SpacerMilitary</li>
+        </tags>
       <layers>
         <li>TV_GearVestLayer</li>
       </layers>
@@ -72,6 +79,13 @@
         <li>Soldier</li>
       </defaultOutfitTags>
     </apparel>
+    <techLevel>Spacer</techLevel>
+    <tradeability>All</tradeability>
+    <tradeTags>
+      <li>ExoticMisc</li>
+    </tradeTags>
+    <generateAllowChance>0.08</generateAllowChance>
+    <generateCommonality>0.1</generateCommonality>
     <comps>
       <li Class="RimDigitalLife.TacticalVest.ThingCompProperties_GearVest">
         <slotCount>4</slotCount>
@@ -85,7 +99,7 @@
     <label>lightweight digital vest</label>
     <description>A lightweight digital vest with a single floating gear slot. It uses less material, does not occupy normal clothing layers, and imposes no movement penalty, making it suitable for non-combat staff or anyone who prefers a lighter vest.</description>
     <graphicData>
-      <texPath>TV/TV_GearVest_Basic</texPath>
+      <texPath>TV/TV_GearVest_Light</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>1.0</drawSize>
     </graphicData>
@@ -132,6 +146,13 @@
       <bodyPartGroups>
         <li>Torso</li>
       </bodyPartGroups>
+        <tags>
+          <li>IndustrialBasic</li>
+          <li>IndustrialAdvanced</li>
+          <li>IndustrialMilitaryBasic</li>
+          <li>IndustrialMilitaryAdvanced</li>
+          <li>SpacerMilitary</li>
+        </tags>
       <layers>
         <li>TV_GearVestLayer</li>
       </layers>
@@ -145,6 +166,13 @@
         <li>Soldier</li>
       </defaultOutfitTags>
     </apparel>
+    <techLevel>Spacer</techLevel>
+    <tradeability>All</tradeability>
+    <tradeTags>
+      <li>ExoticMisc</li>
+    </tradeTags>
+    <generateAllowChance>0.08</generateAllowChance>
+    <generateCommonality>0.1</generateCommonality>
     <comps>
       <li Class="RimDigitalLife.TacticalVest.ThingCompProperties_GearVest">
         <slotCount>1</slotCount>
@@ -202,6 +230,13 @@
       <bodyPartGroups>
         <li>Torso</li>
       </bodyPartGroups>
+        <tags>
+          <li>IndustrialBasic</li>
+          <li>IndustrialAdvanced</li>
+          <li>IndustrialMilitaryBasic</li>
+          <li>IndustrialMilitaryAdvanced</li>
+          <li>SpacerMilitary</li>
+        </tags>
       <layers>
         <li>TV_GearVestLayer</li>
       </layers>
@@ -215,6 +250,13 @@
         <li>Soldier</li>
       </defaultOutfitTags>
     </apparel>
+    <techLevel>Spacer</techLevel>
+    <tradeability>All</tradeability>
+    <tradeTags>
+      <li>ExoticMisc</li>
+    </tradeTags>
+    <generateAllowChance>0.08</generateAllowChance>
+    <generateCommonality>0.1</generateCommonality>
     <comps>
       <li Class="RimDigitalLife.TacticalVest.ThingCompProperties_GearVest">
         <slotCount>8</slotCount>
@@ -272,6 +314,13 @@
       <bodyPartGroups>
         <li>Torso</li>
       </bodyPartGroups>
+        <tags>
+          <li>IndustrialBasic</li>
+          <li>IndustrialAdvanced</li>
+          <li>IndustrialMilitaryBasic</li>
+          <li>IndustrialMilitaryAdvanced</li>
+          <li>SpacerMilitary</li>
+        </tags>
       <layers>
         <li>TV_GearVestLayer</li>
       </layers>
@@ -281,6 +330,13 @@
       <wearPerDay>0</wearPerDay>
       <developmentalStageFilter>Newborn, Baby</developmentalStageFilter>
     </apparel>
+    <techLevel>Spacer</techLevel>
+    <tradeability>All</tradeability>
+    <tradeTags>
+      <li>ExoticMisc</li>
+    </tradeTags>
+    <generateAllowChance>0.08</generateAllowChance>
+    <generateCommonality>0.1</generateCommonality>
     <comps>
       <li Class="RimDigitalLife.TacticalVest.ThingCompProperties_GearVest">
         <slotCount>2</slotCount>
@@ -344,6 +400,13 @@
       <bodyPartGroups>
         <li>Torso</li>
       </bodyPartGroups>
+        <tags>
+          <li>IndustrialBasic</li>
+          <li>IndustrialAdvanced</li>
+          <li>IndustrialMilitaryBasic</li>
+          <li>IndustrialMilitaryAdvanced</li>
+          <li>SpacerMilitary</li>
+        </tags>
       <layers>
         <li>TV_GearVestLayer</li>
       </layers>
@@ -357,6 +420,13 @@
         <li>Soldier</li>
       </defaultOutfitTags>
     </apparel>
+    <techLevel>Spacer</techLevel>
+    <tradeability>All</tradeability>
+    <tradeTags>
+      <li>ExoticMisc</li>
+    </tradeTags>
+    <generateAllowChance>0.08</generateAllowChance>
+    <generateCommonality>0.1</generateCommonality>
     <comps>
       <li Class="RimDigitalLife.TacticalVest.ThingCompProperties_SuppressionVest">
         <hediffDef>TV_Hediff_Suppression</hediffDef>

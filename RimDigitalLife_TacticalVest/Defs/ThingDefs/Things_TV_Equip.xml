@@ -47,9 +47,13 @@
       </li>
       <li Class="RimDigitalLife.TacticalVest.ThingCompProperties_TVLabelColor" />
     </comps>
-    <tradeability>None</tradeability>
-    <generateAllowChance>0</generateAllowChance>
-    <generateCommonality>0</generateCommonality>
+    <techLevel>Spacer</techLevel>
+    <tradeability>All</tradeability>
+    <tradeTags>
+      <li>ExoticMisc</li>
+    </tradeTags>
+    <generateAllowChance>0.08</generateAllowChance>
+    <generateCommonality>0.1</generateCommonality>
   </ThingDef>
 
   <ThingDef Name="TV_GearHeldBase" ParentName="ResourceBase" Abstract="True">

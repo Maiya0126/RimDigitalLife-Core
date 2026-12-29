@@ -8,15 +8,9 @@
     <description>A dedicated workbench for making vests and floating gear, repairing worn gear with repair kits, storing repair kits, and opening gear loadout presets. Colonists repair for free; visitors pay per repair kit through RimPay when it is installed.</description>
     <thingClass>RimDigitalLife.TacticalVest.Building_TVRepairBench</thingClass>
     <graphicData>
-      <texPath>Things/Building/Production/TableMachining</texPath>
-      <graphicClass>Graphic_Multi</graphicClass>
-      <drawSize>(3.5,1.5)</drawSize>
-      <damageData>
-        <cornerTL>Damage/Corner</cornerTL>
-        <cornerTR>Damage/Corner</cornerTR>
-        <cornerBL>Damage/Corner</cornerBL>
-        <cornerBR>Damage/Corner</cornerBR>
-      </damageData>
+      <texPath>TV/TV_TacticalBench</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.2,2.35)</drawSize>
     </graphicData>
     <castEdgeShadows>true</castEdgeShadows>
     <staticSunShadowHeight>0.20</staticSunShadowHeight>

@@ -119,9 +119,12 @@
   <TV_Settings_AutoRepairDesc>装备耐久低于阈值且背包有维修包时自动消耗维修包修复，没有维修包则提示前往战术整备台。</TV_Settings_AutoRepairDesc>
   <TV_Window_Repair>维修</TV_Window_Repair>
   <TV_Window_RepairTip>消耗背包内的一个维修包，恢复该装备最大耐久的固定比例。耐久耗尽的已毁装备无法维修。</TV_Window_RepairTip>
-  <TV_Window_HideFloating>隐藏悬浮</TV_Window_HideFloating>
-  <TV_Window_ShowFloating>显示悬浮</TV_Window_ShowFloating>
-  <TV_Window_DisplayTip>只切换当前背心的悬浮装备显示，不影响装备功能与属性。</TV_Window_DisplayTip>
+  <TV_Window_HideSlot>隐藏本槽</TV_Window_HideSlot>
+  <TV_Window_ShowSlot>显示本槽</TV_Window_ShowSlot>
+  <TV_Window_SlotDisplayTip>只切换当前槽位装备的显示，不影响装备功能与属性，设置随背心存档。</TV_Window_SlotDisplayTip>
+  <TV_Window_HideAll>隐藏全部</TV_Window_HideAll>
+  <TV_Window_ShowAll>显示全部</TV_Window_ShowAll>
+  <TV_Window_DisplayTip>一次隐藏或显示这件背心全部悬浮装备，不影响功能与属性。</TV_Window_DisplayTip>
   <TV_Window_Presets>配装预设</TV_Window_Presets>
   <TV_Window_PresetsTip>保存、应用或删除该殖民者的配装方案，每个殖民者可保存三套。</TV_Window_PresetsTip>
   <TV_Window_RepairEmpty>当前槽位没有可维修的装备。</TV_Window_RepairEmpty>
