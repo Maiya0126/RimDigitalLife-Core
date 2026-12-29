@@ -12,6 +12,11 @@ namespace RimDigitalLife.TacticalVest
         private static Texture2D unequip;
         private static Texture2D deploy;
         private static Texture2D recall;
+        private static Texture2D benchRepairColonists;
+        private static Texture2D benchRepairVisitors;
+        private static Texture2D benchOpenPresets;
+        private static Texture2D benchStoreKits;
+        private static Texture2D benchTakeKit;
         private static readonly Dictionary<string, Texture2D> IconCache = new Dictionary<string, Texture2D>();
 
         public static Texture2D Equip
@@ -47,6 +52,51 @@ namespace RimDigitalLife.TacticalVest
             {
                 if (recall == null) recall = Load("TV/TV_Gizmo_Recall", TexCommand.DropCarriedPawn);
                 return recall;
+            }
+        }
+
+        public static Texture2D BenchRepairColonists
+        {
+            get
+            {
+                if (benchRepairColonists == null) benchRepairColonists = Load("TV/TV_Gizmo_Bench_RepairColonists", TexCommand.Attack);
+                return benchRepairColonists;
+            }
+        }
+
+        public static Texture2D BenchRepairVisitors
+        {
+            get
+            {
+                if (benchRepairVisitors == null) benchRepairVisitors = Load("TV/TV_Gizmo_Bench_RepairVisitors", TexCommand.Attack);
+                return benchRepairVisitors;
+            }
+        }
+
+        public static Texture2D BenchOpenPresets
+        {
+            get
+            {
+                if (benchOpenPresets == null) benchOpenPresets = Load("TV/TV_Gizmo_Bench_OpenPresets", TexCommand.Attack);
+                return benchOpenPresets;
+            }
+        }
+
+        public static Texture2D BenchStoreKits
+        {
+            get
+            {
+                if (benchStoreKits == null) benchStoreKits = Load("TV/TV_Gizmo_Bench_StoreKits", TexCommand.DropCarriedPawn);
+                return benchStoreKits;
+            }
+        }
+
+        public static Texture2D BenchTakeKit
+        {
+            get
+            {
+                if (benchTakeKit == null) benchTakeKit = Load("TV/TV_Gizmo_Bench_TakeKit", TexCommand.DropCarriedPawn);
+                return benchTakeKit;
             }
         }
 

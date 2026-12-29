@@ -50,6 +50,13 @@
 <tr><td>2026-12-29</td><td>调整</td><td>悬浮推进单元移速加成由0.8提高到1.8；新增右键交互：选中殖民者后右键婴儿，可从该殖民者背包或身边12格地面取护理类辅助悬浮装备装进婴儿包被（新 FloatMenuOptionProvider_TVInstallSwaddleGear，复用 GearEquipUtility.EquipFromProvider，需在12格内且包被有空槽）；补中英文右键菜单与失败提示，同步开发日志HTML</td></tr>
 <tr><td>2026-12-29</td><td>调整</td><td>新生儿包被改为两个槽位，仍只允许护理类（悬浮护理套件与悬浮康复套件）；移除上一轮的殖民者右键安装交互及对应提示文案；改为自动安装：玩家婴儿穿着新生儿包被且有空的槽位时，每约250 tick 自动从当前地图储存区或殖民者背包寻找可用的悬浮护理套件、悬浮康复套件并装入，殖民地没有可用装备时保持空槽；婴儿自己的悬浮装备窗口手动装入与卸下方式继续保留；同步中文描述与开发日志HTML</td></tr>\r\n<tr><td>2026-12-29</td><td>新增</td><td>第二十七轮反馈：悬浮炮新增自动攻击，佩戴者存活且未倒地时每30 tick扫描射程内最近的非倒地敌对目标，视线畅通、冷却结束且没有活动浮游炮时自动出击，不弹冷却或活动提示，保留手动指定优先目标；另在核心模组乐活膳坊出餐终端新增访客自动购买，每250 tick扫描30格内可到达、饥饿低于65%且非敌对非囚犯非奴隶的其他派系类人访客，从买家及所属商队成员背包扣银币，0倍免费，出餐后指派进食；新增0到3倍售价滑条gizmo与检视面板售价显示，倍率随存档保存</td></tr>
 <tr><td>2026-12-29</td><td>新增</td><td>第二十八轮反馈：移除部署形态装备的终端信号约束并保留旧存档兼容空壳；背心新增悬浮装备显示开关并随背心存档保存，装备窗口内切换；新增装备维修包及配方、装备窗口单件维修与战术整备台批量维修（已毁装备不可修）；新增1槽轻量数码背心，不占原服装层且不减速；新增战术整备台，含制作、维修、维修包存放与配装预设入口，殖民者维修免费、访客按维修包收费并软联动RimPay结算与云金库，QuantumNet网络覆盖时提高维修效率；每个殖民者可保存三套配装预设，应用时复用背包与12格附近取用并汇总缺件提示；模组设置页新增低耐久预警开关、默认20%可调阈值与自动维修开关，低耐久时提示并自动消耗背包维修包，无包时提示前往整备台；按品质色阶为环绕悬浮装备与部署形态装备叠加发光或压暗；研究解锁按微电子基础与精密装配重新分配，整备台加入全部相关配方；同步中英文Keyed、DefInjected与开发日志HTML</td></tr>
+
+</tr><tr><td>2026-12-16</td><td>P2</td><td>掩体落地形态：部署时掷出飞行投影舱 `TV_FlyingDeployerPod`（`TV_FlyingDeployer`，正弦弧高 40 tick）从佩戴者飞向落点，落地才生成掩体并配音效与尘雾；掩体素材按「专做数码素材」先沿用占位图</td></tr>
+</tr><tr><td>2026-12-16</td><td>新增</td><td>飞行单元穿戴时悬浮视觉：Harmony 补 `Pawn.get_DrawPos` 抬升身体（正弦悬浮）并在 `PawnRenderer.DrawShadowInternal` 抵消位移使影子留地面，纯视觉不影响逻辑；定名「悬浮飞行单元」</td></tr>
+</tr><tr><td>2026-12-16</td><td>修正</td><td>配方材料名更正：`ComponentIndustrial` 游戏中正确中文名是「零部件」（非「工业组件」）；新生儿包被加 2× 零部件 使数码定位合理</td></tr>
+</tr><tr><td>2026-12-16</td><td>P2</td><td>T2 终端约束落地：新建 `ThingComp_TVTerminalLink.cs` 与 `Defs\ThingDefs\Things_TV_Deployed.xml`；部署件在终端信号范围内维持、范围外每 250 tick 流失耐久直至消散；终端来源（Core 数码建筑名 + `DigitalStorage_TerminalAccess` 标签）本模组侧定义，缺 Core 静默降级</td></tr>
+</tr><tr><td>2026-12-17</td><td>平衡</td><td>进阶背心材料改为 2× 高级零部件（`ComponentSpacer`）</td></tr>
+</tr><tr><td>2026-12-30</td><td>修复</td><td>第三十一轮反馈整备台三项调整：贴图重排为480x160严格3:1透明画布，原384x160美术等比缩为360x150居中，alpha边界为66至414、5至155，Def的drawSize由(3.5,1.5)改为(3,1)，素材完全落在3x1格内；为整备台5个gizmo各绘专用图标TV_Gizmo_Bench_RepairColonists、RepairVisitors、OpenPresets、StoreKits、TakeKit，TVIcons新增BenchRepairColonists、BenchRepairVisitors、BenchOpenPresets、BenchStoreKits、BenchTakeKit属性和缺图回退，整备台与内置收纳组件不再借用通用装备图标；排查确认整备台清单为空的根因是所有配方带researchPrerequisite，未研究对应科技的存档中ITab_Bills会过滤掉全部配方，现移除所有配方级研究前置，仅保留整备台自身建造前置MicroelectronicsBasics，解锁整备台后19个配方直接可见；重新构建部署DLL并同步新版About.xml；同步开发日志HTML</td></tr>
 </table>
 <footer>由 DEVLOG.md 同步生成的开发日志页面</footer>
 </div>

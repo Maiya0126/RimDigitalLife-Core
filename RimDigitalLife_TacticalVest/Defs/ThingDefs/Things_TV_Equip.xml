@@ -25,7 +25,6 @@
       <workSkill>Crafting</workSkill>
       <effectWorking>Smith</effectWorking>
       <soundWorking>Recipe_Machining</soundWorking>
-      <researchPrerequisite>Fabrication</researchPrerequisite>
       <recipeUsers>
         <li>FabricationBench</li>
         <li>TV_TacticalBench</li>
@@ -169,9 +168,6 @@
   <!-- ============ 研究套件（工作套件） ============ -->
   <ThingDef ParentName="TV_GearItemBase">
     <defName>TV_Equip_ResearchSuite</defName>
-    <recipeMaker>
-      <researchPrerequisite>MicroelectronicsBasics</researchPrerequisite>
-    </recipeMaker>
     <label>floating research suite</label>
     <description>A floating assistant module that speeds up research. Its bonus grows when more digital devices are worn.</description>
     <graphicData>
@@ -194,9 +190,6 @@
   <!-- ============ 悬浮护理套件（护理，安抚与喂食合一） ============ -->
   <ThingDef ParentName="TV_GearItemBase">
     <defName>TV_Equip_CareKit</defName>
-    <recipeMaker>
-      <researchPrerequisite>MicroelectronicsBasics</researchPrerequisite>
-    </recipeMaker>
     <label>floating care kit</label>
     <description>A floating care module that keeps the wearer's play and food needs topped up. Useful for infants, children and anyone who needs looking after.</description>
     <graphicData>
@@ -263,9 +256,6 @@
   <!-- ============ 悬浮农业套件（工作） ============ -->
   <ThingDef ParentName="TV_GearItemBase">
     <defName>TV_Equip_SuiteFarming</defName>
-    <recipeMaker>
-      <researchPrerequisite>MicroelectronicsBasics</researchPrerequisite>
-    </recipeMaker>
     <label>floating agriculture suite</label>
     <description>A floating farm assistant module. Speeds up planting and boosts harvest yield; with Odyssey installed it also improves fishing.</description>
     <graphicData>
@@ -288,9 +278,6 @@
   <!-- ============ 悬浮工业套件（工作） ============ -->
   <ThingDef ParentName="TV_GearItemBase">
     <defName>TV_Equip_SuiteIndustry</defName>
-    <recipeMaker>
-      <researchPrerequisite>MicroelectronicsBasics</researchPrerequisite>
-    </recipeMaker>
     <label>floating industry suite</label>
     <description>A floating industrial assistant module. Speeds up mining, deep drilling and construction, and improves mining yield.</description>
     <graphicData>
@@ -313,9 +300,6 @@
   <!-- ============ 悬浮杂务套件（工作） ============ -->
   <ThingDef ParentName="TV_GearItemBase">
     <defName>TV_Equip_SuiteChores</defName>
-    <recipeMaker>
-      <researchPrerequisite>MicroelectronicsBasics</researchPrerequisite>
-    </recipeMaker>
     <label>floating chore suite</label>
     <description>A floating housekeeping assistant module. Speeds up cleaning, medical tending, surgery and butchery.</description>
     <graphicData>
@@ -338,9 +322,6 @@
   <!-- ============ 悬浮康复套件（护理） ============ -->
   <ThingDef ParentName="TV_GearItemBase">
     <defName>TV_Equip_SuiteRecovery</defName>
-    <recipeMaker>
-      <researchPrerequisite>Fabrication</researchPrerequisite>
-    </recipeMaker>
     <label>floating recovery suite</label>
     <description>A floating recovery module. Speeds up immunity gain and injury healing, and improves rest.</description>
     <graphicData>
@@ -363,9 +344,6 @@
   <!-- ============ 悬浮货箱（后勤，保留原 defName 兼容旧存档） ============ -->
   <ThingDef ParentName="TV_GearItemBase">
     <defName>TV_Equip_CarryRack</defName>
-    <recipeMaker>
-      <researchPrerequisite>MicroelectronicsBasics</researchPrerequisite>
-    </recipeMaker>
     <label>floating cargo pod</label>
     <description>A strap-free cargo pod that hovers behind the wearer and carries supplies. Increases carrying capacity by the amount set in mod settings.</description>
     <graphicData>

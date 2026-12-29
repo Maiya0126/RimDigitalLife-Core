@@ -21,21 +21,21 @@ namespace RimDigitalLife.TacticalVest
             {
                 defaultLabel = "TV_Bench_RepairColonists".Translate(),
                 defaultDesc = "TV_Bench_RepairColonistsDesc".Translate(),
-                icon = TVIcons.Equip,
+                icon = TVIcons.BenchRepairColonists,
                 action = RepairColonists
             };
             yield return new Command_Action
             {
                 defaultLabel = "TV_Bench_RepairVisitors".Translate(),
                 defaultDesc = "TV_Bench_RepairVisitorsDesc".Translate(GearRepairUtility.VisitorCostPerKit),
-                icon = TVIcons.Recall,
+                icon = TVIcons.BenchRepairVisitors,
                 action = RepairVisitors
             };
             yield return new Command_Action
             {
                 defaultLabel = "TV_Bench_OpenPresets".Translate(),
                 defaultDesc = "TV_Bench_OpenPresetsDesc".Translate(),
-                icon = TVIcons.Unequip,
+                icon = TVIcons.BenchOpenPresets,
                 action = OpenPresetsMenu
             };
         }

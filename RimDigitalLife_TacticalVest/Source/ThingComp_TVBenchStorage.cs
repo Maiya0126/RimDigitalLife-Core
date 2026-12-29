@@ -93,14 +93,14 @@ namespace RimDigitalLife.TacticalVest
             {
                 defaultLabel = "TV_Bench_StoreKits".Translate(),
                 defaultDesc = "TV_Bench_StoreKitsDesc".Translate(),
-                icon = TVIcons.Equip,
+                icon = TVIcons.BenchStoreKits,
                 action = StoreNearbyKits
             };
             yield return new Command_Action
             {
                 defaultLabel = "TV_Bench_TakeKit".Translate(KitCount),
                 defaultDesc = "TV_Bench_TakeKitDesc".Translate(),
-                icon = TVIcons.Unequip,
+                icon = TVIcons.BenchTakeKit,
                 action = TakeOneKit
             };
         }

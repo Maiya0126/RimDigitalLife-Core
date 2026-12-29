@@ -10,7 +10,7 @@
     <graphicData>
       <texPath>TV/TV_TacticalBench</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(3.5,1.5)</drawSize>
+      <drawSize>(3,1)</drawSize>
     </graphicData>
     <castEdgeShadows>true</castEdgeShadows>
     <staticSunShadowHeight>0.20</staticSunShadowHeight>
@@ -80,7 +80,6 @@
       <workSkill>Crafting</workSkill>
       <effectWorking>Smith</effectWorking>
       <soundWorking>Recipe_Machining</soundWorking>
-      <researchPrerequisite>MicroelectronicsBasics</researchPrerequisite>
       <recipeUsers>
         <li>TV_TacticalBench</li>
         <li>FabricationBench</li>
