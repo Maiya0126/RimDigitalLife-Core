@@ -15,8 +15,6 @@ namespace RimDigitalLife.TacticalVest
         private static Texture2D benchRepairColonists;
         private static Texture2D benchRepairVisitors;
         private static Texture2D benchOpenPresets;
-        private static Texture2D benchStoreKits;
-        private static Texture2D benchTakeKit;
         private static readonly Dictionary<string, Texture2D> IconCache = new Dictionary<string, Texture2D>();
 
         public static Texture2D Equip
@@ -79,24 +77,6 @@ namespace RimDigitalLife.TacticalVest
             {
                 if (benchOpenPresets == null) benchOpenPresets = Load("TV/TV_Gizmo_Bench_OpenPresets", TexCommand.Attack);
                 return benchOpenPresets;
-            }
-        }
-
-        public static Texture2D BenchStoreKits
-        {
-            get
-            {
-                if (benchStoreKits == null) benchStoreKits = Load("TV/TV_Gizmo_Bench_StoreKits", TexCommand.DropCarriedPawn);
-                return benchStoreKits;
-            }
-        }
-
-        public static Texture2D BenchTakeKit
-        {
-            get
-            {
-                if (benchTakeKit == null) benchTakeKit = Load("TV/TV_Gizmo_Bench_TakeKit", TexCommand.DropCarriedPawn);
-                return benchTakeKit;
             }
         }
 

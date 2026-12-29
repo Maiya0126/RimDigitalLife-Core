@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- ============ 战术整备台：制作、维修、存放维修包与配装方案入口 ============ -->
+  <!-- ============ 战术整备台：2x1，制作、维修与配装方案入口 ============ -->
   <ThingDef ParentName="BenchBase">
     <defName>TV_TacticalBench</defName>
     <label>tactical gear bench</label>
-    <description>A dedicated workbench for making vests and floating gear, repairing worn gear with repair kits, storing repair kits, and opening gear loadout presets. Colonists repair for free; visitors pay per repair kit through RimPay when it is installed.</description>
+    <description>A dedicated workbench for making vests and floating gear, repairing worn gear with repair kits, and opening gear loadout presets. Colonists repair for free; visitors pay per repair kit through RimPay when it is installed.</description>
     <thingClass>RimDigitalLife.TacticalVest.Building_TVRepairBench</thingClass>
     <graphicData>
       <texPath>TV/TV_TacticalBench</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(3,1)</drawSize>
+      <drawSize>(2,1)</drawSize>
     </graphicData>
     <castEdgeShadows>true</castEdgeShadows>
     <staticSunShadowHeight>0.20</staticSunShadowHeight>
@@ -27,7 +27,7 @@
       <Flammability>1.0</Flammability>
       <Cleanliness>-2</Cleanliness>
     </statBases>
-    <size>(3,1)</size>
+    <size>(2,1)</size>
     <designationCategory>Production</designationCategory>
     <uiOrder>2521</uiOrder>
     <passability>PassThroughOnly</passability>
@@ -39,9 +39,6 @@
     <inspectorTabs>
       <li>ITab_Bills</li>
     </inspectorTabs>
-    <comps>
-      <li Class="RimDigitalLife.TacticalVest.ThingCompProperties_TVBenchStorage" />
-    </comps>
     <building>
       <workTableRoomRole>Workshop</workTableRoomRole>
       <workTableNotInRoomRoleFactor>0.8</workTableNotInRoomRoleFactor>

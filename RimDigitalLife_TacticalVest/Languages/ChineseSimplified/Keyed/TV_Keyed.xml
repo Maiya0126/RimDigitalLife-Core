@@ -143,13 +143,8 @@
   <TV_DurabilityLowWarning>{0}的{1}耐久仅剩{2}%，低于{3}%预警线。</TV_DurabilityLowWarning>
   <TV_DurabilityAutoRepaired>{0}自动使用维修包修复了{1}。</TV_DurabilityAutoRepaired>
   <TV_DurabilityNoKit>{0}的{1}耐久偏低，但背包里没有维修包，请前往战术整备台维修。</TV_DurabilityNoKit>
-  <TV_Bench_StoreKits>存入附近维修包</TV_Bench_StoreKits>
-  <TV_Bench_StoreKitsDesc>把整备台12格范围内的装备维修包收进整备台内置收纳格。</TV_Bench_StoreKitsDesc>
-  <TV_Bench_TakeKit>取出维修包（{0}）</TV_Bench_TakeKit>
-  <TV_Bench_TakeKitDesc>从整备台内置收纳格取出一叠维修包放到旁边。</TV_Bench_TakeKitDesc>
-  <TV_Bench_StoreKitsDone>已存入{0}个装备维修包。</TV_Bench_StoreKitsDone>
   <TV_Bench_RepairColonists>维修殖民者装备</TV_Bench_RepairColonists>
-  <TV_Bench_RepairColonistsDesc>自动消耗整备台收纳格、附近地面或殖民者背包里的维修包，修复所有殖民者的悬浮装备，殖民者免费。</TV_Bench_RepairColonistsDesc>
+  <TV_Bench_RepairColonistsDesc>自动消耗附近地面或殖民者背包里的维修包，修复所有殖民者的悬浮装备，殖民者免费。</TV_Bench_RepairColonistsDesc>
   <TV_Bench_RepairVisitors>维修访客装备</TV_Bench_RepairVisitors>
   <TV_Bench_RepairVisitorsDesc>为附近访客修复悬浮装备，每消耗一个维修包收费{0}。已安装RimPay时通过RimPay结算，否则扣除访客随身银币。</TV_Bench_RepairVisitorsDesc>
   <TV_Bench_OpenPresets>打开配装预设</TV_Bench_OpenPresets>

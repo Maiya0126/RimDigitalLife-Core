@@ -5,7 +5,7 @@ using Verse;
 
 namespace RimDigitalLife.TacticalVest
 {
-    /// <summary>悬浮装备维修：维修包消耗、耐久恢复与整备台取包。</summary>
+    /// <summary>悬浮装备维修：维修包消耗、耐久恢复与整备台附近取包。</summary>
     public static class GearRepairUtility
     {
         /// <summary>每个维修包恢复装备耐久上限的固定比例。</summary>
@@ -95,10 +95,9 @@ namespace RimDigitalLife.TacticalVest
             return false;
         }
 
-        /// <summary>从整备台内置存储或整备台附近地面消耗一个维修包；找不到时返回 false。</summary>
-        public static bool ConsumeKitAtBench(Map map, IntVec3 center, ThingComp_TVBenchStorage storage)
+        /// <summary>从整备台附近地面或储存建筑消耗一个维修包；找不到时返回 false。</summary>
+        public static bool ConsumeKitAtBench(Map map, IntVec3 center)
         {
-            if (storage != null && storage.ConsumeKit()) return true;
             if (map == null) return false;
             List<Thing> things = map.listerThings.ThingsOfDef(TVDefOf.TV_GearRepairKit);
             if (things == null) return false;
@@ -120,9 +119,9 @@ namespace RimDigitalLife.TacticalVest
             return false;
         }
 
-        public static int CountKitsAtBench(Map map, IntVec3 center, ThingComp_TVBenchStorage storage)
+        public static int CountKitsAtBench(Map map, IntVec3 center)
         {
-            int count = storage != null ? storage.KitCount : 0;
+            int count = 0;
             if (map == null) return count;
             List<Thing> things = map.listerThings.ThingsOfDef(TVDefOf.TV_GearRepairKit);
             if (things == null) return count;
@@ -136,10 +135,10 @@ namespace RimDigitalLife.TacticalVest
             return count;
         }
 
-        /// <summary>整备台维修取包：优先整备台存储和附近地面，其次小人背包。</summary>
-        public static bool ConsumeKitForBench(Pawn pawn, Map map, IntVec3 center, ThingComp_TVBenchStorage storage)
+        /// <summary>整备台维修取包：优先整备台附近地面，其次小人背包。</summary>
+        public static bool ConsumeKitForBench(Pawn pawn, Map map, IntVec3 center)
         {
-            if (ConsumeKitAtBench(map, center, storage)) return true;
+            if (ConsumeKitAtBench(map, center)) return true;
             return ConsumeKitFromPawn(pawn);
         }
     }

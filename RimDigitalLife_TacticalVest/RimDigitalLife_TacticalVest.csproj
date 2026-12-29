@@ -153,7 +153,6 @@
     <Compile Include="Source\TVCompatUtility.cs" />
     <Compile Include="Source\TVQualityGlow.cs" />
     <Compile Include="Source\GearRepairUtility.cs" />
-    <Compile Include="Source\ThingComp_TVBenchStorage.cs" />
     <Compile Include="Source\Building_TVRepairBench.cs" />
     <Compile Include="Source\GameComponent_TVGearPresets.cs" />
   </ItemGroup>

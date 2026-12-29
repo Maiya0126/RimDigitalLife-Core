@@ -5,13 +5,11 @@ using Verse;
 namespace RimDigitalLife.TacticalVest
 {
     /// <summary>
-    /// 战术整备台：制作战术背心与悬浮装备的工作台，同时提供殖民者免费维修、
-    /// 访客收费维修（软联动 RimPay）、维修包存放与配装方案入口。
+    /// 战术整备台：2x1工作台，用于制作战术背心与悬浮装备，并提供殖民者免费维修、
+    /// 访客收费维修（软联动 RimPay）与配装方案入口。
     /// </summary>
     public class Building_TVRepairBench : Building_WorkTable
     {
-        private ThingComp_TVBenchStorage Storage => GetComp<ThingComp_TVBenchStorage>();
-
         public override IEnumerable<Gizmo> GetGizmos()
         {
             foreach (Gizmo gizmo in base.GetGizmos()) yield return gizmo;
@@ -47,7 +45,6 @@ namespace RimDigitalLife.TacticalVest
             int kitsUsed = 0;
             bool quantum = TVCompatUtility.HasQuantumNetworkCoverage(Map);
             float mul = quantum ? GearRepairUtility.QuantumRepairBonus : 1f;
-            ThingComp_TVBenchStorage storage = Storage;
             IReadOnlyList<Pawn> colonists = Map.mapPawns.FreeColonistsSpawned;
             for (int i = 0; i < colonists.Count; i++)
             {
@@ -64,7 +61,7 @@ namespace RimDigitalLife.TacticalVest
                     int guard = 0;
                     while (GearRepairUtility.IsRepairable(h) && guard++ < 20)
                     {
-                        if (!GearRepairUtility.ConsumeKitForBench(pawn, Map, Position, storage)) break;
+                        if (!GearRepairUtility.ConsumeKitForBench(pawn, Map, Position)) break;
                         GearRepairUtility.Repair(h, mul);
                         kitsUsed++;
                         usedAny = true;
@@ -86,7 +83,6 @@ namespace RimDigitalLife.TacticalVest
             int kitsUsed = 0;
             bool quantum = TVCompatUtility.HasQuantumNetworkCoverage(Map);
             float mul = quantum ? GearRepairUtility.QuantumRepairBonus : 1f;
-            ThingComp_TVBenchStorage storage = Storage;
             bool noMoney = false;
             IReadOnlyList<Pawn> pawns = Map.mapPawns.AllPawnsSpawned;
             for (int i = 0; i < pawns.Count; i++)
@@ -106,13 +102,13 @@ namespace RimDigitalLife.TacticalVest
                     int guard = 0;
                     while (GearRepairUtility.IsRepairable(h) && guard++ < 20)
                     {
-                        if (GearRepairUtility.CountKitsAtBench(Map, Position, storage) <= 0) break;
+                        if (GearRepairUtility.CountKitsAtBench(Map, Position) <= 0) break;
                         if (!TVCompatUtility.TryChargeVisitor(pawn, GearRepairUtility.VisitorCostPerKit, "Tactical gear repair"))
                         {
                             noMoney = true;
                             break;
                         }
-                        if (!GearRepairUtility.ConsumeKitForBench(pawn, Map, Position, storage)) break;
+                        if (!GearRepairUtility.ConsumeKitForBench(pawn, Map, Position)) break;
                         GearRepairUtility.Repair(h, mul);
                         kitsUsed++;
                         usedAny = true;
