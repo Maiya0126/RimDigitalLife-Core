@@ -10,7 +10,7 @@
     <graphicData>
       <texPath>TV/TV_TacticalBench</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(3.2,2.35)</drawSize>
+      <drawSize>(3.5,1.5)</drawSize>
     </graphicData>
     <castEdgeShadows>true</castEdgeShadows>
     <staticSunShadowHeight>0.20</staticSunShadowHeight>
