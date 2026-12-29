@@ -150,11 +150,18 @@
     <Compile Include="Source\TVSettingsPanel.cs" />
     <Compile Include="Source\HediffComp_GameSuite.cs" />
     <Compile Include="Source\HediffComp_ArmWeapon.cs" />
+    <Compile Include="Source\TVCompatUtility.cs" />
+    <Compile Include="Source\TVQualityGlow.cs" />
+    <Compile Include="Source\GearRepairUtility.cs" />
+    <Compile Include="Source\ThingComp_TVBenchStorage.cs" />
+    <Compile Include="Source\Building_TVRepairBench.cs" />
+    <Compile Include="Source\GameComponent_TVGearPresets.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="About\About.xml" />
     <Content Include="Defs\ApparelDefs\Apparel_TacticalVest.xml" />
     <Content Include="Defs\ThingDefs\Things_TV_Equip.xml" />
+    <Content Include="Defs\ThingDefs\Things_TV_Bench.xml" />
     <Content Include="Defs\HediffDefs\Hediffs_TV.xml" />
     <Content Include="Defs\Misc\OrderedTakeGroup.xml" />
   </ItemGroup>

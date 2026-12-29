@@ -24,6 +24,37 @@ namespace RimDigitalLife.TacticalVest
     {
         public ThingCompProperties_GearVest Props => (ThingCompProperties_GearVest)props;
 
+        /// <summary>是否显示这件背心环绕的悬浮装备。仅影响绘制，不影响任何功能。</summary>
+        public bool showFloatingGear = true;
+
+        public bool FloatingGearVisible => showFloatingGear;
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref showFloatingGear, "TV_showFloatingGear", true);
+        }
+
+        public void ToggleFloatingGear()
+        {
+            showFloatingGear = !showFloatingGear;
+        }
+
+        /// <summary>当前穿戴的背心是否允许显示悬浮装备；未穿背心时默认显示。</summary>
+        public static bool IsPawnGearVisible(Pawn pawn)
+        {
+            if (pawn == null || pawn.apparel == null || pawn.apparel.WornApparel == null) return true;
+            List<Apparel> worn = pawn.apparel.WornApparel;
+            for (int i = 0; i < worn.Count; i++)
+            {
+                Apparel apparel = worn[i];
+                if (apparel == null) continue;
+                ThingComp_GearVest vest = apparel.TryGetComp<ThingComp_GearVest>();
+                if (vest != null) return vest.showFloatingGear;
+            }
+            return true;
+        }
+
         public override void Notify_Equipped(Pawn pawn)
         {
             base.Notify_Equipped(pawn);

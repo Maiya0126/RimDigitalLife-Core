@@ -42,6 +42,7 @@
       <recipeUsers>
         <li>ElectricTailoringBench</li>
         <li>HandTailoringBench</li>
+        <li>TV_TacticalBench</li>
       </recipeUsers>
       <skillRequirements>
         <Crafting>4</Crafting>
@@ -74,6 +75,79 @@
     <comps>
       <li Class="RimDigitalLife.TacticalVest.ThingCompProperties_GearVest">
         <slotCount>4</slotCount>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ============ 轻量战术背心（1槽，用料少，不减速） ============ -->
+  <ThingDef ParentName="ApparelNoQualityBase">
+    <defName>TV_GearVest_Light</defName>
+    <label>lightweight digital vest</label>
+    <description>A lightweight digital vest with a single floating gear slot. It uses less material, does not occupy normal clothing layers, and imposes no movement penalty, making it suitable for non-combat staff or anyone who prefers a lighter vest.</description>
+    <graphicData>
+      <texPath>TV/TV_GearVest_Basic</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.0</drawSize>
+    </graphicData>
+    <thingCategories>
+      <li>ApparelMisc</li>
+    </thingCategories>
+    <tickerType>Normal</tickerType>
+    <smeltable>false</smeltable>
+    <equippedStatOffsets>
+      <CarryingCapacity>6</CarryingCapacity>
+    </equippedStatOffsets>
+    <stuffCategories>
+      <li>Fabric</li>
+      <li>Leathery</li>
+    </stuffCategories>
+    <costStuffCount>20</costStuffCount>
+    <costList>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <workAmount>1800</workAmount>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Tailor</effectWorking>
+      <soundWorking>Recipe_Tailor</soundWorking>
+      <researchPrerequisite>MicroelectronicsBasics</researchPrerequisite>
+      <recipeUsers>
+        <li>ElectricTailoringBench</li>
+        <li>HandTailoringBench</li>
+        <li>TV_TacticalBench</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>3</Crafting>
+      </skillRequirements>
+      <displayPriority>399</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <MarketValue>70</MarketValue>
+      <Mass>0.7</Mass>
+      <MaxHitPoints>120</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+      </bodyPartGroups>
+      <layers>
+        <li>TV_GearVestLayer</li>
+      </layers>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <careIfWornByCorpse>false</careIfWornByCorpse>
+      <careIfDamaged>false</careIfDamaged>
+      <wearPerDay>0</wearPerDay>
+      <developmentalStageFilter>Adult, Child</developmentalStageFilter>
+      <defaultOutfitTags>
+        <li>Worker</li>
+        <li>Soldier</li>
+      </defaultOutfitTags>
+    </apparel>
+    <comps>
+      <li Class="RimDigitalLife.TacticalVest.ThingCompProperties_GearVest">
+        <slotCount>1</slotCount>
       </li>
     </comps>
   </ThingDef>
@@ -111,6 +185,7 @@
       <researchPrerequisite>Fabrication</researchPrerequisite>
       <recipeUsers>
         <li>TableMachining</li>
+        <li>TV_TacticalBench</li>
       </recipeUsers>
       <skillRequirements>
         <Crafting>6</Crafting>
@@ -176,9 +251,11 @@
       <workSkill>Crafting</workSkill>
       <effectWorking>Tailor</effectWorking>
       <soundWorking>Recipe_Tailor</soundWorking>
+      <researchPrerequisite>MicroelectronicsBasics</researchPrerequisite>
       <recipeUsers>
         <li>ElectricTailoringBench</li>
         <li>HandTailoringBench</li>
+        <li>TV_TacticalBench</li>
       </recipeUsers>
       <skillRequirements>
         <Crafting>3</Crafting>
@@ -246,10 +323,11 @@
       <workSkill>Crafting</workSkill>
       <effectWorking>Tailor</effectWorking>
       <soundWorking>Recipe_Tailor</soundWorking>
-      <researchPrerequisite>MicroelectronicsBasics</researchPrerequisite>
+      <researchPrerequisite>Fabrication</researchPrerequisite>
       <recipeUsers>
         <li>ElectricTailoringBench</li>
         <li>HandTailoringBench</li>
+        <li>TV_TacticalBench</li>
       </recipeUsers>
       <skillRequirements>
         <Crafting>4</Crafting>

@@ -255,15 +255,34 @@ namespace RimDigitalLife.TacticalVest
                 {
                     custom = GetCustomGraphic(item.customTexPath, item.scale, item.itemDef != null && item.itemDef.graphic != null ? item.itemDef.graphic.Shader : null);
                 }
+                QualityCategory quality = QualityFor(pawn, item.itemDef);
                 if (custom != null)
                 {
                     custom.DrawFromDef(item.pos, Rot4.North, item.itemDef, item.rotation);
+                    TVQualityGlow.DrawOverlay(custom, item.pos, item.rotation, quality);
                 }
                 else
                 {
-                    DrawScaled(item.itemDef, item.pos, item.scale, item.rotation);
+                    DrawScaled(item.itemDef, item.pos, item.scale, item.rotation, quality);
                 }
             }
+        }
+
+        private static QualityCategory QualityFor(Pawn pawn, ThingDef itemDef)
+        {
+            if (pawn == null || itemDef == null) return QualityCategory.Normal;
+            HediffComp_GearSlots comp = FindGearSlotsComp(pawn);
+            if (comp == null || comp.slots == null) return QualityCategory.Normal;
+            for (int i = 0; i < comp.slots.Count; i++)
+            {
+                GearSlot slot = comp.slots[i];
+                Hediff hediff = slot != null ? slot.EquipHediff : null;
+                if (hediff == null) continue;
+                if (TVGearRegistry.ItemFor(hediff.def) != itemDef) continue;
+                HediffComp_TVGearQuality quality = HediffUtility.TryGetComp<HediffComp_TVGearQuality>(hediff);
+                if (quality != null) return quality.quality;
+            }
+            return QualityCategory.Normal;
         }
 
         /// <summary>小人渲染完成后补画主要悬浮件：朝北时柱子最高并遮住货箱，其他朝向两臂最前；休息时改画护理与康复套件。</summary>
@@ -361,13 +380,15 @@ namespace RimDigitalLife.TacticalVest
             if (sideTex != null)
             {
                 Graphic custom = GetCustomGraphic(sideTex, scale, itemDef != null && itemDef.graphic != null ? itemDef.graphic.Shader : null);
+                QualityCategory quality = QualityFor(pawn, itemDef);
                 if (custom != null)
                 {
                     custom.DrawFromDef(pos, Rot4.North, itemDef, rotation);
+                    TVQualityGlow.DrawOverlay(custom, pos, rotation, quality);
                     return;
                 }
             }
-            DrawScaled(itemDef, pos, scale, rotation);
+            DrawScaled(itemDef, pos, scale, rotation, QualityFor(pawn, itemDef));
         }
 
         private static Vector3 ArmPosition(Pawn pawn, Vector3 basePos, bool isBlade, float bob)
@@ -411,7 +432,7 @@ namespace RimDigitalLife.TacticalVest
                     float bob = sideView ? sideBob : BobFor(pawn, ticks, 160, 128f, 0.05f);
                     float sway = sideView ? sideSway : Mathf.Sin((ticks + pawn.thingIDNumber * 53f) / 150f * Mathf.PI * 2f) * 2f;
                     Vector3 pos = ColumnPosition(pawn, basePos, true, bob);
-                    DrawScaled(itemDef, pos, BigBoxScale, sideView ? sideRotation : -BoxAngle - sway);
+                    DrawScaled(itemDef, pos, BigBoxScale, sideView ? sideRotation : -BoxAngle - sway, QualityFor(pawn, itemDef));
                 }
                 else if (HediffComp_GearSlots.IsFunnelGear(equipped.def) && !funnelDrawn)
                 {
@@ -421,7 +442,7 @@ namespace RimDigitalLife.TacticalVest
                     float bob = sideView ? sideBob : BobFor(pawn, ticks, 95, 140f, 0.05f);
                     float sway = sideView ? sideSway : Mathf.Sin((ticks + pawn.thingIDNumber * 43f) / 132f * Mathf.PI * 2f) * 2f;
                     Vector3 pos = ColumnPosition(pawn, basePos, false, bob);
-                    DrawScaled(itemDef, pos, BigBoxScale, sideView ? sideRotation : BoxAngle + sway);
+                    DrawScaled(itemDef, pos, BigBoxScale, sideView ? sideRotation : BoxAngle + sway, QualityFor(pawn, itemDef));
                 }
             }
         }
@@ -454,13 +475,15 @@ namespace RimDigitalLife.TacticalVest
                 if (itemDef == null || itemDef.graphic == null) return;
                 Vector3 carryPos = CarryPos(basePos, Rot4.North, bob);
                 Graphic custom = GetCustomGraphic("TV/TV_Equip_CarryRack_North", CarryScale, itemDef != null && itemDef.graphic != null ? itemDef.graphic.Shader : null);
+                QualityCategory carryQuality = QualityFor(pawn, itemDef);
                 if (custom != null)
                 {
                     custom.DrawFromDef(carryPos, Rot4.North, itemDef, 0f);
+                    TVQualityGlow.DrawOverlay(custom, carryPos, 0f, carryQuality);
                 }
                 else
                 {
-                    DrawScaled(itemDef, carryPos, CarryScale, 0f);
+                    DrawScaled(itemDef, carryPos, CarryScale, 0f, carryQuality);
                 }
                 return;
             }
@@ -501,7 +524,7 @@ namespace RimDigitalLife.TacticalVest
                 ThingDef care = ItemForHediff(TVDefOf.TV_Hediff_CareKit);
                 if (care != null && care.graphic != null)
                 {
-                    DrawScaled(care, new Vector3(cx - RingPairHalfSpacing, cy, cz), AuxScale);
+                    DrawScaled(care, new Vector3(cx - RingPairHalfSpacing, cy, cz), AuxScale, 0f, QualityFor(pawn, care));
                 }
             }
             if (hasRecovery)
@@ -509,7 +532,7 @@ namespace RimDigitalLife.TacticalVest
                 ThingDef recovery = ItemForHediff(TVDefOf.TV_Hediff_SuiteRecovery);
                 if (recovery != null && recovery.graphic != null)
                 {
-                    DrawScaled(recovery, new Vector3(cx + RingPairHalfSpacing, cy, cz), AuxScale);
+                    DrawScaled(recovery, new Vector3(cx + RingPairHalfSpacing, cy, cz), AuxScale, 0f, QualityFor(pawn, recovery));
                 }
             }
         }
@@ -763,11 +786,12 @@ namespace RimDigitalLife.TacticalVest
             return new Vector3(basePos.x + xOffset, basePos.y + yOffset + bob * 0.4f, basePos.z + zOffset);
         }
 
-        private static void DrawScaled(ThingDef itemDef, Vector3 pos, float scale, float rotation = 0f)
+        private static void DrawScaled(ThingDef itemDef, Vector3 pos, float scale, float rotation = 0f, QualityCategory quality = QualityCategory.Normal)
         {
             Graphic graphic = ScaledGraphic(itemDef, scale);
             if (graphic == null) return;
             graphic.DrawFromDef(pos, Rot4.North, itemDef, rotation);
+            TVQualityGlow.DrawOverlay(graphic, pos, rotation, quality);
         }
 
         private static Graphic ScaledGraphic(ThingDef itemDef, float scale)
@@ -827,6 +851,7 @@ namespace RimDigitalLife.TacticalVest
             if (pawn == null) return false;
             if (pawn.Dead || pawn.CarriedBy != null) return true;
             if (pawn.Swimming) return true;
+            if (!ThingComp_GearVest.IsPawnGearVisible(pawn)) return true;
             return JobDefNameContains(pawn.CurJobDef, "bath", "shower", "wash");
         }
 

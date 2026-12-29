@@ -109,4 +109,50 @@
   <TV_GameSuite_AutoMounted>娱乐悬浮套件自动装上了{0}。</TV_GameSuite_AutoMounted>
   <TV_GameSuite_Ejected>已从娱乐悬浮套件取出{0}。</TV_GameSuite_Ejected>
   <TV_GameSuite_NoConsole>背包和腰部没有可装载的数码游戏机。</TV_GameSuite_NoConsole>
+  <TV_Settings_Group_Maintenance>耐久维护</TV_Settings_Group_Maintenance>
+  <TV_Settings_DurabilityThreshold>低耐久预警阈值</TV_Settings_DurabilityThreshold>
+  <TV_Settings_DurabilityThresholdDesc>悬浮装备耐久低于该比例时发出提醒，并触发自动维修（若已开启）。</TV_Settings_DurabilityThresholdDesc>
+  <TV_Settings_Unit_Percent>%</TV_Settings_Unit_Percent>
+  <TV_Settings_DurabilityWarning>低耐久提示</TV_Settings_DurabilityWarning>
+  <TV_Settings_DurabilityWarningDesc>装备耐久低于阈值时向玩家发出提示。</TV_Settings_DurabilityWarningDesc>
+  <TV_Settings_AutoRepair>自动维修</TV_Settings_AutoRepair>
+  <TV_Settings_AutoRepairDesc>装备耐久低于阈值且背包有维修包时自动消耗维修包修复，没有维修包则提示前往战术整备台。</TV_Settings_AutoRepairDesc>
+  <TV_Window_Repair>维修</TV_Window_Repair>
+  <TV_Window_RepairTip>消耗背包内的一个维修包，恢复该装备最大耐久的固定比例。耐久耗尽的已毁装备无法维修。</TV_Window_RepairTip>
+  <TV_Window_HideFloating>隐藏悬浮</TV_Window_HideFloating>
+  <TV_Window_ShowFloating>显示悬浮</TV_Window_ShowFloating>
+  <TV_Window_DisplayTip>只切换当前背心的悬浮装备显示，不影响装备功能与属性。</TV_Window_DisplayTip>
+  <TV_Window_Presets>配装预设</TV_Window_Presets>
+  <TV_Window_PresetsTip>保存、应用或删除该殖民者的配装方案，每个殖民者可保存三套。</TV_Window_PresetsTip>
+  <TV_Window_RepairEmpty>当前槽位没有可维修的装备。</TV_Window_RepairEmpty>
+  <TV_Window_RepairNotNeeded>这件装备耐久已满，无需维修。</TV_Window_RepairNotNeeded>
+  <TV_Window_RepairNoKit>背包里没有装备维修包，请前往战术整备台制作或取用。</TV_Window_RepairNoKit>
+  <TV_Repair_SingleDone>已消耗一个维修包，修复了{0}的耐久。</TV_Repair_SingleDone>
+  <TV_Preset_Name>方案{0}</TV_Preset_Name>
+  <TV_Preset_Save>保存当前配装为{0}</TV_Preset_Save>
+  <TV_Preset_Apply>应用{0}</TV_Preset_Apply>
+  <TV_Preset_Overwrite>覆盖保存{0}</TV_Preset_Overwrite>
+  <TV_Preset_Delete>删除{0}</TV_Preset_Delete>
+  <TV_PresetSaved>已保存配装{0}。</TV_PresetSaved>
+  <TV_PresetDeleted>已删除配装{0}。</TV_PresetDeleted>
+  <TV_PresetApplied>已应用配装{0}。</TV_PresetApplied>
+  <TV_PresetMissing>配装{0}缺少以下装备：{1}。</TV_PresetMissing>
+  <TV_DurabilityLowWarning>{0}的{1}耐久仅剩{2}%，低于{3}%预警线。</TV_DurabilityLowWarning>
+  <TV_DurabilityAutoRepaired>{0}自动使用维修包修复了{1}。</TV_DurabilityAutoRepaired>
+  <TV_DurabilityNoKit>{0}的{1}耐久偏低，但背包里没有维修包，请前往战术整备台维修。</TV_DurabilityNoKit>
+  <TV_Bench_StoreKits>存入附近维修包</TV_Bench_StoreKits>
+  <TV_Bench_StoreKitsDesc>把整备台12格范围内的装备维修包收进整备台内置收纳格。</TV_Bench_StoreKitsDesc>
+  <TV_Bench_TakeKit>取出维修包（{0}）</TV_Bench_TakeKit>
+  <TV_Bench_TakeKitDesc>从整备台内置收纳格取出一叠维修包放到旁边。</TV_Bench_TakeKitDesc>
+  <TV_Bench_StoreKitsDone>已存入{0}个装备维修包。</TV_Bench_StoreKitsDone>
+  <TV_Bench_RepairColonists>维修殖民者装备</TV_Bench_RepairColonists>
+  <TV_Bench_RepairColonistsDesc>自动消耗整备台收纳格、附近地面或殖民者背包里的维修包，修复所有殖民者的悬浮装备，殖民者免费。</TV_Bench_RepairColonistsDesc>
+  <TV_Bench_RepairVisitors>维修访客装备</TV_Bench_RepairVisitors>
+  <TV_Bench_RepairVisitorsDesc>为附近访客修复悬浮装备，每消耗一个维修包收费{0}。已安装RimPay时通过RimPay结算，否则扣除访客随身银币。</TV_Bench_RepairVisitorsDesc>
+  <TV_Bench_OpenPresets>打开配装预设</TV_Bench_OpenPresets>
+  <TV_Bench_OpenPresetsDesc>选择一名穿戴背心的殖民者，打开装备窗口管理配装方案。</TV_Bench_OpenPresetsDesc>
+  <TV_Bench_RepairColonistsDone>整备完成：修复{0}件装备，消耗{1}个维修包。</TV_Bench_RepairColonistsDone>
+  <TV_Bench_RepairVisitorsDone>访客维修完成：修复{0}件装备，消耗{1}个维修包。</TV_Bench_RepairVisitorsDone>
+  <TV_Bench_VisitorNoMoney>有访客余额不足，无法继续维修。</TV_Bench_VisitorNoMoney>
+  <TV_Bench_NoPawnWithVest>没有穿戴背心的殖民者。</TV_Bench_NoPawnWithVest>
 </LanguageData>

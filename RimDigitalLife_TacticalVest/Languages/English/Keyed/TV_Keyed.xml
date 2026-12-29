@@ -109,4 +109,50 @@
   <TV_GameSuite_AutoMounted>The entertainment suite automatically docked {0}.</TV_GameSuite_AutoMounted>
   <TV_GameSuite_Ejected>Ejected {0} from the entertainment suite.</TV_GameSuite_Ejected>
   <TV_GameSuite_NoConsole>No digital handheld console available in inventory or on waist.</TV_GameSuite_NoConsole>
+  <TV_Settings_Group_Maintenance>Durability Care</TV_Settings_Group_Maintenance>
+  <TV_Settings_DurabilityThreshold>Low durability warning threshold</TV_Settings_DurabilityThreshold>
+  <TV_Settings_DurabilityThresholdDesc>Warn when a floating gear item's durability falls below this percentage, and trigger auto repair if enabled.</TV_Settings_DurabilityThresholdDesc>
+  <TV_Settings_Unit_Percent>%</TV_Settings_Unit_Percent>
+  <TV_Settings_DurabilityWarning>Low durability warning</TV_Settings_DurabilityWarning>
+  <TV_Settings_DurabilityWarningDesc>Show a message when gear durability falls below the threshold.</TV_Settings_DurabilityWarningDesc>
+  <TV_Settings_AutoRepair>Auto repair</TV_Settings_AutoRepair>
+  <TV_Settings_AutoRepairDesc>Automatically consume a repair kit from the pawn's inventory when durability falls below the threshold. If no kit is available, remind the player to visit a tactical gear bench.</TV_Settings_AutoRepairDesc>
+  <TV_Window_Repair>Repair</TV_Window_Repair>
+  <TV_Window_RepairTip>Consume one repair kit from inventory to restore a fixed portion of maximum durability. Destroyed gear cannot be repaired.</TV_Window_RepairTip>
+  <TV_Window_HideFloating>Hide gear</TV_Window_HideFloating>
+  <TV_Window_ShowFloating>Show gear</TV_Window_ShowFloating>
+  <TV_Window_DisplayTip>Only toggles floating gear visibility for this vest. Function and stats are unchanged.</TV_Window_DisplayTip>
+  <TV_Window_Presets>Presets</TV_Window_Presets>
+  <TV_Window_PresetsTip>Save, apply or delete loadout presets for this colonist. Each colonist can keep three presets.</TV_Window_PresetsTip>
+  <TV_Window_RepairEmpty>There is no repairable gear in this slot.</TV_Window_RepairEmpty>
+  <TV_Window_RepairNotNeeded>This gear is already at full durability.</TV_Window_RepairNotNeeded>
+  <TV_Window_RepairNoKit>No gear repair kit in inventory. Craft or take one at a tactical gear bench.</TV_Window_RepairNoKit>
+  <TV_Repair_SingleDone>Consumed one repair kit and restored durability to {0}.</TV_Repair_SingleDone>
+  <TV_Preset_Name>Loadout {0}</TV_Preset_Name>
+  <TV_Preset_Save>Save current loadout to {0}</TV_Preset_Save>
+  <TV_Preset_Apply>Apply {0}</TV_Preset_Apply>
+  <TV_Preset_Overwrite>Overwrite {0}</TV_Preset_Overwrite>
+  <TV_Preset_Delete>Delete {0}</TV_Preset_Delete>
+  <TV_PresetSaved>Saved loadout {0}.</TV_PresetSaved>
+  <TV_PresetDeleted>Deleted loadout {0}.</TV_PresetDeleted>
+  <TV_PresetApplied>Applied loadout {0}.</TV_PresetApplied>
+  <TV_PresetMissing>Loadout {0} is missing: {1}.</TV_PresetMissing>
+  <TV_DurabilityLowWarning>{0}'s {1} durability is {2}%, below the {3}% warning threshold.</TV_DurabilityLowWarning>
+  <TV_DurabilityAutoRepaired>{0} automatically used a repair kit to repair {1}.</TV_DurabilityAutoRepaired>
+  <TV_DurabilityNoKit>{0}'s {1} durability is low, but there is no repair kit in inventory. Visit a tactical gear bench.</TV_DurabilityNoKit>
+  <TV_Bench_StoreKits>Store nearby repair kits</TV_Bench_StoreKits>
+  <TV_Bench_StoreKitsDesc>Move gear repair kits within 12 tiles of the bench into its built-in storage.</TV_Bench_StoreKitsDesc>
+  <TV_Bench_TakeKit>Take repair kit ({0})</TV_Bench_TakeKit>
+  <TV_Bench_TakeKitDesc>Take one stack of repair kits from the bench storage and place it nearby.</TV_Bench_TakeKitDesc>
+  <TV_Bench_StoreKitsDone>Stored {0} gear repair kits.</TV_Bench_StoreKitsDone>
+  <TV_Bench_RepairColonists>Repair colonist gear</TV_Bench_RepairColonists>
+  <TV_Bench_RepairColonistsDesc>Automatically consume repair kits from bench storage, nearby ground or colonist inventory to repair all colonist floating gear. Free for colonists.</TV_Bench_RepairColonistsDesc>
+  <TV_Bench_RepairVisitors>Repair visitor gear</TV_Bench_RepairVisitors>
+  <TV_Bench_RepairVisitorsDesc>Repair floating gear for nearby visitors. Each repair kit costs {0}. Settled through RimPay when installed, otherwise paid with carried silver.</TV_Bench_RepairVisitorsDesc>
+  <TV_Bench_OpenPresets>Open loadout presets</TV_Bench_OpenPresets>
+  <TV_Bench_OpenPresetsDesc>Choose a colonist wearing a vest to open the gear window and manage loadout presets.</TV_Bench_OpenPresetsDesc>
+  <TV_Bench_RepairColonistsDone>Repairs complete: {0} gear items repaired, {1} repair kits used.</TV_Bench_RepairColonistsDone>
+  <TV_Bench_RepairVisitorsDone>Visitor repairs complete: {0} gear items repaired, {1} repair kits used.</TV_Bench_RepairVisitorsDone>
+  <TV_Bench_VisitorNoMoney>A visitor could not afford further repairs.</TV_Bench_VisitorNoMoney>
+  <TV_Bench_NoPawnWithVest>No colonist wearing a vest is available.</TV_Bench_NoPawnWithVest>
 </LanguageData>

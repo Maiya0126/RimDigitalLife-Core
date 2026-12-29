@@ -58,6 +58,7 @@ namespace RimDigitalLife.TacticalVest
             if (itemDef != null && itemDef.graphic != null)
             {
                 itemDef.graphic.DrawFromDef(drawLoc, Rot4.North, itemDef);
+                TVQualityGlow.DrawOverlay(itemDef.graphic, drawLoc, 0f, quality);
             }
             else
             {

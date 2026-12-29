@@ -51,6 +51,13 @@ namespace RimDigitalLife.TacticalVest
         public const float MaxAuxMultiplier = 3f;
         public const float DefaultAuxMultiplier = 1f;
 
+        public const float MinDurabilityWarningThreshold = 0.05f;
+        public const float MaxDurabilityWarningThreshold = 0.9f;
+        public const float DefaultDurabilityWarningThreshold = 0.2f;
+
+        public bool durabilityWarningEnabled = true;
+        public float durabilityWarningThreshold = DefaultDurabilityWarningThreshold;
+        public bool autoRepairEnabled = true;
         public float carryCapacityBonus = DefaultCarryBonus;
         public float funnelDamage = DefaultFunnelDamage;
         public float funnelRange = DefaultFunnelRange;
@@ -165,9 +172,31 @@ namespace RimDigitalLife.TacticalVest
             }
         }
 
+        public static bool DurabilityWarningEnabled
+        {
+            get { return Loaded == null || Loaded.durabilityWarningEnabled; }
+        }
+
+        public static float DurabilityWarningThreshold
+        {
+            get
+            {
+                float value = Loaded != null ? Loaded.durabilityWarningThreshold : DefaultDurabilityWarningThreshold;
+                return Mathf.Clamp(value, MinDurabilityWarningThreshold, MaxDurabilityWarningThreshold);
+            }
+        }
+
+        public static bool AutoRepairEnabled
+        {
+            get { return Loaded == null || Loaded.autoRepairEnabled; }
+        }
+
         public override void ExposeData()
         {
             base.ExposeData();
+            Scribe_Values.Look(ref durabilityWarningEnabled, "TV_durabilityWarningEnabled", true);
+            Scribe_Values.Look(ref durabilityWarningThreshold, "TV_durabilityWarningThreshold", DefaultDurabilityWarningThreshold);
+            Scribe_Values.Look(ref autoRepairEnabled, "TV_autoRepairEnabled", true);
             Scribe_Values.Look(ref carryCapacityBonus, "TV_carryCapacityBonus", DefaultCarryBonus);
             Scribe_Values.Look(ref funnelDamage, "TV_funnelDamage", DefaultFunnelDamage);
             Scribe_Values.Look(ref funnelRange, "TV_funnelRange", DefaultFunnelRange);
@@ -195,6 +224,7 @@ namespace RimDigitalLife.TacticalVest
 
         public void ClampAll()
         {
+            durabilityWarningThreshold = Mathf.Clamp(durabilityWarningThreshold, MinDurabilityWarningThreshold, MaxDurabilityWarningThreshold);
             carryCapacityBonus = Mathf.Clamp(carryCapacityBonus, MinCarryBonus, MaxCarryBonus);
             funnelDamage = Mathf.Clamp(funnelDamage, MinFunnelDamage, MaxFunnelDamage);
             funnelRange = Mathf.Clamp(funnelRange, MinFunnelRange, MaxFunnelRange);
@@ -210,6 +240,9 @@ namespace RimDigitalLife.TacticalVest
 
         public void ResetToDefaults()
         {
+            durabilityWarningEnabled = true;
+            durabilityWarningThreshold = DefaultDurabilityWarningThreshold;
+            autoRepairEnabled = true;
             carryCapacityBonus = DefaultCarryBonus;
             funnelDamage = DefaultFunnelDamage;
             funnelRange = DefaultFunnelRange;

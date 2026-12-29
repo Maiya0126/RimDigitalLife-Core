@@ -27,6 +27,8 @@ namespace RimDigitalLife.TacticalVest
         public static ThingDef TV_DeployedGear;
         public static ThingDef TV_DeployedFieldProjector;
         public static ThingDef TV_PersonalField;
+        public static ThingDef TV_GearRepairKit;
+        public static ThingDef TV_TacticalBench;
 
         static TVDefOf()
         {

@@ -160,6 +160,21 @@ namespace RimDigitalLife.TacticalVest
             return best;
         }
 
+        /// <summary>预设配装应用前确认背包或12格附近是否有对应装备。</summary>
+        public static bool HasPresetSource(Pawn pawn, ThingDef itemDef)
+        {
+            if (pawn == null || itemDef == null) return false;
+            if (FindInventoryItem(pawn, itemDef) != null) return true;
+            return FindNearbyItem(pawn, itemDef, NearbyEquipRadius) != null;
+        }
+
+        /// <summary>预设配装：优先从背包取用，其次从12格附近取用。</summary>
+        public static bool EquipPresetItem(Pawn pawn, GearSlot slot, ThingDef itemDef)
+        {
+            if (EquipFromInventory(pawn, slot, itemDef)) return true;
+            return EquipFromNearby(pawn, slot, itemDef);
+        }
+
         private static bool CanEquip(Pawn pawn, ThingDef itemDef)
         {
             if (pawn.health == null || pawn.health.hediffSet == null) return false;

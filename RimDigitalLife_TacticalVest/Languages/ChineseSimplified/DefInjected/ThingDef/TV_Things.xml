@@ -39,8 +39,16 @@
   <TV_Equip_GameSuite.label>悬浮娱乐套件（旧）</TV_Equip_GameSuite.label>
   <TV_Equip_GameSuite.description>旧存档保留的娱乐悬浮套件，已不再提供配方与装备入口。读档时会自动归还挂载的掌机并移除套件。</TV_Equip_GameSuite.description>
   <TV_FunnelSwarm.label>悬浮炮编队</TV_FunnelSwarm.label>
-  <TV_DeployedFieldProjector.label>部署态力场投射器</TV_DeployedFieldProjector.label>
-  <TV_DeployedFieldProjector.description>部署在地上的悬浮力场投射器，在数码终端信号范围内持续展开拦截弹丸的临时能量护盾。</TV_DeployedFieldProjector.description>
   <TV_PersonalField.label>跟身力场护盾</TV_PersonalField.label>
   <TV_PersonalField.description>穿戴态力场投射器维持的贴身能量护盾，拦截来袭弹丸。</TV_PersonalField.description>
+  <TV_GearVest_Light.label>轻量数码背心</TV_GearVest_Light.label>
+  <TV_GearVest_Light.description>只有1个悬浮装备槽的轻量数码背心，用料更少，不占原版服装层，也不会降低移动速度，适合非战斗人员或偏好轻便的人。</TV_GearVest_Light.description>
+  <TV_TacticalBench.label>战术整备台</TV_TacticalBench.label>
+  <TV_TacticalBench.description>用于制作战术背心与悬浮装备的专用工作台，也能消耗维修包修理装备、存放维修包并打开配装预设。殖民者维修免费，访客维修按维修包数量收费，已安装RimPay时通过RimPay结算。</TV_TacticalBench.description>
+  <TV_GearRepairKit.label>装备维修包</TV_GearRepairKit.label>
+  <TV_GearRepairKit.description>悬浮装备使用的消耗品维修包，每个可恢复装备最大耐久的固定比例。可在装备窗口对单件装备使用，也可在战术整备台自动消耗。耐久耗尽的已毁装备无法维修。</TV_GearRepairKit.description>
+  <TV_DeployedGear.label>部署态悬浮装备</TV_DeployedGear.label>
+  <TV_DeployedGear.description>落在地上的悬浮装备，会永久维持运作，不再需要数码终端在范围内提供信号。</TV_DeployedGear.description>
+  <TV_DeployedFieldProjector.label>部署态力场投射器</TV_DeployedFieldProjector.label>
+  <TV_DeployedFieldProjector.description>部署在地上的悬浮力场投射器，会展开拦截来袭投射物的临时护盾，并永久维持运作。</TV_DeployedFieldProjector.description>
 </LanguageData>

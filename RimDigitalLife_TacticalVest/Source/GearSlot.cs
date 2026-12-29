@@ -16,6 +16,9 @@ namespace RimDigitalLife.TacticalVest
         public GearSlotState state = GearSlotState.Empty;
         public int equipHediffLoadId = -1;
 
+        /// <summary>本轮低耐久已经提示过，修复或耐久回升后重置，避免反复刷屏。</summary>
+        public bool lowDurabilityWarned;
+
         private Hediff equipHediff;
 
         public Hediff EquipHediff => equipHediff;

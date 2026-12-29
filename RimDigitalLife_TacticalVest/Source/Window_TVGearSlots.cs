@@ -23,6 +23,8 @@ namespace RimDigitalLife.TacticalVest
         private static readonly Color TextMuted = new Color(0.62f, 0.78f, 0.86f, 1f);
         private static readonly Color Orange = new Color(1f, 0.72f, 0.3f, 1f);
         private static readonly Color Red = new Color(1f, 0.38f, 0.32f, 1f);
+        private static readonly Color Green = new Color(0.35f, 0.92f, 0.62f, 1f);
+        private static readonly Color Gold = new Color(1f, 0.86f, 0.42f, 1f);
 
         private static Texture2D glowTex;
         private static Texture2D ringTex;
@@ -474,7 +476,37 @@ namespace RimDigitalLife.TacticalVest
                 GUI.color = Color.white;
             }
 
-            Rect button = new Rect(panel.x + 16f, panel.yMax - 54f, panel.width - 32f, 36f);
+            float rowGap = 6f;
+            float rowW = (w - rowGap * 2f) / 3f;
+            float rowY = panel.yMax - 94f;
+            Rect repairButton = new Rect(x, rowY, rowW, 32f);
+            bool canRepair = equipped != null && GearRepairUtility.IsRepairable(equipped);
+            if (DrawTechButton(repairButton, "TV_Window_Repair".Translate(), canRepair ? Green : TextMuted))
+            {
+                TryRepairSelected(slot, equipped, canRepair);
+            }
+            TooltipHandler.TipRegion(repairButton, new TipSignal("TV_Window_RepairTip".Translate(), 88101));
+
+            Rect displayButton = new Rect(x + rowW + rowGap, rowY, rowW, 32f);
+            Apparel provider = FindProvider();
+            string displayLabel = provider == null || provider.TryGetComp<ThingComp_GearVest>().FloatingGearVisible
+                ? "TV_Window_HideFloating".Translate()
+                : "TV_Window_ShowFloating".Translate();
+            if (DrawTechButton(displayButton, displayLabel, Cyan))
+            {
+                ThingComp_GearVest vest = provider != null ? provider.TryGetComp<ThingComp_GearVest>() : null;
+                if (vest != null) vest.ToggleFloatingGear();
+            }
+            TooltipHandler.TipRegion(displayButton, new TipSignal("TV_Window_DisplayTip".Translate(), 88102));
+
+            Rect presetButton = new Rect(x + (rowW + rowGap) * 2f, rowY, rowW, 32f);
+            if (DrawTechButton(presetButton, "TV_Window_Presets".Translate(), Gold))
+            {
+                OpenPresetsMenu();
+            }
+            TooltipHandler.TipRegion(presetButton, new TipSignal("TV_Window_PresetsTip".Translate(), 88103));
+
+            Rect button = new Rect(panel.x + 16f, panel.yMax - 52f, panel.width - 32f, 34f);
             string actionLabel = equipped == null ? "TV_Window_GearSlots_Equip".Translate() : "TV_Window_GearSlots_Unequip".Translate();
             if (DrawTechButton(button, actionLabel, accent))
             {
@@ -485,6 +517,64 @@ namespace RimDigitalLife.TacticalVest
             Text.Font = GameFont.Small;
             Text.Anchor = TextAnchor.UpperLeft;
             GUI.color = Color.white;
+        }
+
+        private void TryRepairSelected(GearSlot slot, Hediff equipped, bool canRepair)
+        {
+            if (equipped == null)
+            {
+                Messages.Message("TV_Window_RepairEmpty".Translate(), MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+            if (!canRepair)
+            {
+                Messages.Message("TV_Window_RepairNotNeeded".Translate(), MessageTypeDefOf.NeutralEvent, false);
+                return;
+            }
+            if (!GearRepairUtility.ConsumeKitFromPawn(pawn))
+            {
+                Messages.Message("TV_Window_RepairNoKit".Translate(), MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+            GearRepairUtility.Repair(equipped, 1f);
+            if (slot != null) slot.lowDurabilityWarned = false;
+            Messages.Message("TV_Repair_SingleDone".Translate(GearRepairUtility.GearLabel(equipped)), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        private void OpenPresetsMenu()
+        {
+            GameComponent_TVGearPresets presets = GameComponent_TVGearPresets.Instance;
+            if (presets == null) return;
+            List<FloatMenuOption> options = new List<FloatMenuOption>();
+            for (int i = 0; i < GameComponent_TVGearPresets.MaxPresets; i++)
+            {
+                int presetIndex = i;
+                string name = "TV_Preset_Name".Translate(presetIndex + 1);
+                GearPreset preset = presets.GetPreset(pawn, presetIndex);
+                if (preset != null)
+                {
+                    options.Add(new FloatMenuOption("TV_Preset_Apply".Translate(name), delegate
+                    {
+                        presets.ApplyPreset(pawn, comp, presetIndex);
+                    }));
+                    options.Add(new FloatMenuOption("TV_Preset_Overwrite".Translate(name), delegate
+                    {
+                        presets.SaveCurrent(pawn, comp, presetIndex);
+                    }));
+                    options.Add(new FloatMenuOption("TV_Preset_Delete".Translate(name), delegate
+                    {
+                        presets.DeletePreset(pawn, presetIndex);
+                    }));
+                }
+                else
+                {
+                    options.Add(new FloatMenuOption("TV_Preset_Save".Translate(name), delegate
+                    {
+                        presets.SaveCurrent(pawn, comp, presetIndex);
+                    }));
+                }
+            }
+            Find.WindowStack.Add(new FloatMenu(options));
         }
 
         private string AllowedCategoriesText()

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace RimDigitalLife.TacticalVest
@@ -191,6 +192,75 @@ namespace RimDigitalLife.TacticalVest
             if (autoEquipAccum < 250) return;
             autoEquipAccum = 0;
             TryAutoInstallSwaddleGear(pawn);
+            CheckDurabilityWarnings(pawn);
+        }
+
+        private void CheckDurabilityWarnings(Pawn pawn)
+        {
+            if (pawn == null || pawn.Dead || slots == null) return;
+            if (pawn.Faction != Faction.OfPlayer) return;
+            bool warningOn = TacticalVestSettings.DurabilityWarningEnabled;
+            bool autoOn = TacticalVestSettings.AutoRepairEnabled;
+            if (!warningOn && !autoOn) return;
+            float threshold = TacticalVestSettings.DurabilityWarningThreshold;
+            for (int i = 0; i < slots.Count; i++)
+            {
+                GearSlot slot = slots[i];
+                if (slot == null) continue;
+                Hediff hediff = slot.EquipHediff;
+                if (hediff == null)
+                {
+                    slot.lowDurabilityWarned = false;
+                    continue;
+                }
+                HediffComp_TVGearQuality quality = HediffUtility.TryGetComp<HediffComp_TVGearQuality>(hediff);
+                if (quality == null || hediff.def.CompProps<HediffCompProperties_TVGearDeviceSync>() != null)
+                {
+                    slot.lowDurabilityWarned = false;
+                    continue;
+                }
+                float ceiling = quality.Ceiling;
+                if (ceiling <= 0f || hediff.Severity <= 0f) continue;
+                float ratio = hediff.Severity / ceiling;
+                if (ratio >= threshold)
+                {
+                    slot.lowDurabilityWarned = false;
+                    continue;
+                }
+
+                string label = GearRepairUtility.GearLabel(hediff);
+                bool consumedAny = false;
+                if (autoOn)
+                {
+                    int guard = 0;
+                    while (GearRepairUtility.IsRepairable(hediff) && ratio < threshold && guard++ < 10)
+                    {
+                        if (!GearRepairUtility.ConsumeKitFromPawn(pawn)) break;
+                        GearRepairUtility.Repair(hediff, 1f);
+                        consumedAny = true;
+                        ratio = ceiling > 0f ? hediff.Severity / ceiling : 1f;
+                    }
+                    if (consumedAny)
+                    {
+                        Messages.Message("TV_DurabilityAutoRepaired".Translate(pawn.LabelShort, label), MessageTypeDefOf.PositiveEvent, false);
+                    }
+                }
+                if (ratio >= threshold)
+                {
+                    slot.lowDurabilityWarned = false;
+                    continue;
+                }
+                if (slot.lowDurabilityWarned) continue;
+                if (warningOn)
+                {
+                    Messages.Message("TV_DurabilityLowWarning".Translate(pawn.LabelShort, label, Mathf.RoundToInt(ratio * 100f), Mathf.RoundToInt(threshold * 100f)), MessageTypeDefOf.CautionInput, false);
+                }
+                if (autoOn && GearRepairUtility.CountKitsInPawn(pawn) <= 0)
+                {
+                    Messages.Message("TV_DurabilityNoKit".Translate(pawn.LabelShort, label), MessageTypeDefOf.NeutralEvent, false);
+                }
+                slot.lowDurabilityWarned = true;
+            }
         }
 
         private void TryAutoInstallSwaddleGear(Pawn pawn)

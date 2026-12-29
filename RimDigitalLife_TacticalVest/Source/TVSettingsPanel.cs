@@ -45,11 +45,22 @@ namespace RimDigitalLife.TacticalVest
             public Action<TacticalVestSettings, float> Set;
         }
 
+        private sealed class ToggleDef
+        {
+            public string Key;
+            public string LabelKey;
+            public string DescKey;
+            public Color Accent;
+            public Func<TacticalVestSettings, bool> Get;
+            public Action<TacticalVestSettings, bool> Set;
+        }
+
         private sealed class GroupDef
         {
             public string TitleKey;
             public Color Accent;
             public SliderDef[] Items;
+            public ToggleDef[] Toggles;
         }
 
         private readonly TacticalVestMod mod;
@@ -58,6 +69,8 @@ namespace RimDigitalLife.TacticalVest
         private readonly GroupDef[] leftGroups;
         private readonly GroupDef[] rightGroups;
         private readonly SliderDef carryDef;
+        private readonly SliderDef durabilityThresholdDef;
+        private Vector2 rightScroll;
         private Texture2D vestTex;
         private bool vestTexLoaded;
         private float savedFlashUntil;
@@ -222,6 +235,39 @@ namespace RimDigitalLife.TacticalVest
                 Set = (s, v) => s.auxEffectMultiplier = v
             };
 
+            durabilityThresholdDef = new SliderDef
+            {
+                Key = "durabilityThreshold",
+                LabelKey = "TV_Settings_DurabilityThreshold",
+                DescKey = "TV_Settings_DurabilityThresholdDesc",
+                UnitKey = "TV_Settings_Unit_Percent",
+                Min = TacticalVestSettings.MinDurabilityWarningThreshold * 100f,
+                Max = TacticalVestSettings.MaxDurabilityWarningThreshold * 100f,
+                Step = 5f,
+                Default = TacticalVestSettings.DefaultDurabilityWarningThreshold * 100f,
+                Accent = Orange,
+                Get = s => s.durabilityWarningThreshold * 100f,
+                Set = (s, v) => s.durabilityWarningThreshold = v / 100f
+            };
+            ToggleDef warningToggle = new ToggleDef
+            {
+                Key = "durabilityWarning",
+                LabelKey = "TV_Settings_DurabilityWarning",
+                DescKey = "TV_Settings_DurabilityWarningDesc",
+                Accent = Orange,
+                Get = s => s.durabilityWarningEnabled,
+                Set = (s, v) => s.durabilityWarningEnabled = v
+            };
+            ToggleDef autoRepairToggle = new ToggleDef
+            {
+                Key = "autoRepair",
+                LabelKey = "TV_Settings_AutoRepair",
+                DescKey = "TV_Settings_AutoRepairDesc",
+                Accent = Green,
+                Get = s => s.autoRepairEnabled,
+                Set = (s, v) => s.autoRepairEnabled = v
+            };
+
             leftGroups = new GroupDef[]
             {
                 new GroupDef
@@ -256,6 +302,13 @@ namespace RimDigitalLife.TacticalVest
                     TitleKey = "TV_Settings_Group_EMP",
                     Accent = Gold,
                     Items = new SliderDef[] { empStun, empDamage }
+                },
+                new GroupDef
+                {
+                    TitleKey = "TV_Settings_Group_Maintenance",
+                    Accent = Green,
+                    Items = new SliderDef[] { durabilityThresholdDef },
+                    Toggles = new ToggleDef[] { warningToggle, autoRepairToggle }
                 }
             };
         }
@@ -401,8 +454,8 @@ namespace RimDigitalLife.TacticalVest
         private int CountParams()
         {
             int n = 0;
-            for (int i = 0; i < leftGroups.Length; i++) n += leftGroups[i].Items.Length;
-            for (int i = 0; i < rightGroups.Length; i++) n += rightGroups[i].Items.Length;
+            for (int i = 0; i < leftGroups.Length; i++) n += leftGroups[i].Items.Length + (leftGroups[i].Toggles != null ? leftGroups[i].Toggles.Length : 0);
+            for (int i = 0; i < rightGroups.Length; i++) n += rightGroups[i].Items.Length + (rightGroups[i].Toggles != null ? rightGroups[i].Toggles.Length : 0);
             return n;
         }
 
@@ -412,10 +465,27 @@ namespace RimDigitalLife.TacticalVest
 
         private static float GroupHeight(GroupDef group)
         {
-            return 10f + 22f + group.Items.Length * RowHeight + 8f;
+            float toggles = group.Toggles != null ? group.Toggles.Length * 30f : 0f;
+            return 10f + 22f + group.Items.Length * RowHeight + toggles + 8f;
         }
 
         private void DrawColumn(Rect rect, GroupDef[] groups, bool withOps)
+        {
+            float total = 0f;
+            for (int i = 0; i < groups.Length; i++) total += GroupHeight(groups[i]) + CardGap;
+            if (withOps) total += 96f;
+            if (!withOps || total <= rect.height)
+            {
+                DrawColumnContent(rect, groups, withOps);
+                return;
+            }
+            Rect view = new Rect(0f, 0f, rect.width - 16f, total);
+            Widgets.BeginScrollView(rect, ref rightScroll, view);
+            DrawColumnContent(view, groups, withOps);
+            Widgets.EndScrollView();
+        }
+
+        private void DrawColumnContent(Rect rect, GroupDef[] groups, bool withOps)
         {
             float y = rect.y;
             for (int i = 0; i < groups.Length; i++)
@@ -446,6 +516,39 @@ namespace RimDigitalLife.TacticalVest
             {
                 DrawSliderRow(new Rect(card.x + 12f, rowY, card.width - 24f, RowHeight), group.Items[i], i);
                 rowY += RowHeight;
+            }
+            if (group.Toggles != null)
+            {
+                for (int i = 0; i < group.Toggles.Length; i++)
+                {
+                    DrawToggleRow(new Rect(card.x + 12f, rowY, card.width - 24f, 30f), group.Toggles[i], i);
+                    rowY += 30f;
+                }
+            }
+        }
+
+        private void DrawToggleRow(Rect row, ToggleDef def, int rowIndex)
+        {
+            bool value = def.Get(settings);
+            if (Mouse.IsOver(row))
+            {
+                Widgets.DrawBoxSolid(row, new Color(def.Accent.r, def.Accent.g, def.Accent.b, 0.045f));
+            }
+            Rect box = new Rect(row.x + 2f, row.y + 6f, 16f, 16f);
+            Widgets.DrawBoxSolid(box, value ? new Color(def.Accent.r, def.Accent.g, def.Accent.b, 0.75f) : new Color(0.04f, 0.12f, 0.16f, 0.9f));
+            DrawRectOutline(box, def.Accent, 1f);
+            if (value)
+            {
+                Widgets.DrawBoxSolid(new Rect(box.x + 4f, box.y + 4f, 8f, 8f), new Color(0.92f, 1f, 0.96f, 0.95f));
+            }
+            DrawText(new Rect(row.x + 26f, row.y + 4f, row.width - 30f, 20f),
+                def.LabelKey.Translate(), GameFont.Tiny, new Color(0.88f, 0.96f, 1f, 1f));
+            TooltipHandler.TipRegion(row, new TipSignal(def.DescKey.Translate(), 74910 + rowIndex + def.Key.Length * 17));
+            if (Widgets.ButtonInvisible(row))
+            {
+                def.Set(settings, !value);
+                mod.WriteSettings();
+                savedFlashUntil = Time.realtimeSinceStartup + 1.6f;
             }
         }
 
