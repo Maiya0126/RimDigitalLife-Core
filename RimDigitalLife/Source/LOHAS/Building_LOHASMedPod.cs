@@ -704,7 +704,37 @@ namespace RimDigitalLife.LOHAS
 
         private static bool IsGuestVisitor(Pawn pawn)
         {
-            return pawn != null && pawn.RaceProps.Humanlike && pawn.GuestStatus == GuestStatus.Guest;
+            return LOHASMedPodRestUtility.IsAllowedExternalGuest(pawn);
+        }
+
+        private const float GuestAdmitRadius = 30f;
+
+        private void TryAdmitGuestVisitor()
+        {
+            if (!Spawned || Map == null || !allowGuests || !ForColonists) return;
+            if (powerComp == null || !powerComp.PowerOn || Aborted) return;
+            if (PatientPawn != null || checkupPawn != null) return;
+            IReadOnlyList<Pawn> pawns = Map.mapPawns.AllPawnsSpawned;
+            if (pawns == null) return;
+            float maxSq = GuestAdmitRadius * GuestAdmitRadius;
+            for (int i = 0; i < pawns.Count; i++)
+            {
+                Pawn p = pawns[i];
+                if (p == null || p.Dead || p.Downed || !p.Spawned || p.Map != Map) continue;
+                if (p.Drafted || p.InMentalState || p.CurrentBed() != null) continue;
+                if (p.CurJobDef == LOHASMedPodDef.LOHAS_PatientGoToMedPod) continue;
+                if (!LOHASMedPodRestUtility.IsAllowedExternalGuest(p)) continue;
+                if ((p.DrawPos - DrawPos).sqrMagnitude > maxSq) continue;
+                if (!LOHASMedPodRestUtility.IsValidBedForUserType(this, p)) continue;
+                if (!LOHASMedPodRestUtility.IsValidMedPodFor(this, p, p, p.GuestStatus)) continue;
+                if (p.jobs == null) continue;
+                Job job = JobMaker.MakeJob(LOHASMedPodDef.LOHAS_PatientGoToMedPod, this);
+                job.count = 1;
+                if (p.jobs.TryTakeOrderedJob(job))
+                {
+                    return;
+                }
+            }
         }
 
         /// <summary>访客出院结算：按已完成治疗量扣除同电网营养，按消耗营养付银币并按治疗量提升其派系好感。</summary>
@@ -766,6 +796,11 @@ namespace RimDigitalLife.LOHAS
         protected override void Tick()
         {
             base.Tick();
+
+            if (allowGuests && this.IsHashIntervalTick(250))
+            {
+                TryAdmitGuestVisitor();
+            }
 
             // 状态相关功耗
             if (status == LOHASMedPodStatus.DiagnosisStarted || status == LOHASMedPodStatus.DiagnosisFinished)

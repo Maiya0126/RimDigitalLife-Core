@@ -73,7 +73,8 @@ namespace RimDigitalLife.LOHAS
         public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false)
         {
             Pawn patient = t as Pawn;
-            if (patient == null || !patient.Downed || patient == pawn || patient.Faction != pawn.Faction || patient.CurrentBed()?.def.thingClass == typeof(Building_LOHASMedPod) || !pawn.CanReserve(patient, 1, -1, null, forced) || GenAI.EnemyIsNear(patient, 40f))
+            bool sameFaction = patient != null && patient.Faction == pawn.Faction;
+            if (patient == null || !patient.Downed || patient == pawn || (!sameFaction && !LOHASMedPodRestUtility.IsAllowedExternalGuest(patient)) || patient.CurrentBed()?.def.thingClass == typeof(Building_LOHASMedPod) || !pawn.CanReserve(patient, 1, -1, null, forced) || GenAI.EnemyIsNear(patient, 40f))
             {
                 return false;
             }

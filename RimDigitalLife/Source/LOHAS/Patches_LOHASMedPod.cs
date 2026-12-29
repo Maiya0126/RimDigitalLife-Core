@@ -189,7 +189,9 @@ namespace RimDigitalLife.LOHAS
             GuestStatus? guestStatus = guestStatusOverride ?? sleeper.GuestStatus;
             bool isPrisoner = guestStatus == GuestStatus.Prisoner;
             bool isSlave = guestStatus == GuestStatus.Slave;
-            if (checkSocialProperness && !(bedMedPod.allowGuests && guestStatus == GuestStatus.Guest) && !bedMedPod.IsSociallyProper(sleeper, isPrisoner)) return false;
+            bool isAllowedGuest = bedMedPod.allowGuests
+                && (guestStatus == GuestStatus.Guest || LOHASMedPodRestUtility.IsAllowedExternalGuest(sleeper));
+            if (checkSocialProperness && !isAllowedGuest && !bedMedPod.IsSociallyProper(sleeper, isPrisoner)) return false;
             if (bedMedPod.ForPrisoners != isPrisoner) return false;
             if (bedMedPod.ForSlaves != isSlave) return false;
             if (bedMedPod.ForPrisoners && !bedMedPod.Position.IsInPrisonCell(bedMedPod.Map)) return false;
@@ -223,10 +225,13 @@ namespace RimDigitalLife.LOHAS
     {
         public static void Postfix(ref bool __result, Thing bedThing, Pawn sleeper, Pawn traveler, bool checkSocialProperness, bool allowMedBedEvenIfSetToNoCare, bool ignoreOtherReservations, GuestStatus? guestStatus)
         {
-            if (bedThing is Building_LOHASMedPod && __result && traveler != sleeper && sleeper.Faction != traveler.Faction)
+            if (bedThing is Building_LOHASMedPod bedMedPod && __result && traveler != sleeper && sleeper.Faction != traveler.Faction)
             {
-                // 抓捕新囚犯时排除医疗舱（防止囚犯被丢进治疗舱）
-                __result = false;
+                // 抓捕新囚犯时排除医疗舱，但允许医生搬运已开启访客权限的友方访客
+                if (!(bedMedPod.allowGuests && LOHASMedPodRestUtility.IsAllowedExternalGuest(sleeper)))
+                {
+                    __result = false;
+                }
             }
         }
     }

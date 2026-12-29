@@ -48,7 +48,36 @@ namespace RimDigitalLife.LOHAS
             {
                 return false;
             }
-            if (bedMedPod.ForColonists && (!pawn.IsColonist || pawn.GuestStatus == GuestStatus.Guest) && !bedMedPod.allowGuests)
+            if (bedMedPod.ForColonists && !pawn.IsColonist && !(bedMedPod.allowGuests && IsAllowedExternalGuest(pawn)))
+            {
+                return false;
+            }
+            return true;
+        }
+
+        /// <summary>
+        /// 允许非玩家且非敌对的类人访客使用医疗舱，包括原版访客、商队、友军以及 Hospitality 访客。
+        /// </summary>
+        public static bool IsAllowedExternalGuest(Pawn pawn)
+        {
+            if (pawn == null || pawn.RaceProps == null || !pawn.RaceProps.Humanlike)
+            {
+                return false;
+            }
+            if (pawn.Faction == null || pawn.Faction == Faction.OfPlayer)
+            {
+                return false;
+            }
+            if (pawn.Faction.HostileTo(Faction.OfPlayer))
+            {
+                return false;
+            }
+            GuestStatus? status = pawn.GuestStatus;
+            if (status == GuestStatus.Prisoner || status == GuestStatus.Slave)
+            {
+                return false;
+            }
+            if (pawn.HostFaction != null && pawn.HostFaction != Faction.OfPlayer)
             {
                 return false;
             }

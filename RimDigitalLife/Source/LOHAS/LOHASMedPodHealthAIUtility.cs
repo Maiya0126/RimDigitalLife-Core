@@ -121,7 +121,7 @@ namespace RimDigitalLife.LOHAS
         {
             bool hasAllowedCareCategory = WorkGiver_DoBill.GetMedicalCareCategory(patientPawn) >= MedicalCareCategory.NormalOrWorse;
             bool isGuest = patientPawn.GuestStatus == GuestStatus.Guest;
-            return hasAllowedCareCategory || isGuest;
+            return hasAllowedCareCategory || isGuest || LOHASMedPodRestUtility.IsAllowedExternalGuest(patientPawn);
         }
 
         /// <summary>
