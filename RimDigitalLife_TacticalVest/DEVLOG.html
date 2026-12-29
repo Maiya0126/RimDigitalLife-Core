@@ -57,6 +57,8 @@
 </tr><tr><td>2026-12-16</td><td>P2</td><td>T2 终端约束落地：新建 `ThingComp_TVTerminalLink.cs` 与 `Defs\ThingDefs\Things_TV_Deployed.xml`；部署件在终端信号范围内维持、范围外每 250 tick 流失耐久直至消散；终端来源（Core 数码建筑名 + `DigitalStorage_TerminalAccess` 标签）本模组侧定义，缺 Core 静默降级</td></tr>
 </tr><tr><td>2026-12-17</td><td>平衡</td><td>进阶背心材料改为 2× 高级零部件（`ComponentSpacer`）</td></tr>
 </tr><tr><td>2026-12-30</td><td>修复</td><td>第三十一轮反馈整备台三项调整：贴图重排为480x160严格3:1透明画布，原384x160美术等比缩为360x150居中，alpha边界为66至414、5至155，Def的drawSize由(3.5,1.5)改为(3,1)，素材完全落在3x1格内；为整备台5个gizmo各绘专用图标TV_Gizmo_Bench_RepairColonists、RepairVisitors、OpenPresets、StoreKits、TakeKit，TVIcons新增BenchRepairColonists、BenchRepairVisitors、BenchOpenPresets、BenchStoreKits、BenchTakeKit属性和缺图回退，整备台与内置收纳组件不再借用通用装备图标；排查确认整备台清单为空的根因是所有配方带researchPrerequisite，未研究对应科技的存档中ITab_Bills会过滤掉全部配方，现移除所有配方级研究前置，仅保留整备台自身建造前置MicroelectronicsBasics，解锁整备台后19个配方直接可见；重新构建部署DLL并同步新版About.xml；同步开发日志HTML</td></tr>
+
+</tr><tr><td>2026-12-30</td><td>重绘</td><td>第三十二轮反馈整备台透视：原贴图左右两侧为斜线梯形，现对整备台重新绘制为正俯视矩形，左右外边改为两条平行竖线并与3x1格左右边缘贴合，alpha边界为0至480、16至143，贴图仍为480x160，drawSize保持(3,1)；已重新部署同步贴图</td></tr>
 </table>
 <footer>由 DEVLOG.md 同步生成的开发日志页面</footer>
 </div>
