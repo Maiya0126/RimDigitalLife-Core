@@ -12,6 +12,9 @@
 			<texPath>Things/Building/LOHAS/LOHAS_BabyHub</texPath>
 			<graphicClass>Graphic_Multi</graphicClass>
 			<drawSize>(1,1)</drawSize>
+			<shadowData>
+				<volume>(0.85,0.7,0.85)</volume>
+			</shadowData>
 		</graphicData>
 		<uiIconPath>Things/Building/LOHAS/LOHAS_BabyHub_south</uiIconPath>
 		<altitudeLayer>Building</altitudeLayer>

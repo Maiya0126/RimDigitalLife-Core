@@ -13,6 +13,9 @@
 			<texPath>Things/Building/LOHAS/LOHAS_FoodProcessor</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 			<drawSize>(2,2)</drawSize>
+			<shadowData>
+				<volume>(1.8,0.75,1.8)</volume>
+			</shadowData>
 		</graphicData>
 		<uiIconPath>Things/Building/LOHAS/LOHAS_FoodProcessor</uiIconPath>
 		<altitudeLayer>Building</altitudeLayer>
@@ -68,6 +71,10 @@
 			<li>LOHAS_FoodFabrication</li>
 		</researchPrerequisites>
 		<techLevel>Spacer</techLevel>
+		<minifiedDef>MinifiedThing</minifiedDef>
+		<thingCategories>
+			<li>BuildingsProduction</li>
+		</thingCategories>
 	</ThingDef>
 
 	<!-- 出餐终端（1x1普通）：原版营养糊机管线，出小人最喜欢的餐 -->
@@ -132,6 +139,10 @@
 			<li>LOHAS_FoodFabrication</li>
 		</researchPrerequisites>
 		<techLevel>Spacer</techLevel>
+		<minifiedDef>MinifiedThing</minifiedDef>
+		<thingCategories>
+			<li>BuildingsProduction</li>
+		</thingCategories>
 	</ThingDef>
 
 	<!-- 出餐终端（1x1挂墙版） -->
@@ -201,6 +212,10 @@
 			<li>LOHAS_FoodFabrication</li>
 		</researchPrerequisites>
 		<techLevel>Spacer</techLevel>
+		<minifiedDef>MinifiedThing</minifiedDef>
+		<thingCategories>
+			<li>BuildingsProduction</li>
+		</thingCategories>
 	</ThingDef>
 
 </Defs>

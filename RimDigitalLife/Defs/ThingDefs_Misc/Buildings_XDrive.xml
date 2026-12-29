@@ -66,6 +66,9 @@
       <texPath>Things/Building/RDL_XDrive</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(2, 2)</drawSize>
+      <shadowData>
+        <volume>(1.9,0.18,1.9)</volume>
+      </shadowData>
     </graphicData>
     <description>Built on a nano storage matrix, XDrive Vault compresses vast supplies into a single glowing floor tile. Drop your goods in, take them out whenever, one tile holds an entire lifetime.\n\nTier 1-2 run with zero power draw: the integrated micro-generator trickles 5W into the built-in battery (1000 Wd) and keeps a small glow lit at all times. Tier 3 unlocks active refrigeration (200W) powered by the built-in battery (charged from the grid); Tier 5 keeps stored goods fresh even longer; Tier 6 grants a golden grille finish at max tier.\n\nThe surface is fully walkable, with haulers able to load and retrieve from four sides at once, and stored goods stay out of sight inside the vault.\n\nExpanding tiers consumes steel, components, plasteel and advanced components in rising amounts, but unlocks ever greater capacity and features.</description>
     <size>(2, 2)</size>
@@ -149,6 +152,9 @@
       <texPath>Things/Building/RDL_XDrive</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(1, 1)</drawSize>
+      <shadowData>
+        <volume>(0.9,0.15,0.9)</volume>
+      </shadowData>
     </graphicData>
     <description>A compact 1x1 version of the XDrive Vault, built on the same nano storage matrix. Small footprint, same subscription: 18 stacks at tier 1, up to 68 stacks at tier 6.\n\nTier 1-2 run with zero power draw: the integrated micro-generator trickles 1W into the built-in battery (100 Wd) and keeps a small glow lit at all times. Tier 3 unlocks active refrigeration (100W) powered by the built-in battery (charged from the grid); Tier 5 keeps stored goods fresh even longer; Tier 6 reaches max capacity.\n\nThe surface is fully walkable, and stored goods stay out of sight inside the vault.\n\nExpanding tiers consumes steel, components, plasteel and advanced components, unlocked with Microelectronics Basics.</description>
     <size>(1, 1)</size>
