@@ -18,4 +18,9 @@
 	<LOHAS_Terminal_ExtractFoodNotEnough>电网营养不足：需要{0}，当前{1}</LOHAS_Terminal_ExtractFoodNotEnough>
 	<LOHAS_Terminal_ExtractFoodNoSpace>终端旁没有空间放置食物</LOHAS_Terminal_ExtractFoodNoSpace>
 	<LOHAS_Terminal_ExtractFoodNoFoods>没有可提取的烹饪食物</LOHAS_Terminal_ExtractFoodNoFoods>
+	<LOHAS_Terminal_VisitorPrice>访客售价：{0}</LOHAS_Terminal_VisitorPrice>
+	<LOHAS_Terminal_PriceGizmo_Label>访客售价倍率</LOHAS_Terminal_PriceGizmo_Label>
+	<LOHAS_Terminal_PriceGizmo_Desc>调节商队、访客和友军从终端购买食物的价格倍率，从免费到3倍。只有饥饿且能走到终端旁的非敌对访客才会购买，价格从买家及其商队成员的银币中扣除。</LOHAS_Terminal_PriceGizmo_Desc>
+	<LOHAS_Terminal_PriceGizmo_Slider>倍率</LOHAS_Terminal_PriceGizmo_Slider>
+	<LOHAS_Terminal_PriceGizmo_Free>免费</LOHAS_Terminal_PriceGizmo_Free>
 </LanguageData>

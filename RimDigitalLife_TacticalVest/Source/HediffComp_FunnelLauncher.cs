@@ -42,12 +42,78 @@ namespace RimDigitalLife.TacticalVest
     {
         private int lastFireTick = -99999;
 
+        private int autoScanAccum;
+
         public HediffCompProperties_FunnelLauncher Props => (HediffCompProperties_FunnelLauncher)props;
 
         public override void CompExposeData()
         {
             base.CompExposeData();
             Scribe_Values.Look(ref lastFireTick, "TV_funnelLastFireTick", -99999);
+        }
+
+        public override void CompPostTick(ref float severityAdjustment)
+        {
+            base.CompPostTick(ref severityAdjustment);
+            Pawn pawn = parent != null ? parent.pawn : null;
+            if (pawn == null || !pawn.Spawned || pawn.Map == null || pawn.Dead || pawn.Downed) return;
+            if (pawn.Faction != Faction.OfPlayer) return;
+
+            autoScanAccum++;
+            if (autoScanAccum < 30)
+            {
+                return;
+            }
+            autoScanAccum = 0;
+
+            int now = Find.TickManager.TicksGame;
+            int cooldown = Mathf.Max(1, Mathf.RoundToInt(TacticalVestSettings.FunnelCooldownSeconds * 60f));
+            if (now - lastFireTick < cooldown) return;
+            if (HasActiveSwarm(pawn, pawn.Map)) return;
+
+            Pawn target = FindAutoTarget(pawn);
+            if (target == null) return;
+            Fire(pawn, pawn.Map, target, false);
+        }
+
+        private static bool HasActiveSwarm(Pawn pawn, Map map)
+        {
+            if (map == null || map.listerThings == null) return false;
+            List<Thing> active = map.listerThings.ThingsOfDef(TVDefOf.TV_FunnelSwarm);
+            if (active == null) return false;
+            for (int i = 0; i < active.Count; i++)
+            {
+                TV_FunnelSwarm existing = active[i] as TV_FunnelSwarm;
+                if (existing != null && existing.OwnedBy(pawn))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private static Pawn FindAutoTarget(Pawn pawn)
+        {
+            Map map = pawn.Map;
+            if (map == null || map.mapPawns == null) return null;
+            IReadOnlyList<Pawn> pawns = map.mapPawns.AllPawnsSpawned;
+            if (pawns == null) return null;
+
+            float range = TacticalVestSettings.FunnelRange;
+            float bestSq = range * range;
+            Pawn best = null;
+            for (int i = 0; i < pawns.Count; i++)
+            {
+                Pawn p = pawns[i];
+                if (p == null || p == pawn || p.Dead || p.Destroyed || !p.Spawned || p.Downed) continue;
+                if (p.Faction == null || pawn.Faction == null || !p.Faction.HostileTo(pawn.Faction)) continue;
+                float sq = (p.DrawPos - pawn.DrawPos).sqrMagnitude;
+                if (sq > bestSq) continue;
+                if (!GenSight.LineOfSight(pawn.Position, p.Position, map, true)) continue;
+                bestSq = sq;
+                best = p;
+            }
+            return best;
         }
 
         public override IEnumerable<Gizmo> CompGetGizmos()
@@ -104,30 +170,28 @@ namespace RimDigitalLife.TacticalVest
             Find.Targeter.BeginTargeting(tp, action, null, validator, pawn, null, null, true, null, null);
         }
 
-        private void Fire(Pawn pawn, Map map, Thing target)
+        private void Fire(Pawn pawn, Map map, Thing target, bool notify = true)
         {
             if (pawn == null || map == null || target == null) return;
             int now = Find.TickManager.TicksGame;
             int cooldown = Mathf.Max(1, Mathf.RoundToInt(TacticalVestSettings.FunnelCooldownSeconds * 60f));
             if (now - lastFireTick < cooldown)
             {
-                int remain = Mathf.Max(1, cooldown - (now - lastFireTick));
-                Messages.Message("TV_FunnelOnCooldown".Translate((remain / 60f).ToString("F1")), MessageTypeDefOf.RejectInput, false);
+                if (notify)
+                {
+                    int remain = Mathf.Max(1, cooldown - (now - lastFireTick));
+                    Messages.Message("TV_FunnelOnCooldown".Translate((remain / 60f).ToString("F1")), MessageTypeDefOf.RejectInput, false);
+                }
                 return;
             }
 
-            List<Thing> active = map.listerThings.ThingsOfDef(TVDefOf.TV_FunnelSwarm);
-            if (active != null)
+            if (HasActiveSwarm(pawn, map))
             {
-                for (int i = 0; i < active.Count; i++)
+                if (notify)
                 {
-                    TV_FunnelSwarm existing = active[i] as TV_FunnelSwarm;
-                    if (existing != null && existing.OwnedBy(pawn))
-                    {
-                        Messages.Message("TV_FunnelStillActive".Translate(), MessageTypeDefOf.RejectInput, false);
-                        return;
-                    }
+                    Messages.Message("TV_FunnelStillActive".Translate(), MessageTypeDefOf.RejectInput, false);
                 }
+                return;
             }
 
             TV_FunnelSwarm swarm = ThingMaker.MakeThing(TVDefOf.TV_FunnelSwarm, null) as TV_FunnelSwarm;

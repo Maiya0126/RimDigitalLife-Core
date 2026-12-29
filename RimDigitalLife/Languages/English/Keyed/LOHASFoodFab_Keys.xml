@@ -18,4 +18,9 @@
 	<LOHAS_Terminal_ExtractFoodNotEnough>Not enough grid nutrition: need {0}, have {1}</LOHAS_Terminal_ExtractFoodNotEnough>
 	<LOHAS_Terminal_ExtractFoodNoSpace>No space to place food near the terminal</LOHAS_Terminal_ExtractFoodNoSpace>
 	<LOHAS_Terminal_ExtractFoodNoFoods>No cookable foods available</LOHAS_Terminal_ExtractFoodNoFoods>
+	<LOHAS_Terminal_VisitorPrice>Visitor price: {0}</LOHAS_Terminal_VisitorPrice>
+	<LOHAS_Terminal_PriceGizmo_Label>Visitor price multiplier</LOHAS_Terminal_PriceGizmo_Label>
+	<LOHAS_Terminal_PriceGizmo_Desc>Adjusts the price multiplier for caravans, visitors and allies buying food from this terminal, from free up to 3x. Only hungry, non-hostile visitors who can reach the terminal will buy, and silver is taken from the buyer and their caravan members.</LOHAS_Terminal_PriceGizmo_Desc>
+	<LOHAS_Terminal_PriceGizmo_Slider>Price</LOHAS_Terminal_PriceGizmo_Slider>
+	<LOHAS_Terminal_PriceGizmo_Free>Free</LOHAS_Terminal_PriceGizmo_Free>
 </LanguageData>
