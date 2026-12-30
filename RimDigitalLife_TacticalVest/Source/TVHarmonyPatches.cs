@@ -75,7 +75,7 @@ namespace RimDigitalLife.TacticalVest
         }
     }
 
-    /// <summary>小人渲染完成后补画朝北货箱、战斗臂与柱子；正面与侧面货箱在基础层随辅助套件一起绘制。</summary>
+    /// <summary>小人渲染完成后补画货箱、战斗臂与柱子；正面不绘制货箱，侧面与朝北货箱按朝向与主要悬浮件统一绘制。</summary>
     [HarmonyPatch(typeof(PawnRenderer), nameof(PawnRenderer.RenderPawnAt))]
     public static class Patch_PawnRenderer_RenderPawnAt
     {

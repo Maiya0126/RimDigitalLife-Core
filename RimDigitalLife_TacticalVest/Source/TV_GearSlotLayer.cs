@@ -192,9 +192,9 @@ namespace RimDigitalLife.TacticalVest
                 {
                     if (carryDrawn) continue;
                     carryDrawn = true;
-                    // 正面不显示货箱，避免挡住小人头部；侧面留基础层，朝北货箱改由 RenderPawnAt 后置补画盖在背上
+                    // 正面不显示货箱，避免挡住小人头部；侧面与朝北货箱改由 RenderPawnAt 后置补画，未落地时保留基础层兜底
                     if (rot == Rot4.South) continue;
-                    if (rot == Rot4.North && pawn.Spawned) continue;
+                    if ((rot == Rot4.North || rot == Rot4.East || rot == Rot4.West) && pawn.Spawned) continue;
                     Vector3 carryPos = CarryPos(basePos, rot, BobFor(pawn, ticks, 0, HoverPeriodTicks, HoverBobAmplitude));
                     AddItem(items, ref order, carryPos.z, carryPos, itemDef, CarryScale, CarryTexPath(rot));
                     continue;
@@ -286,7 +286,7 @@ namespace RimDigitalLife.TacticalVest
             return QualityCategory.Normal;
         }
 
-        /// <summary>小人渲染完成后补画主要悬浮件：朝北时柱子最高并遮住货箱，其他朝向两臂最前；休息时改画护理与康复套件。</summary>
+        /// <summary>小人渲染完成后补画主要悬浮件：朝北时柱子最高并遮住货箱，侧面货箱处于最底层，所有朝向两臂最前；休息时改画护理与康复套件。</summary>
         public static void DrawCarryPodOverlay(Pawn pawn, Vector3 basePos)
         {
             if (pawn == null || !pawn.Spawned || pawn.Map == null || Find.CurrentMap != pawn.Map) return;
@@ -300,16 +300,21 @@ namespace RimDigitalLife.TacticalVest
                 return;
             }
 
-            if (pawn.Rotation == Rot4.North)
+            Rot4 rot = pawn.Rotation;
+            if (rot == Rot4.North)
             {
                 // 背面：两臂在下，货箱居中，两根柱子最后绘制处于最高层级并遮住货箱
                 DrawArmsOverlay(pawn, basePos, comp);
-                DrawNorthCarryOverlay(pawn, basePos, comp);
+                DrawCarryOverlay(pawn, basePos, comp, rot);
                 DrawColumnsOverlay(pawn, basePos, comp);
             }
             else
             {
-                // 正面与侧面：先画柱子，最后画两臂，保证两臂始终在最前面
+                // 侧面：货箱先画处于最底层，不会遮住柱子和两臂；正面与侧面两臂仍然最后画
+                if (rot == Rot4.East || rot == Rot4.West)
+                {
+                    DrawCarryOverlay(pawn, basePos, comp, rot);
+                }
                 DrawColumnsOverlay(pawn, basePos, comp);
                 DrawArmsOverlay(pawn, basePos, comp);
             }
@@ -464,7 +469,7 @@ namespace RimDigitalLife.TacticalVest
             return new Vector3(basePos.x + (isCover ? CoverBoxX : FunnelBoxX), basePos.y + BigBoxY + bob, basePos.z + BigBoxZ);
         }
 
-        private static void DrawNorthCarryOverlay(Pawn pawn, Vector3 basePos, HediffComp_GearSlots comp)
+        private static void DrawCarryOverlay(Pawn pawn, Vector3 basePos, HediffComp_GearSlots comp, Rot4 rot)
         {
             float ticks = GenTicks.TicksAbs;
             float bob = BobFor(pawn, ticks, 0, HoverPeriodTicks, HoverBobAmplitude);
@@ -477,8 +482,8 @@ namespace RimDigitalLife.TacticalVest
 
                 ThingDef itemDef = TVGearRegistry.ItemFor(equipped.def);
                 if (itemDef == null || itemDef.graphic == null) return;
-                Vector3 carryPos = CarryPos(basePos, Rot4.North, bob);
-                Graphic custom = GetCustomGraphic("TV/TV_Equip_CarryRack_North", CarryScale, itemDef != null && itemDef.graphic != null ? itemDef.graphic.Shader : null);
+                Vector3 carryPos = CarryPos(basePos, rot, bob);
+                Graphic custom = GetCustomGraphic(CarryTexPath(rot), CarryScale, itemDef.graphic.Shader);
                 QualityCategory carryQuality = QualityFor(pawn, itemDef);
                 if (custom != null)
                 {
@@ -773,7 +778,7 @@ namespace RimDigitalLife.TacticalVest
             return Mathf.Sin(p) * amplitude;
         }
 
-        /// <summary>货箱按朝向贴在背后：四个朝向统一使用背面高度，正面与侧面由本层画在小人图层之下并被小人遮挡，北面改由后置 overlay 盖在背上。</summary>
+        /// <summary>货箱按朝向贴在背后：四个朝向统一使用背面高度，正面不绘制，侧面与北面由后置 overlay 补画，未落地时保留基础层兜底。</summary>
         private static Vector3 CarryPos(Vector3 basePos, Rot4 rot, float bob)
         {
             float xOffset = 0f;
