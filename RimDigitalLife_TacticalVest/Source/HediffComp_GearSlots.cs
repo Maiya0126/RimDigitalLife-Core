@@ -316,7 +316,7 @@ namespace RimDigitalLife.TacticalVest
             }
         }
 
-        /// <summary>打开槽位装备选择菜单（管理窗口复用）。</summary>
+        /// <summary>打开槽位装备选择菜单（管理窗口复用），按具体物品实例列出品质、材质与耐久。</summary>
         public void OpenEquipMenu(int index)
         {
             Pawn pawn = GearPawn;
@@ -325,26 +325,40 @@ namespace RimDigitalLife.TacticalVest
 
             GearSlot target = slots[index];
             List<FloatMenuOption> options = new List<FloatMenuOption>();
-            foreach (KeyValuePair<ThingDef, HediffDef> pair in TVGearRegistry.ItemToHediff)
+            if (pawn.inventory != null && pawn.inventory.innerContainer != null)
             {
-                ThingDef itemDef = pair.Key;
-                if (itemDef == null || itemDef.IsApparel) continue;
-                if (!CategoryAllowed(pair.Value)) continue;
-                if (IsFootOnly(pair.Value) && HasFootOnlyGear()) continue;
-
-                bool inInventory = GearEquipUtility.FindInventoryItem(pawn, itemDef) != null;
-                Thing nearby = inInventory ? null : GearEquipUtility.FindNearbyItem(pawn, itemDef, GearEquipUtility.NearbyEquipRadius);
-                if (!inInventory && nearby == null) continue;
-
-                ThingDef captured = itemDef;
-                if (inInventory)
+                ThingOwner<Thing> container = pawn.inventory.innerContainer;
+                for (int i = 0; i < container.Count; i++)
                 {
-                    options.Add(new FloatMenuOption(captured.LabelCap, delegate { GearEquipUtility.EquipFromInventory(pawn, target, captured); }));
+                    Thing thing = container[i];
+                    if (!CanOfferEquip(pawn, thing)) continue;
+                    AddEquipOption(options, pawn, target, thing, false);
                 }
-                else
+            }
+
+            if (pawn.Spawned && pawn.Map != null)
+            {
+                List<Thing> nearby = new List<Thing>();
+                Map map = pawn.Map;
+                foreach (ThingDef itemDef in TVGearRegistry.ItemToHediff.Keys)
                 {
-                    string label = "TV_EquipFromNearby".Translate(captured.LabelCap.ToString()).ToString();
-                    options.Add(new FloatMenuOption(label, delegate { GearEquipUtility.EquipFromNearby(pawn, target, captured); }));
+                    List<Thing> things = map.listerThings.ThingsOfDef(itemDef);
+                    if (things == null) continue;
+                    for (int i = 0; i < things.Count; i++)
+                    {
+                        Thing thing = things[i];
+                        if (!IsNearbyCandidate(pawn, map, thing)) continue;
+                        if (!CanOfferEquip(pawn, thing)) continue;
+                        nearby.Add(thing);
+                    }
+                }
+                nearby.Sort(delegate (Thing a, Thing b)
+                {
+                    return pawn.Position.DistanceTo(a.Position).CompareTo(pawn.Position.DistanceTo(b.Position));
+                });
+                for (int i = 0; i < nearby.Count; i++)
+                {
+                    AddEquipOption(options, pawn, target, nearby[i], true);
                 }
             }
 
@@ -353,6 +367,45 @@ namespace RimDigitalLife.TacticalVest
                 options.Add(new FloatMenuOption("TV_NoEquipInInventory".Translate(), null));
             }
             Find.WindowStack.Add(new FloatMenu(options));
+        }
+
+        private bool CanOfferEquip(Pawn pawn, Thing thing)
+        {
+            if (thing == null || thing.def == null || thing.def.IsApparel) return false;
+            HediffDef hediffDef;
+            if (!TVGearRegistry.TryGetHediff(thing.def, out hediffDef)) return false;
+            if (!CategoryAllowed(hediffDef)) return false;
+            if (PawnHasGear(pawn, hediffDef)) return false;
+            if (IsFootOnly(hediffDef) && HasFootOnlyGear()) return false;
+            return true;
+        }
+
+        private static bool IsNearbyCandidate(Pawn pawn, Map map, Thing thing)
+        {
+            if (thing == null || !thing.Spawned || thing.Map != map) return false;
+            if (thing.IsForbidden(pawn) || thing.IsBurning()) return false;
+            if (thing.Position.Fogged(map)) return false;
+            return pawn.Position.DistanceTo(thing.Position) <= GearEquipUtility.NearbyEquipRadius;
+        }
+
+        private void AddEquipOption(List<FloatMenuOption> options, Pawn pawn, GearSlot slot, Thing thing, bool nearby)
+        {
+            QualityCategory quality = QualityCategory.Normal;
+            QualityUtility.TryGetQuality(thing, out quality);
+            string qualityLabel = QualityUtility.GetLabel(quality);
+            string material = thing.Stuff != null ? thing.Stuff.LabelCap.ToString() : "TV_EquipMaterialNone".Translate().ToString();
+            int percent = Mathf.RoundToInt(100f * thing.HitPoints / Mathf.Max(1, thing.MaxHitPoints));
+            string location = (nearby ? "TV_EquipLocationNearby" : "TV_EquipLocationInventory").Translate().ToString();
+            string label = "TV_EquipMenuLabel".Translate(thing.def.LabelCap, qualityLabel, material, percent, location).ToString();
+            Thing captured = thing;
+            if (nearby)
+            {
+                options.Add(new FloatMenuOption(label, delegate { GearEquipUtility.EquipNearbyThing(pawn, slot, captured); }));
+            }
+            else
+            {
+                options.Add(new FloatMenuOption(label, delegate { GearEquipUtility.EquipInventoryThing(pawn, slot, captured); }));
+            }
         }
 
         /// <summary>查找持有该装备 Hediff 的槽位，找不到返回 null。</summary>
@@ -386,6 +439,7 @@ namespace RimDigitalLife.TacticalVest
             Pawn pawn = GearPawn;
             if (pawn == null || pawn.health == null || pawn.health.hediffSet == null) return false;
             if (!CategoryAllowed(hediffDef)) return false;
+            if (PawnHasGear(pawn, hediffDef)) return false;
             if (IsFootOnly(hediffDef) && HasFootOnlyGear()) return false;
 
             EnsureSlots();
@@ -419,6 +473,33 @@ namespace RimDigitalLife.TacticalVest
             if (allowedCategories == null || allowedCategories.Count == 0) return true;
             string category = TVGearRegistry.CategoryOf(hediffDef);
             return category != null && allowedCategories.Contains(category);
+        }
+
+        /// <summary>当前背心是否已装载指定类型的悬浮装备。</summary>
+        public bool HasGear(HediffDef hediffDef)
+        {
+            if (hediffDef == null || slots == null) return false;
+            for (int i = 0; i < slots.Count; i++)
+            {
+                GearSlot slot = slots[i];
+                if (slot == null || slot.IsEmpty) continue;
+                Hediff equipped = slot.EquipHediff;
+                if (equipped != null && equipped.def == hediffDef) return true;
+            }
+            return false;
+        }
+
+        /// <summary>小人身上的背心是否已装载指定类型的悬浮装备。</summary>
+        public static bool PawnHasGear(Pawn pawn, HediffDef hediffDef)
+        {
+            if (pawn == null || hediffDef == null || pawn.health == null || pawn.health.hediffSet == null) return false;
+            List<Hediff> hediffs = pawn.health.hediffSet.hediffs;
+            for (int i = 0; i < hediffs.Count; i++)
+            {
+                HediffComp_GearSlots comp = HediffUtility.TryGetComp<HediffComp_GearSlots>(hediffs[i]);
+                if (comp != null && comp.HasGear(hediffDef)) return true;
+            }
+            return false;
         }
 
         /// <summary>当前是否已装备一件脚下位装备。</summary>

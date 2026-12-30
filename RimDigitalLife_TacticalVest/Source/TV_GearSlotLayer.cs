@@ -371,25 +371,28 @@ namespace RimDigitalLife.TacticalVest
             }
         }
 
-        /// <summary>侧面只绘制朝向镜头一侧的专用侧视贴图：朝东看见右手电磁打击臂，朝西看见左手斩击臂。</summary>
+        /// <summary>侧面与背面绘制专用贴图：朝东看见右手电磁打击臂，朝西看见左手斩击臂，朝北使用左右镜像的背面贴图。</summary>
         private static void DrawArmGraphic(Pawn pawn, ThingDef itemDef, bool isBlade, Vector3 pos, float scale, float rotation)
         {
             Rot4 rot = pawn != null ? pawn.Rotation : Rot4.South;
             string sideTex = null;
+            bool northMirror = rot == Rot4.North;
             if (rot == Rot4.East && !isBlade) sideTex = "TV/TV_Equip_EMPArm_East";
             else if (rot == Rot4.West && isBlade) sideTex = "TV/TV_Equip_BladeArm_West";
+            else if (northMirror) sideTex = isBlade ? "TV/TV_Equip_BladeArm_North" : "TV/TV_Equip_EMPArm_North";
+            float drawRotation = northMirror ? -rotation : rotation;
             if (sideTex != null)
             {
                 Graphic custom = GetCustomGraphic(sideTex, scale, itemDef != null && itemDef.graphic != null ? itemDef.graphic.Shader : null);
                 QualityCategory quality = QualityFor(pawn, itemDef);
                 if (custom != null)
                 {
-                    custom.DrawFromDef(pos, Rot4.North, itemDef, rotation);
-                    TVQualityGlow.DrawOverlay(custom, pos, rotation, quality);
+                    custom.DrawFromDef(pos, Rot4.North, itemDef, drawRotation);
+                    TVQualityGlow.DrawOverlay(custom, pos, drawRotation, quality);
                     return;
                 }
             }
-            DrawScaled(itemDef, pos, scale, rotation, QualityFor(pawn, itemDef));
+            DrawScaled(itemDef, pos, scale, drawRotation, QualityFor(pawn, itemDef));
         }
 
         private static Vector3 ArmPosition(Pawn pawn, Vector3 basePos, bool isBlade, float bob)

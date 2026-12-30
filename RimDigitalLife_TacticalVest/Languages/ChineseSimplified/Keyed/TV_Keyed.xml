@@ -29,6 +29,11 @@
   <TV_RecallSuccess>已将{0}收回悬浮装备槽。</TV_RecallSuccess>
   <TV_CoverCountdown>掩体：{0}秒</TV_CoverCountdown>
   <TV_FootGearAlreadyEquipped>已经装备了一件脚下悬浮套件，不能再装第二件。</TV_FootGearAlreadyEquipped>
+  <TV_GearAlreadyEquipped>已经装载了一件{0}，同一件背心不能重复装载同种悬浮装备。</TV_GearAlreadyEquipped>
+  <TV_EquipMenuLabel>{0}（{1}，{2}，耐久{3}%，{4}）</TV_EquipMenuLabel>
+  <TV_EquipLocationInventory>背包</TV_EquipLocationInventory>
+  <TV_EquipLocationNearby>附近</TV_EquipLocationNearby>
+  <TV_EquipMaterialNone>无材质</TV_EquipMaterialNone>
   <TV_Command_FireFunnels>发射悬浮炮</TV_Command_FireFunnels>
   <TV_Command_FireFunnelsDesc>从背后悬浮炮箱放出 {1} 瓣悬浮炮，锁定 {0} 格内的目标。目标进入射程时也会自动出击，手动按钮可指定优先目标。每瓣可连续发射 {2} 道青色激光，目标倒下后会自动寻找 10 格内的下一个敌对目标，全部打完后返回炮箱。每次出击消耗 {3} 点耐久。</TV_Command_FireFunnelsDesc>
   <TV_FunnelOnCooldown>悬浮炮正在重新充能，还需 {0} 秒。</TV_FunnelOnCooldown>

@@ -20,10 +20,20 @@ namespace RimDigitalLife.TacticalVest
 
             Thing thing = FindInventoryItem(pawn, itemDef);
             if (thing == null) return false;
-            if (!CanEquip(pawn, itemDef)) return false;
+            return EquipInventoryThing(pawn, slot, thing);
+        }
+
+        public static bool EquipInventoryThing(Pawn pawn, GearSlot slot, Thing thing)
+        {
+            if (pawn == null || slot == null || thing == null || thing.def == null) return false;
+            if (thing.def.IsApparel) return false;
+            if (!slot.IsEmpty) return false;
+            if (pawn.inventory == null || pawn.inventory.innerContainer == null) return false;
+            if (!pawn.inventory.innerContainer.Contains(thing)) return false;
+            if (!CanEquip(pawn, thing.def)) return false;
 
             pawn.inventory.innerContainer.Remove(thing);
-            return EquipThing(pawn, slot, itemDef, thing, true);
+            return EquipThing(pawn, slot, thing.def, thing, true);
         }
 
         public static bool EquipFromNearby(Pawn pawn, GearSlot slot, ThingDef itemDef)
@@ -34,9 +44,17 @@ namespace RimDigitalLife.TacticalVest
 
             Thing thing = FindNearbyItem(pawn, itemDef, NearbyEquipRadius);
             if (thing == null) return false;
-            if (!CanEquip(pawn, itemDef)) return false;
+            return EquipNearbyThing(pawn, slot, thing);
+        }
 
-            return EquipThing(pawn, slot, itemDef, thing, false);
+        public static bool EquipNearbyThing(Pawn pawn, GearSlot slot, Thing thing)
+        {
+            if (pawn == null || slot == null || thing == null || thing.def == null) return false;
+            if (thing.def.IsApparel) return false;
+            if (!slot.IsEmpty) return false;
+            if (!CanEquip(pawn, thing.def)) return false;
+
+            return EquipThing(pawn, slot, thing.def, thing, false);
         }
 
         /// <summary>殖民地有可用的护理或康复悬浮套件时，自动装进婴儿包被的空槽。</summary>
@@ -181,6 +199,12 @@ namespace RimDigitalLife.TacticalVest
 
             HediffDef hediffDef;
             if (!TVGearRegistry.TryGetHediff(itemDef, out hediffDef)) return false;
+
+            if (HediffComp_GearSlots.PawnHasGear(pawn, hediffDef))
+            {
+                Messages.Message("TV_GearAlreadyEquipped".Translate(itemDef.LabelCap), MessageTypeDefOf.RejectInput, false);
+                return false;
+            }
 
             if (HediffComp_GearSlots.IsFootOnly(hediffDef))
             {
