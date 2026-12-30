@@ -133,6 +133,8 @@
   <TV_Repair_SingleDone>已消耗一个维修包，恢复了{0}的88%耐久。</TV_Repair_SingleDone>
   <TV_GearBrokenShort>已损坏</TV_GearBrokenShort>
   <TV_GearBrokenHint>装备已损坏停机，请用维修包修复。</TV_GearBrokenHint>
+  <TV_GearBrokeReturnedToInventory>{0}耐久耗尽，已损坏并自动收回背包，可使用维修包修复。</TV_GearBrokeReturnedToInventory>
+  <TV_GearBrokeDroppedOnGround>{0}耐久耗尽，已损坏并掉在脚边，可使用维修包修复。</TV_GearBrokeDroppedOnGround>
   <TV_Preset_Name>方案{0}</TV_Preset_Name>
   <TV_Preset_Save>保存当前配装为{0}</TV_Preset_Save>
   <TV_Preset_Apply>应用{0}</TV_Preset_Apply>

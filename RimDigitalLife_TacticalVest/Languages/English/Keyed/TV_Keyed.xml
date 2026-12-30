@@ -133,6 +133,8 @@
   <TV_Repair_SingleDone>Consumed one repair kit and restored 88% durability to {0}.</TV_Repair_SingleDone>
   <TV_GearBrokenShort>Broken</TV_GearBrokenShort>
   <TV_GearBrokenHint>This gear is broken and disabled. Repair it with a gear repair kit.</TV_GearBrokenHint>
+  <TV_GearBrokeReturnedToInventory>{0} ran out of durability, broke, and was returned to inventory. Repair it with a gear repair kit.</TV_GearBrokeReturnedToInventory>
+  <TV_GearBrokeDroppedOnGround>{0} ran out of durability, broke, and was dropped on the ground nearby. Repair it with a gear repair kit.</TV_GearBrokeDroppedOnGround>
   <TV_Preset_Name>Loadout {0}</TV_Preset_Name>
   <TV_Preset_Save>Save current loadout to {0}</TV_Preset_Save>
   <TV_Preset_Apply>Apply {0}</TV_Preset_Apply>

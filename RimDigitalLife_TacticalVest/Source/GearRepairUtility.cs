@@ -41,6 +41,17 @@ namespace RimDigitalLife.TacticalVest
             return hediff != null && hediff.Severity <= BrokenSeverity + 0.001f;
         }
 
+        /// <summary>装备损坏时自动收回背包或掉在脚边，并发出醒目提醒。</summary>
+        public static void ReturnBrokenGear(Pawn pawn, Hediff hediff)
+        {
+            if (pawn == null || hediff == null || !IsBroken(hediff)) return;
+            string label = GearLabel(hediff);
+            bool placedInInventory;
+            if (!GearEquipUtility.ReturnBrokenGearToPawn(pawn, hediff, out placedInInventory)) return;
+            string key = placedInInventory ? "TV_GearBrokeReturnedToInventory" : "TV_GearBrokeDroppedOnGround";
+            Messages.Message(key.Translate(label), MessageTypeDefOf.NegativeEvent, false);
+        }
+
         public static float DurabilityRatio(Hediff hediff)
         {
             if (hediff == null) return 0f;

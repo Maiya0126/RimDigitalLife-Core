@@ -289,6 +289,70 @@ namespace RimDigitalLife.TacticalVest
             return placed;
         }
 
+        /// <summary>耐久耗尽后自动收回背包或掉在脚边，保留品质、材质与损坏耐久。</summary>
+        public static bool ReturnBrokenGearToPawn(Pawn pawn, Hediff hediff, out bool placedInInventory)
+        {
+            placedInInventory = false;
+            if (pawn == null || pawn.health == null || hediff == null) return false;
+            HediffComp_GearSlots comp = null;
+            List<Hediff> hediffs = pawn.health.hediffSet != null ? pawn.health.hediffSet.hediffs : null;
+            if (hediffs != null)
+            {
+                for (int i = 0; i < hediffs.Count; i++)
+                {
+                    HediffComp_GearSlots found = HediffUtility.TryGetComp<HediffComp_GearSlots>(hediffs[i]);
+                    if (found != null && found.SlotContaining(hediff) != null)
+                    {
+                        comp = found;
+                        break;
+                    }
+                }
+            }
+            if (comp == null) return false;
+            GearSlot slot = comp.SlotContaining(hediff);
+            if (slot == null) return false;
+
+            HediffDef hediffDef = hediff.def;
+            ThingDef itemDef = TVGearRegistry.ItemFor(hediffDef);
+            QualityCategory quality = QualityCategory.Normal;
+            ThingDef stuff = null;
+            HediffComp_TVGearQuality qualityComp = HediffUtility.TryGetComp<HediffComp_TVGearQuality>(hediff);
+            if (qualityComp != null)
+            {
+                quality = qualityComp.quality;
+                stuff = qualityComp.stuff;
+            }
+            int itemHp = GearDurability.SeverityToItemHp(hediff.Severity, itemDef, hediffDef, quality, stuff);
+
+            ThingDef useStuff = stuff;
+            if (itemDef != null && itemDef.MadeFromStuff && useStuff == null) useStuff = GenStuff.DefaultStuffFor(itemDef);
+            Thing thing = itemDef != null ? ThingMaker.MakeThing(itemDef, useStuff) : null;
+            if (thing == null) return false;
+            CompQuality compQuality = thing.TryGetComp<CompQuality>();
+            if (compQuality != null) compQuality.SetQuality(quality, null);
+            thing.HitPoints = itemHp;
+
+            bool placed = false;
+            if (pawn.inventory != null && pawn.inventory.innerContainer != null)
+            {
+                placed = pawn.inventory.innerContainer.TryAdd(thing, false);
+                placedInInventory = placed;
+            }
+            if (!placed && pawn.Spawned && pawn.Map != null)
+            {
+                placed = GenPlace.TryPlaceThing(thing, pawn.Position, pawn.Map, ThingPlaceMode.Near);
+            }
+            if (!placed)
+            {
+                thing.Destroy(DestroyMode.Vanish);
+                return false;
+            }
+
+            slot.ClearEquip();
+            pawn.health.RemoveHediff(hediff);
+            return true;
+        }
+
         /// <summary>把一件装备直接塞进该小人的空槽（回收落地件用），失败返回 false。</summary>
         public static bool DeliverToPawn(Pawn pawn, HediffDef hediffDef, QualityCategory quality, ThingDef stuff, float severity)
         {

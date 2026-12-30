@@ -112,6 +112,7 @@ namespace RimDigitalLife.TacticalVest
                 if (parent.Severity <= GearRepairUtility.BrokenSeverity)
                 {
                     parent.Severity = GearRepairUtility.BrokenSeverity;
+                    GearRepairUtility.ReturnBrokenGear(pawn, parent);
                 }
             }
         }
