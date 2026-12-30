@@ -8,8 +8,8 @@ namespace RimDigitalLife.TacticalVest
     /// <summary>悬浮装备维修：维修包消耗、耐久恢复与整备台附近取包。</summary>
     public static class GearRepairUtility
     {
-        /// <summary>每个维修包恢复装备耐久上限的固定比例。</summary>
-        public const float RepairFractionPerKit = 0.5f;
+        /// <summary>每个维修包恢复装备全部耐久。</summary>
+        public const float RepairFractionPerKit = 1f;
 
         /// <summary>整备台搜索范围内维修包的半径。</summary>
         public const float BenchKitRadius = 12f;

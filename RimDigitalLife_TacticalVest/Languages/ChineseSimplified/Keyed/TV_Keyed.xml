@@ -118,7 +118,7 @@
   <TV_Settings_AutoRepair>自动维修</TV_Settings_AutoRepair>
   <TV_Settings_AutoRepairDesc>装备耐久低于阈值且背包有维修包时自动消耗维修包修复，没有维修包则提示前往战术整备台。</TV_Settings_AutoRepairDesc>
   <TV_Window_Repair>维修</TV_Window_Repair>
-  <TV_Window_RepairTip>消耗背包内的一个维修包，恢复该装备最大耐久的固定比例。耐久耗尽的已毁装备无法维修。</TV_Window_RepairTip>
+  <TV_Window_RepairTip>消耗背包内的一个维修包，将该装备的耐久恢复到上限。耐久耗尽的已毁装备无法维修。</TV_Window_RepairTip>
   <TV_Window_HideSlot>隐藏本槽</TV_Window_HideSlot>
   <TV_Window_ShowSlot>显示本槽</TV_Window_ShowSlot>
   <TV_Window_SlotDisplayTip>只切换当前槽位装备的显示，不影响装备功能与属性，设置随背心存档。</TV_Window_SlotDisplayTip>

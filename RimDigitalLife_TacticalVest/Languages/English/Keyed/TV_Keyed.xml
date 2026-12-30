@@ -118,7 +118,7 @@
   <TV_Settings_AutoRepair>Auto repair</TV_Settings_AutoRepair>
   <TV_Settings_AutoRepairDesc>Automatically consume a repair kit from the pawn's inventory when durability falls below the threshold. If no kit is available, remind the player to visit a tactical gear bench.</TV_Settings_AutoRepairDesc>
   <TV_Window_Repair>Repair</TV_Window_Repair>
-  <TV_Window_RepairTip>Consume one repair kit from inventory to restore a fixed portion of maximum durability. Destroyed gear cannot be repaired.</TV_Window_RepairTip>
+  <TV_Window_RepairTip>Consume one repair kit from inventory to restore the gear item to full durability. Destroyed gear cannot be repaired.</TV_Window_RepairTip>
   <TV_Window_HideSlot>Hide slot</TV_Window_HideSlot>
   <TV_Window_ShowSlot>Show slot</TV_Window_ShowSlot>
   <TV_Window_SlotDisplayTip>Only toggles visibility of this slot. Function and stats are unchanged. Saved with the vest.</TV_Window_SlotDisplayTip>

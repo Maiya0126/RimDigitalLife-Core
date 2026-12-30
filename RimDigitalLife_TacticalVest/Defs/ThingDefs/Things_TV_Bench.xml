@@ -53,7 +53,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>TV_GearRepairKit</defName>
     <label>gear repair kit</label>
-    <description>A consumable repair kit for floating gear. One kit restores a fixed portion of a gear item's maximum durability. It can be used on a single item from the gear window or consumed automatically at a tactical gear bench. Crafted at a tactical gear bench or a fabrication bench from 10 steel and 1 industrial component. Destroyed gear cannot be repaired.</description>
+    <description>A consumable repair kit for floating gear. One kit restores a gear item to full durability. It can be used on a single item from the gear window or consumed automatically at a tactical gear bench. Crafted at a tactical gear bench or a fabrication bench from 10 steel and 1 industrial component. Destroyed gear cannot be repaired.</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <thingCategories>

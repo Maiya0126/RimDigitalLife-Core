@@ -35,6 +35,17 @@ namespace RimDigitalLife.TacticalVest
         [DebugAction("Rim Digital Life", "发全部悬浮装备到背包 (Give All Gear)", false, false, false, false, false, 100, false)]
         public static void GiveAllGear()
         {
+            GiveGearWithQuality(null);
+        }
+
+        [DebugAction("Rim Digital Life", "发全部传说悬浮装备到背包 (Give All Legendary Gear)", false, false, false, false, false, 100, false)]
+        public static void GiveAllLegendaryGear()
+        {
+            GiveGearWithQuality(QualityCategory.Legendary);
+        }
+
+        private static void GiveGearWithQuality(QualityCategory? quality)
+        {
             Pawn pawn = SelectedPawn();
             if (pawn == null) return;
             TVGearRegistry.Reset();
@@ -42,6 +53,11 @@ namespace RimDigitalLife.TacticalVest
             {
                 Thing thing = ThingMaker.MakeThing(pair.Key, GenStuff.DefaultStuffFor(pair.Key));
                 if (thing == null) continue;
+                if (quality.HasValue)
+                {
+                    CompQuality compQuality = thing.TryGetComp<CompQuality>();
+                    if (compQuality != null) compQuality.SetQuality(quality.Value, null);
+                }
                 if (!pawn.inventory.innerContainer.TryAdd(thing, false))
                 {
                     GenPlace.TryPlaceThing(thing, pawn.Position, pawn.Map, ThingPlaceMode.Near);
