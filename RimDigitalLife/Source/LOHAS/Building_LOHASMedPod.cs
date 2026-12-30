@@ -707,6 +707,11 @@ namespace RimDigitalLife.LOHAS
             return LOHASMedPodRestUtility.IsAllowedExternalGuest(pawn);
         }
 
+        private static bool IsExternalSettleable(Pawn pawn)
+        {
+            return IsGuestVisitor(pawn) || LOHASMedPodRestUtility.IsAllowedExternalAnimal(pawn);
+        }
+
         private const float GuestAdmitRadius = 30f;
 
         private void TryAdmitGuestVisitor()
@@ -737,11 +742,11 @@ namespace RimDigitalLife.LOHAS
             }
         }
 
-        /// <summary>访客出院结算：按已完成治疗量扣除同电网营养，按消耗营养付银币并按治疗量提升其派系好感。</summary>
+        /// <summary>访客与商队动物出院结算：按已完成治疗量扣除同电网营养，按消耗营养付银币并按治疗量提升其派系好感。</summary>
         private void TrySettleGuestTreatment(Pawn patient)
         {
             if (!Spawned || Map == null || guestSettlementDone) return;
-            if (!IsGuestVisitor(patient)) return;
+            if (!IsExternalSettleable(patient)) return;
             if (guestTreatmentSeverity <= 0.0001f) return;
             guestSettlementDone = true;
 
@@ -757,18 +762,22 @@ namespace RimDigitalLife.LOHAS
                 patient.Faction.TryAffectGoodwillWith(Faction.OfPlayer, goodwill, canSendMessage: true, canSendHostilityLetter: true, reason: null);
             }
 
+            bool isAnimal = patient.RaceProps.Animal;
+            string noNutritionKey = isAnimal ? "LOHASMedPod_Message_AnimalFeeNoNutrition" : "LOHASMedPod_Message_VisitorFeeNoNutrition";
+            string feePaidKey = isAnimal ? "LOHASMedPod_Message_AnimalFeePaid" : "LOHASMedPod_Message_VisitorFeePaid";
+
             float nutritionWanted = guestTreatmentSeverity * nutritionPerSeverity;
             float available = Building_LOHASFoodProcessor.NetworkNutrition(this);
             float nutritionUsed = Mathf.Min(nutritionWanted, available);
             if (nutritionUsed <= 0.0001f)
             {
-                Messages.Message("LOHASMedPod_Message_VisitorFeeNoNutrition".Translate(patient.LabelShort), patient, MessageTypeDefOf.NeutralEvent, false);
+                Messages.Message(noNutritionKey.Translate(patient.LabelShort), patient, MessageTypeDefOf.NeutralEvent, false);
                 return;
             }
             Building_LOHASFoodProcessor.DrawNetworkNutrition(this, nutritionUsed);
             int silverAmount = Mathf.Max(1, Mathf.RoundToInt(nutritionUsed * silverPerNutrition));
             PaySilverToPlayer(silverAmount);
-            Messages.Message("LOHASMedPod_Message_VisitorFeePaid".Translate(patient.LabelShort, nutritionUsed.ToString("0.#"), silverAmount), patient, MessageTypeDefOf.PositiveEvent, false);
+            Messages.Message(feePaidKey.Translate(patient.LabelShort, nutritionUsed.ToString("0.#"), silverAmount), patient, MessageTypeDefOf.PositiveEvent, false);
         }
 
         private void PaySilverToPlayer(int amount)
@@ -915,7 +924,7 @@ namespace RimDigitalLife.LOHAS
                                 {
                                     PatientPawn.health.hediffSet.hediffs.Remove(patientTreatableHediffs.First());
                                 }
-                                if (IsGuestVisitor(PatientPawn))
+                                if (IsExternalSettleable(PatientPawn))
                                 {
                                     guestTreatmentSeverity += treatedSeverity;
                                 }

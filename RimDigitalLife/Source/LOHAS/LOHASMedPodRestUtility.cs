@@ -84,6 +84,27 @@ namespace RimDigitalLife.LOHAS
             return true;
         }
 
+        /// <summary>
+        /// 允许非玩家且非敌对派系的动物（商队驮兽、友军动物等）使用兽用舱并参与治疗结算。
+        /// 野生动物没有派系，不纳入，避免医生满地图把野兽搬进舱。
+        /// </summary>
+        public static bool IsAllowedExternalAnimal(Pawn pawn)
+        {
+            if (pawn == null || pawn.RaceProps == null || !pawn.RaceProps.Animal)
+            {
+                return false;
+            }
+            if (pawn.Faction == null || pawn.Faction == Faction.OfPlayer)
+            {
+                return false;
+            }
+            if (pawn.Faction.HostileTo(Faction.OfPlayer))
+            {
+                return false;
+            }
+            return true;
+        }
+
         public static bool IsValidMedPodFor(Building_LOHASMedPod bedMedPod, Pawn patientPawn, Pawn travelerPawn, GuestStatus? guestStatus = null)
         {
             if (bedMedPod == null)

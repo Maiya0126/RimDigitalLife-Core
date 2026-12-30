@@ -45,7 +45,7 @@ namespace RimDigitalLife.LOHAS
         public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false)
         {
             Pawn patient = t as Pawn;
-            if (patient == null || patient == pawn || !patient.InBed() || patient.CurrentBed()?.def.thingClass == typeof(Building_LOHASMedPod) || patient.health.surgeryBills.Bills.Any(x => x.suspended == false) || !pawn.CanReserve(patient, 1, -1, null, forced) || GenAI.EnemyIsNear(patient, 40f))
+            if (patient == null || patient == pawn || !patient.InBed() || patient.CurrentBed()?.def.thingClass == typeof(Building_LOHASMedPod) || patient.health.surgeryBills.Bills.Any(x => x.suspended == false) || patient.IsForbidden(pawn) || !pawn.CanReserve(patient, 1, -1, null, forced) || GenAI.EnemyIsNear(patient, 40f) || !pawn.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation))
             {
                 return false;
             }
@@ -74,7 +74,8 @@ namespace RimDigitalLife.LOHAS
         {
             Pawn patient = t as Pawn;
             bool sameFaction = patient != null && patient.Faction == pawn.Faction;
-            if (patient == null || !patient.Downed || patient == pawn || (!sameFaction && !LOHASMedPodRestUtility.IsAllowedExternalGuest(patient)) || patient.CurrentBed()?.def.thingClass == typeof(Building_LOHASMedPod) || !pawn.CanReserve(patient, 1, -1, null, forced) || GenAI.EnemyIsNear(patient, 40f))
+            bool externalAllowed = patient != null && (LOHASMedPodRestUtility.IsAllowedExternalGuest(patient) || LOHASMedPodRestUtility.IsAllowedExternalAnimal(patient));
+            if (patient == null || !patient.Downed || patient == pawn || (!sameFaction && !externalAllowed) || patient.CurrentBed()?.def.thingClass == typeof(Building_LOHASMedPod) || patient.IsForbidden(pawn) || !pawn.CanReserve(patient, 1, -1, null, forced) || GenAI.EnemyIsNear(patient, 40f) || !pawn.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation))
             {
                 return false;
             }

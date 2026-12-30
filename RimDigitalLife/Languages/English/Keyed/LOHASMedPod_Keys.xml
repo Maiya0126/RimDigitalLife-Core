@@ -23,6 +23,8 @@
 	<LOHASMedPod_Message_TreatmentInterrupted>Treatment of {0} was interrupted.</LOHASMedPod_Message_TreatmentInterrupted>
 	<LOHASMedPod_Message_VisitorFeePaid>{0}'s visitor treatment settled: consumed {1} grid nutrition and paid you {2} silver.</LOHASMedPod_Message_VisitorFeePaid>
 	<LOHASMedPod_Message_VisitorFeeNoNutrition>{0}'s visitor treatment settled, but grid nutrition was insufficient: no nutrition consumed and no silver paid.</LOHASMedPod_Message_VisitorFeeNoNutrition>
+	<LOHASMedPod_Message_AnimalFeePaid>{0}'s treatment settled: consumed {1} grid nutrition and paid you {2} silver.</LOHASMedPod_Message_AnimalFeePaid>
+	<LOHASMedPod_Message_AnimalFeeNoNutrition>{0}'s treatment settled, but grid nutrition was insufficient: no nutrition consumed and no silver paid.</LOHASMedPod_Message_AnimalFeeNoNutrition>
 	<LOHASMedPod_Letter_TraitRemoved_Label>{0}: trait removed</LOHASMedPod_Letter_TraitRemoved_Label>
 	<LOHASMedPod_Letter_TraitRemoved_Desc>{PAWN} has been cured of the following traits:</LOHASMedPod_Letter_TraitRemoved_Desc>
 	<!-- DreamPod -->
