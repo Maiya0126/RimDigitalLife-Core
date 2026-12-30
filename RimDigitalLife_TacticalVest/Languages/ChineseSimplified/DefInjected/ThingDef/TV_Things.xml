@@ -46,7 +46,7 @@
   <TV_TacticalBench.label>战术整备台</TV_TacticalBench.label>
   <TV_TacticalBench.description>用于制作战术背心与悬浮装备的专用工作台，也能消耗维修包修理装备并打开配装预设。殖民者维修免费，访客维修按维修包数量收费，已安装RimPay时通过RimPay结算。</TV_TacticalBench.description>
   <TV_GearRepairKit.label>装备维修包</TV_GearRepairKit.label>
-  <TV_GearRepairKit.description>悬浮装备使用的消耗品维修包，每个可将一件装备的耐久恢复到上限。可在战术整备台或原版精密装配台制作，每个消耗10钢铁与1零部件。可在装备窗口对单件装备使用，也可在战术整备台自动消耗。耐久耗尽的已毁装备无法维修。</TV_GearRepairKit.description>
+  <TV_GearRepairKit.description>悬浮装备使用的消耗品维修包，每个可恢复装备最大耐久的88%。装备耐久耗尽后会损坏停机但不会销毁，仍可用维修包修复。可在战术整备台或原版精密装配台制作，每个消耗10钢铁与1零部件。可在装备窗口对单件装备使用，也可在战术整备台自动消耗。</TV_GearRepairKit.description>
   <TV_DeployedGear.label>部署态悬浮装备</TV_DeployedGear.label>
   <TV_DeployedGear.description>落在地上的悬浮装备，会永久维持运作，不再需要数码终端在范围内提供信号。</TV_DeployedGear.description>
   <TV_DeployedFieldProjector.label>部署态力场投射器</TV_DeployedFieldProjector.label>

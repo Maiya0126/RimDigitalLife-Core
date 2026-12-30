@@ -57,17 +57,10 @@ namespace RimDigitalLife.TacticalVest
                     GearSlot slot = comp.slots[s];
                     Hediff h = slot != null ? slot.EquipHediff : null;
                     if (!GearRepairUtility.IsRepairable(h)) continue;
-                    bool usedAny = false;
-                    int guard = 0;
-                    while (GearRepairUtility.IsRepairable(h) && guard++ < 20)
+                    if (GearRepairUtility.ConsumeKitForBench(pawn, Map, Position))
                     {
-                        if (!GearRepairUtility.ConsumeKitForBench(pawn, Map, Position)) break;
                         GearRepairUtility.Repair(h, mul);
                         kitsUsed++;
-                        usedAny = true;
-                    }
-                    if (usedAny)
-                    {
                         repairedSlots++;
                         slot.lowDurabilityWarned = false;
                     }
@@ -98,22 +91,17 @@ namespace RimDigitalLife.TacticalVest
                     GearSlot slot = comp.slots[s];
                     Hediff h = slot != null ? slot.EquipHediff : null;
                     if (!GearRepairUtility.IsRepairable(h)) continue;
-                    bool usedAny = false;
-                    int guard = 0;
-                    while (GearRepairUtility.IsRepairable(h) && guard++ < 20)
+                    if (GearRepairUtility.CountKitsAtBench(Map, Position) <= 0) continue;
+                    if (!TVCompatUtility.TryChargeVisitor(pawn, GearRepairUtility.VisitorCostPerKit, "Tactical gear repair"))
                     {
-                        if (GearRepairUtility.CountKitsAtBench(Map, Position) <= 0) break;
-                        if (!TVCompatUtility.TryChargeVisitor(pawn, GearRepairUtility.VisitorCostPerKit, "Tactical gear repair"))
-                        {
-                            noMoney = true;
-                            break;
-                        }
-                        if (!GearRepairUtility.ConsumeKitForBench(pawn, Map, Position)) break;
-                        GearRepairUtility.Repair(h, mul);
-                        kitsUsed++;
-                        usedAny = true;
+                        noMoney = true;
+                        continue;
                     }
-                    if (usedAny) repairedSlots++;
+                    if (!GearRepairUtility.ConsumeKitForBench(pawn, Map, Position)) continue;
+                    GearRepairUtility.Repair(h, mul);
+                    kitsUsed++;
+                    repairedSlots++;
+                    if (slot != null) slot.lowDurabilityWarned = false;
                 }
             }
             Messages.Message("TV_Bench_RepairVisitorsDone".Translate(repairedSlots, kitsUsed), MessageTypeDefOf.PositiveEvent, false);

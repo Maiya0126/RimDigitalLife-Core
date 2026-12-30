@@ -57,7 +57,7 @@ namespace RimDigitalLife.TacticalVest
             float percent = Mathf.Clamp01(itemHp / maxHp);
             float severity = percent * CeilingOf(hediffDef, quality, stuff);
             // severity 必须大于 0，否则 Hediff 会被健康系统自动移除
-            if (severity <= 0f) severity = 1f;
+            if (severity <= GearRepairUtility.BrokenSeverity) severity = GearRepairUtility.BrokenSeverity;
             return severity;
         }
 

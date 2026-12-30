@@ -118,7 +118,7 @@
   <TV_Settings_AutoRepair>自动维修</TV_Settings_AutoRepair>
   <TV_Settings_AutoRepairDesc>装备耐久低于阈值且背包有维修包时自动消耗维修包修复，没有维修包则提示前往战术整备台。</TV_Settings_AutoRepairDesc>
   <TV_Window_Repair>维修</TV_Window_Repair>
-  <TV_Window_RepairTip>消耗背包内的一个维修包，将该装备的耐久恢复到上限。耐久耗尽的已毁装备无法维修。</TV_Window_RepairTip>
+  <TV_Window_RepairTip>消耗背包内的一个维修包，恢复该装备最大耐久的88%。耐久耗尽的装备会损坏停机，不会销毁，仍可用维修包修复。</TV_Window_RepairTip>
   <TV_Window_HideSlot>隐藏本槽</TV_Window_HideSlot>
   <TV_Window_ShowSlot>显示本槽</TV_Window_ShowSlot>
   <TV_Window_SlotDisplayTip>只切换当前槽位装备的显示，不影响装备功能与属性，设置随背心存档。</TV_Window_SlotDisplayTip>
@@ -130,7 +130,9 @@
   <TV_Window_RepairEmpty>当前槽位没有可维修的装备。</TV_Window_RepairEmpty>
   <TV_Window_RepairNotNeeded>这件装备耐久已满，无需维修。</TV_Window_RepairNotNeeded>
   <TV_Window_RepairNoKit>背包里没有装备维修包，请前往战术整备台制作或取用。</TV_Window_RepairNoKit>
-  <TV_Repair_SingleDone>已消耗一个维修包，修复了{0}的耐久。</TV_Repair_SingleDone>
+  <TV_Repair_SingleDone>已消耗一个维修包，恢复了{0}的88%耐久。</TV_Repair_SingleDone>
+  <TV_GearBrokenShort>已损坏</TV_GearBrokenShort>
+  <TV_GearBrokenHint>装备已损坏停机，请用维修包修复。</TV_GearBrokenHint>
   <TV_Preset_Name>方案{0}</TV_Preset_Name>
   <TV_Preset_Save>保存当前配装为{0}</TV_Preset_Save>
   <TV_Preset_Apply>应用{0}</TV_Preset_Apply>

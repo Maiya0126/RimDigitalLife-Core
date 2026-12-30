@@ -25,7 +25,7 @@ namespace RimDigitalLife.TacticalVest
 
     /// <summary>
     /// 悬浮推进单元：点选地面后借原版跳跃机制（JumpUtility + PawnFlyer）把佩戴者送到落点，
-    /// 复用原版跳包的起飞/落地特效与音效，每次跳跃消耗耐久，耐久耗尽则装备损毁。
+    /// 复用原版跳包的起飞/落地特效与音效，每次跳跃消耗耐久，耐久耗尽后损坏停机，可用维修包修复。
     /// </summary>
     public class HediffComp_FlightUnit : HediffComp
     {
@@ -53,11 +53,17 @@ namespace RimDigitalLife.TacticalVest
             Texture2D icon = ContentFinder<Texture2D>.Get("TV/TV_Equip_FlightUnit", false);
             cmd.icon = icon != null ? icon : TexCommand.Attack;
             cmd.action = delegate { BeginJump(pawn); };
+            if (GearRepairUtility.IsBroken(parent)) cmd.Disable("TV_GearBrokenHint".Translate());
             yield return cmd;
         }
 
         private void BeginJump(Pawn pawn)
         {
+            if (GearRepairUtility.IsBroken(parent))
+            {
+                Messages.Message("TV_GearBrokenHint".Translate(), MessageTypeDefOf.RejectInput, false);
+                return;
+            }
             TargetingParameters tp = new TargetingParameters();
             tp.canTargetLocations = true;
             tp.canTargetPawns = false;
@@ -93,6 +99,7 @@ namespace RimDigitalLife.TacticalVest
 
         private void DoJump(Pawn pawn, Map map, IntVec3 cell)
         {
+            if (GearRepairUtility.IsBroken(parent)) return;
             int now = Find.TickManager.TicksGame;
             int cooldown = Mathf.Max(0, Mathf.RoundToInt(TacticalVestSettings.FlightCooldownSeconds * 60f));
             if (now - lastJumpTick < cooldown) return;
@@ -102,7 +109,10 @@ namespace RimDigitalLife.TacticalVest
             if (durabilityCost > 0f && parent != null)
             {
                 parent.Severity -= durabilityCost;
-                if (parent.Severity <= 0f) ConsumeSelf(pawn);
+                if (parent.Severity <= GearRepairUtility.BrokenSeverity)
+                {
+                    parent.Severity = GearRepairUtility.BrokenSeverity;
+                }
             }
         }
 
@@ -119,20 +129,6 @@ namespace RimDigitalLife.TacticalVest
                     cachedVerbProps.flyWithCarriedThing = true;
                 }
                 return cachedVerbProps;
-            }
-        }
-
-        private void ConsumeSelf(Pawn pawn)
-        {
-            if (pawn == null || pawn.health == null || pawn.health.hediffSet == null || parent == null) return;
-            List<Hediff> all = pawn.health.hediffSet.hediffs;
-            for (int i = 0; i < all.Count; i++)
-            {
-                HediffComp_GearSlots comp = HediffUtility.TryGetComp<HediffComp_GearSlots>(all[i]);
-                if (comp == null) continue;
-                if (comp.SlotContaining(parent) == null) continue;
-                comp.ConsumeEquip(parent);
-                return;
             }
         }
     }

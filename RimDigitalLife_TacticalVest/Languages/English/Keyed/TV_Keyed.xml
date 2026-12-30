@@ -118,7 +118,7 @@
   <TV_Settings_AutoRepair>Auto repair</TV_Settings_AutoRepair>
   <TV_Settings_AutoRepairDesc>Automatically consume a repair kit from the pawn's inventory when durability falls below the threshold. If no kit is available, remind the player to visit a tactical gear bench.</TV_Settings_AutoRepairDesc>
   <TV_Window_Repair>Repair</TV_Window_Repair>
-  <TV_Window_RepairTip>Consume one repair kit from inventory to restore the gear item to full durability. Destroyed gear cannot be repaired.</TV_Window_RepairTip>
+  <TV_Window_RepairTip>Consume one repair kit from inventory to restore 88% of the gear item's maximum durability. Gear at zero durability becomes broken and disabled instead of being destroyed, and can still be repaired with a kit.</TV_Window_RepairTip>
   <TV_Window_HideSlot>Hide slot</TV_Window_HideSlot>
   <TV_Window_ShowSlot>Show slot</TV_Window_ShowSlot>
   <TV_Window_SlotDisplayTip>Only toggles visibility of this slot. Function and stats are unchanged. Saved with the vest.</TV_Window_SlotDisplayTip>
@@ -130,7 +130,9 @@
   <TV_Window_RepairEmpty>There is no repairable gear in this slot.</TV_Window_RepairEmpty>
   <TV_Window_RepairNotNeeded>This gear is already at full durability.</TV_Window_RepairNotNeeded>
   <TV_Window_RepairNoKit>No gear repair kit in inventory. Craft or take one at a tactical gear bench.</TV_Window_RepairNoKit>
-  <TV_Repair_SingleDone>Consumed one repair kit and restored durability to {0}.</TV_Repair_SingleDone>
+  <TV_Repair_SingleDone>Consumed one repair kit and restored 88% durability to {0}.</TV_Repair_SingleDone>
+  <TV_GearBrokenShort>Broken</TV_GearBrokenShort>
+  <TV_GearBrokenHint>This gear is broken and disabled. Repair it with a gear repair kit.</TV_GearBrokenHint>
   <TV_Preset_Name>Loadout {0}</TV_Preset_Name>
   <TV_Preset_Save>Save current loadout to {0}</TV_Preset_Save>
   <TV_Preset_Apply>Apply {0}</TV_Preset_Apply>

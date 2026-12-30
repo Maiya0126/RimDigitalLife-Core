@@ -230,20 +230,15 @@ namespace RimDigitalLife.TacticalVest
 
                 string label = GearRepairUtility.GearLabel(hediff);
                 bool consumedAny = false;
-                if (autoOn)
+                if (autoOn && GearRepairUtility.ConsumeKitFromPawn(pawn))
                 {
-                    int guard = 0;
-                    while (GearRepairUtility.IsRepairable(hediff) && ratio < threshold && guard++ < 10)
-                    {
-                        if (!GearRepairUtility.ConsumeKitFromPawn(pawn)) break;
-                        GearRepairUtility.Repair(hediff, 1f);
-                        consumedAny = true;
-                        ratio = ceiling > 0f ? hediff.Severity / ceiling : 1f;
-                    }
-                    if (consumedAny)
-                    {
-                        Messages.Message("TV_DurabilityAutoRepaired".Translate(pawn.LabelShort, label), MessageTypeDefOf.PositiveEvent, false);
-                    }
+                    GearRepairUtility.Repair(hediff, 1f);
+                    consumedAny = true;
+                    ratio = ceiling > 0f ? hediff.Severity / ceiling : 1f;
+                }
+                if (consumedAny)
+                {
+                    Messages.Message("TV_DurabilityAutoRepaired".Translate(pawn.LabelShort, label), MessageTypeDefOf.PositiveEvent, false);
                 }
                 if (ratio >= threshold)
                 {

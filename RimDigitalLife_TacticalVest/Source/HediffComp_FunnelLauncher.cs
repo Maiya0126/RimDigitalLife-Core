@@ -36,7 +36,7 @@ namespace RimDigitalLife.TacticalVest
 
     /// <summary>
     /// 浮游炮发射组件：点选敌对目标后展开三瓣浮游炮飞出去追踪攻击，
-    /// 每次齐射消耗耐久，耐久耗尽则装备损毁。平时浮游炮以收拢姿态悬浮在佩戴者身旁。
+    /// 每次齐射消耗耐久，耐久耗尽后损坏停机，可用维修包修复。平时浮游炮以收拢姿态悬浮在佩戴者身旁。
     /// </summary>
     public class HediffComp_FunnelLauncher : HediffComp
     {
@@ -58,6 +58,7 @@ namespace RimDigitalLife.TacticalVest
             Pawn pawn = parent != null ? parent.pawn : null;
             if (pawn == null || !pawn.Spawned || pawn.Map == null || pawn.Dead || pawn.Downed) return;
             if (pawn.Faction != Faction.OfPlayer) return;
+            if (GearRepairUtility.IsBroken(parent)) return;
 
             autoScanAccum++;
             if (autoScanAccum < 30)
@@ -134,6 +135,7 @@ namespace RimDigitalLife.TacticalVest
             Texture2D icon = ContentFinder<Texture2D>.Get("TV/TV_Equip_RailPistol", false);
             cmd.icon = icon != null ? icon : TexCommand.Attack;
             cmd.action = delegate { BeginTarget(pawn); };
+            if (GearRepairUtility.IsBroken(parent)) cmd.Disable("TV_GearBrokenHint".Translate());
             yield return cmd;
         }
 
@@ -173,6 +175,11 @@ namespace RimDigitalLife.TacticalVest
         private void Fire(Pawn pawn, Map map, Thing target, bool notify = true)
         {
             if (pawn == null || map == null || target == null) return;
+            if (GearRepairUtility.IsBroken(parent))
+            {
+                if (notify) Messages.Message("TV_GearBrokenHint".Translate(), MessageTypeDefOf.RejectInput, false);
+                return;
+            }
             int now = Find.TickManager.TicksGame;
             int cooldown = Mathf.Max(1, Mathf.RoundToInt(TacticalVestSettings.FunnelCooldownSeconds * 60f));
             if (now - lastFireTick < cooldown)
@@ -208,21 +215,10 @@ namespace RimDigitalLife.TacticalVest
             if (durabilityCost > 0f && parent != null)
             {
                 parent.Severity -= durabilityCost;
-                if (parent.Severity <= 0f) ConsumeSelf(pawn);
-            }
-        }
-
-        private void ConsumeSelf(Pawn pawn)
-        {
-            if (pawn == null || pawn.health == null || pawn.health.hediffSet == null || parent == null) return;
-            List<Hediff> all = pawn.health.hediffSet.hediffs;
-            for (int i = 0; i < all.Count; i++)
-            {
-                HediffComp_GearSlots comp = HediffUtility.TryGetComp<HediffComp_GearSlots>(all[i]);
-                if (comp == null) continue;
-                if (comp.SlotContaining(parent) == null) continue;
-                comp.ConsumeEquip(parent);
-                return;
+                if (parent.Severity <= GearRepairUtility.BrokenSeverity)
+                {
+                    parent.Severity = GearRepairUtility.BrokenSeverity;
+                }
             }
         }
     }

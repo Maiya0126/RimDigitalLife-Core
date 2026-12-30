@@ -277,7 +277,7 @@
     <costStuffCount>6</costStuffCount>
     <costList>
       <ComponentIndustrial>1</ComponentIndustrial>
-      <Cloth>12</Cloth>
+      <Gold>8</Gold>
     </costList>
     <recipeMaker>
       <workAmount>1500</workAmount>
@@ -403,7 +403,7 @@
     <costStuffCount>8</costStuffCount>
     <costList>
       <ComponentIndustrial>1</ComponentIndustrial>
-      <Cloth>15</Cloth>
+      <Silver>12</Silver>
     </costList>
     <recipeMaker>
       <workAmount>2000</workAmount>
@@ -487,7 +487,7 @@
     <costStuffCount>8</costStuffCount>
     <costList>
       <ComponentIndustrial>1</ComponentIndustrial>
-      <Cloth>10</Cloth>
+      <Silver>10</Silver>
     </costList>
     <recipeMaker>
       <workAmount>2000</workAmount>
@@ -529,7 +529,7 @@
     <costStuffCount>8</costStuffCount>
     <costList>
       <ComponentIndustrial>2</ComponentIndustrial>
-      <Cloth>10</Cloth>
+      <Gold>10</Gold>
     </costList>
     <recipeMaker>
       <workAmount>2400</workAmount>
@@ -571,7 +571,7 @@
     <costStuffCount>12</costStuffCount>
     <costList>
       <ComponentIndustrial>1</ComponentIndustrial>
-      <Cloth>15</Cloth>
+      <Silver>15</Silver>
     </costList>
     <recipeMaker>
       <workAmount>1800</workAmount>

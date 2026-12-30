@@ -456,8 +456,13 @@ namespace RimDigitalLife.TacticalVest
                 Widgets.DrawBoxSolid(new Rect(bar.x, bar.y, bar.width * ratio, bar.height), barColor);
                 DrawRectOutline(bar, new Color(Cyan.r, Cyan.g, Cyan.b, 0.35f), 1f);
 
-                GUI.color = TextMuted;
+                GUI.color = GearRepairUtility.IsBroken(equipped) ? Red : TextMuted;
                 string quality = qc != null ? qc.QualityLabel : null;
+                if (GearRepairUtility.IsBroken(equipped))
+                {
+                    string broken = "TV_GearBrokenShort".Translate();
+                    quality = string.IsNullOrEmpty(quality) ? broken : quality + "  " + broken;
+                }
                 if (!string.IsNullOrEmpty(quality))
                 {
                     Widgets.Label(new Rect(stats.x + 10f, stats.y + 54f, stats.width - 20f, 18f),

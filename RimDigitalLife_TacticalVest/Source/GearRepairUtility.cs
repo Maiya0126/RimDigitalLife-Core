@@ -8,8 +8,11 @@ namespace RimDigitalLife.TacticalVest
     /// <summary>悬浮装备维修：维修包消耗、耐久恢复与整备台附近取包。</summary>
     public static class GearRepairUtility
     {
-        /// <summary>每个维修包恢复装备全部耐久。</summary>
-        public const float RepairFractionPerKit = 1f;
+        /// <summary>每个维修包恢复装备最大耐久的88%。</summary>
+        public const float RepairFractionPerKit = 0.88f;
+
+        /// <summary>耐久耗尽后的最低耐久值，此时装备损坏停机但不会销毁。</summary>
+        public const float BrokenSeverity = 1f;
 
         /// <summary>整备台搜索范围内维修包的半径。</summary>
         public const float BenchKitRadius = 12f;
@@ -28,9 +31,14 @@ namespace RimDigitalLife.TacticalVest
             if (quality == null) return false;
             float ceiling = quality.Ceiling;
             if (ceiling <= 0f) return false;
-            // 耐久耗尽即已毁，无法维修
+            // 耐久耗尽后损坏停机，可用维修包修复
             if (hediff.Severity <= 0f) return false;
             return hediff.Severity < ceiling - 0.01f;
+        }
+
+        public static bool IsBroken(Hediff hediff)
+        {
+            return hediff != null && hediff.Severity <= BrokenSeverity + 0.001f;
         }
 
         public static float DurabilityRatio(Hediff hediff)
