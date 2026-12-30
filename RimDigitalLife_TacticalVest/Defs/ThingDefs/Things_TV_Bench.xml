@@ -63,29 +63,10 @@
     <selectable>true</selectable>
     <rotatable>false</rotatable>
     <graphicData>
-      <texPath>TV/TV_Equip_CareKit</texPath>
+      <texPath>TV/TV_GearRepairKit</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>0.8</drawSize>
     </graphicData>
-    <costList>
-      <Steel>10</Steel>
-      <ComponentIndustrial>1</ComponentIndustrial>
-    </costList>
-    <recipeMaker>
-      <workAmount>1200</workAmount>
-      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
-      <workSkill>Crafting</workSkill>
-      <effectWorking>Smith</effectWorking>
-      <soundWorking>Recipe_Machining</soundWorking>
-      <recipeUsers>
-        <li>TV_TacticalBench</li>
-        <li>FabricationBench</li>
-      </recipeUsers>
-      <skillRequirements>
-        <Crafting>3</Crafting>
-      </skillRequirements>
-      <displayPriority>405</displayPriority>
-    </recipeMaker>
     <statBases>
       <MaxHitPoints>60</MaxHitPoints>
       <Mass>0.3</Mass>

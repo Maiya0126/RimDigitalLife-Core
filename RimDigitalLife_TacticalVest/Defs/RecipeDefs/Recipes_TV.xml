@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ============ 装备维修包：在战术整备台或精密装配台制作 ============ -->
+  <RecipeDef>
+    <defName>Make_TV_GearRepairKit</defName>
+    <label>make gear repair kit</label>
+    <description>Make a repair kit for floating gear from steel and an industrial component.</description>
+    <jobString>Making a gear repair kit.</jobString>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <workAmount>1200</workAmount>
+    <workSkill>Crafting</workSkill>
+    <recipeUsers>
+      <li>TV_TacticalBench</li>
+      <li>FabricationBench</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>10</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentIndustrial</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <products>
+      <TV_GearRepairKit>1</TV_GearRepairKit>
+    </products>
+    <skillRequirements>
+      <Crafting>3</Crafting>
+    </skillRequirements>
+    <displayPriority>405</displayPriority>
+  </RecipeDef>
+
+</Defs>
