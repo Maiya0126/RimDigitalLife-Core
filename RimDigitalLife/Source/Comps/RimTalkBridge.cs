@@ -47,7 +47,7 @@ namespace RimDigitalLife
             get { return _isRimTalkAvailableCache; }
         }
 
-        private static bool IsRimTalkModActive()
+        internal static bool IsRimTalkModActive()
         {
             return ModLister.GetActiveModWithIdentifier("cj.rimtalk") != null ||
                    ModLister.GetActiveModWithIdentifier("CJ.RimTalk") != null ||

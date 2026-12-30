@@ -22,4 +22,6 @@
 	<LOHAS_HealthFinding_TreatableInPod_Advice>Advice: book pod treatment.</LOHAS_HealthFinding_TreatableInPod_Advice>
 	<LOHAS_HealthFinding_NeedsSurgery_Advice>Advice: arrange surgery or appropriate care.</LOHAS_HealthFinding_NeedsSurgery_Advice>
 	<LOHAS_HealthFinding_Untreatable_Advice>Advice: supportive care and monitoring; not treatable in the pod.</LOHAS_HealthFinding_Untreatable_Advice>
+	<LOHAS_HealthReport_RimTalkHeader>{0}'s worn digital device synced this LOHAS health checkup report:</LOHAS_HealthReport_RimTalkHeader>
+	<LOHAS_HealthReport_RimTalkFinding>{0}: {1}, {2}</LOHAS_HealthReport_RimTalkFinding>
 </LanguageData>

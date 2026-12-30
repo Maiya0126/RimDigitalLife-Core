@@ -154,6 +154,7 @@
     <Compile Include="Source\LOHAS\Comp_LOHASBreathRing.cs" />
     <Compile Include="Source\LOHAS\LOHASHealthCheckUtility.cs" />
     <Compile Include="Source\LOHAS\ITab_LOHASHealthReport.cs" />
+    <Compile Include="Source\LOHAS\LOHASHealthReportRimTalk.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="About\About.xml" />

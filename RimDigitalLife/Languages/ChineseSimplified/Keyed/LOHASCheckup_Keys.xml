@@ -22,4 +22,6 @@
 	<LOHAS_HealthFinding_TreatableInPod_Advice>建议：预约送舱治疗。</LOHAS_HealthFinding_TreatableInPod_Advice>
 	<LOHAS_HealthFinding_NeedsSurgery_Advice>建议：安排外科手术或相应治疗。</LOHAS_HealthFinding_NeedsSurgery_Advice>
 	<LOHAS_HealthFinding_Untreatable_Advice>建议：日常照护与观察，舱内无法处理。</LOHAS_HealthFinding_Untreatable_Advice>
+	<LOHAS_HealthReport_RimTalkHeader>{0}佩戴的数码设备同步了乐活健康检测报告：</LOHAS_HealthReport_RimTalkHeader>
+	<LOHAS_HealthReport_RimTalkFinding>{0}：{1}，{2}</LOHAS_HealthReport_RimTalkFinding>
 </LanguageData>
