@@ -34,6 +34,13 @@ namespace RimDigitalLife.LOHAS
             priceMultiplier = Mathf.Clamp(value, MinPriceMultiplier, MaxPriceMultiplier);
         }
 
+        public static string FormatPriceMultiplier(float multiplier)
+        {
+            return multiplier <= 0.0001f
+                ? "LOHAS_Terminal_PriceGizmo_Free".Translate().ToString()
+                : "×" + multiplier.ToString("0.0");
+        }
+
         public override void ExposeData()
         {
             base.ExposeData();
@@ -419,7 +426,26 @@ namespace RimDigitalLife.LOHAS
                 extractGizmo.Disable("LOHAS_Terminal_ExtractFoodUnavailable".Translate());
             }
             yield return extractGizmo;
-            yield return new Gizmo_LOHASFoodTerminalPrice(this);
+            Command_Action priceGizmo = new Command_Action
+            {
+                defaultLabel = "LOHAS_Terminal_PriceGizmo_GizmoLabel".Translate(FormatPriceMultiplier(priceMultiplier)),
+                defaultDesc = "LOHAS_Terminal_PriceGizmo_Desc".Translate(),
+                icon = ThingDefOf.Silver.uiIcon,
+                action = OpenPriceWindow
+            };
+            yield return priceGizmo;
+        }
+
+        private void OpenPriceWindow()
+        {
+            foreach (Window window in Find.WindowStack.Windows)
+            {
+                if (window is Window_LOHASFoodTerminalPrice existing && existing.Terminal == this)
+                {
+                    return;
+                }
+            }
+            Find.WindowStack.Add(new Window_LOHASFoodTerminalPrice(this));
         }
 
         public override string GetInspectString()
@@ -427,77 +453,228 @@ namespace RimDigitalLife.LOHAS
             string baseStr = base.GetInspectString();
             float total = Building_LOHASFoodProcessor.NetworkNutrition(this);
             string line = "LOHAS_Terminal_NetworkNutrition".Translate(total.ToString("0.#"));
-            string priceText = priceMultiplier <= 0.0001f
-                ? "LOHAS_Terminal_PriceGizmo_Free".Translate().ToString()
-                : "×" + priceMultiplier.ToString("0.0");
-            string priceLine = "LOHAS_Terminal_VisitorPrice".Translate(priceText);
+            string priceLine = "LOHAS_Terminal_VisitorPrice".Translate(FormatPriceMultiplier(priceMultiplier));
             string result = line + "\n" + priceLine;
             return string.IsNullOrEmpty(baseStr) ? result : baseStr + "\n" + result;
         }
     }
 
-    /// <summary>出餐终端售价倍率滑条：0（免费）到3倍，影响非玩家访客自动购买。</summary>
-    public class Gizmo_LOHASFoodTerminalPrice : Gizmo
+    /// <summary>出餐终端访客售价设置窗口：大号当前值、快速档位、微调按钮与自绘滑条，替代占用三格的小字滑条Gizmo。</summary>
+    public class Window_LOHASFoodTerminalPrice : Window
     {
+        private static readonly Color Accent = new Color(0.42f, 0.78f, 0.98f, 1f);
+        private static readonly Color PanelBg = new Color(0.10f, 0.13f, 0.17f, 0.95f);
+        private static readonly Color PanelLine = new Color(0.36f, 0.45f, 0.55f, 0.8f);
+        private static readonly float[] Presets = { 0f, 0.5f, 1f, 1.5f, 2f, 2.5f, 3f };
+
         private readonly Building_LOHASFoodTerminal terminal;
 
-        public Gizmo_LOHASFoodTerminalPrice(Building_LOHASFoodTerminal terminal)
+        public Building_LOHASFoodTerminal Terminal => terminal;
+
+        public override Vector2 InitialSize => new Vector2(500f, 430f);
+
+        public Window_LOHASFoodTerminalPrice(Building_LOHASFoodTerminal terminal)
         {
             this.terminal = terminal;
-            Order = -89f;
+            doCloseX = true;
+            doCloseButton = false;
+            closeOnAccept = false;
+            closeOnCancel = false;
+            absorbInputAroundWindow = true;
+            draggable = true;
+            resizeable = false;
         }
 
-        public override float GetWidth(float maxWidth)
+        public override void DoWindowContents(Rect inRect)
         {
-            return 232f;
-        }
+            float x = inRect.x;
+            float w = inRect.width;
+            float y = inRect.y;
 
-        public override GizmoResult GizmoOnGUI(Vector2 topLeft, float maxWidth, GizmoRenderParms parms)
-        {
-            Rect rect = new Rect(topLeft.x, topLeft.y, GetWidth(maxWidth), Height);
-            Widgets.DrawBoxSolid(rect, new Color(0.12f, 0.14f, 0.17f, 0.9f));
-            Widgets.DrawBoxSolid(new Rect(rect.x, rect.y, rect.width, 1f), new Color(0.4f, 0.45f, 0.5f, 0.8f));
-            TooltipHandler.TipRegion(new Rect(rect.x, rect.y, rect.width, rect.height - 24f), "LOHAS_Terminal_PriceGizmo_Desc".Translate());
+            Text.Font = GameFont.Medium;
+            Text.Anchor = TextAnchor.MiddleLeft;
+            GUI.color = Color.white;
+            Widgets.Label(new Rect(x, y, w, 32f), "LOHAS_Terminal_PriceGizmo_Label".Translate());
+            y += 34f;
 
-            Color prevColor = GUI.color;
-            TextAnchor prevAnchor = Text.Anchor;
-            GameFont prevFont = Text.Font;
-            try
+            Text.Font = GameFont.Tiny;
+            Text.Anchor = TextAnchor.UpperLeft;
+            GUI.color = new Color(0.78f, 0.84f, 0.90f, 1f);
+            string desc = "LOHAS_Terminal_PriceGizmo_Desc".Translate();
+            float descHeight = Text.CalcHeight(desc, w);
+            Widgets.Label(new Rect(x, y, w, descHeight), desc);
+            y += descHeight + 8f;
+
+            Rect card = new Rect(x, y, w, 56f);
+            Widgets.DrawBoxSolid(card, PanelBg);
+            Widgets.DrawBoxSolid(new Rect(card.x, card.y, card.width, 1f), PanelLine);
+            Text.Font = GameFont.Tiny;
+            Text.Anchor = TextAnchor.MiddleLeft;
+            GUI.color = new Color(0.66f, 0.75f, 0.85f, 1f);
+            Widgets.Label(new Rect(card.x + 14f, card.y, 150f, card.height), "LOHAS_Terminal_PriceGizmo_Current".Translate());
+            Text.Font = GameFont.Medium;
+            Text.Anchor = TextAnchor.MiddleRight;
+            GUI.color = Accent;
+            Widgets.Label(new Rect(card.x, card.y, card.width - 16f, card.height), Building_LOHASFoodTerminal.FormatPriceMultiplier(terminal.PriceMultiplier));
+            y += card.height + 10f;
+
+            Text.Font = GameFont.Tiny;
+            Text.Anchor = TextAnchor.MiddleLeft;
+            GUI.color = new Color(0.66f, 0.75f, 0.85f, 1f);
+            Widgets.Label(new Rect(x, y, w, 18f), "LOHAS_Terminal_PriceGizmo_Presets".Translate());
+            y += 20f;
+
+            const int cols = 4;
+            const float gap = 6f;
+            const float presetH = 32f;
+            float presetW = (w - gap * (cols - 1)) / cols;
+            Text.Font = GameFont.Small;
+            for (int i = 0; i < Presets.Length; i++)
             {
-                float pad = 8f;
-                Text.Anchor = TextAnchor.UpperLeft;
-                Text.Font = GameFont.Tiny;
-                GUI.color = new Color(0.78f, 0.86f, 0.95f, 1f);
-                Widgets.Label(new Rect(rect.x + pad, rect.y + 3f, rect.width - pad * 2f, 14f), "LOHAS_Terminal_PriceGizmo_Label".Translate());
-                Text.Anchor = TextAnchor.UpperRight;
-                GUI.color = Color.white;
-                string valueText = terminal.PriceMultiplier <= 0.0001f
-                    ? "LOHAS_Terminal_PriceGizmo_Free".Translate().ToString()
-                    : "×" + terminal.PriceMultiplier.ToString("0.0");
-                Widgets.Label(new Rect(rect.x + pad, rect.y + 3f, rect.width - pad * 2f, 14f), valueText);
-
-                float sliderY = rect.y + 21f;
-                Text.Anchor = TextAnchor.MiddleLeft;
-                Text.Font = GameFont.Small;
-                GUI.color = new Color(0.78f, 0.86f, 0.95f, 1f);
-                Widgets.Label(new Rect(rect.x + pad, sliderY, 46f, 20f), "LOHAS_Terminal_PriceGizmo_Slider".Translate());
-                float cur = terminal.PriceMultiplier;
-                float next = Widgets.HorizontalSlider(
-                    new Rect(rect.x + pad + 46f, sliderY, rect.width - pad * 2f - 46f - 20f, 20f),
-                    cur, 0f, 3f, false, null, null, null, 0.1f);
-                if (Mathf.Abs(next - cur) > 0.001f)
+                float preset = Presets[i];
+                Rect btn = new Rect(x + (i % cols) * (presetW + gap), y + (i / cols) * (presetH + gap), presetW, presetH);
+                bool selected = Mathf.Abs(terminal.PriceMultiplier - preset) < 0.05f;
+                Color prev = GUI.color;
+                GUI.color = selected ? new Color(0.72f, 0.89f, 1f, 1f) : Color.white;
+                if (Widgets.ButtonText(btn, Building_LOHASFoodTerminal.FormatPriceMultiplier(preset)))
                 {
-                    terminal.SetPriceMultiplier(next);
+                    terminal.SetPriceMultiplier(preset);
+                }
+                GUI.color = prev;
+                if (selected)
+                {
+                    DrawOutline(btn, Accent, 2f);
                 }
             }
-            finally
+            int rows = (Presets.Length + cols - 1) / cols;
+            y += rows * presetH + (rows - 1) * gap + 12f;
+
+            const float sideW = 54f;
+            const float rowH = 32f;
+            Rect minusRect = new Rect(x, y, sideW, rowH);
+            if (Widgets.ButtonText(minusRect, "−"))
             {
-                GUI.color = prevColor;
-                Text.Anchor = prevAnchor;
-                Text.Font = prevFont;
+                terminal.SetPriceMultiplier(SnapMultiplier(terminal.PriceMultiplier - 0.1f));
+            }
+            TooltipHandler.TipRegion(minusRect, "LOHAS_Terminal_PriceGizmo_Decrease".Translate());
+            Rect plusRect = new Rect(x + w - sideW, y, sideW, rowH);
+            if (Widgets.ButtonText(plusRect, "+"))
+            {
+                terminal.SetPriceMultiplier(SnapMultiplier(terminal.PriceMultiplier + 0.1f));
+            }
+            TooltipHandler.TipRegion(plusRect, "LOHAS_Terminal_PriceGizmo_Increase".Translate());
+
+            Rect track = new Rect(minusRect.xMax + 12f, y + rowH * 0.5f - 4f, w - sideW * 2f - 24f, 8f);
+            float sliderValue = terminal.PriceMultiplier;
+            if (DrawPriceSlider(track, ref sliderValue, 0f, 3f, 0.1f))
+            {
+                terminal.SetPriceMultiplier(sliderValue);
+            }
+            y += rowH + 2f;
+
+            Text.Font = GameFont.Tiny;
+            Text.Anchor = TextAnchor.MiddleCenter;
+            GUI.color = new Color(0.58f, 0.66f, 0.74f, 1f);
+            DrawSliderTick(new Rect(track.x, y, track.width, 16f), 0f, 0f, 3f, "LOHAS_Terminal_PriceGizmo_Free".Translate());
+            DrawSliderTick(new Rect(track.x, y, track.width, 16f), 1f, 0f, 3f, "×1.0");
+            DrawSliderTick(new Rect(track.x, y, track.width, 16f), 2f, 0f, 3f, "×2.0");
+            DrawSliderTick(new Rect(track.x, y, track.width, 16f), 3f, 0f, 3f, "×3.0");
+            y += 22f;
+
+            Rect doneRect = new Rect(x + (w - 180f) * 0.5f, y, 180f, 32f);
+            Text.Font = GameFont.Small;
+            GUI.color = Color.white;
+            Text.Anchor = TextAnchor.MiddleCenter;
+            if (Widgets.ButtonText(doneRect, "LOHAS_Terminal_PriceGizmo_Done".Translate()))
+            {
+                Close();
             }
 
-            return new GizmoResult(GizmoState.Clear);
+            GUI.color = Color.white;
+            Text.Anchor = TextAnchor.UpperLeft;
+            Text.Font = GameFont.Small;
+        }
+
+        private static float SnapMultiplier(float value)
+        {
+            return Mathf.Clamp(Mathf.Round(value * 10f) / 10f, 0f, 3f);
+        }
+
+        private static void DrawOutline(Rect r, Color color, float thickness)
+        {
+            Widgets.DrawBoxSolid(new Rect(r.x, r.y, r.width, thickness), color);
+            Widgets.DrawBoxSolid(new Rect(r.x, r.yMax - thickness, r.width, thickness), color);
+            Widgets.DrawBoxSolid(new Rect(r.x, r.y, thickness, r.height), color);
+            Widgets.DrawBoxSolid(new Rect(r.xMax - thickness, r.y, thickness, r.height), color);
+        }
+
+        private static void DrawSliderTick(Rect tickRect, float value, float min, float max, string text)
+        {
+            float pct = Mathf.InverseLerp(min, max, value);
+            float cx = tickRect.x + tickRect.width * pct;
+            const float halfW = 34f;
+            float tx = Mathf.Clamp(cx - halfW, tickRect.x - 8f, tickRect.xMax - halfW * 2f + 8f);
+            Widgets.Label(new Rect(tx, tickRect.y, halfW * 2f, tickRect.height), text);
+        }
+
+        private static bool DrawPriceSlider(Rect track, ref float value, float min, float max, float step)
+        {
+            int controlId = GUIUtility.GetControlID(FocusType.Passive);
+            Event e = Event.current;
+            Rect hit = new Rect(track.x - 10f, track.y - 12f, track.width + 20f, track.height + 24f);
+            bool changed = false;
+            switch (e.GetTypeForControl(controlId))
+            {
+                case EventType.MouseDown:
+                    if (e.button == 0 && hit.Contains(e.mousePosition))
+                    {
+                        GUIUtility.hotControl = controlId;
+                        float next = SnapFromMouse(e.mousePosition.x, track, min, max, step);
+                        if (Mathf.Abs(next - value) > 0.0001f)
+                        {
+                            value = next;
+                            changed = true;
+                        }
+                        e.Use();
+                    }
+                    break;
+                case EventType.MouseDrag:
+                    if (GUIUtility.hotControl == controlId)
+                    {
+                        float nextDrag = SnapFromMouse(e.mousePosition.x, track, min, max, step);
+                        if (Mathf.Abs(nextDrag - value) > 0.0001f)
+                        {
+                            value = nextDrag;
+                            changed = true;
+                        }
+                        e.Use();
+                    }
+                    break;
+                case EventType.MouseUp:
+                    if (GUIUtility.hotControl == controlId)
+                    {
+                        GUIUtility.hotControl = 0;
+                        e.Use();
+                    }
+                    break;
+            }
+
+            float pct = Mathf.Clamp01((value - min) / (max - min));
+            Widgets.DrawBoxSolid(track, new Color(0.05f, 0.07f, 0.10f, 0.95f));
+            Widgets.DrawBoxSolid(new Rect(track.x, track.y, track.width * pct, track.height), Accent);
+            float knobW = 14f;
+            float knobH = 22f;
+            Rect knob = new Rect(track.x + track.width * pct - knobW * 0.5f, track.y + track.height * 0.5f - knobH * 0.5f, knobW, knobH);
+            Widgets.DrawBoxSolid(knob, Color.white);
+            Widgets.DrawBoxSolid(new Rect(knob.x, knob.y, knob.width, 2f), new Color(0.80f, 0.95f, 1f, 1f));
+            return changed;
+        }
+
+        private static float SnapFromMouse(float mouseX, Rect track, float min, float max, float step)
+        {
+            float pct = Mathf.Clamp01((mouseX - track.x) / track.width);
+            float raw = Mathf.Lerp(min, max, pct);
+            return Mathf.Clamp(Mathf.Round(raw / step) * step, min, max);
         }
     }
 }

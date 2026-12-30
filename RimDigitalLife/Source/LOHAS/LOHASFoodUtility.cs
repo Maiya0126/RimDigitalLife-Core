@@ -25,6 +25,24 @@ namespace RimDigitalLife.LOHAS
         /// 选小人最喜欢的可出餐食物：Foods类别后代→WillEat/食物政策过滤→按FoodOptimality取最高。
         /// FoodOptimality自带taste（思乡症/爱吃同文化餐）与心情权重，天然实现"一定是最喜欢的"。
         /// </summary>
+        /// <summary>FoodOptimality探针：原版1.7的FoodOptimality会读取foodSource.def与CompRottable，传null会NRE，这里缓存未生成的小人食物实例仅供评估。</summary>
+        private static readonly Dictionary<ThingDef, Thing> optimalityProbes = new Dictionary<ThingDef, Thing>();
+
+        private static Thing OptimalityProbeFor(ThingDef food)
+        {
+            lock (optimalityProbes)
+            {
+                Thing probe;
+                if (!optimalityProbes.TryGetValue(food, out probe) || probe == null || probe.Destroyed)
+                {
+                    probe = ThingMaker.MakeThing(food);
+                    probe.stackCount = 1;
+                    optimalityProbes[food] = probe;
+                }
+                return probe;
+            }
+        }
+
         public static ThingDef PickBestMeal(Pawn eater, Pawn getter, Building_LOHASFoodTerminal terminal)
         {
             if (eater == null)
@@ -61,7 +79,7 @@ namespace RimDigitalLife.LOHAS
                 {
                     continue;
                 }
-                float score = FoodUtility.FoodOptimality(eater, null, food, 0f);
+                float score = FoodUtility.FoodOptimality(eater, OptimalityProbeFor(food), food, 0f);
                 if (score > bestScore)
                 {
                     bestScore = score;

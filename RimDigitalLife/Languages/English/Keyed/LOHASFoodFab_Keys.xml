@@ -23,4 +23,10 @@
 	<LOHAS_Terminal_PriceGizmo_Desc>Adjusts the price multiplier for caravans, visitors and allies buying food from this terminal, from free up to 3x. Only hungry, non-hostile visitors who can reach the terminal will buy, and silver is taken from the buyer and their caravan members.</LOHAS_Terminal_PriceGizmo_Desc>
 	<LOHAS_Terminal_PriceGizmo_Slider>Price</LOHAS_Terminal_PriceGizmo_Slider>
 	<LOHAS_Terminal_PriceGizmo_Free>Free</LOHAS_Terminal_PriceGizmo_Free>
+	<LOHAS_Terminal_PriceGizmo_GizmoLabel>Price: {0}</LOHAS_Terminal_PriceGizmo_GizmoLabel>
+	<LOHAS_Terminal_PriceGizmo_Current>Current multiplier</LOHAS_Terminal_PriceGizmo_Current>
+	<LOHAS_Terminal_PriceGizmo_Presets>Quick presets</LOHAS_Terminal_PriceGizmo_Presets>
+	<LOHAS_Terminal_PriceGizmo_Decrease>Decrease by 0.1</LOHAS_Terminal_PriceGizmo_Decrease>
+	<LOHAS_Terminal_PriceGizmo_Increase>Increase by 0.1</LOHAS_Terminal_PriceGizmo_Increase>
+	<LOHAS_Terminal_PriceGizmo_Done>Done</LOHAS_Terminal_PriceGizmo_Done>
 </LanguageData>
