@@ -42,5 +42,6 @@
   <RDL_XDrive_NextUnlock>下一阶解锁：{0}</RDL_XDrive_NextUnlock>
   <RDL_XDrive_OverviewShow>查看六阶总览</RDL_XDrive_OverviewShow>
   <RDL_XDrive_OverviewHide>收起六阶总览</RDL_XDrive_OverviewHide>
+  <RDL_XDrive_OverlapRemoved>检测到{0}占地区域重叠，已自动移除多余的一座。</RDL_XDrive_OverlapRemoved>
 
 </LanguageData>

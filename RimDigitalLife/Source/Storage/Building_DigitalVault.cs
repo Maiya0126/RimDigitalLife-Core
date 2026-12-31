@@ -13,6 +13,7 @@ namespace RimDigitalLife
     {
         private const int ReconcileIntervalTicks = 3000;
         private const int MaintenanceIntervalTicks = 60;
+        private const int OverlapCheckIntervalTicks = 250;
         private const int ConflictMemoryTicks = 300;
         private const int MaxSplitStacksPerDef = 4;
 
@@ -25,6 +26,7 @@ namespace RimDigitalLife
         private bool indexInitialized;
         private int reconcileTicks;
         private int maintenanceTicks;
+        private int overlapCheckTicks;
 
         /// <summary>当前档位（0=未初始化，运行时由升级 comp 写入 1..6）</summary>
         public int Tier => VaultComp?.Tier ?? 1;
@@ -112,6 +114,7 @@ namespace RimDigitalLife
             indexInitialized = false;
             reconcileTicks = 0;
             maintenanceTicks = 0;
+            overlapCheckTicks = 0;
             recentConflicts.Clear();
             haulScanCursors.Clear();
             base.SpawnSetup(map, respawningAfterLoad);
@@ -150,6 +153,16 @@ namespace RimDigitalLife
             }
             reconcileTicks++;
             maintenanceTicks++;
+            overlapCheckTicks++;
+            if (overlapCheckTicks >= OverlapCheckIntervalTicks)
+            {
+                overlapCheckTicks = 0;
+                ResolveOverlap();
+                if (!Spawned || Destroyed)
+                {
+                    return;
+                }
+            }
             if (reconcileTicks >= ReconcileIntervalTicks)
             {
                 reconcileTicks = 0;
@@ -394,6 +407,41 @@ namespace RimDigitalLife
         public void SetHaulScanCursor(IntVec3 cell, int cursor)
         {
             haulScanCursors[cell] = cursor;
+        }
+
+        /// <summary>
+        /// 运行时检测占地区域重叠：与另一座云窖/微窖共享格子时，保留先放置的那座，移除多余的一座。
+        /// </summary>
+        private void ResolveOverlap()
+        {
+            if (!Spawned || Map == null)
+            {
+                return;
+            }
+            List<IntVec3> cells = AllSlotCellsList();
+            for (int i = 0; i < cells.Count; i++)
+            {
+                List<Thing> things = Map.thingGrid.ThingsListAtFast(cells[i]);
+                for (int j = 0; j < things.Count; j++)
+                {
+                    Building_DigitalVault other = things[j] as Building_DigitalVault;
+                    if (other == null || other == this || other.Destroyed || !other.Spawned || other.Map != Map)
+                    {
+                        continue;
+                    }
+                    if (other.thingIDNumber < thingIDNumber)
+                    {
+                        string label = LabelCap;
+                        Messages.Message("RDL_XDrive_OverlapRemoved".Translate(label), MessageTypeDefOf.NegativeEvent, false);
+                        Destroy(DestroyMode.Vanish);
+                        return;
+                    }
+                    string otherLabel = other.LabelCap;
+                    other.Destroy(DestroyMode.Vanish);
+                    Messages.Message("RDL_XDrive_OverlapRemoved".Translate(otherLabel), MessageTypeDefOf.NegativeEvent, false);
+                    return;
+                }
+            }
         }
 
         private void RunMaintenance()

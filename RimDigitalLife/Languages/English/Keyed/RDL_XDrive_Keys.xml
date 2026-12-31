@@ -42,5 +42,6 @@
   <RDL_XDrive_NextUnlock>Next tier unlocks: {0}</RDL_XDrive_NextUnlock>
   <RDL_XDrive_OverviewShow>Show six-tier overview</RDL_XDrive_OverviewShow>
   <RDL_XDrive_OverviewHide>Hide six-tier overview</RDL_XDrive_OverviewHide>
+  <RDL_XDrive_OverlapRemoved>Overlapping {0} detected; the extra one was removed automatically.</RDL_XDrive_OverlapRemoved>
 
 </LanguageData>
