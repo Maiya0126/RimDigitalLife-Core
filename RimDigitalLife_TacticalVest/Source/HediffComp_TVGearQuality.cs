@@ -48,6 +48,8 @@ namespace RimDigitalLife.TacticalVest
         {
             get
             {
+                // 设备协同类套件把 severity 当档位使用，没有耐久概念
+                if (parent != null && parent.def != null && parent.def.CompProps<HediffCompProperties_TVGearDeviceSync>() != null) return null;
                 float current = parent != null ? parent.Severity : 0f;
                 return "TV_Tip_Durability".Translate(current.ToString("F0"), Ceiling.ToString("F0"));
             }

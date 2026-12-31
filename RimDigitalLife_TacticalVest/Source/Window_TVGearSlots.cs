@@ -434,41 +434,51 @@ namespace RimDigitalLife.TacticalVest
             DrawRectOutline(stats, new Color(accent.r, accent.g, accent.b, 0.28f), 1f);
             if (equipped != null)
             {
-                float cur = equipped.Severity;
-                float max = GearDurability.CeilingOf(equipped);
-                if (max <= 0f) max = 1f;
-                float ratio = Mathf.Clamp01(cur / max);
-                HediffComp_TVGearQuality qc = HediffUtility.TryGetComp<HediffComp_TVGearQuality>(equipped);
-
+                HediffComp_TVGearDeviceSync sync = HediffUtility.TryGetComp<HediffComp_TVGearDeviceSync>(equipped);
                 Text.Font = GameFont.Tiny;
-                GUI.color = TextMuted;
-                Widgets.Label(new Rect(stats.x + 10f, stats.y + 8f, stats.width - 20f, 18f),
-                    "TV_Tip_Durability".Translate(cur.ToString("F0"), max.ToString("F0")));
-                Text.Anchor = TextAnchor.UpperRight;
-                Widgets.Label(new Rect(stats.x + stats.width - 64f, stats.y + 8f, 54f, 18f),
-                    Mathf.RoundToInt(ratio * 100f) + "%");
-                Text.Anchor = TextAnchor.UpperLeft;
-                GUI.color = Color.white;
-
-                Rect bar = new Rect(stats.x + 10f, stats.y + 32f, stats.width - 20f, 12f);
-                Widgets.DrawBoxSolid(bar, new Color(0.12f, 0.18f, 0.22f, 0.85f));
-                Color barColor = ratio > 0.5f ? accent : (ratio > 0.25f ? Orange : Red);
-                Widgets.DrawBoxSolid(new Rect(bar.x, bar.y, bar.width * ratio, bar.height), barColor);
-                DrawRectOutline(bar, new Color(Cyan.r, Cyan.g, Cyan.b, 0.35f), 1f);
-
-                GUI.color = GearRepairUtility.IsBroken(equipped) ? Red : TextMuted;
-                string quality = qc != null ? qc.QualityLabel : null;
-                if (GearRepairUtility.IsBroken(equipped))
+                if (sync != null)
                 {
-                    string broken = "TV_GearBrokenShort".Translate();
-                    quality = string.IsNullOrEmpty(quality) ? broken : quality + "  " + broken;
+                    GUI.color = TextMuted;
+                    Widgets.Label(new Rect(stats.x + 10f, stats.y + 8f, stats.width - 20f, 68f), sync.CompTipStringExtra ?? string.Empty);
+                    GUI.color = Color.white;
                 }
-                if (!string.IsNullOrEmpty(quality))
+                else
                 {
-                    Widgets.Label(new Rect(stats.x + 10f, stats.y + 54f, stats.width - 20f, 18f),
-                        "TV_Window_GearSlots_Quality".Translate(quality));
+                    float cur = equipped.Severity;
+                    float max = GearDurability.CeilingOf(equipped);
+                    if (max <= 0f) max = 1f;
+                    float ratio = Mathf.Clamp01(cur / max);
+                    HediffComp_TVGearQuality qc = HediffUtility.TryGetComp<HediffComp_TVGearQuality>(equipped);
+
+                    GUI.color = TextMuted;
+                    Widgets.Label(new Rect(stats.x + 10f, stats.y + 8f, stats.width - 20f, 18f),
+                        "TV_Tip_Durability".Translate(cur.ToString("F0"), max.ToString("F0")));
+                    Text.Anchor = TextAnchor.UpperRight;
+                    Widgets.Label(new Rect(stats.x + stats.width - 64f, stats.y + 8f, 54f, 18f),
+                        Mathf.RoundToInt(ratio * 100f) + "%");
+                    Text.Anchor = TextAnchor.UpperLeft;
+                    GUI.color = Color.white;
+
+                    Rect bar = new Rect(stats.x + 10f, stats.y + 32f, stats.width - 20f, 12f);
+                    Widgets.DrawBoxSolid(bar, new Color(0.12f, 0.18f, 0.22f, 0.85f));
+                    Color barColor = ratio > 0.5f ? accent : (ratio > 0.25f ? Orange : Red);
+                    Widgets.DrawBoxSolid(new Rect(bar.x, bar.y, bar.width * ratio, bar.height), barColor);
+                    DrawRectOutline(bar, new Color(Cyan.r, Cyan.g, Cyan.b, 0.35f), 1f);
+
+                    GUI.color = GearRepairUtility.IsBroken(equipped) ? Red : TextMuted;
+                    string quality = qc != null ? qc.QualityLabel : null;
+                    if (GearRepairUtility.IsBroken(equipped))
+                    {
+                        string broken = "TV_GearBrokenShort".Translate();
+                        quality = string.IsNullOrEmpty(quality) ? broken : quality + "  " + broken;
+                    }
+                    if (!string.IsNullOrEmpty(quality))
+                    {
+                        Widgets.Label(new Rect(stats.x + 10f, stats.y + 54f, stats.width - 20f, 18f),
+                            "TV_Window_GearSlots_Quality".Translate(quality));
+                    }
+                    GUI.color = Color.white;
                 }
-                GUI.color = Color.white;
             }
             else
             {
@@ -662,13 +672,21 @@ namespace RimDigitalLife.TacticalVest
             {
                 sb.AppendLine(equipped.def.description);
             }
-            float max = GearDurability.CeilingOf(equipped);
-            sb.Append("TV_Tip_Durability".Translate(equipped.Severity.ToString("F0"), max.ToString("F0")));
-            HediffComp_TVGearQuality qc = HediffUtility.TryGetComp<HediffComp_TVGearQuality>(equipped);
-            if (qc != null && !string.IsNullOrEmpty(qc.QualityLabel))
+            HediffComp_TVGearDeviceSync sync = HediffUtility.TryGetComp<HediffComp_TVGearDeviceSync>(equipped);
+            if (sync != null)
             {
-                sb.Append("   ");
-                sb.Append("TV_Window_GearSlots_Quality".Translate(qc.QualityLabel));
+                sb.Append(sync.CompTipStringExtra ?? string.Empty);
+            }
+            else
+            {
+                float max = GearDurability.CeilingOf(equipped);
+                sb.Append("TV_Tip_Durability".Translate(equipped.Severity.ToString("F0"), max.ToString("F0")));
+                HediffComp_TVGearQuality qc = HediffUtility.TryGetComp<HediffComp_TVGearQuality>(equipped);
+                if (qc != null && !string.IsNullOrEmpty(qc.QualityLabel))
+                {
+                    sb.Append("   ");
+                    sb.Append("TV_Window_GearSlots_Quality".Translate(qc.QualityLabel));
+                }
             }
             sb.AppendLine();
             sb.AppendLine();
