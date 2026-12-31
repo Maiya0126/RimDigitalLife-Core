@@ -388,6 +388,14 @@ namespace RimDigitalLife.TacticalVest
             DrawText(new Rect(inRect.xMax - 192f, y - 2f, 160f, 18f), "CONFIG LINK // ONLINE", GameFont.Tiny,
                 new Color(0.62f, 0.86f, 0.92f, 0.95f));
 
+            Rect resetRect = new Rect(inRect.xMax - 196f, inRect.y + 38f, 120f, 28f);
+            bool resetClicked = DrawTechButton(resetRect, "TV_Settings_Reset".Translate(), Orange);
+            TooltipHandler.TipRegion(resetRect, new TipSignal("TV_Settings_ResetHint".Translate(), 74902));
+            if (resetClicked)
+            {
+                ResetAll();
+            }
+
             float lineY = inRect.y + TopBarHeight;
             DrawLine(new Vector2(inRect.x + 24f, lineY), new Vector2(inRect.xMax - 24f, lineY), CyanDim, 1f);
             float sweepX = inRect.x + 24f + Mathf.Repeat(t * 70f, inRect.width - 48f);
@@ -726,6 +734,17 @@ namespace RimDigitalLife.TacticalVest
             return value.ToString("0.##", CultureInfo.InvariantCulture);
         }
 
+        private void ResetAll()
+        {
+            GUI.FocusControl(null);
+            settings.ResetToDefaults();
+            settings.ClampAll();
+            buffers.Clear();
+            TacticalVestSettings.RefreshCarryCache();
+            mod.WriteSettings();
+            savedFlashUntil = Time.realtimeSinceStartup + 1.6f;
+        }
+
         private void DrawOpsCard(Rect card)
         {
             Widgets.DrawBoxSolid(card, PanelFill);
@@ -740,13 +759,7 @@ namespace RimDigitalLife.TacticalVest
             TooltipHandler.TipRegion(button, new TipSignal("TV_Settings_ResetHint".Translate(), 74901));
             if (clicked)
             {
-                GUI.FocusControl(null);
-                settings.ResetToDefaults();
-                settings.ClampAll();
-                buffers.Clear();
-                TacticalVestSettings.RefreshCarryCache();
-                mod.WriteSettings();
-                savedFlashUntil = Time.realtimeSinceStartup + 1.6f;
+                ResetAll();
             }
 
             float t = Time.realtimeSinceStartup;
