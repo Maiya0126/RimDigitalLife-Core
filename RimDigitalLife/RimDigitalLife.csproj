@@ -135,6 +135,7 @@
     <Compile Include="Source\Storage\Window_XDriveManager.cs" />
     <Compile Include="Source\Storage\Comp_XDriveBreathGlow.cs" />
     <Compile Include="Source\Storage\Patch_XDriveHideStored.cs" />
+    <Compile Include="Source\Storage\Patch_XDriveStorage.cs" />
     <Compile Include="Source\LOHAS\Building_LOHASMedPod.cs" />    <Compile Include="Source\LOHAS\Comp_LOHASMedPodSettings.cs" />
     <Compile Include="Source\LOHAS\Comp_LOHASRotatingGlow.cs" />
     <Compile Include="Source\LOHAS\Comp_LOHASTreatmentRestrictions.cs" />

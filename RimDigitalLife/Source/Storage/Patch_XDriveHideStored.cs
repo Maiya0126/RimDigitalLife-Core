@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
+using System.Reflection.Emit;
 using HarmonyLib;
 using RimWorld;
 using UnityEngine;
@@ -33,6 +35,27 @@ namespace RimDigitalLife
             harmony.Patch(
                 AccessTools.Method(typeof(Selector), "SelectableObjectsUnderMouse"),
                 postfix: new HarmonyMethod(typeof(Patch_XDriveHideStored), nameof(SelectableUnderMousePostfix)));
+            MethodInfo thingOverlays = AccessTools.Method(typeof(ThingOverlays), "ThingOverlaysOnGUI");
+            if (thingOverlays != null)
+            {
+                harmony.Patch(
+                    thingOverlays,
+                    transpiler: new HarmonyMethod(typeof(Patch_XDriveHideStored), nameof(ThingOverlaysTranspiler)));
+            }
+            MethodInfo mouseoverReadout = AccessTools.Method(typeof(MouseoverReadout), "MouseoverReadoutOnGUI");
+            if (mouseoverReadout != null)
+            {
+                harmony.Patch(
+                    mouseoverReadout,
+                    transpiler: new HarmonyMethod(typeof(Patch_XDriveHideStored), nameof(MouseoverReadoutTranspiler)));
+            }
+            MethodInfo itemCenterAt = AccessTools.Method(typeof(GenThing), "ItemCenterAt", new[] { typeof(Thing) });
+            if (itemCenterAt != null)
+            {
+                harmony.Patch(
+                    itemCenterAt,
+                    prefix: new HarmonyMethod(typeof(Patch_XDriveHideStored), nameof(ItemCenterAtPrefix)));
+            }
         }
 
         public static bool IsStoredInVault(Thing t)
@@ -73,6 +96,88 @@ namespace RimDigitalLife
                 return;
             }
             __result = __result.Where(o => !(o is Thing t) || !IsStoredInVault(t)).ToList();
+        }
+
+        public static IEnumerable<CodeInstruction> ThingOverlaysTranspiler(IEnumerable<CodeInstruction> instructions)
+        {
+            List<CodeInstruction> list = instructions.ToList();
+            MethodInfo drawGUIOverlay = AccessTools.Method(typeof(Thing), nameof(Thing.DrawGUIOverlay));
+            MethodInfo replacement = AccessTools.Method(typeof(Patch_XDriveHideStored), nameof(DrawThingOverlayIfVisible));
+            if (drawGUIOverlay == null || replacement == null)
+            {
+                return list;
+            }
+            for (int i = 0; i < list.Count; i++)
+            {
+                CodeInstruction ci = list[i];
+                if ((ci.opcode == OpCodes.Call || ci.opcode == OpCodes.Callvirt)
+                    && ci.operand is MethodInfo mi && SameMethod(mi, drawGUIOverlay))
+                {
+                    ci.opcode = OpCodes.Call;
+                    ci.operand = replacement;
+                }
+            }
+            return list;
+        }
+
+        public static void DrawThingOverlayIfVisible(Thing t)
+        {
+            if (!IsStoredInVault(t))
+            {
+                t.DrawGUIOverlay();
+            }
+        }
+
+        public static IEnumerable<CodeInstruction> MouseoverReadoutTranspiler(IEnumerable<CodeInstruction> instructions)
+        {
+            List<CodeInstruction> list = instructions.ToList();
+            MethodInfo getThingList = AccessTools.Method(
+                typeof(GridsUtility),
+                nameof(GridsUtility.GetThingList),
+                new[] { typeof(IntVec3), typeof(Map) });
+            MethodInfo replacement = AccessTools.Method(typeof(Patch_XDriveHideStored), nameof(VisibleThingList));
+            if (getThingList == null || replacement == null)
+            {
+                return list;
+            }
+            for (int i = 0; i < list.Count; i++)
+            {
+                CodeInstruction ci = list[i];
+                if ((ci.opcode == OpCodes.Call || ci.opcode == OpCodes.Callvirt)
+                    && ci.operand is MethodInfo mi && SameMethod(mi, getThingList))
+                {
+                    ci.opcode = OpCodes.Call;
+                    ci.operand = replacement;
+                }
+            }
+            return list;
+        }
+
+        private static bool SameMethod(MethodInfo a, MethodInfo b)
+        {
+            return a != null && b != null && (a == b || (a.MetadataToken == b.MetadataToken && a.Module == b.Module));
+        }
+
+        public static List<Thing> VisibleThingList(IntVec3 cell, Map map)
+        {
+            List<Thing> list = cell.GetThingList(map);
+            if (map == null || !(cell.GetEdifice(map) is Building_DigitalVault))
+            {
+                return list;
+            }
+            return list.FindAll(t => t == null || t.def == null || t.def.category != ThingCategory.Item);
+        }
+
+        public static bool ItemCenterAtPrefix(Thing thing, ref Vector3 __result)
+        {
+            if (!IsStoredInVault(thing))
+            {
+                return true;
+            }
+            Vector3 pos = thing.Position.ToVector3Shifted();
+            pos.y = thing.def.Altitude;
+            __result = pos;
+            return false;
         }
     }
 }
