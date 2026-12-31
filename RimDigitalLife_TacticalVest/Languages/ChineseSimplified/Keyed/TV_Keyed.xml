@@ -131,7 +131,7 @@
   <TV_Window_ShowAll>显示全部</TV_Window_ShowAll>
   <TV_Window_DisplayTip>一次隐藏或显示这件背心全部悬浮装备，不影响功能与属性。</TV_Window_DisplayTip>
   <TV_Window_Presets>配装预设</TV_Window_Presets>
-  <TV_Window_PresetsTip>保存、应用或删除该殖民者的配装方案，每个殖民者可保存三套。</TV_Window_PresetsTip>
+  <TV_Window_PresetsTip>保存、应用或删除配装方案，每个殖民者可保存三套个人方案，另有三套全殖民地共享的通用方案可供任何殖民者直接应用。</TV_Window_PresetsTip>
   <TV_Window_RepairEmpty>当前槽位没有可维修的装备。</TV_Window_RepairEmpty>
   <TV_Window_RepairNotNeeded>这件装备耐久已满，无需维修。</TV_Window_RepairNotNeeded>
   <TV_Window_RepairNoKit>背包里没有装备维修包，请前往战术整备台制作或取用。</TV_Window_RepairNoKit>
@@ -149,6 +149,11 @@
   <TV_PresetDeleted>已删除配装{0}。</TV_PresetDeleted>
   <TV_PresetApplied>已应用配装{0}。</TV_PresetApplied>
   <TV_PresetMissing>配装{0}缺少以下装备：{1}。</TV_PresetMissing>
+  <TV_GlobalPreset_Name>通用方案{0}</TV_GlobalPreset_Name>
+  <TV_GlobalPresetSaved>已保存{0}。</TV_GlobalPresetSaved>
+  <TV_GlobalPresetDeleted>已删除{0}。</TV_GlobalPresetDeleted>
+  <TV_GlobalPresetApplied>已应用{0}。</TV_GlobalPresetApplied>
+  <TV_GlobalPresetMissing>{0}缺少以下装备：{1}。</TV_GlobalPresetMissing>
   <TV_DurabilityLowWarning>{0}的{1}耐久仅剩{2}%，低于{3}%预警线。</TV_DurabilityLowWarning>
   <TV_DurabilityAutoRepaired>{0}自动使用维修包修复了{1}。</TV_DurabilityAutoRepaired>
   <TV_DurabilityNoKit>{0}的{1}耐久偏低，但背包里没有维修包，请前往战术整备台维修。</TV_DurabilityNoKit>

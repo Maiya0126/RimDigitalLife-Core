@@ -592,6 +592,34 @@ namespace RimDigitalLife.TacticalVest
                     }));
                 }
             }
+            for (int i = 0; i < GameComponent_TVGearPresets.MaxGlobalPresets; i++)
+            {
+                int presetIndex = i;
+                string name = "TV_GlobalPreset_Name".Translate(presetIndex + 1);
+                GearPreset preset = presets.GetGlobalPreset(presetIndex);
+                if (preset != null)
+                {
+                    options.Add(new FloatMenuOption("TV_Preset_Apply".Translate(name), delegate
+                    {
+                        presets.ApplyGlobalPreset(pawn, comp, presetIndex);
+                    }));
+                    options.Add(new FloatMenuOption("TV_Preset_Overwrite".Translate(name), delegate
+                    {
+                        presets.SaveGlobalPreset(pawn, comp, presetIndex);
+                    }));
+                    options.Add(new FloatMenuOption("TV_Preset_Delete".Translate(name), delegate
+                    {
+                        presets.DeleteGlobalPreset(presetIndex);
+                    }));
+                }
+                else
+                {
+                    options.Add(new FloatMenuOption("TV_Preset_Save".Translate(name), delegate
+                    {
+                        presets.SaveGlobalPreset(pawn, comp, presetIndex);
+                    }));
+                }
+            }
             Find.WindowStack.Add(new FloatMenu(options));
         }
 

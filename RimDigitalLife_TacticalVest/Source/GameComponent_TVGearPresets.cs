@@ -43,12 +43,14 @@ namespace RimDigitalLife.TacticalVest
         }
     }
 
-    /// <summary>每个殖民者最多保存三套悬浮装备配装方案，随游戏存档保存。</summary>
+    /// <summary>每个殖民者最多保存三套个人悬浮装备配装方案，另有最多三套全殖民地共享的通用方案，随游戏存档保存。</summary>
     public class GameComponent_TVGearPresets : GameComponent
     {
         public const int MaxPresets = 3;
+        public const int MaxGlobalPresets = 3;
 
         public List<PawnGearPresetRecord> records = new List<PawnGearPresetRecord>();
+        public List<GearPreset> globalPresets = new List<GearPreset>();
 
         public GameComponent_TVGearPresets(Game game)
         {
@@ -68,12 +70,15 @@ namespace RimDigitalLife.TacticalVest
             base.ExposeData();
             Scribe_Collections.Look(ref records, "TV_pawnGearPresets", LookMode.Deep);
             if (records == null) records = new List<PawnGearPresetRecord>();
+            Scribe_Collections.Look(ref globalPresets, "TV_globalGearPresets", LookMode.Deep);
+            if (globalPresets == null) globalPresets = new List<GearPreset>();
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 for (int i = records.Count - 1; i >= 0; i--)
                 {
                     if (records[i] == null) records.RemoveAt(i);
                 }
+                while (globalPresets.Count < MaxGlobalPresets) globalPresets.Add(null);
             }
         }
 
@@ -98,13 +103,16 @@ namespace RimDigitalLife.TacticalVest
             return record.presets[index];
         }
 
-        public void SaveCurrent(Pawn pawn, HediffComp_GearSlots comp, int index)
+        public GearPreset GetGlobalPreset(int index)
         {
-            if (pawn == null || comp == null || index < 0 || index >= MaxPresets) return;
-            comp.EnsureSlots();
-            PawnGearPresetRecord record = GetRecord(pawn.thingIDNumber, true);
-            while (record.presets.Count < MaxPresets) record.presets.Add(null);
+            if (index < 0 || index >= MaxGlobalPresets) return null;
+            while (globalPresets.Count <= index) globalPresets.Add(null);
+            return globalPresets[index];
+        }
 
+        private static GearPreset BuildPreset(HediffComp_GearSlots comp)
+        {
+            comp.EnsureSlots();
             GearPreset preset = new GearPreset();
             for (int i = 0; i < comp.slots.Count; i++)
             {
@@ -123,7 +131,15 @@ namespace RimDigitalLife.TacticalVest
                 }
                 preset.slots.Add(ps);
             }
-            record.presets[index] = preset;
+            return preset;
+        }
+
+        public void SaveCurrent(Pawn pawn, HediffComp_GearSlots comp, int index)
+        {
+            if (pawn == null || comp == null || index < 0 || index >= MaxPresets) return;
+            PawnGearPresetRecord record = GetRecord(pawn.thingIDNumber, true);
+            while (record.presets.Count < MaxPresets) record.presets.Add(null);
+            record.presets[index] = BuildPreset(comp);
             Messages.Message("TV_PresetSaved".Translate(index + 1), MessageTypeDefOf.NeutralEvent, false);
         }
 
@@ -141,6 +157,35 @@ namespace RimDigitalLife.TacticalVest
             if (pawn == null || comp == null) return;
             GearPreset preset = GetPreset(pawn, index);
             if (preset == null) return;
+            ApplyPresetCore(pawn, comp, preset, index, "TV_PresetApplied", "TV_PresetMissing");
+        }
+
+        public void SaveGlobalPreset(Pawn pawn, HediffComp_GearSlots comp, int index)
+        {
+            if (pawn == null || comp == null || index < 0 || index >= MaxGlobalPresets) return;
+            while (globalPresets.Count < MaxGlobalPresets) globalPresets.Add(null);
+            globalPresets[index] = BuildPreset(comp);
+            Messages.Message("TV_GlobalPresetSaved".Translate(index + 1), MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        public void DeleteGlobalPreset(int index)
+        {
+            if (index < 0 || index >= MaxGlobalPresets) return;
+            while (globalPresets.Count <= index) globalPresets.Add(null);
+            globalPresets[index] = null;
+            Messages.Message("TV_GlobalPresetDeleted".Translate(index + 1), MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        public void ApplyGlobalPreset(Pawn pawn, HediffComp_GearSlots comp, int index)
+        {
+            if (pawn == null || comp == null) return;
+            GearPreset preset = GetGlobalPreset(index);
+            if (preset == null) return;
+            ApplyPresetCore(pawn, comp, preset, index, "TV_GlobalPresetApplied", "TV_GlobalPresetMissing");
+        }
+
+        private static void ApplyPresetCore(Pawn pawn, HediffComp_GearSlots comp, GearPreset preset, int index, string appliedKey, string missingKey)
+        {
             comp.EnsureSlots();
             List<string> missing = new List<string>();
             int count = Mathf.Min(preset.slots.Count, comp.slots.Count);
@@ -170,11 +215,11 @@ namespace RimDigitalLife.TacticalVest
             }
             if (missing.Count == 0)
             {
-                Messages.Message("TV_PresetApplied".Translate(index + 1), MessageTypeDefOf.PositiveEvent, false);
+                Messages.Message(appliedKey.Translate(index + 1), MessageTypeDefOf.PositiveEvent, false);
             }
             else
             {
-                Messages.Message("TV_PresetMissing".Translate(index + 1, string.Join(", ", missing.ToArray())), MessageTypeDefOf.CautionInput, false);
+                Messages.Message(missingKey.Translate(index + 1, string.Join(", ", missing.ToArray())), MessageTypeDefOf.CautionInput, false);
             }
         }
     }

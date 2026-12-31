@@ -131,7 +131,7 @@
   <TV_Window_ShowAll>Show all</TV_Window_ShowAll>
   <TV_Window_DisplayTip>Hide or show all floating gear on this vest at once. Function and stats are unchanged.</TV_Window_DisplayTip>
   <TV_Window_Presets>Presets</TV_Window_Presets>
-  <TV_Window_PresetsTip>Save, apply or delete loadout presets for this colonist. Each colonist can keep three presets.</TV_Window_PresetsTip>
+  <TV_Window_PresetsTip>Save, apply or delete loadouts. Each colonist can keep three personal presets, and three shared presets are available to every colonist on the map.</TV_Window_PresetsTip>
   <TV_Window_RepairEmpty>There is no repairable gear in this slot.</TV_Window_RepairEmpty>
   <TV_Window_RepairNotNeeded>This gear is already at full durability.</TV_Window_RepairNotNeeded>
   <TV_Window_RepairNoKit>No gear repair kit in inventory. Craft or take one at a tactical gear bench.</TV_Window_RepairNoKit>
@@ -149,6 +149,11 @@
   <TV_PresetDeleted>Deleted loadout {0}.</TV_PresetDeleted>
   <TV_PresetApplied>Applied loadout {0}.</TV_PresetApplied>
   <TV_PresetMissing>Loadout {0} is missing: {1}.</TV_PresetMissing>
+  <TV_GlobalPreset_Name>Shared Loadout {0}</TV_GlobalPreset_Name>
+  <TV_GlobalPresetSaved>Saved {0}.</TV_GlobalPresetSaved>
+  <TV_GlobalPresetDeleted>Deleted {0}.</TV_GlobalPresetDeleted>
+  <TV_GlobalPresetApplied>Applied {0}.</TV_GlobalPresetApplied>
+  <TV_GlobalPresetMissing>{0} is missing: {1}.</TV_GlobalPresetMissing>
   <TV_DurabilityLowWarning>{0}'s {1} durability is {2}%, below the {3}% warning threshold.</TV_DurabilityLowWarning>
   <TV_DurabilityAutoRepaired>{0} automatically used a repair kit to repair {1}.</TV_DurabilityAutoRepaired>
   <TV_DurabilityNoKit>{0}'s {1} durability is low, but there is no repair kit in inventory. Visit a tactical gear bench.</TV_DurabilityNoKit>
