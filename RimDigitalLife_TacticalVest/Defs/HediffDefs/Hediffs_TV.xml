@@ -135,11 +135,7 @@
     <everCurableByItem>false</everCurableByItem>
     <tendable>false</tendable>
     <stages>
-      <li>
-        <statOffsets>
-          <MoveSpeed>1.8</MoveSpeed>
-        </statOffsets>
-      </li>
+      <li />
     </stages>
     <modExtensions>
       <li Class="RimDigitalLife.TacticalVest.TVGearItemExtension">

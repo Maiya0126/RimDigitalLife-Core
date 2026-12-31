@@ -35,6 +35,10 @@ namespace RimDigitalLife.TacticalVest
         public const float MaxFlightCooldown = 10f;
         public const float DefaultFlightCooldown = 1.5f;
 
+        public const float MinFlightMoveSpeed = 0f;
+        public const float MaxFlightMoveSpeed = 5f;
+        public const float DefaultFlightMoveSpeed = 1.8f;
+
         public const float MinFlightDurabilityCost = 10f;
         public const float MaxFlightDurabilityCost = 200f;
         public const float DefaultFlightDurabilityCost = 60f;
@@ -63,6 +67,7 @@ namespace RimDigitalLife.TacticalVest
         public float funnelRange = DefaultFunnelRange;
         public float funnelCooldownSeconds = DefaultFunnelCooldown;
         public float funnelDurabilityCost = DefaultFunnelDurabilityCost;
+        public float flightMoveSpeed = DefaultFlightMoveSpeed;
         public float flightRange = DefaultFlightRange;
         public float flightCooldownSeconds = DefaultFlightCooldown;
         public float flightDurabilityCost = DefaultFlightDurabilityCost;
@@ -115,6 +120,15 @@ namespace RimDigitalLife.TacticalVest
             {
                 float value = Loaded != null ? Loaded.funnelDurabilityCost : DefaultFunnelDurabilityCost;
                 return Mathf.Clamp(value, MinFunnelDurabilityCost, MaxFunnelDurabilityCost);
+            }
+        }
+
+        public static float FlightMoveSpeed
+        {
+            get
+            {
+                float value = Loaded != null ? Loaded.flightMoveSpeed : DefaultFlightMoveSpeed;
+                return Mathf.Clamp(value, MinFlightMoveSpeed, MaxFlightMoveSpeed);
             }
         }
 
@@ -202,6 +216,7 @@ namespace RimDigitalLife.TacticalVest
             Scribe_Values.Look(ref funnelRange, "TV_funnelRange", DefaultFunnelRange);
             Scribe_Values.Look(ref funnelCooldownSeconds, "TV_funnelCooldownSeconds", DefaultFunnelCooldown);
             Scribe_Values.Look(ref funnelDurabilityCost, "TV_funnelDurabilityCost", DefaultFunnelDurabilityCost);
+            Scribe_Values.Look(ref flightMoveSpeed, "TV_flightMoveSpeed", DefaultFlightMoveSpeed);
             Scribe_Values.Look(ref flightRange, "TV_flightRange", DefaultFlightRange);
             Scribe_Values.Look(ref flightCooldownSeconds, "TV_flightCooldownSeconds", DefaultFlightCooldown);
             Scribe_Values.Look(ref flightDurabilityCost, "TV_flightDurabilityCost", DefaultFlightDurabilityCost);
@@ -230,6 +245,7 @@ namespace RimDigitalLife.TacticalVest
             funnelRange = Mathf.Clamp(funnelRange, MinFunnelRange, MaxFunnelRange);
             funnelCooldownSeconds = Mathf.Clamp(funnelCooldownSeconds, MinFunnelCooldown, MaxFunnelCooldown);
             funnelDurabilityCost = Mathf.Clamp(funnelDurabilityCost, MinFunnelDurabilityCost, MaxFunnelDurabilityCost);
+            flightMoveSpeed = Mathf.Clamp(flightMoveSpeed, MinFlightMoveSpeed, MaxFlightMoveSpeed);
             flightRange = Mathf.Clamp(flightRange, MinFlightRange, MaxFlightRange);
             flightCooldownSeconds = Mathf.Clamp(flightCooldownSeconds, MinFlightCooldown, MaxFlightCooldown);
             flightDurabilityCost = Mathf.Clamp(flightDurabilityCost, MinFlightDurabilityCost, MaxFlightDurabilityCost);
@@ -248,6 +264,7 @@ namespace RimDigitalLife.TacticalVest
             funnelRange = DefaultFunnelRange;
             funnelCooldownSeconds = DefaultFunnelCooldown;
             funnelDurabilityCost = DefaultFunnelDurabilityCost;
+            flightMoveSpeed = DefaultFlightMoveSpeed;
             flightRange = DefaultFlightRange;
             flightCooldownSeconds = DefaultFlightCooldown;
             flightDurabilityCost = DefaultFlightDurabilityCost;
@@ -256,7 +273,7 @@ namespace RimDigitalLife.TacticalVest
             auxEffectMultiplier = DefaultAuxMultiplier;
         }
 
-        /// <summary>设置变更后清理缓存，让已穿戴货箱的小人立刻按新数值计算负重。</summary>
+        /// <summary>设置变更后清理缓存，让已穿戴货箱或推进单元的小人立刻按新数值计算负重与移速。</summary>
         public static void RefreshCarryCache()
         {
             if (Find.Maps == null) return;
@@ -270,6 +287,7 @@ namespace RimDigitalLife.TacticalVest
                     Pawn pawn = pawns[i];
                     if (pawn == null) continue;
                     StatDefOf.CarryingCapacity.Worker.ClearCacheForThing(pawn);
+                    StatDefOf.MoveSpeed.Worker.ClearCacheForThing(pawn);
                 }
             }
         }

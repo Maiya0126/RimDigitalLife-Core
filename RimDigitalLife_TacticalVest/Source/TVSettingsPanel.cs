@@ -69,6 +69,7 @@ namespace RimDigitalLife.TacticalVest
         private readonly GroupDef[] leftGroups;
         private readonly GroupDef[] rightGroups;
         private readonly SliderDef carryDef;
+        private readonly SliderDef flightMoveSpeed;
         private readonly SliderDef durabilityThresholdDef;
         private Vector2 rightScroll;
         private Texture2D vestTex;
@@ -149,6 +150,20 @@ namespace RimDigitalLife.TacticalVest
                 Accent = Orange,
                 Get = s => s.funnelDurabilityCost,
                 Set = (s, v) => s.funnelDurabilityCost = v
+            };
+            flightMoveSpeed = new SliderDef
+            {
+                Key = "flightMoveSpeed",
+                LabelKey = "TV_Settings_FlightMoveSpeed",
+                DescKey = "TV_Settings_FlightMoveSpeedDesc",
+                UnitKey = "TV_Settings_Unit_Speed",
+                Min = TacticalVestSettings.MinFlightMoveSpeed,
+                Max = TacticalVestSettings.MaxFlightMoveSpeed,
+                Step = 0.1f,
+                Default = TacticalVestSettings.DefaultFlightMoveSpeed,
+                Accent = Cyan,
+                Get = s => s.flightMoveSpeed,
+                Set = (s, v) => s.flightMoveSpeed = v
             };
             SliderDef flightRange = new SliderDef
             {
@@ -295,7 +310,7 @@ namespace RimDigitalLife.TacticalVest
                 {
                     TitleKey = "TV_Settings_Group_Flight",
                     Accent = Cyan,
-                    Items = new SliderDef[] { flightRange, flightCooldown, flightDurability }
+                    Items = new SliderDef[] { flightMoveSpeed, flightRange, flightCooldown, flightDurability }
                 },
                 new GroupDef
                 {
@@ -686,7 +701,7 @@ namespace RimDigitalLife.TacticalVest
             float v = Snap(def, newValue);
             if (Mathf.Approximately(old, v)) return;
             def.Set(settings, v);
-            if (def == carryDef) TacticalVestSettings.RefreshCarryCache();
+            if (def == carryDef || def == flightMoveSpeed) TacticalVestSettings.RefreshCarryCache();
             mod.WriteSettings();
             savedFlashUntil = Time.realtimeSinceStartup + 1.6f;
         }

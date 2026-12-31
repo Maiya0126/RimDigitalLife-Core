@@ -79,7 +79,9 @@
   <TV_Settings_FunnelCooldownDesc>Cooldown between cannon sorties.</TV_Settings_FunnelCooldownDesc>
   <TV_Settings_FunnelDurability>Durability per sortie</TV_Settings_FunnelDurability>
   <TV_Settings_FunnelDurabilityDesc>Durability consumed each time all three petals are launched.</TV_Settings_FunnelDurabilityDesc>
-  <TV_Settings_FlightRange>Jump range</TV_Settings_FlightRange>
+  <TV_Settings_FlightMoveSpeed>Move speed bonus</TV_Settings_FlightMoveSpeed>
+<TV_Settings_FlightMoveSpeedDesc>Extra movement speed while wearing the thruster unit.</TV_Settings_FlightMoveSpeedDesc>
+<TV_Settings_FlightRange>Jump range</TV_Settings_FlightRange>
   <TV_Settings_FlightRangeDesc>Maximum distance of the jump target.</TV_Settings_FlightRangeDesc>
   <TV_Settings_FlightCooldown>Jump cooldown</TV_Settings_FlightCooldown>
   <TV_Settings_FlightCooldownDesc>Minimum interval between jumps.</TV_Settings_FlightCooldownDesc>
@@ -91,7 +93,8 @@
   <TV_Settings_EMPDamageDesc>Extra EMP damage dealt to mechanoids on melee hit.</TV_Settings_EMPDamageDesc>
   <TV_Settings_AuxMultiplier>Support multiplier</TV_Settings_AuxMultiplier>
   <TV_Settings_AuxMultiplierDesc>Multiplier for handheld joy, need upkeep and suppression speed. Fixed research, farming and crafting bonuses are not affected.</TV_Settings_AuxMultiplierDesc>
-  <TV_Settings_Unit_Points>pts</TV_Settings_Unit_Points>
+  <TV_Settings_Unit_Speed>tiles/s</TV_Settings_Unit_Speed>
+<TV_Settings_Unit_Points>pts</TV_Settings_Unit_Points>
   <TV_Settings_Unit_Tiles>tiles</TV_Settings_Unit_Tiles>
   <TV_Settings_Unit_Seconds>s</TV_Settings_Unit_Seconds>
   <TV_Settings_Unit_Multiplier>x</TV_Settings_Unit_Multiplier>

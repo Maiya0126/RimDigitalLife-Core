@@ -79,7 +79,9 @@
   <TV_Settings_FunnelCooldownDesc>两次悬浮炮出击之间的冷却时间。</TV_Settings_FunnelCooldownDesc>
   <TV_Settings_FunnelDurability>每次出击耐久</TV_Settings_FunnelDurability>
   <TV_Settings_FunnelDurabilityDesc>每次放出三瓣悬浮炮消耗的耐久。</TV_Settings_FunnelDurabilityDesc>
-  <TV_Settings_FlightRange>跳跃距离</TV_Settings_FlightRange>
+  <TV_Settings_FlightMoveSpeed>移速加成</TV_Settings_FlightMoveSpeed>
+<TV_Settings_FlightMoveSpeedDesc>穿戴悬浮推进单元时增加的移动速度。</TV_Settings_FlightMoveSpeedDesc>
+<TV_Settings_FlightRange>跳跃距离</TV_Settings_FlightRange>
   <TV_Settings_FlightRangeDesc>悬浮跳跃可选择的最远落点距离。</TV_Settings_FlightRangeDesc>
   <TV_Settings_FlightCooldown>跳跃冷却</TV_Settings_FlightCooldown>
   <TV_Settings_FlightCooldownDesc>两次悬浮跳跃之间的最短间隔。</TV_Settings_FlightCooldownDesc>
@@ -91,7 +93,8 @@
   <TV_Settings_EMPDamageDesc>近战命中机械族时造成的额外 EMP 伤害。</TV_Settings_EMPDamageDesc>
   <TV_Settings_AuxMultiplier>辅助效果倍率</TV_Settings_AuxMultiplier>
   <TV_Settings_AuxMultiplierDesc>调整掌机娱乐、需求维持与压制速度的倍率，不影响研究、种植、制作等固定加成。</TV_Settings_AuxMultiplierDesc>
-  <TV_Settings_Unit_Points>点</TV_Settings_Unit_Points>
+  <TV_Settings_Unit_Speed>格/秒</TV_Settings_Unit_Speed>
+<TV_Settings_Unit_Points>点</TV_Settings_Unit_Points>
   <TV_Settings_Unit_Tiles>格</TV_Settings_Unit_Tiles>
   <TV_Settings_Unit_Seconds>秒</TV_Settings_Unit_Seconds>
   <TV_Settings_Unit_Multiplier>倍</TV_Settings_Unit_Multiplier>
