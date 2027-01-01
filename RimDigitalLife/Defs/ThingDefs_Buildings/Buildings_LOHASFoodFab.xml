@@ -171,7 +171,6 @@
 		<defaultPlacingRot>North</defaultPlacingRot>
 		<selectable>true</selectable>
 		<hasInteractionCell>true</hasInteractionCell>
-		<interactionCellOffset>(0,0,-1)</interactionCellOffset>
 		<tickerType>Normal</tickerType>
 		<drawerType>MapMeshAndRealTime</drawerType>
 		<terrainAffordanceNeeded IsNull="True" />
