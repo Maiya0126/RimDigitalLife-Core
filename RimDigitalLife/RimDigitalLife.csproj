@@ -30,6 +30,8 @@
     <RefTextRendering Condition=" '$(GameVer)' != '16' ">..\..\..\Games\steamapps\common\RimWorld\UnityStubs.dll</RefTextRendering>
     <RefUIModule Condition=" '$(GameVer)' == '16' ">..\_refs16\UnityEngine.UI.dll</RefUIModule>
     <RefUIModule Condition=" '$(GameVer)' != '16' ">..\..\..\Games\steamapps\common\RimWorld\UnityStubs.dll</RefUIModule>
+    <RefUnityWebRequest Condition=" '$(GameVer)' == '16' ">..\_refs16\UnityEngine.UnityWebRequestModule.dll</RefUnityWebRequest>
+    <RefUnityWebRequest Condition=" '$(GameVer)' != '16' ">..\..\..\Games\steamapps\common\RimWorld\UnityStubs.dll</RefUnityWebRequest>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -97,6 +99,10 @@
     <Reference Include="UnityEngine.UI">
       <HintPath>$(RefUIModule)</HintPath>
     </Reference>
+    <Reference Include="UnityEngine.UnityWebRequestModule">
+      <HintPath>$(RefUnityWebRequest)</HintPath>
+      <Private>False</Private>
+    </Reference>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -119,6 +125,7 @@
     <Compile Include="Source\Workers\InteractionWorker_PhoneCall.cs" />
     <Compile Include="Source\Workers\InteractionWorker_SmartAssistant.cs" />
     <Compile Include="Source\Reminder\RealTimeReminder.cs" />
+    <Compile Include="Source\FestivalRedPacket.cs" />
     <Compile Include="Source\Reminder\ReminderDialog.cs" />
     <Compile Include="Source\Harmony\Patch_UIRootUpdate.cs" />
     <Compile Include="Source\Harmony\Patch_BionicCompatibility.cs" />
@@ -200,6 +207,8 @@
     <Content Include="Languages\English\Keyed\LOHASFoodFab_Keys.xml" />
     <Content Include="Languages\ChineseSimplified\Keyed\LOHASBabyHub_Keys.xml" />
     <Content Include="Languages\English\Keyed\LOHASBabyHub_Keys.xml" />
+    <Content Include="Languages\ChineseSimplified\Keyed\FestivalRedPacket_Keys.xml" />
+    <Content Include="Languages\English\Keyed\FestivalRedPacket_Keys.xml" />
     <Content Include="Languages\ChineseSimplified\DefInjected\ThingDef\LOHASMedPods.xml" />
     <Content Include="Languages\English\DefInjected\ThingDef\LOHASMedPods.xml" />
     <Content Include="Languages\ChineseSimplified\DefInjected\ThingDef\LOHASFoodFab.xml" />

@@ -101,6 +101,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Source\FestivalRedPacket.cs" />
     <Compile Include="Source\Data\GameComponent_RimPay.cs" />
     <Compile Include="Source\UI\Window_TreasuryTerminal.cs" />
     <Compile Include="Source\RimPayHarmony.cs" />
