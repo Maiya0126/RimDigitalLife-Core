@@ -155,7 +155,7 @@ namespace RimDigitalLife
         {
             if (RimDigitalMod.settings.reminderUseDialog)
             {
-                Find.WindowStack.Add(new ReminderDialog(title, message, pauseGame));
+                Find.WindowStack.Add(new ReminderDialog(title, message, pauseGame, RimDigitalMod.settings.reminderAutoClose));
             }
             else
             {

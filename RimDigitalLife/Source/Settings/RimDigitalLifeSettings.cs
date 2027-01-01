@@ -42,6 +42,7 @@ namespace RimDigitalLife
         
         public bool reminderUseDialog = true;          // 使用对话框提醒 (否则用消息条)
         public bool reminderPauseGame = false;         // 提醒时暂停游戏
+        public bool reminderAutoClose = true;          // 对话框提醒在10秒后自动关闭
 
         // === 保存与读取 ===
         public override void ExposeData()
@@ -76,6 +77,7 @@ namespace RimDigitalLife
             Scribe_Values.Look(ref lateNightReminderIntervalMinutes, "lateNightReminderIntervalMinutes", 60f);
             Scribe_Values.Look(ref reminderUseDialog, "reminderUseDialog", true);
             Scribe_Values.Look(ref reminderPauseGame, "reminderPauseGame", false);
+            Scribe_Values.Look(ref reminderAutoClose, "reminderAutoClose", true);
 
             base.ExposeData();
         }

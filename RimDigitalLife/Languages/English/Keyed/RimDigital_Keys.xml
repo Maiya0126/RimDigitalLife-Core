@@ -71,6 +71,8 @@
 	<RDL_Settings_UseDialogDesc>Show reminders in a popup dialog (more noticeable). Uncheck to use the message sidebar instead.</RDL_Settings_UseDialogDesc>
 	<RDL_Settings_PauseGame>Pause game on reminder</RDL_Settings_PauseGame>
 	<RDL_Settings_PauseGameDesc>Automatically pause the game when a reminder pops up.</RDL_Settings_PauseGameDesc>
+	<RDL_Settings_AutoClose>Auto-close with countdown</RDL_Settings_AutoClose>
+	<RDL_Settings_AutoCloseDesc>Dialog reminders close automatically after 10 seconds. Uncheck to require manual closing.</RDL_Settings_AutoCloseDesc>
 	<RDL_Settings_PlayTime>Session play time: {0}</RDL_Settings_PlayTime>
 	<RDL_Time_HM>{0}h {1}m</RDL_Time_HM>
 	<RDL_Settings_TestReminder>Test Reminder</RDL_Settings_TestReminder>
@@ -87,6 +89,7 @@
 	<RDL_Reminder_LateNight_Message>It's already {0} - pretty late!\nTake care of yourself and get some rest. The colony will still be here tomorrow!</RDL_Reminder_LateNight_Message>
 
 	<RDL_Reminder_OK>Got it</RDL_Reminder_OK>
+	<RDL_Reminder_AutoClose>Auto-closes in {0}s</RDL_Reminder_AutoClose>
 
 	<RDL_Reminder_Footer>This reminder is brought to you by Uncle @MaiyaMaiya's Rim Digital Life mod. You can adjust the interval and toggle this feature in Mod Settings. Apologies for any inconvenience.</RDL_Reminder_Footer>
 </LanguageData>

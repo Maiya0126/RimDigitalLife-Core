@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using Verse;
 
@@ -5,20 +6,53 @@ namespace RimDigitalLife
 {
     public class ReminderDialog : Window
     {
+        private const float AutoCloseSeconds = 10f;
+        private const float ScreenMargin = 16f;
+        private const float TopOffset = 110f;
+
         private string title;
         private string message;
-        
-        public override Vector2 InitialSize => new Vector2(440f, 260f);
-        
-        public ReminderDialog(string title, string message, bool pauseGame)
+        private bool autoClose;
+        private DateTime autoCloseDeadlineUtc;
+
+        public override Vector2 InitialSize => new Vector2(440f, autoClose ? 292f : 260f);
+
+        public ReminderDialog(string title, string message, bool pauseGame, bool autoClose)
         {
             this.title = title;
             this.message = message;
+            this.autoClose = autoClose;
             this.forcePause = pauseGame;
             this.closeOnCancel = true;
             this.closeOnAccept = true;
             this.doCloseX = true;
             this.absorbInputAroundWindow = true;
+        }
+
+        protected override void SetInitialSizeAndPosition()
+        {
+            Vector2 size = InitialSize;
+            float x = Mathf.Max(0f, UI.screenWidth - size.x - ScreenMargin);
+            float y = Mathf.Min(TopOffset, Mathf.Max(0f, UI.screenHeight - size.y - ScreenMargin));
+            windowRect = new Rect(x, y, size.x, size.y).Rounded();
+        }
+
+        public override void PostOpen()
+        {
+            base.PostOpen();
+            if (autoClose)
+            {
+                autoCloseDeadlineUtc = DateTime.UtcNow.AddSeconds(AutoCloseSeconds);
+            }
+        }
+
+        public override void WindowUpdate()
+        {
+            base.WindowUpdate();
+            if (autoClose && DateTime.UtcNow >= autoCloseDeadlineUtc)
+            {
+                Close();
+            }
         }
 
         public override void DoWindowContents(Rect inRect)
@@ -51,6 +85,18 @@ namespace RimDigitalLife
             float buttonHeight = 40f;
             float buttonX = (inRect.width - buttonWidth) / 2f;
             float buttonY = inRect.height - buttonHeight - 12f;
+
+            if (autoClose)
+            {
+                int secondsLeft = Mathf.Max(0, Mathf.CeilToInt((float)(autoCloseDeadlineUtc - DateTime.UtcNow).TotalSeconds));
+                Color oldColor = GUI.color;
+                GUI.color = new Color(1f, 1f, 1f, 0.75f);
+                Text.Font = GameFont.Tiny;
+                Text.Anchor = TextAnchor.MiddleCenter;
+                Widgets.Label(new Rect(0f, buttonY - 24f, inRect.width, 20f), "RDL_Reminder_AutoClose".Translate(secondsLeft));
+                GUI.color = oldColor;
+            }
+
             if (Widgets.ButtonText(new Rect(buttonX, buttonY, buttonWidth, buttonHeight), "RDL_Reminder_OK".Translate()))
             {
                 Close();

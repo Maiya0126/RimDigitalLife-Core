@@ -71,6 +71,8 @@
 	<RDL_Settings_UseDialogDesc>使用弹窗对话框显示提醒（更醒目）。取消则使用右侧消息条。</RDL_Settings_UseDialogDesc>
 	<RDL_Settings_PauseGame>提醒时暂停游戏</RDL_Settings_PauseGame>
 	<RDL_Settings_PauseGameDesc>弹出提醒时自动暂停游戏。</RDL_Settings_PauseGameDesc>
+	<RDL_Settings_AutoClose>倒计时自动关闭</RDL_Settings_AutoClose>
+	<RDL_Settings_AutoCloseDesc>对话框提醒会在10秒后自动关闭；取消后需手动关闭。</RDL_Settings_AutoCloseDesc>
 	<RDL_Settings_PlayTime>本次游戏已运行: {0}</RDL_Settings_PlayTime>
 	<RDL_Time_HM>{0}小时{1}分钟</RDL_Time_HM>
 	<RDL_Settings_TestReminder>测试提示功能 (Test Reminder)</RDL_Settings_TestReminder>
@@ -87,6 +89,7 @@
 	<RDL_Reminder_LateNight_Message>现在已经 {0} 了，夜深了。\n注意身体，早点休息吧！明天还要继续建设殖民地呢。</RDL_Reminder_LateNight_Message>
 	
 	<RDL_Reminder_OK>知道了</RDL_Reminder_OK>
+	<RDL_Reminder_AutoClose>将在{0}秒后自动关闭</RDL_Reminder_AutoClose>
 
 	<RDL_Reminder_Footer>该提示由 @麦丫Maiya 大叔的《边缘数码生活》模组提醒，可在 Mod 设置里调整时间间隔与开关本功能。如体验不佳，向你道歉。</RDL_Reminder_Footer>
 </LanguageData>

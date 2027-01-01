@@ -149,6 +149,8 @@ namespace RimDigitalLife
                 "RDL_Settings_UseDialogDesc".Translate());
             listing.CheckboxLabeled("RDL_Settings_PauseGame".Translate(), ref settings.reminderPauseGame,
                 "RDL_Settings_PauseGameDesc".Translate());
+            listing.CheckboxLabeled("RDL_Settings_AutoClose".Translate(), ref settings.reminderAutoClose,
+                "RDL_Settings_AutoCloseDesc".Translate());
             listing.Label("<i>" + "RDL_Settings_PlayTime".Translate(RealTimeReminder.GetPlayTimeFormatted()) + "</i>");
 
             // 测试提示功能按钮（立即弹出一个提醒窗口预览效果，不用等间隔）
@@ -158,7 +160,8 @@ namespace RimDigitalLife
                 Find.WindowStack.Add(new ReminderDialog(
                     "RDL_Reminder_Water_Title".Translate(),
                     "RDL_Reminder_Water_Message".Translate(),
-                    settings.reminderPauseGame));
+                    settings.reminderPauseGame,
+                    settings.reminderAutoClose));
             }
             listing.Gap(4f);
 
