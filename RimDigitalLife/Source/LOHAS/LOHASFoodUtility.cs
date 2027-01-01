@@ -164,6 +164,24 @@ namespace RimDigitalLife.LOHAS
             new Harmony("com.rimdigitallife.mod").PatchAll(typeof(Patches_LOHASFoodFab).Assembly);
         }
 
+        [HarmonyPatch(typeof(ThingListGroupHelper), nameof(ThingListGroupHelper.Includes))]
+        public static class Harmony_ThingListGroupHelper_Includes
+        {
+            // 原版用 def.thingClass == typeof(Building_NutrientPasteDispenser) 精确比较，
+            // 导致子类出餐终端进不了食物来源分组，小人选餐时完全扫不到它。
+            public static void Postfix(ThingRequestGroup group, ThingDef def, ref bool __result)
+            {
+                if (__result || def == null || def.thingClass != typeof(Building_LOHASFoodTerminal))
+                {
+                    return;
+                }
+                if (group == ThingRequestGroup.FoodSource || group == ThingRequestGroup.FoodSourceNotPlantOrTree)
+                {
+                    __result = true;
+                }
+            }
+        }
+
         [HarmonyPatch(typeof(FoodUtility), nameof(FoodUtility.BestFoodSourceOnMap))]
         public static class Harmony_FoodUtility_BestFoodSourceOnMap
         {
@@ -176,9 +194,98 @@ namespace RimDigitalLife.LOHAS
                 allowDispenserFull = true;
             }
 
-            public static void Postfix()
+            public static void Postfix(ref Thing __result, ref ThingDef foodDef, Pawn getter, Pawn eater,
+                bool allowForbidden, bool allowSociallyImproper)
             {
-                LOHASFoodUtility.InBestFoodSourceSearch = false;
+                try
+                {
+                    if (__result == null && getter != null && eater != null && getter.Spawned && getter.Map != null)
+                    {
+                        TryFindTerminalFallback(ref __result, ref foodDef, getter, eater, allowForbidden, allowSociallyImproper);
+                    }
+                }
+                catch (System.Exception ex)
+                {
+                    Log.ErrorOnce("[RimDigitalLife] LOHAS 出餐终端选源回退失败: " + ex, 1917345211);
+                }
+                finally
+                {
+                    LOHASFoodUtility.InBestFoodSourceSearch = false;
+                }
+            }
+
+            // 食物政策禁营养膏或意识形态排斥营养膏时，原版验证器会因硬编码 MealNutrientPaste 拒绝整台终端。
+            // 这里改用终端实际可出的餐食进行验证，逐餐的食物政策与禁忌过滤仍由 PickBestMeal 负责。
+            private static void TryFindTerminalFallback(ref Thing result, ref ThingDef foodDef, Pawn getter, Pawn eater,
+                bool allowForbidden, bool allowSociallyImproper)
+            {
+                if (!getter.RaceProps.ToolUser || !getter.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation))
+                {
+                    return;
+                }
+                Building_LOHASFoodTerminal best = null;
+                ThingDef bestMeal = null;
+                float bestDist = float.MaxValue;
+                foreach (Thing t in getter.Map.listerThings.ThingsInGroup(ThingRequestGroup.BuildingArtificial))
+                {
+                    Building_LOHASFoodTerminal terminal = t as Building_LOHASFoodTerminal;
+                    if (terminal == null || terminal.Destroyed || !terminal.Spawned || terminal.Map != getter.Map)
+                    {
+                        continue;
+                    }
+                    if (terminal.Faction != getter.Faction && terminal.Faction != getter.HostFaction)
+                    {
+                        continue;
+                    }
+                    if (!allowForbidden && terminal.IsForbidden(getter))
+                    {
+                        continue;
+                    }
+                    if (!terminal.CanDispenseNow)
+                    {
+                        continue;
+                    }
+                    IntVec3 cell = terminal.InteractionCell;
+                    if (!cell.Standable(terminal.Map))
+                    {
+                        continue;
+                    }
+                    if (!allowSociallyImproper)
+                    {
+                        bool animalsCare = !getter.IsAnimal;
+                        if (!terminal.IsSociallyProper(getter) && !terminal.IsSociallyProper(eater, eater.IsPrisonerOfColony, animalsCare))
+                        {
+                            continue;
+                        }
+                    }
+                    if (getter.roping.IsRoped && !cell.InHorDistOf(getter.roping.RopedTo.Cell, 8f))
+                    {
+                        continue;
+                    }
+                    if (!getter.Map.reachability.CanReachNonLocal(getter.Position, new TargetInfo(cell, terminal.Map),
+                        PathEndMode.OnCell, TraverseParms.For(getter, Danger.Some)))
+                    {
+                        continue;
+                    }
+                    float dist = (terminal.Position - getter.Position).LengthHorizontalSquared;
+                    if (dist >= bestDist)
+                    {
+                        continue;
+                    }
+                    ThingDef meal = LOHASFoodUtility.PickBestMeal(eater, getter, terminal);
+                    if (meal == null)
+                    {
+                        continue;
+                    }
+                    best = terminal;
+                    bestMeal = meal;
+                    bestDist = dist;
+                }
+                if (best != null)
+                {
+                    result = best;
+                    foodDef = bestMeal;
+                }
             }
         }
 
