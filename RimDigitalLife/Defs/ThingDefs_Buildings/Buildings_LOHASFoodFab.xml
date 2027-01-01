@@ -154,11 +154,11 @@
 		<graphicData>
 			<texPath>Things/Building/LOHAS/LOHAS_FoodTerminalWall</texPath>
 			<graphicClass>Graphic_Multi</graphicClass>
-			<drawSize>(3,3)</drawSize>
-			<drawOffsetNorth>(0,0,1)</drawOffsetNorth>
-			<drawOffsetSouth>(0,-1,-1)</drawOffsetSouth>
-			<drawOffsetWest>(-1,0,0)</drawOffsetWest>
-			<drawOffsetEast>(1,0,0)</drawOffsetEast>
+			<drawSize>(1.9,1.9)</drawSize>
+			<drawOffsetNorth>(0,0,0.86)</drawOffsetNorth>
+			<drawOffsetSouth>(0,-1,-0.82)</drawOffsetSouth>
+			<drawOffsetWest>(-0.83,0,0)</drawOffsetWest>
+			<drawOffsetEast>(0.84,0,0)</drawOffsetEast>
 		</graphicData>
 		<uiIconPath>UI/LOHAS/LOHAS_FoodTerminalWall</uiIconPath>
 		<altitudeLayer>BuildingOnTop</altitudeLayer>
