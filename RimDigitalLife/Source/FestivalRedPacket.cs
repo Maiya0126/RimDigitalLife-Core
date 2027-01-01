@@ -16,7 +16,7 @@ namespace Maiya.FestivalRedPacket
 {
     // ============================================================
     // 节日红包（元旦、春节）
-    // 这份文件在四个模组中保持完全一致，可整份复制。
+    // 这份文件会在所有接入模组中保持完全一致，可整份复制。
     // 跨模组只通过统一命名空间、类名、标记方法、字段名和方法名反射识别，
     // 不直接引用其他模组的 DLL。修改字段或方法名时必须同步所有模组。
     // ============================================================
@@ -24,8 +24,9 @@ namespace Maiya.FestivalRedPacket
     {
         public const string FestivalRedPacketMarker = "Maiya.FestivalRedPacket.v1";
 
-        // 存档字段：当天已发放的本地日期（yyyy-MM-dd），跨模组通过反射读写。
+        // 存档字段：当天已发放的本地日期（yyyy-MM-dd）和执行模组，跨模组通过反射读写。
         public string festivalRedPacketLastSentDate = "";
+        public string festivalRedPacketLastSentSender = "";
 
         private int festivalRedPacketFrameCounter = 125;
 
@@ -43,6 +44,17 @@ namespace Maiya.FestivalRedPacket
             return festivalRedPacketLastSentDate ?? "";
         }
 
+        public string FestivalRedPacket_GetSender()
+        {
+            return festivalRedPacketLastSentSender ?? "";
+        }
+
+        public void FestivalRedPacket_ApplySentInfo(string date, string sender)
+        {
+            festivalRedPacketLastSentDate = date ?? "";
+            festivalRedPacketLastSentSender = sender ?? "";
+        }
+
         public void FestivalRedPacket_ApplySentDate(string date)
         {
             festivalRedPacketLastSentDate = date ?? "";
@@ -52,9 +64,14 @@ namespace Maiya.FestivalRedPacket
         {
             base.ExposeData();
             Scribe_Values.Look(ref festivalRedPacketLastSentDate, "festivalRedPacketLastSentDate", "");
+            Scribe_Values.Look(ref festivalRedPacketLastSentSender, "festivalRedPacketLastSentSender", "");
             if (festivalRedPacketLastSentDate == null)
             {
                 festivalRedPacketLastSentDate = "";
+            }
+            if (festivalRedPacketLastSentSender == null)
+            {
+                festivalRedPacketLastSentSender = "";
             }
         }
 
@@ -196,6 +213,27 @@ namespace Maiya.FestivalRedPacket
             return false;
         }
 
+        public static string GetSenderForDate(List<object> components, string date)
+        {
+            if (components == null || string.IsNullOrEmpty(date))
+            {
+                return "";
+            }
+            for (int i = 0; i < components.Count; i++)
+            {
+                if (!string.Equals(GetSentDate(components[i]), date, StringComparison.Ordinal))
+                {
+                    continue;
+                }
+                string sender = GetSender(components[i]);
+                if (!string.IsNullOrEmpty(sender))
+                {
+                    return sender;
+                }
+            }
+            return "";
+        }
+
         private static string GetSentDate(object component)
         {
             try
@@ -208,7 +246,7 @@ namespace Maiya.FestivalRedPacket
                 {
                     return (field.GetValue(component) as string) ?? "";
                 }
-                MethodInfo method = FindMethod(type, "FestivalRedPacket_GetSentDate");
+                MethodInfo method = FindMethod(type, "FestivalRedPacket_GetSentDate", 0);
                 if (method != null)
                 {
                     return (method.Invoke(component, null) as string) ?? "";
@@ -220,7 +258,31 @@ namespace Maiya.FestivalRedPacket
             return "";
         }
 
-        public static void MarkAllComponents(List<object> components, string date)
+        private static string GetSender(object component)
+        {
+            try
+            {
+                Type type = component.GetType();
+                FieldInfo field = type.GetField(
+                    "festivalRedPacketLastSentSender",
+                    BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+                if (field != null && field.FieldType == typeof(string))
+                {
+                    return (field.GetValue(component) as string) ?? "";
+                }
+                MethodInfo method = FindMethod(type, "FestivalRedPacket_GetSender", 0);
+                if (method != null)
+                {
+                    return (method.Invoke(component, null) as string) ?? "";
+                }
+            }
+            catch
+            {
+            }
+            return "";
+        }
+
+        public static void MarkAllComponents(List<object> components, string date, string sender)
         {
             if (components == null)
             {
@@ -232,20 +294,23 @@ namespace Maiya.FestivalRedPacket
                 try
                 {
                     Type type = component.GetType();
-                    MethodInfo method = FindMethod(type, "FestivalRedPacket_ApplySentDate");
-                    if (method != null && method.GetParameters().Length == 1)
+                    MethodInfo applyInfo = FindMethod(type, "FestivalRedPacket_ApplySentInfo", 2);
+                    if (applyInfo != null)
                     {
-                        method.Invoke(component, new object[] { date });
+                        applyInfo.Invoke(component, new object[] { date, sender });
                     }
                     else
                     {
-                        FieldInfo field = type.GetField(
-                            "festivalRedPacketLastSentDate",
-                            BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
-                        if (field != null && field.FieldType == typeof(string) && !field.IsInitOnly)
+                        MethodInfo applyDate = FindMethod(type, "FestivalRedPacket_ApplySentDate", 1);
+                        if (applyDate != null)
                         {
-                            field.SetValue(component, date);
+                            applyDate.Invoke(component, new object[] { date });
                         }
+                        else
+                        {
+                            SetStringField(type, component, "festivalRedPacketLastSentDate", date);
+                        }
+                        SetStringField(type, component, "festivalRedPacketLastSentSender", sender);
                     }
                 }
                 catch
@@ -254,14 +319,50 @@ namespace Maiya.FestivalRedPacket
             }
         }
 
-        private static MethodInfo FindMethod(Type type, string name)
+        private static void SetStringField(Type type, object component, string fieldName, string value)
+        {
+            try
+            {
+                FieldInfo field = type.GetField(
+                    fieldName,
+                    BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+                if (field != null && field.FieldType == typeof(string) && !field.IsInitOnly)
+                {
+                    field.SetValue(component, value ?? "");
+                }
+            }
+            catch
+            {
+            }
+        }
+
+        private static MethodInfo FindMethod(Type type, string name, int parameterCount)
         {
             MethodInfo[] methods = type.GetMethods(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
             for (int i = 0; i < methods.Length; i++)
             {
-                if (methods[i].Name == name)
+                MethodInfo method = methods[i];
+                if (method.Name != name)
                 {
-                    return methods[i];
+                    continue;
+                }
+                ParameterInfo[] parameters = method.GetParameters();
+                if (parameters.Length != parameterCount)
+                {
+                    continue;
+                }
+                bool allStrings = true;
+                for (int j = 0; j < parameters.Length; j++)
+                {
+                    if (parameters[j].ParameterType != typeof(string))
+                    {
+                        allStrings = false;
+                        break;
+                    }
+                }
+                if (allStrings)
+                {
+                    return method;
                 }
             }
             return null;
@@ -285,6 +386,7 @@ namespace Maiya.FestivalRedPacket
         }
 
         private static readonly HashSet<string> warnedMessages = new HashSet<string>(StringComparer.Ordinal);
+        private static readonly HashSet<string> loggedStatuses = new HashSet<string>(StringComparer.Ordinal);
         private static readonly HashSet<string> TopLevelFields;
         private static readonly HashSet<string> QuantityFields;
         private static readonly HashSet<string> EventFields;
@@ -319,6 +421,178 @@ namespace Maiya.FestivalRedPacket
             configReady = false;
             currentFetch = null;
             warnedMessages.Clear();
+            loggedStatuses.Clear();
+        }
+
+        private static string DescribeComponent(object component)
+        {
+            try
+            {
+                if (component == null)
+                {
+                    return "未知模组";
+                }
+                Type type = component.GetType();
+                string assemblyName = GetAssemblySimpleName(type);
+                string modName = TryFindModName(type);
+                if (!string.IsNullOrEmpty(modName))
+                {
+                    return modName + "（" + assemblyName + "）";
+                }
+                return string.IsNullOrEmpty(assemblyName) ? "未知模组" : assemblyName;
+            }
+            catch
+            {
+                return "未知模组";
+            }
+        }
+
+        private static string GetAssemblySimpleName(Type type)
+        {
+            if (type == null)
+            {
+                return "";
+            }
+            string fullName = type.AssemblyQualifiedName ?? "";
+            if (string.IsNullOrEmpty(fullName))
+            {
+                return type.FullName ?? "";
+            }
+            string[] parts = fullName.Split(',');
+            return parts.Length > 1 ? parts[1].Trim() : fullName;
+        }
+
+        private static object GetPropertyValue(object target, string propertyName)
+        {
+            if (target == null || string.IsNullOrEmpty(propertyName))
+            {
+                return null;
+            }
+            try
+            {
+                PropertyInfo property = target.GetType().GetProperty(
+                    propertyName,
+                    BindingFlags.Public | BindingFlags.Instance);
+                return property != null ? property.GetValue(target, null) : null;
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+        private static string TryFindModName(Type componentType)
+        {
+            try
+            {
+                Type loadedModManagerType = Type.GetType("RimWorld.LoadedModManager, Assembly-CSharp");
+                if (loadedModManagerType == null)
+                {
+                    return "";
+                }
+                PropertyInfo modsProperty = loadedModManagerType.GetProperty(
+                    "RunningModsListForReading",
+                    BindingFlags.Public | BindingFlags.Static);
+                if (modsProperty == null)
+                {
+                    return "";
+                }
+                object modsObject = modsProperty.GetValue(null, null);
+                IEnumerable mods = modsObject as IEnumerable;
+                if (mods == null)
+                {
+                    return "";
+                }
+                PropertyInfo assemblyProperty = typeof(Type).GetProperty(
+                    "Assembly",
+                    BindingFlags.Public | BindingFlags.Instance);
+                object componentAssembly = assemblyProperty != null
+                    ? assemblyProperty.GetValue(componentType, null)
+                    : null;
+                if (componentAssembly == null)
+                {
+                    return "";
+                }
+                foreach (object mod in mods)
+                {
+                    if (mod == null)
+                    {
+                        continue;
+                    }
+                    object assemblies = GetPropertyValue(mod, "assemblies");
+                    object loadedAssemblies = GetPropertyValue(assemblies, "loadedAssemblies");
+                    IEnumerable loaded = loadedAssemblies as IEnumerable;
+                    if (loaded == null)
+                    {
+                        continue;
+                    }
+                    bool matched = false;
+                    foreach (object loadedAssembly in loaded)
+                    {
+                        if (ReferenceEquals(loadedAssembly, componentAssembly))
+                        {
+                            matched = true;
+                            break;
+                        }
+                    }
+                    if (!matched)
+                    {
+                        continue;
+                    }
+                    string modName = Convert.ToString(GetPropertyValue(mod, "Name"));
+                    if (string.IsNullOrEmpty(modName))
+                    {
+                        modName = Convert.ToString(GetPropertyValue(mod, "PackageIdPlayerFacing"));
+                    }
+                    if (string.IsNullOrEmpty(modName))
+                    {
+                        modName = Convert.ToString(GetPropertyValue(mod, "PackageId"));
+                    }
+                    return modName ?? "";
+                }
+            }
+            catch
+            {
+            }
+            return "";
+        }
+
+        private static void LogStatusOnce(
+            GameComponent_FestivalRedPacket self,
+            string today,
+            string stateKey,
+            string message)
+        {
+            try
+            {
+                string componentKey = self != null && self.GetType() != null
+                    ? (self.GetType().AssemblyQualifiedName ?? self.GetType().FullName ?? "unknown")
+                    : "unknown";
+                string key = componentKey + "|" + (today ?? "") + "|" + (stateKey ?? "");
+                if (!loggedStatuses.Add(key))
+                {
+                    return;
+                }
+                Log.Message(LogPrefix + message);
+            }
+            catch
+            {
+            }
+        }
+
+        private static bool ReportPending(
+            GameComponent_FestivalRedPacket self,
+            string today,
+            string modName,
+            string code,
+            string detail)
+        {
+            LogStatusOnce(
+                self,
+                today,
+                "pending:" + code,
+                "暂缓：" + modName + " " + today + " " + detail + "，稍后重试");
+            return false;
         }
 
         public static void WarnOnce(string message)
@@ -343,6 +617,7 @@ namespace Maiya.FestivalRedPacket
         public static bool CheckAndTrySend(GameComponent_FestivalRedPacket self, out string today)
         {
             today = DateTime.Now.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+            string modName = DescribeComponent(self);
             try
             {
                 if (!EnsureConfigReady())
@@ -356,19 +631,40 @@ namespace Maiya.FestivalRedPacket
                 FestivalRedPacketEventConfig eventConfig = activeConfig.FindEventForDate(today);
                 if (eventConfig == null)
                 {
+                    LogStatusOnce(
+                        self,
+                        today,
+                        "nonfestival",
+                        "跳过：" + modName + " 今天" + today + "不是节日");
                     return false;
                 }
 
                 List<object> components = FestivalRedPacketReflection.FindMatchingComponents();
                 if (FestivalRedPacketReflection.HasAnySentDate(components, today))
                 {
+                    string sender = FestivalRedPacketReflection.GetSenderForDate(components, today);
+                    if (string.IsNullOrEmpty(sender))
+                    {
+                        sender = "其他已加载模组";
+                    }
+                    LogStatusOnce(
+                        self,
+                        today,
+                        "already",
+                        "已跳过：" + modName + " " + today + " 已由" + sender + "发放");
                     return false;
                 }
 
-                if (!TrySendRedPacket(eventConfig, today, components))
+                string sendSummary;
+                if (!TrySendRedPacket(eventConfig, today, components, self, modName, out sendSummary))
                 {
                     return false;
                 }
+                LogStatusOnce(
+                    self,
+                    today,
+                    "executed",
+                    "已执行：" + modName + " " + today + "，" + eventConfig.id + "，" + sendSummary);
                 return true;
             }
             catch (Exception ex)
@@ -542,12 +838,19 @@ namespace Maiya.FestivalRedPacket
             }
         }
 
-        private static bool TrySendRedPacket(FestivalRedPacketEventConfig eventConfig, string today, List<object> components)
+        private static bool TrySendRedPacket(
+            FestivalRedPacketEventConfig eventConfig,
+            string today,
+            List<object> components,
+            GameComponent_FestivalRedPacket self,
+            string modName,
+            out string sendSummary)
         {
+            sendSummary = "";
             Map map = FindPrimaryColonyMap();
             if (map == null)
             {
-                return false;
+                return ReportPending(self, today, modName, "nomap", "没找到玩家主殖民地地图");
             }
 
             IntVec3 dropCell;
@@ -567,25 +870,25 @@ namespace Maiya.FestivalRedPacket
             catch (Exception ex)
             {
                 WarnOnce("查找空投落点时出现异常，稍后重试: " + ex.Message);
-                return false;
+                return ReportPending(self, today, modName, "cellex", "查找空投落点异常");
             }
             if (!foundDropCell)
             {
                 WarnOnce("主殖民地暂时找不到有效室外空投落点，稍后重试。");
-                return false;
+                return ReportPending(self, today, modName, "nodrop", "未找到有效室外空投落点");
             }
 
             RewardEntry reward = PickWeightedReward(eventConfig.rewards);
             if (reward == null || reward.def == null)
             {
                 WarnOnce("事件 " + eventConfig.id + " 没有可用奖励物品，跳过本次发放。");
-                return false;
+                return ReportPending(self, today, modName, "noreward", "没有可用奖励物品");
             }
             int amount = PickWeightedQuantity(activeConfig.quantityOptions);
             if (amount <= 0)
             {
                 WarnOnce("数量权重配置没有有效条目，跳过本次发放。");
-                return false;
+                return ReportPending(self, today, modName, "noamount", "数量权重没有有效条目");
             }
 
             List<Thing> dropThings = new List<Thing>();
@@ -608,7 +911,7 @@ namespace Maiya.FestivalRedPacket
             if (dropThings.Count == 0 || totalDropped <= 0)
             {
                 WarnOnce("生成空投物品失败，跳过本次发放。");
-                return false;
+                return ReportPending(self, today, modName, "nothings", "生成空投物品失败");
             }
 
             string itemText = reward.def.LabelCap + " ×" +
@@ -621,7 +924,7 @@ namespace Maiya.FestivalRedPacket
             if (string.IsNullOrEmpty(title) || string.IsNullOrEmpty(body))
             {
                 WarnOnce("事件 " + eventConfig.id + " 的标题或正文为空，跳过本次发放。");
-                return false;
+                return ReportPending(self, today, modName, "notext", "标题或正文为空");
             }
             string fullBody = body;
             if (!string.IsNullOrEmpty(dropLine))
@@ -651,10 +954,15 @@ namespace Maiya.FestivalRedPacket
             catch (Exception ex)
             {
                 WarnOnce("投放空投或发送信件失败，稍后重试: " + ex.Message);
-                return false;
+                return ReportPending(self, today, modName, "dropex", "投放空投或发送信件失败");
             }
 
-            FestivalRedPacketReflection.MarkAllComponents(components, today);
+            FestivalRedPacketReflection.MarkAllComponents(components, today, modName);
+            sendSummary = itemText + "，落点 (" +
+                dropCell.x.ToString(CultureInfo.InvariantCulture) + ", " +
+                dropCell.y.ToString(CultureInfo.InvariantCulture) + ", " +
+                dropCell.z.ToString(CultureInfo.InvariantCulture) + ")，已同步 " +
+                components.Count.ToString(CultureInfo.InvariantCulture) + " 个模组组件";
             return true;
         }
 
