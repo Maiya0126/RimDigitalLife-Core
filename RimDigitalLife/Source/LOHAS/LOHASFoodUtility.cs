@@ -49,6 +49,11 @@ namespace RimDigitalLife.LOHAS
             {
                 return null;
             }
+            float available = Building_LOHASFoodProcessor.NetworkNutrition(terminal);
+            if (available <= 0f)
+            {
+                return null;
+            }
             ThingDef best = null;
             float bestScore = float.MinValue;
             foreach (ThingDef food in ThingCategoryDefOf.Foods.DescendantThingDefs)
@@ -75,11 +80,11 @@ namespace RimDigitalLife.LOHAS
                 }
                 float cost = food.GetStatValueAbstract(StatDefOf.Nutrition);
                 if (cost <= 0f) cost = 0.85f;
-                if (!terminal.HasEnoughNutrition(cost))
+                if (cost > available)
                 {
                     continue;
                 }
-                float score = FoodUtility.FoodOptimality(eater, OptimalityProbeFor(food), food, 0f);
+                float score = ScoreMeal(eater, food, 0f);
                 if (score > bestScore)
                 {
                     bestScore = score;
@@ -87,6 +92,11 @@ namespace RimDigitalLife.LOHAS
                 }
             }
             return best;
+        }
+
+        public static float ScoreMeal(Pawn eater, ThingDef meal, float dist)
+        {
+            return FoodUtility.FoodOptimality(eater, OptimalityProbeFor(meal), meal, dist);
         }
 
         /// <summary>给CompIngredients餐随机填配料（简化版GenerateIngredients）。</summary>
@@ -199,14 +209,14 @@ namespace RimDigitalLife.LOHAS
             {
                 try
                 {
-                    if (__result == null && getter != null && eater != null && getter.Spawned && getter.Map != null)
+                    if (getter != null && eater != null && getter.Spawned && getter.Map != null)
                     {
-                        TryFindTerminalFallback(ref __result, ref foodDef, getter, eater, allowForbidden, allowSociallyImproper);
+                        TryCompareTerminals(ref __result, ref foodDef, getter, eater, allowForbidden, allowSociallyImproper);
                     }
                 }
                 catch (System.Exception ex)
                 {
-                    Log.ErrorOnce("[RimDigitalLife] LOHAS 出餐终端选源回退失败: " + ex, 1917345211);
+                    Log.ErrorOnce("[RimDigitalLife] LOHAS 出餐终端选餐评分失败: " + ex, 1917345211);
                 }
                 finally
                 {
@@ -214,22 +224,24 @@ namespace RimDigitalLife.LOHAS
                 }
             }
 
-            // 食物政策禁营养膏或意识形态排斥营养膏时，原版验证器会因硬编码 MealNutrientPaste 拒绝整台终端。
-            // 这里改用终端实际可出的餐食进行验证，逐餐的食物政策与禁忌过滤仍由 PickBestMeal 负责。
-            private static void TryFindTerminalFallback(ref Thing result, ref ThingDef foodDef, Pawn getter, Pawn eater,
+            // 原版对营养膏机硬编码按 MealNutrientPaste 评分与校验：
+            // 1) 终端实际按喜好出餐，却只按难吃的营养膏计分；
+            // 2) 禁营养膏或意识形态排斥营养膏时整台终端被直接拒绝。
+            // 这里按终端实际会出的餐评分，与现有食物和原版结果放在同一把尺子上比较。
+            private static void TryCompareTerminals(ref Thing result, ref ThingDef foodDef, Pawn getter, Pawn eater,
                 bool allowForbidden, bool allowSociallyImproper)
             {
                 if (!getter.RaceProps.ToolUser || !getter.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation))
                 {
                     return;
                 }
-                Building_LOHASFoodTerminal best = null;
+                Building_LOHASFoodTerminal bestTerminal = null;
                 ThingDef bestMeal = null;
-                float bestDist = float.MaxValue;
-                foreach (Thing t in getter.Map.listerThings.ThingsInGroup(ThingRequestGroup.BuildingArtificial))
+                float bestScore = float.MinValue;
+                foreach (Thing t in getter.Map.listerThings.ThingsInGroup(ThingRequestGroup.FoodSource))
                 {
                     Building_LOHASFoodTerminal terminal = t as Building_LOHASFoodTerminal;
-                    if (terminal == null || terminal.Destroyed || !terminal.Spawned || terminal.Map != getter.Map)
+                    if (terminal == null || terminal.Destroyed || !terminal.Spawned || terminal.Map != getter.Map || !terminal.CanDispenseNow)
                     {
                         continue;
                     }
@@ -238,10 +250,6 @@ namespace RimDigitalLife.LOHAS
                         continue;
                     }
                     if (!allowForbidden && terminal.IsForbidden(getter))
-                    {
-                        continue;
-                    }
-                    if (!terminal.CanDispenseNow)
                     {
                         continue;
                     }
@@ -267,23 +275,36 @@ namespace RimDigitalLife.LOHAS
                     {
                         continue;
                     }
-                    float dist = (terminal.Position - getter.Position).LengthHorizontalSquared;
-                    if (dist >= bestDist)
-                    {
-                        continue;
-                    }
                     ThingDef meal = LOHASFoodUtility.PickBestMeal(eater, getter, terminal);
                     if (meal == null)
                     {
                         continue;
                     }
-                    best = terminal;
-                    bestMeal = meal;
-                    bestDist = dist;
+                    float dist = (getter.Position - terminal.Position).LengthManhattan;
+                    float score = LOHASFoodUtility.ScoreMeal(eater, meal, dist);
+                    if (score > bestScore)
+                    {
+                        bestTerminal = terminal;
+                        bestMeal = meal;
+                        bestScore = score;
+                    }
                 }
-                if (best != null)
+                if (bestTerminal == null)
                 {
-                    result = best;
+                    return;
+                }
+                if (result == null || result is Building_LOHASFoodTerminal)
+                {
+                    result = bestTerminal;
+                    foodDef = bestMeal;
+                    return;
+                }
+                float existingDist = (getter.Position - result.Position).LengthManhattan;
+                ThingDef existingDef = foodDef ?? FoodUtility.GetFinalIngestibleDef(result);
+                float existingScore = FoodUtility.FoodOptimality(eater, result, existingDef, existingDist);
+                if (bestScore > existingScore + 0.001f)
+                {
+                    result = bestTerminal;
                     foodDef = bestMeal;
                 }
             }
