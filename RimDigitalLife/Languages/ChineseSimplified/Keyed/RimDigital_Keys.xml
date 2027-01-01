@@ -24,9 +24,9 @@
 	<RDL_Mote_FellOff>哎呀，摔倒了！</RDL_Mote_FellOff>
 
 	<RDL_Settings_SlackerTitle>摸鱼机制设置 (Slacker Settings)</RDL_Settings_SlackerTitle>
-	<RDL_Settings_Chance>摸鱼触发概率: {0:F1}% (默认: 2.0%)</RDL_Settings_Chance>
-	<RDL_Settings_Radius>抓包视线半径: {0:F0} 格</RDL_Settings_Radius>
-	<RDL_Settings_MoodBonus>摸鱼心情加成: +{0:F0}</RDL_Settings_MoodBonus>
+	<RDL_Settings_Chance>摸鱼触发概率: {0}% (默认: 2.0%)</RDL_Settings_Chance>
+	<RDL_Settings_Radius>抓包视线半径: {0} 格</RDL_Settings_Radius>
+	<RDL_Settings_MoodBonus>摸鱼心情加成: +{0}</RDL_Settings_MoodBonus>
 
 	<RDL_Settings_AllowedDevices>允许摸鱼的设备类型:</RDL_Settings_AllowedDevices>
 	<RDL_Settings_AllowComm>允许玩手机/手表 (通讯设备)</RDL_Settings_AllowComm>
@@ -41,16 +41,16 @@
 
 	<!-- 移动设备设置 -->
 	<RDL_Settings_MobilityTitle>移动设备设置 (Mobility Settings)</RDL_Settings_MobilityTitle>
-	<RDL_Settings_SkateFall>滑板摔倒概率: {0:F0}% (默认: 10%)</RDL_Settings_SkateFall>
-	<RDL_Settings_HoverFall>平衡车摔倒概率: {0:F0}% (默认: 5%)</RDL_Settings_HoverFall>
+	<RDL_Settings_SkateFall>滑板摔倒概率: {0}% (默认: 10%)</RDL_Settings_SkateFall>
+	<RDL_Settings_HoverFall>平衡车摔倒概率: {0}% (默认: 5%)</RDL_Settings_HoverFall>
 	<RDL_Settings_SpeedTitle>移速加成 (Speed Bonus)</RDL_Settings_SpeedTitle>
-	<RDL_Settings_SkateSpeed>滑板移速加成: +{0:F0} (默认: +16)</RDL_Settings_SkateSpeed>
-	<RDL_Settings_HoverSpeed>平衡车移速加成: +{0:F0} (默认: +8)</RDL_Settings_HoverSpeed>
+	<RDL_Settings_SkateSpeed>滑板移速加成: +{0} (默认: +16)</RDL_Settings_SkateSpeed>
+	<RDL_Settings_HoverSpeed>平衡车移速加成: +{0} (默认: +8)</RDL_Settings_HoverSpeed>
 
 	<RDL_Settings_AssistantTitle>智能助手设置 (Smart Assistant)</RDL_Settings_AssistantTitle>
 	<RDL_Settings_EnableAssistant>启用 Rimi/Sirim 对话功能</RDL_Settings_EnableAssistant>
 	<RDL_Settings_EnableAssistantDesc>关闭后，小人将不会自动或手动触发 Rimi/Sirim 对话。</RDL_Settings_EnableAssistantDesc>
-	<RDL_Settings_ChatInterval>自动对话间隔: {0:F1} 小时 (默认: 12)</RDL_Settings_ChatInterval>
+	<RDL_Settings_ChatInterval>自动对话间隔: {0} 小时 (默认: 12)</RDL_Settings_ChatInterval>
 	<RDL_Settings_ChatOff>[已禁用]</RDL_Settings_ChatOff>
 
 	<!-- 健康提醒设置页 -->
@@ -62,7 +62,7 @@
 	<RDL_Settings_WaterEnableDesc>定时提醒喝一杯水。</RDL_Settings_WaterEnableDesc>
 	<RDL_Settings_LateNightEnable>启用深夜休息提醒</RDL_Settings_LateNightEnable>
 	<RDL_Settings_LateNightEnableDesc>深夜时段提醒玩家注意休息。</RDL_Settings_LateNightEnableDesc>
-	<RDL_Settings_Interval>提醒间隔: {0:F0} 分钟</RDL_Settings_Interval>
+	<RDL_Settings_Interval>提醒间隔: {0} 分钟</RDL_Settings_Interval>
 	<RDL_Settings_LateNightRange>深夜时段: {0}:00 - {1}:00</RDL_Settings_LateNightRange>
 	<RDL_Settings_StartTime>调整开始时间:</RDL_Settings_StartTime>
 	<RDL_Settings_EndTime>调整结束时间:</RDL_Settings_EndTime>

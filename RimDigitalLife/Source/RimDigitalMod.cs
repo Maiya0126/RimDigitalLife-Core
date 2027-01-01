@@ -46,14 +46,14 @@ namespace RimDigitalLife
             listing.Label("<b>" + "RDL_Settings_SlackerTitle".Translate() + "</b>");
             listing.GapLine();
 
-            listing.Label("RDL_Settings_Chance".Translate(settings.slackChance * 100));
+            listing.Label("RDL_Settings_Chance".Translate((settings.slackChance * 100f).ToString("F1")));
             settings.slackChance = listing.Slider(settings.slackChance, 0f, 0.10f);
 
-            listing.Label("RDL_Settings_Radius".Translate(settings.detectionRadius));
+            listing.Label("RDL_Settings_Radius".Translate(settings.detectionRadius.ToString("F0")));
             settings.detectionRadius = listing.Slider(settings.detectionRadius, 1f, 20f);
             listing.Gap();
 
-            listing.Label("RDL_Settings_MoodBonus".Translate(settings.moodBonusValue));
+            listing.Label("RDL_Settings_MoodBonus".Translate(settings.moodBonusValue.ToString("F0")));
             float oldMood = settings.moodBonusValue;
             settings.moodBonusValue = listing.Slider(settings.moodBonusValue, 1f, 20f);
 
@@ -76,19 +76,19 @@ namespace RimDigitalLife
 
             listing.Label("<b>" + "RDL_Settings_MobilityTitle".Translate() + "</b>");
             listing.Gap();
-            listing.Label("RDL_Settings_SkateFall".Translate(settings.skateboardFallChance * 100));
+            listing.Label("RDL_Settings_SkateFall".Translate((settings.skateboardFallChance * 100f).ToString("F0")));
             settings.skateboardFallChance = listing.Slider(settings.skateboardFallChance, 0f, 1f);
-            listing.Label("RDL_Settings_HoverFall".Translate(settings.hoverboardFallChance * 100));
+            listing.Label("RDL_Settings_HoverFall".Translate((settings.hoverboardFallChance * 100f).ToString("F0")));
             settings.hoverboardFallChance = listing.Slider(settings.hoverboardFallChance, 0f, 1f);
             listing.Gap();
 
             listing.Label("<b>" + "RDL_Settings_SpeedTitle".Translate() + "</b>");
             float oldSkateSpeed = settings.skateboardSpeedBonus;
-            listing.Label("RDL_Settings_SkateSpeed".Translate(settings.skateboardSpeedBonus));
+            listing.Label("RDL_Settings_SkateSpeed".Translate(settings.skateboardSpeedBonus.ToString("F0")));
             settings.skateboardSpeedBonus = listing.Slider(settings.skateboardSpeedBonus, 0f, 50f);
 
             float oldHoverSpeed = settings.hoverboardSpeedBonus;
-            listing.Label("RDL_Settings_HoverSpeed".Translate(settings.hoverboardSpeedBonus));
+            listing.Label("RDL_Settings_HoverSpeed".Translate(settings.hoverboardSpeedBonus.ToString("F0")));
             settings.hoverboardSpeedBonus = listing.Slider(settings.hoverboardSpeedBonus, 0f, 50f);
 
             if (oldSkateSpeed != settings.skateboardSpeedBonus || oldHoverSpeed != settings.hoverboardSpeedBonus)
@@ -105,7 +105,7 @@ namespace RimDigitalLife
 
             if (settings.enableAssistantChat)
             {
-                listing.Label("RDL_Settings_ChatInterval".Translate(settings.chatIntervalHours));
+                listing.Label("RDL_Settings_ChatInterval".Translate(settings.chatIntervalHours.ToString("F1")));
                 settings.chatIntervalHours = listing.Slider(settings.chatIntervalHours, 1f, 24f);
             }
 
@@ -118,7 +118,7 @@ namespace RimDigitalLife
                 "RDL_Settings_EyeEnableDesc".Translate());
             if (settings.enableEyeReminder)
             {
-                listing.Label("  " + "RDL_Settings_Interval".Translate(settings.eyeReminderMinutes));
+                listing.Label("  " + "RDL_Settings_Interval".Translate(settings.eyeReminderMinutes.ToString("F0")));
                 settings.eyeReminderMinutes = listing.Slider(settings.eyeReminderMinutes, 15f, 120f);
             }
 
@@ -126,7 +126,7 @@ namespace RimDigitalLife
                 "RDL_Settings_WaterEnableDesc".Translate());
             if (settings.enableWaterReminder)
             {
-                listing.Label("  " + "RDL_Settings_Interval".Translate(settings.waterReminderMinutes));
+                listing.Label("  " + "RDL_Settings_Interval".Translate(settings.waterReminderMinutes.ToString("F0")));
                 settings.waterReminderMinutes = listing.Slider(settings.waterReminderMinutes, 30f, 180f);
             }
 
@@ -139,7 +139,7 @@ namespace RimDigitalLife
                 settings.lateNightStartHour = (int)listing.Slider(settings.lateNightStartHour, 20f, 24f);
                 listing.Label("  " + "RDL_Settings_EndTime".Translate());
                 settings.lateNightEndHour = (int)listing.Slider(settings.lateNightEndHour, 0f, 8f);
-                listing.Label("  " + "RDL_Settings_Interval".Translate(settings.lateNightReminderIntervalMinutes));
+                listing.Label("  " + "RDL_Settings_Interval".Translate(settings.lateNightReminderIntervalMinutes.ToString("F0")));
                 settings.lateNightReminderIntervalMinutes = listing.Slider(settings.lateNightReminderIntervalMinutes, 30f, 180f);
             }
 

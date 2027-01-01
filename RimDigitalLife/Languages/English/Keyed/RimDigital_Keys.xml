@@ -24,9 +24,9 @@
 	<RDL_Mote_FellOff>Ouch, fell off!</RDL_Mote_FellOff>
 
 	<RDL_Settings_SlackerTitle>Slacker Mechanism Settings</RDL_Settings_SlackerTitle>
-	<RDL_Settings_Chance>Slack Chance: {0:F1}% (Default: 2.0%)</RDL_Settings_Chance>
-	<RDL_Settings_Radius>Detection Radius: {0:F0} tiles</RDL_Settings_Radius>
-	<RDL_Settings_MoodBonus>Slack Mood Bonus: +{0:F0}</RDL_Settings_MoodBonus>
+	<RDL_Settings_Chance>Slack Chance: {0}% (Default: 2.0%)</RDL_Settings_Chance>
+	<RDL_Settings_Radius>Detection Radius: {0} tiles</RDL_Settings_Radius>
+	<RDL_Settings_MoodBonus>Slack Mood Bonus: +{0}</RDL_Settings_MoodBonus>
 
 	<RDL_Settings_AllowedDevices>Allowed Device Types:</RDL_Settings_AllowedDevices>
 	<RDL_Settings_AllowComm>Allow Phones/Watches (Communication)</RDL_Settings_AllowComm>
@@ -41,16 +41,16 @@
 
 	<!-- Mobility Settings -->
 	<RDL_Settings_MobilityTitle>Mobility Settings</RDL_Settings_MobilityTitle>
-	<RDL_Settings_SkateFall>Skateboard Fall Chance: {0:F0}% (Default: 10%)</RDL_Settings_SkateFall>
-	<RDL_Settings_HoverFall>Hoverboard Fall Chance: {0:F0}% (Default: 5%)</RDL_Settings_HoverFall>
+	<RDL_Settings_SkateFall>Skateboard Fall Chance: {0}% (Default: 10%)</RDL_Settings_SkateFall>
+	<RDL_Settings_HoverFall>Hoverboard Fall Chance: {0}% (Default: 5%)</RDL_Settings_HoverFall>
 	<RDL_Settings_SpeedTitle>Speed Bonus</RDL_Settings_SpeedTitle>
-	<RDL_Settings_SkateSpeed>Skateboard Speed Bonus: +{0:F0} (Default: +16)</RDL_Settings_SkateSpeed>
-	<RDL_Settings_HoverSpeed>Hoverboard Speed Bonus: +{0:F0} (Default: +8)</RDL_Settings_HoverSpeed>
+	<RDL_Settings_SkateSpeed>Skateboard Speed Bonus: +{0} (Default: +16)</RDL_Settings_SkateSpeed>
+	<RDL_Settings_HoverSpeed>Hoverboard Speed Bonus: +{0} (Default: +8)</RDL_Settings_HoverSpeed>
 
 	<RDL_Settings_AssistantTitle>Smart Assistant Settings</RDL_Settings_AssistantTitle>
 	<RDL_Settings_EnableAssistant>Enable Rimi/Sirim Chat</RDL_Settings_EnableAssistant>
 	<RDL_Settings_EnableAssistantDesc>When disabled, pawns will not trigger Rimi/Sirim conversations automatically or manually.</RDL_Settings_EnableAssistantDesc>
-	<RDL_Settings_ChatInterval>Auto-Chat Interval: {0:F1} hours (Default: 12)</RDL_Settings_ChatInterval>
+	<RDL_Settings_ChatInterval>Auto-Chat Interval: {0} hours (Default: 12)</RDL_Settings_ChatInterval>
 	<RDL_Settings_ChatOff>[Disabled]</RDL_Settings_ChatOff>
 
 	<!-- Health Reminder Settings -->
@@ -62,7 +62,7 @@
 	<RDL_Settings_WaterEnableDesc>Periodically reminds you to drink a glass of water.</RDL_Settings_WaterEnableDesc>
 	<RDL_Settings_LateNightEnable>Enable Late Night Reminder</RDL_Settings_LateNightEnable>
 	<RDL_Settings_LateNightEnableDesc>Reminds you to rest during late night hours.</RDL_Settings_LateNightEnableDesc>
-	<RDL_Settings_Interval>Reminder Interval: {0:F0} minutes</RDL_Settings_Interval>
+	<RDL_Settings_Interval>Reminder Interval: {0} minutes</RDL_Settings_Interval>
 	<RDL_Settings_LateNightRange>Late Night Hours: {0}:00 - {1}:00</RDL_Settings_LateNightRange>
 	<RDL_Settings_StartTime>Adjust start time:</RDL_Settings_StartTime>
 	<RDL_Settings_EndTime>Adjust end time:</RDL_Settings_EndTime>
