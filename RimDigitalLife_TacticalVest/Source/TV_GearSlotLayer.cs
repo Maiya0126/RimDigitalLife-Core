@@ -202,7 +202,8 @@ namespace RimDigitalLife.TacticalVest
                     // 朝北（背面）且在地图上时由 RenderPawnAt 后置补画在小人图层之上；其余朝向与飞行中画在小人图层之下
                     if (rot == Rot4.North && pawn.Spawned) continue;
                     Vector3 wingPos = WingPos(basePos, rot, bob);
-                    AddItem(items, ref order, wingPos.z, wingPos, itemDef, WingScale, WingTexPath(itemDef, rot));
+                    // depth 加大以保证正面与侧面在底层列表中最先绘制，严格处于最底层
+                    AddItem(items, ref order, wingPos.z + 10f, wingPos, itemDef, WingScale, WingTexPath(itemDef, rot));
                     continue;
                 }
 
@@ -321,11 +322,11 @@ namespace RimDigitalLife.TacticalVest
             Rot4 rot = pawn.Rotation;
             if (rot == Rot4.North)
             {
-                // 背面：翅膀贴背最内层，随后两臂、货箱，两根柱子最后绘制处于最高层级
-                DrawWingsOverlay(pawn, basePos, comp, rot);
+                // 背面：两臂、货箱、两根柱子依次绘制，翅膀最后绘制处于最顶层遮住其他悬浮件
                 DrawArmsOverlay(pawn, basePos, comp);
                 DrawCarryOverlay(pawn, basePos, comp, rot);
                 DrawColumnsOverlay(pawn, basePos, comp);
+                DrawWingsOverlay(pawn, basePos, comp, rot);
             }
             else
             {
