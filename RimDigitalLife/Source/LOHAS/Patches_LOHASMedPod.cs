@@ -293,7 +293,7 @@ namespace RimDigitalLife.LOHAS
         }
     }
 
-    // 医院床深蓝色改为20%不透明度，优先于 Hospital 的床单染色补丁之后执行
+    // 医院床颜色只按20%混入原色，保持康复舱贴图完全不透明
     [HarmonyPatch(typeof(Building_Bed), nameof(Building_Bed.DrawColorTwo), MethodType.Getter)]
     public static class LOHAS_Harmony_Bed_DrawColorTwo
     {
@@ -302,9 +302,10 @@ namespace RimDigitalLife.LOHAS
         {
             if (__instance is Building_LOHASMedPod && LOHASMedPodRestUtility.IsHospitalMarked(__instance))
             {
-                Color c = __result;
-                c.a = 0.2f;
-                __result = c;
+                Color original = __instance.def.graphicData != null ? __instance.def.graphicData.colorTwo : Color.white;
+                Color blended = Color.Lerp(original, __result, 0.2f);
+                blended.a = 1f;
+                __result = blended;
             }
         }
     }
