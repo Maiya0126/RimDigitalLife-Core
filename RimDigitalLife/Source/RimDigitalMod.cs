@@ -37,7 +37,7 @@ namespace RimDigitalLife
 
         public override void DoSettingsWindowContents(Rect inRect)
         {
-            Rect viewRect = new Rect(0f, 0f, inRect.width - 20f, 2150f);
+            Rect viewRect = new Rect(0f, 0f, inRect.width - 20f, 2400f);
             
             Widgets.BeginScrollView(inRect, ref scrollPosition, viewRect);
             Listing_Standard listing = new Listing_Standard();
@@ -172,6 +172,12 @@ namespace RimDigitalLife
             settings.lohasExcludedMeals = listing.TextEntry(settings.lohasExcludedMeals ?? "", 2);
             listing.Label("RDL_Settings_LOHASExcludedIngredients".Translate());
             settings.lohasExcludedIngredients = listing.TextEntry(settings.lohasExcludedIngredients ?? "", 2);
+
+            listing.GapLine();
+            listing.Label("<b>" + "RDL_Settings_LOHASMedPodIgnoredTitle".Translate() + "</b>");
+            listing.Label("<i>" + "RDL_Settings_LOHASMedPodIgnoredDesc".Translate() + "</i>");
+            listing.Label("RDL_Settings_LOHASMedPodIgnoredHediffs".Translate());
+            settings.lohasIgnoredMedPodHediffs = listing.TextEntry(settings.lohasIgnoredMedPodHediffs ?? "", 2);
 
             listing.Gap(6f);
             listing.Label("<b>" + "RDL_Settings_Version".Translate(ModVersion) + "</b>");

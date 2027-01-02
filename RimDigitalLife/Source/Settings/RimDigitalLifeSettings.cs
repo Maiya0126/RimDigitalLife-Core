@@ -48,6 +48,9 @@ namespace RimDigitalLife
         public string lohasExcludedMeals = "";         // 排除的餐食（逗号或换行分隔的defName/名称）
         public string lohasExcludedIngredients = "";   // 排除的配料（逗号或换行分隔的defName/名称）
 
+        // === 医疗舱忽略病症 ===
+        public string lohasIgnoredMedPodHediffs = "SensoryMechanites";
+
         // === 保存与读取 ===
         public override void ExposeData()
         {
@@ -84,6 +87,7 @@ namespace RimDigitalLife
             Scribe_Values.Look(ref reminderAutoClose, "reminderAutoClose", true);
             Scribe_Values.Look(ref lohasExcludedMeals, "lohasExcludedMeals", "");
             Scribe_Values.Look(ref lohasExcludedIngredients, "lohasExcludedIngredients", "");
+            Scribe_Values.Look(ref lohasIgnoredMedPodHediffs, "lohasIgnoredMedPodHediffs", "SensoryMechanites");
 
             base.ExposeData();
         }

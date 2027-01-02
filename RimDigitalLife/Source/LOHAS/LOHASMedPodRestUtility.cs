@@ -1,5 +1,7 @@
 using RimWorld;
+using System;
 using System.Collections.Generic;
+using System.Reflection;
 using Verse;
 using Verse.AI;
 
@@ -29,6 +31,66 @@ namespace RimDigitalLife.LOHAS
         public static void ResetStaticData()
         {
             NoPathTrans = "NoPath".Translate();
+        }
+
+        private static Type hospitalBedCompType;
+        private static bool hospitalBedCompTypeSearched;
+        private static PropertyInfo hospitalProperty;
+        private static PropertyInfo surgeryProperty;
+
+        private static Type HospitalBedCompType
+        {
+            get
+            {
+                if (!hospitalBedCompTypeSearched)
+                {
+                    hospitalBedCompTypeSearched = true;
+                    Assembly[] assemblies = AppDomain.CurrentDomain.GetAssemblies();
+                    for (int i = 0; i < assemblies.Length; i++)
+                    {
+                        Type t = assemblies[i].GetType("Hospital.CompHospitalBed", false);
+                        if (t != null)
+                        {
+                            hospitalBedCompType = t;
+                            hospitalProperty = t.GetProperty("Hospital", BindingFlags.Public | BindingFlags.Instance);
+                            surgeryProperty = t.GetProperty("Surgery", BindingFlags.Public | BindingFlags.Instance);
+                            break;
+                        }
+                    }
+                }
+                return hospitalBedCompType;
+            }
+        }
+
+        private static bool GetHospitalBool(Thing thing, PropertyInfo property)
+        {
+            Type compType = HospitalBedCompType;
+            ThingWithComps thingWithComps = thing as ThingWithComps;
+            if (compType == null || thingWithComps == null || thingWithComps.AllComps == null || property == null)
+            {
+                return false;
+            }
+            List<ThingComp> comps = thingWithComps.AllComps;
+            for (int i = 0; i < comps.Count; i++)
+            {
+                ThingComp comp = comps[i];
+                if (comp != null && comp.GetType() == compType)
+                {
+                    object value = property.GetValue(comp, null);
+                    return value is bool b && b;
+                }
+            }
+            return false;
+        }
+
+        /// <summary>康复舱是否被殖民地医院标记为医院床或手术床（软兼容，不依赖 Hospital 程序集）。</summary>
+        public static bool IsHospitalMarked(Thing thing)
+        {
+            if (HospitalBedCompType == null)
+            {
+                return false;
+            }
+            return GetHospitalBool(thing, hospitalProperty) || GetHospitalBool(thing, surgeryProperty);
         }
 
         public static bool IsValidBedForUserType(Building_LOHASMedPod bedMedPod, Pawn pawn)
@@ -108,6 +170,10 @@ namespace RimDigitalLife.LOHAS
         public static bool IsValidMedPodFor(Building_LOHASMedPod bedMedPod, Pawn patientPawn, Pawn travelerPawn, GuestStatus? guestStatus = null)
         {
             if (bedMedPod == null)
+            {
+                return false;
+            }
+            if (patientPawn.IsColonist && IsHospitalMarked(bedMedPod))
             {
                 return false;
             }

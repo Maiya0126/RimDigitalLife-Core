@@ -1,5 +1,7 @@
-using RimWorld;
+using System;
 using System.Collections.Generic;
+using System.Linq;
+using RimWorld;
 using Verse;
 
 namespace RimDigitalLife.LOHAS
@@ -7,6 +9,52 @@ namespace RimDigitalLife.LOHAS
     /// <summary>医疗舱AI判定工具。移植自MedPodHealthAIUtility（CC BY-SA 4.0）。</summary>
     public static class LOHASMedPodHealthAIUtility
     {
+        // 事件型机械感染会被事件源反复补上，医疗舱自动治疗后只会来回刷屏，默认不纳入自动就医与体检。
+        private const string DefaultIgnoredHediffDefName = "SensoryMechanites";
+
+        private static string cachedIgnoredRaw;
+        private static HashSet<HediffDef> cachedIgnoredDefs;
+
+        public static bool IsIgnoredHediff(HediffDef def)
+        {
+            if (def == null)
+            {
+                return false;
+            }
+            if (string.Equals(def.defName, DefaultIgnoredHediffDefName, StringComparison.Ordinal))
+            {
+                return true;
+            }
+            string raw = RimDigitalMod.settings?.lohasIgnoredMedPodHediffs ?? "";
+            if (cachedIgnoredDefs == null || !string.Equals(raw, cachedIgnoredRaw, StringComparison.Ordinal))
+            {
+                HashSet<HediffDef> set = new HashSet<HediffDef>();
+                string[] tokens = raw.Split(new[] { ',', '，', ';', '；', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
+                for (int i = 0; i < tokens.Length; i++)
+                {
+                    string token = tokens[i].Trim();
+                    if (token.Length == 0)
+                    {
+                        continue;
+                    }
+                    HediffDef found = DefDatabase<HediffDef>.GetNamed(token, false);
+                    if (found == null)
+                    {
+                        found = DefDatabase<HediffDef>.AllDefsListForReading.FirstOrDefault(d =>
+                            string.Equals(d.defName, token, StringComparison.OrdinalIgnoreCase)
+                            || string.Equals(d.label, token, StringComparison.OrdinalIgnoreCase));
+                    }
+                    if (found != null)
+                    {
+                        set.Add(found);
+                    }
+                }
+                cachedIgnoredRaw = raw;
+                cachedIgnoredDefs = set;
+            }
+            return cachedIgnoredDefs.Contains(def);
+        }
+
         public static bool ShouldSeekMedPodRest(Pawn patientPawn, Building_LOHASMedPod bedMedPod)
         {
             var props = bedMedPod.treatmentRestrictions.Props;
@@ -34,6 +82,10 @@ namespace RimDigitalLife.LOHAS
                     continue;
                 }
                 HediffDef hediffDef = hediff.def;
+                if (IsIgnoredHediff(hediffDef))
+                {
+                    continue;
+                }
                 bool isNever = neverTreatableHediffs != null && neverTreatableHediffs.Contains(hediffDef);
                 bool isNonCritical = nonCriticalTreatableHediffs != null && nonCriticalTreatableHediffs.Contains(hediffDef);
                 if (isNonCritical)

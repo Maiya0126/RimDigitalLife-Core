@@ -44,4 +44,7 @@
 	<LOHASMedPod_Message_CheckupNoTarget>No colonist or animal available for a checkup.</LOHASMedPod_Message_CheckupNoTarget>
 	<LOHASMedPod_Message_CannotSchedule>Could not schedule {0} for a checkup.</LOHASMedPod_Message_CannotSchedule>
 	<LOHASMedPod_Message_AutoCheckupFindings>Auto checkup: {0} has treatable findings. See the checkup report in {1}.</LOHASMedPod_Message_AutoCheckupFindings>
+	<RDL_Settings_LOHASMedPodIgnoredTitle>MedPod ignored conditions</RDL_Settings_LOHASMedPodIgnoredTitle>
+	<RDL_Settings_LOHASMedPodIgnoredDesc>Enter defNames or in-game names of conditions the MedPod should ignore for auto treatment and checkups, separated by commas or new lines. Mechanite infection is ignored by default.</RDL_Settings_LOHASMedPodIgnoredDesc>
+	<RDL_Settings_LOHASMedPodIgnoredHediffs>Ignored conditions</RDL_Settings_LOHASMedPodIgnoredHediffs>
 </LanguageData>

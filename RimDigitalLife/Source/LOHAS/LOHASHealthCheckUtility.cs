@@ -116,6 +116,10 @@ namespace RimDigitalLife.LOHAS
                     continue;
                 }
                 HediffDef def = h.def;
+                if (LOHASMedPodHealthAIUtility.IsIgnoredHediff(def))
+                {
+                    continue;
+                }
                 bool podTreats = pod.AlwaysTreatableHediffs.Contains(def)
                     || (!pod.NeverTreatableHediffs.Contains(def)
                         && (pod.NonCriticalTreatableHediffs.Contains(def) || def.isBad || h.TendableNow()));

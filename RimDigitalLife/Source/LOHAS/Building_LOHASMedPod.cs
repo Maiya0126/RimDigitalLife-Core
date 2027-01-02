@@ -229,6 +229,10 @@ namespace RimDigitalLife.LOHAS
         {
             if (myPawn.RaceProps.Humanlike && !ForPrisoners && Medical && !myPawn.Drafted && Faction == Faction.OfPlayer && RestUtility.CanUseBedEver(myPawn, def))
             {
+                if (myPawn.IsColonist && LOHASMedPodRestUtility.IsHospitalMarked(this))
+                {
+                    yield break;
+                }
                 if (LOHASMedPodHealthAIUtility.HasUsageBlockingHediffs(myPawn, UsageBlockingHediffs))
                 {
                     List<Hediff> blockedHediffs = new List<Hediff>();
@@ -613,7 +617,8 @@ namespace RimDigitalLife.LOHAS
             patientTreatableHediffs.RemoveAll((Hediff x) => childPartsToSkip.Any(p => x.Part == p) && x.def.hediffClass == typeof(Hediff_MissingPart));
 
             patientTreatableHediffs.RemoveAll((Hediff x) =>
-                !AlwaysTreatableHediffs.Contains(x.def) && (NeverTreatableHediffs.Contains(x.def) || (!NonCriticalTreatableHediffs.Contains(x.def) && !x.def.isBad && !x.TendableNow())));
+                LOHASMedPodHealthAIUtility.IsIgnoredHediff(x.def)
+                || (!AlwaysTreatableHediffs.Contains(x.def) && (NeverTreatableHediffs.Contains(x.def) || (!NonCriticalTreatableHediffs.Contains(x.def) && !x.def.isBad && !x.TendableNow()))));
 
             // 失血立即处理
             patientTreatableHediffs.RemoveAll(x => x.def == HediffDefOf.BloodLoss);

@@ -44,4 +44,7 @@
 	<LOHASMedPod_Message_CheckupNoTarget>没有可体检的殖民者或动物。</LOHASMedPod_Message_CheckupNoTarget>
 	<LOHASMedPod_Message_CannotSchedule>无法安排{0}前往体检。</LOHASMedPod_Message_CannotSchedule>
 	<LOHASMedPod_Message_AutoCheckupFindings>自动巡检：{0}发现需治疗异常，详见{1}的体检报告。</LOHASMedPod_Message_AutoCheckupFindings>
+	<RDL_Settings_LOHASMedPodIgnoredTitle>医疗舱忽略病症</RDL_Settings_LOHASMedPodIgnoredTitle>
+	<RDL_Settings_LOHASMedPodIgnoredDesc>填写医疗舱自动就医和体检要忽略的病症defName或游戏内名称，用逗号或换行分隔；默认忽略纳米机械感染。</RDL_Settings_LOHASMedPodIgnoredDesc>
+	<RDL_Settings_LOHASMedPodIgnoredHediffs>忽略的病症</RDL_Settings_LOHASMedPodIgnoredHediffs>
 </LanguageData>

@@ -180,6 +180,7 @@ namespace RimDigitalLife.LOHAS
             if (bedMedPod.IsBurning()) return false;
             if (sleeper.HarmedByVacuum && bedMedPod.Position.GetVacuum(bedMedPod.Map) >= 0.5f) return false;
             if (!RestUtility.CanUseBedEver(sleeper, bedMedPod.def)) return false;
+            if (sleeper.IsColonist && LOHASMedPodRestUtility.IsHospitalMarked(bedMedPod)) return false;
             if (bedMedPod.CompAssignableToPawn.IdeoligionForbids(sleeper)) return false;
 
             bool isOwner = bedMedPod.IsOwner(sleeper, out int? assignedSleepingSlot);
@@ -288,6 +289,22 @@ namespace RimDigitalLife.LOHAS
                     patched.Add(gizmo);
                 }
                 __result = patched;
+            }
+        }
+    }
+
+    // 医院床深蓝色改为20%不透明度，优先于 Hospital 的床单染色补丁之后执行
+    [HarmonyPatch(typeof(Building_Bed), nameof(Building_Bed.DrawColorTwo), MethodType.Getter)]
+    public static class LOHAS_Harmony_Bed_DrawColorTwo
+    {
+        [HarmonyPriority(Priority.Last)]
+        public static void Postfix(Building_Bed __instance, ref Color __result)
+        {
+            if (__instance is Building_LOHASMedPod && LOHASMedPodRestUtility.IsHospitalMarked(__instance))
+            {
+                Color c = __result;
+                c.a = 0.2f;
+                __result = c;
             }
         }
     }
