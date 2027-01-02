@@ -36,7 +36,7 @@
     <graphicData>
       <texPath>TV/TV_Equip_FunnelPetal</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>0.34</drawSize>
+      <drawSize>0.46</drawSize>
       <shaderType>Transparent</shaderType>
     </graphicData>
   </ThingDef>
