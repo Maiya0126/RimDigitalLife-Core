@@ -18,7 +18,7 @@ namespace RimDigitalLife.TacticalVest
         public int petalCount = 3;
 
         /// <summary>每瓣每次出击可连续射击的次数。</summary>
-        public int shotsPerPetal = 3;
+        public int shotsPerPetal = 6;
 
         /// <summary>每瓣命中造成的伤害。</summary>
         public float damage = 8f;
@@ -26,7 +26,7 @@ namespace RimDigitalLife.TacticalVest
         public float armorPenetration = 12f;
 
         /// <summary>每次发射消耗的耐久。</summary>
-        public float durabilityPerVolley = 10f;
+        public float durabilityPerVolley = 20f;
 
         /// <summary>是否读取模组设置滑块；强袭自由超级龙骑兵可设为 false 以使用独立数值。</summary>
         public bool useSettings = true;
@@ -144,7 +144,7 @@ namespace RimDigitalLife.TacticalVest
 
             Command_Action cmd = new Command_Action();
             cmd.defaultLabel = "TV_Command_FireFunnels".Translate();
-            int shots = Props.shotsPerPetal > 0 ? Props.shotsPerPetal : 3;
+            int shots = Props.shotsPerPetal > 0 ? Props.shotsPerPetal : 6;
             cmd.defaultDesc = "TV_Command_FireFunnelsDesc".Translate(
                 EffectiveRange.ToString("F0"),
                 Props.petalCount.ToString(),
@@ -226,7 +226,7 @@ namespace RimDigitalLife.TacticalVest
             if (swarm == null) return;
             GenSpawn.Spawn(swarm, pawn.PositionHeld, map, WipeMode.Vanish);
             int petals = Props.petalCount > 0 ? Props.petalCount : 3;
-            int shots = Props.shotsPerPetal > 0 ? Props.shotsPerPetal : 3;
+            int shots = Props.shotsPerPetal > 0 ? Props.shotsPerPetal : 6;
             float damage = EffectiveDamage;
             float armorPen = Props.armorPenetration > 0f ? Props.armorPenetration : 12f;
             swarm.Launch(pawn, target, damage, armorPen, petals, shots);

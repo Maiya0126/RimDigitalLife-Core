@@ -91,7 +91,7 @@
   <HediffDef>
     <defName>TV_Hediff_RailPistol</defName>
     <label>floating cannon</label>
-    <description>A heavy floating cannon box carried behind the wearer. When a hostile target comes within range, three petals launch automatically and each fires three cyan laser shots, then automatically moves on to another hostile within about ten tiles if one falls. Its wearer can also order a manual strike at a chosen target. All petals return to the box when done.</description>
+    <description>A heavy floating cannon box carried behind the wearer. When a hostile target comes within range, three petals launch automatically and each fires six cyan laser shots, then automatically moves on to another hostile within about ten tiles if one falls. Its wearer can also order a manual strike at a chosen target. All petals return to the box when done.</description>
     <defaultLabelColor>(1, 0.48, 0.35)</defaultLabelColor>
     <hediffClass>HediffWithComps</hediffClass>
     <initialSeverity>10</initialSeverity>
@@ -115,10 +115,10 @@
         <range>18</range>
         <cooldownTicks>240</cooldownTicks>
         <petalCount>3</petalCount>
-        <shotsPerPetal>3</shotsPerPetal>
+        <shotsPerPetal>6</shotsPerPetal>
         <damage>8</damage>
         <armorPenetration>12</armorPenetration>
-        <durabilityPerVolley>10</durabilityPerVolley>
+        <durabilityPerVolley>20</durabilityPerVolley>
       </li>
     </comps>
   </HediffDef>

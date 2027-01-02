@@ -146,7 +146,7 @@
   <ThingDef ParentName="TV_GearItemBase">
     <defName>TV_Equip_RailPistol</defName>
     <label>floating cannon</label>
-    <description>A heavy floating cannon box carried behind the wearer. When ordered to fire, three petals launch from the box and each fires three cyan laser shots at a chosen target, then automatically moves on to another hostile within about ten tiles if one falls. All petals return to the box when done.</description>
+    <description>A heavy floating cannon box carried behind the wearer. When ordered to fire, three petals launch from the box and each fires six cyan laser shots at a chosen target, then automatically moves on to another hostile within about ten tiles if one falls. All petals return to the box when done.</description>
     <costStuffCount>28</costStuffCount>
     <costList>
       <ComponentIndustrial>2</ComponentIndustrial>

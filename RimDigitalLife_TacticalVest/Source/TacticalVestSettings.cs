@@ -25,7 +25,7 @@ namespace RimDigitalLife.TacticalVest
 
         public const float MinFunnelDurabilityCost = 5f;
         public const float MaxFunnelDurabilityCost = 100f;
-        public const float DefaultFunnelDurabilityCost = 10f;
+        public const float DefaultFunnelDurabilityCost = 20f;
 
         public const float MinFlightRange = 4f;
         public const float MaxFlightRange = 30f;
@@ -248,11 +248,17 @@ namespace RimDigitalLife.TacticalVest
                     if (Mathf.Approximately(funnelDurabilityCost, 20f)) funnelDurabilityCost = DefaultFunnelDurabilityCost;
                     settingsVersion = 1;
                 }
-                // 每次出击耐久默认值下调（40 -> 10），旧档里沿用 40 默认值的迁移到新默认
+                // 每次出击耐久默认值下调（40 -> 20），旧档里沿用 40 默认值的迁移到新默认
                 if (settingsVersion < 2)
                 {
                     if (Mathf.Approximately(funnelDurabilityCost, 40f)) funnelDurabilityCost = DefaultFunnelDurabilityCost;
                     settingsVersion = 2;
+                }
+                // 默认值由 10 调回 20（配合每瓣射击次数翻倍），旧档里仍是 10 默认值的迁移到新默认
+                if (settingsVersion < 3)
+                {
+                    if (Mathf.Approximately(funnelDurabilityCost, 10f)) funnelDurabilityCost = DefaultFunnelDurabilityCost;
+                    settingsVersion = 3;
                 }
                 ClampAll();
             }

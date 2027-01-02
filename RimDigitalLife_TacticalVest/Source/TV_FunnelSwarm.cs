@@ -30,7 +30,7 @@ namespace RimDigitalLife.TacticalVest
         private float damage = 8f;
         private float armorPenetration = 12f;
         private int petalCount = 3;
-        private int shotsPerPetal = 3;
+        private int shotsPerPetal = 6;
         private bool launched;
         private List<PetalState> petalStates;
 
@@ -86,7 +86,7 @@ namespace RimDigitalLife.TacticalVest
             damage = dmg;
             armorPenetration = armorPen;
             petalCount = petals > 0 ? petals : 3;
-            shotsPerPetal = shotsEach > 0 ? shotsEach : 3;
+            shotsPerPetal = shotsEach > 0 ? shotsEach : 6;
             launched = true;
             petalStates = new List<PetalState>();
             Vector3 boxPos = TV_GearSlotLayer.GetFunnelBoxPos(shooter);
@@ -498,7 +498,7 @@ namespace RimDigitalLife.TacticalVest
             Scribe_Values.Look(ref damage, "damage", 8f);
             Scribe_Values.Look(ref armorPenetration, "armorPenetration", 12f);
             Scribe_Values.Look(ref petalCount, "petalCount", 3);
-            Scribe_Values.Look(ref shotsPerPetal, "shotsPerPetal", 3);
+            Scribe_Values.Look(ref shotsPerPetal, "shotsPerPetal", 6);
             Scribe_Values.Look(ref launched, "launched");
             Scribe_Collections.Look(ref petalStates, "petalStates", LookMode.Deep);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
