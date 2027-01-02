@@ -119,9 +119,8 @@ namespace RimDigitalLife.LOHAS
 
         public static bool HasAllowedMedicalCareCategory(Pawn patientPawn)
         {
-            bool hasAllowedCareCategory = WorkGiver_DoBill.GetMedicalCareCategory(patientPawn) >= MedicalCareCategory.NormalOrWorse;
-            bool isGuest = patientPawn.GuestStatus == GuestStatus.Guest;
-            return hasAllowedCareCategory || isGuest || LOHASMedPodRestUtility.IsAllowedExternalGuest(patientPawn);
+            // 本模组的医疗舱全自动运行，不消耗药物，不需要殖民者把医疗护理等级调到普通药物以上。
+            return patientPawn != null;
         }
 
         /// <summary>
@@ -130,11 +129,15 @@ namespace RimDigitalLife.LOHAS
         /// </summary>
         public static bool HasAllowedMedicalCareCategory(Pawn patientPawn, Building_LOHASMedPod bedMedPod)
         {
+            if (patientPawn == null)
+            {
+                return false;
+            }
             if (patientPawn.RaceProps.Animal && bedMedPod != null && !bedMedPod.def.building.bed_humanlike)
             {
                 return patientPawn.playerSettings == null || patientPawn.playerSettings.medCare != MedicalCareCategory.NoCare;
             }
-            return HasAllowedMedicalCareCategory(patientPawn);
+            return true;
         }
 
         public static bool HasUsageBlockingHediffs(Pawn patientPawn, List<HediffDef> usageBlockingHediffs)

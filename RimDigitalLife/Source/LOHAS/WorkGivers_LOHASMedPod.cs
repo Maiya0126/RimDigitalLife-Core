@@ -12,7 +12,13 @@ namespace RimDigitalLife.LOHAS
         public override Job NonScanJob(Pawn pawn)
         {
             Building_LOHASMedPod bedMedPod = LOHASMedPodRestUtility.FindBestMedPod(pawn, pawn);
-            return (bedMedPod != null) ? JobMaker.MakeJob(LOHASMedPodDef.LOHAS_PatientGoToMedPod, bedMedPod) : null;
+            if (bedMedPod == null)
+            {
+                return null;
+            }
+            Job job = JobMaker.MakeJob(LOHASMedPodDef.LOHAS_PatientGoToMedPod, bedMedPod);
+            job.count = 1;
+            return job;
         }
     }
 
