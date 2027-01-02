@@ -23,9 +23,6 @@ namespace RimDigitalLife.TacticalVest
         public static bool SkipReachabilityCheck;
 
         [ThreadStatic]
-        public static bool IsCustomPathfinding;
-
-        [ThreadStatic]
         private static NativeArray<int> fakeWalkableGrid;
 
         [ThreadStatic]
@@ -39,7 +36,7 @@ namespace RimDigitalLife.TacticalVest
                 {
                     fakeWalkableGrid.Dispose();
                 }
-                fakeWalkableGrid = new NativeArray<int>(size, Allocator.Persistent);
+                fakeWalkableGrid = new NativeArray<int>(size, Allocator.Persistent, NativeArrayOptions.ClearMemory);
                 cachedGridSize = size;
             }
             return fakeWalkableGrid;
@@ -109,6 +106,30 @@ namespace RimDigitalLife.TacticalVest
             return false;
         }
 
+        public static bool IsSolidBuilding(Building edifice)
+        {
+            return edifice != null
+                && (edifice.def.fillPercent >= 1f || edifice.def.passability == Traversability.Impassable);
+        }
+
+        public static bool IsValidDestination(Pawn pawn, Map map, IntVec3 cell)
+        {
+            if (pawn == null || map == null || !cell.InBounds(map)) return false;
+            TVFlightMode mode = GetEffectiveMode(pawn);
+            if (mode == TVFlightMode.Off) return true;
+            if (mode == TVFlightMode.HoverMove)
+            {
+                Building edifice = cell.GetEdifice(map);
+                if (IsSolidBuilding(edifice) && !(edifice is Building_Door)) return false;
+                return true;
+            }
+            if (mode == TVFlightMode.HoverAlways)
+            {
+                return !map.roofGrid.Roofed(cell);
+            }
+            return true;
+        }
+
         public static bool CanPassCell(Pawn pawn, Map map, IntVec3 cell)
         {
             if (pawn == null || map == null || !cell.InBounds(map)) return false;
@@ -116,17 +137,16 @@ namespace RimDigitalLife.TacticalVest
             if (mode == TVFlightMode.Off) return false;
             if (cell == pawn.Position) return true;
 
-            Building edifice = cell.GetEdifice(map);
-            bool solidBuilding = edifice != null
-                && !(edifice is Building_Door)
-                && (edifice.def.fillPercent >= 1f || edifice.def.passability == Traversability.Impassable);
-            if (solidBuilding) return false;
-
-            if (mode == TVFlightMode.HoverAlways && map.roofGrid.Roofed(cell))
+            if (mode == TVFlightMode.HoverMove)
             {
-                return false;
+                Building edifice = cell.GetEdifice(map);
+                return !IsSolidBuilding(edifice);
             }
-            return true;
+            if (mode == TVFlightMode.HoverAlways)
+            {
+                return !map.roofGrid.Roofed(cell);
+            }
+            return false;
         }
     }
 
@@ -144,79 +164,98 @@ namespace RimDigitalLife.TacticalVest
         public NativeArray<ushort> GetOffsetGrid()
         {
             int numCells = map.cellIndices.NumGridCells;
-            NativeArray<ushort> result = new NativeArray<ushort>(numCells, Allocator.TempJob);
+            NativeArray<ushort> result = new NativeArray<ushort>(numCells, Allocator.TempJob, NativeArrayOptions.ClearMemory);
+            if (mode == TVFlightMode.Off) return result;
+
             Building[] innerArray = map.edificeGrid.InnerArray;
-            for (int i = 0; i < numCells; i++)
+            for (int z = 0; z < map.Size.z; z++)
             {
-                Building edifice = innerArray[i];
-                bool solidBuilding = edifice != null
-                    && !(edifice is Building_Door)
-                    && (edifice.def.fillPercent >= 1f || edifice.def.passability == Traversability.Impassable);
-                if (solidBuilding)
+                for (int x = 0; x < map.Size.x; x++)
                 {
-                    result[i] = 20000;
-                    continue;
+                    IntVec3 cell = new IntVec3(x, 0, z);
+                    int index = map.cellIndices.CellToIndex(cell);
+                    ushort cost = 5;
+                    if (mode == TVFlightMode.HoverMove)
+                    {
+                        Building edifice = innerArray[index];
+                        if (TVFlightUtility.IsSolidBuilding(edifice) && !(edifice is Building_Door))
+                        {
+                            cost = 20000;
+                        }
+                    }
+                    else if (mode == TVFlightMode.HoverAlways)
+                    {
+                        if (map.roofGrid.Roofed(cell))
+                        {
+                            cost = 20000;
+                        }
+                    }
+                    result[index] = cost;
                 }
-
-                if (mode == TVFlightMode.HoverAlways && map.roofGrid.Roofed(i))
-                {
-                    result[i] = 20000;
-                    continue;
-                }
-
-                result[i] = 5;
             }
             return result;
         }
     }
 
-    [HarmonyPatch(typeof(PathFinder), nameof(PathFinder.CreateRequest))]
+    [HarmonyPatch(typeof(PathFinder), "CreateRequest", new Type[]
+    {
+        typeof(IntVec3),
+        typeof(LocalTargetInfo),
+        typeof(IntVec3?),
+        typeof(TraverseParms),
+        typeof(PathFinderCostTuning),
+        typeof(PathEndMode),
+        typeof(Pawn),
+        typeof(PathRequest.IPathGridCustomizer)
+    })]
     public static class Patch_PathFinder_CreateRequest_TVFlight
     {
-        [HarmonyPostfix]
-        public static void Postfix(Pawn pawn, ref PathRequest __result)
+        private static readonly PathFinderCostTuning FlightTuning = new PathFinderCostTuning
         {
-            if (pawn == null || pawn.Map == null || __result == null) return;
-            TVFlightMode mode = TVFlightUtility.GetEffectiveMode(pawn);
-            if (mode == TVFlightMode.Off) return;
-            if (__result.customizer == null)
+            costBlockedWallBase = 0,
+            costBlockedWallExtraPerHitPoint = 0f,
+            costBlockedDoor = 0,
+            costBlockedDoorPerHitPoint = 0f,
+            costWater = 0,
+            costOffLordWalkGrid = 0
+        };
+
+        [HarmonyPrefix]
+        public static void Prefix(IntVec3 start, ref TraverseParms traverseParms, ref PathFinderCostTuning mtuning, Pawn pawn, ref PathRequest.IPathGridCustomizer customizer)
+        {
+            if (pawn == null || pawn.Map == null || !TVFlightUtility.IsFlightActive(pawn)) return;
+            traverseParms = TraverseParms.For(pawn, (Danger)3, (TraverseMode)3, false, false, false, true);
+            mtuning = FlightTuning;
+            if (customizer == null)
             {
-                __result.customizer = new TVFlightPathGridCustomizer(pawn.Map, mode);
+                customizer = new TVFlightPathGridCustomizer(pawn.Map, TVFlightUtility.GetEffectiveMode(pawn));
             }
+        }
+    }
+
+    [HarmonyPatch(typeof(PathFinderMapData), "ParameterizeGridJob")]
+    public static class Patch_PathFinderMapData_ParameterizeGridJob_TVFlight
+    {
+        [HarmonyPostfix]
+        public static void Postfix(PathRequest request, ref PathGridJob job)
+        {
+            Pawn pawn = request != null ? request.pawn : null;
+            if (pawn == null || pawn.Map == null || !TVFlightUtility.IsFlightActive(pawn)) return;
+            job.pathGridDirect = TVFlightUtility.GetFakeWalkableGrid(pawn.Map.cellIndices.NumGridCells).AsReadOnly();
         }
     }
 
     [HarmonyPatch(typeof(PathFinder), "ParameterizePathJob")]
     public static class Patch_PathFinder_ParameterizePathJob_TVFlight
     {
-        private static readonly FieldInfo PathGridField = typeof(PathFinderJob).GetField(
-            "pathGrid", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-        private static readonly FieldInfo GridWalkableField = typeof(PathGrid).GetField(
-            "walkableGrid", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-
-        [HarmonyPrefix]
-        public static void Prefix(ref PathFinderJob job, PathRequest request)
-        {
-            if (request == null || !(request.customizer is TVFlightPathGridCustomizer)) return;
-            TVFlightUtility.IsCustomPathfinding = true;
-            if (request.pawn == null || request.pawn.Map == null) return;
-
-            // 让 PathFinderJob 在遍历时把不可站立但可飞越的格也视作可通行
-            if (PathGridField != null && GridWalkableField != null)
-            {
-                object pg = PathGridField.GetValue(job);
-                if (pg != null)
-                {
-                    NativeArray<int> fakeGrid = TVFlightUtility.GetFakeWalkableGrid(request.pawn.Map.cellIndices.NumGridCells);
-                    GridWalkableField.SetValue(pg, fakeGrid);
-                }
-            }
-        }
-
         [HarmonyPostfix]
-        public static void Postfix()
+        public static void Postfix(ref PathFinderJob job, PathRequest request)
         {
-            TVFlightUtility.IsCustomPathfinding = false;
+            Pawn pawn = request != null ? request.pawn : null;
+            if (pawn == null || pawn.Map == null || !TVFlightUtility.IsFlightActive(pawn)) return;
+            TraverseParms val = TraverseParms.For((TraverseMode)3, (Danger)3, false, false, false, false, false);
+            job.traverseParams = PathFinder.UnmanagedGridTraverseParams.For(val);
+            job.heuristicStrength = 1f;
         }
     }
 
@@ -360,6 +399,28 @@ namespace RimDigitalLife.TacticalVest
         }
     }
 
+    [HarmonyPatch(typeof(ReachabilityImmediate), "CanReachImmediate", new Type[]
+    {
+        typeof(IntVec3),
+        typeof(LocalTargetInfo),
+        typeof(Map),
+        typeof(PathEndMode),
+        typeof(Pawn)
+    })]
+    public static class Patch_CanReachImmediate_TVFlight
+    {
+        [HarmonyPrefix]
+        public static bool Prefix(IntVec3 start, LocalTargetInfo target, Map map, PathEndMode peMode, Pawn pawn, ref bool __result)
+        {
+            if (pawn != null && TVFlightUtility.IsFlightActive(pawn) && !target.HasThing && start == target.Cell)
+            {
+                __result = true;
+                return false;
+            }
+            return true;
+        }
+    }
+
     [HarmonyPatch(typeof(Reachability), "CanReach", new Type[]
     {
         typeof(IntVec3),
@@ -370,10 +431,21 @@ namespace RimDigitalLife.TacticalVest
     public static class Patch_Reachability_CanReach_TVFlight
     {
         [HarmonyPrefix]
-        public static bool Prefix(ref bool __result)
+        public static bool Prefix(ref bool __result, IntVec3 start, LocalTargetInfo dest, TraverseParms traverseParams, Reachability __instance)
         {
             if (TVFlightUtility.SkipReachabilityCheck)
             {
+                __result = true;
+                return false;
+            }
+            Pawn pawn = traverseParams.pawn;
+            if (pawn != null && pawn.Map != null && TVFlightUtility.IsFlightActive(pawn) && GenGrid.InBounds(dest.Cell, pawn.Map))
+            {
+                if (!TVFlightUtility.IsValidDestination(pawn, pawn.Map, dest.Cell))
+                {
+                    __result = false;
+                    return false;
+                }
                 __result = true;
                 return false;
             }

@@ -121,13 +121,13 @@
   <TV_Settings_WingScale>翅膀绘制倍率</TV_Settings_WingScale>
   <TV_Settings_WingScaleDesc>调整装备飞翼类背部推进器时的显示大小倍率（默认2.25倍）。</TV_Settings_WingScaleDesc>
   <TV_Settings_Unit_Scale>倍</TV_Settings_Unit_Scale>
-  <TV_FlightMode_Off_Label>飞行指令: 步行</TV_FlightMode_Off_Label>
-  <TV_FlightMode_Off_Desc>推进器保持待机，佩戴者按常规步行方式移动。仍可使用高空飞跃指令。</TV_FlightMode_Off_Desc>
-  <TV_FlightMode_HoverMove_Label>飞行指令: 低空飞行</TV_FlightMode_HoverMove_Label>
-  <TV_FlightMode_HoverMove_Desc>仅在移动时启动低空推进：无视地形减速、飞越深水与真空、不触发地面陷阱，且可穿门进入屋檐下。</TV_FlightMode_HoverMove_Desc>
-  <TV_FlightMode_HoverAlways_Label>飞行指令: 常态悬停</TV_FlightMode_HoverAlways_Label>
-  <TV_FlightMode_HoverAlways_Desc>推进器持续全功率运作并保持离地悬停：无视地形减速、飞越深水与真空、不触发地面陷阱（不可直接进入屋檐下）。</TV_FlightMode_HoverAlways_Desc>
-  <TV_FlightMode_SwitchTip>点击在「步行 / 低空飞行 / 常态悬停」三种飞行模式之间切换。</TV_FlightMode_SwitchTip>
+  <TV_FlightMode_Off_Label>推进模式：地面步行</TV_FlightMode_Off_Label>
+  <TV_FlightMode_Off_Desc>引擎怠速，佩戴者照常行走与工作，悬浮跳跃指令仍可单独使用。</TV_FlightMode_Off_Desc>
+  <TV_FlightMode_HoverMove_Label>推进模式：近地巡航</TV_FlightMode_HoverMove_Label>
+  <TV_FlightMode_HoverMove_Desc>移动时点燃喷口贴地滑行，不受地形拖慢，能越过水面、真空与沟壑，地面陷阱不会触发，也可穿过门进入有屋顶的室内。</TV_FlightMode_HoverMove_Desc>
+  <TV_FlightMode_HoverAlways_Label>推进模式：高空驻留</TV_FlightMode_HoverAlways_Label>
+  <TV_FlightMode_HoverAlways_Desc>喷口保持常开并持续离地悬浮，不受地形拖慢，能越过水面、真空与障碍，地面陷阱不会触发，但无法进入有屋顶覆盖的格子。</TV_FlightMode_HoverAlways_Desc>
+  <TV_FlightMode_SwitchTip>点击可在地面步行、近地巡航和高空驻留之间轮换。</TV_FlightMode_SwitchTip>
   <TV_Settings_Group_Maintenance>耐久维护</TV_Settings_Group_Maintenance>
   <TV_Settings_DurabilityThreshold>低耐久预警阈值</TV_Settings_DurabilityThreshold>
   <TV_Settings_DurabilityThresholdDesc>悬浮装备耐久低于该比例时发出提醒，并触发自动维修（若已开启）。</TV_Settings_DurabilityThresholdDesc>
