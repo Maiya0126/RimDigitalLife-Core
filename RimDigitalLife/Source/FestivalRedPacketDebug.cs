@@ -62,23 +62,14 @@ namespace Maiya.FestivalRedPacket
 
                 List<string> extraDefNames = new List<string>();
                 List<int> extraCounts = new List<int>();
-                List<string> skippedExtras = new List<string>();
 
                 if (grandBonus && sampleEvent.bonusRewards != null && sampleEvent.bonusRewards.Count > 0)
                 {
                     for (int i = 0; i < sampleEvent.bonusRewards.Count; i++)
                     {
                         RewardEntry bonus = sampleEvent.bonusRewards[i];
-                        if (bonus == null)
+                        if (bonus == null || bonus.def == null)
                         {
-                            continue;
-                        }
-                        if (bonus.def == null)
-                        {
-                            if (!string.IsNullOrEmpty(bonus.thingDef))
-                            {
-                                skippedExtras.Add(bonus.thingDef);
-                            }
                             continue;
                         }
                         if (string.Equals(bonus.thingDef, reward.thingDef, StringComparison.Ordinal))
@@ -159,12 +150,6 @@ namespace Maiya.FestivalRedPacket
                 letter.extraAmounts = extraCounts;
 
                 Find.LetterStack.ReceiveLetter(letter);
-
-                string skippedText = skippedExtras.Count > 0
-                    ? ("，未加载跳过：" + string.Join(", ", skippedExtras.ToArray()))
-                    : "";
-                Log.Message("[Maiya.FestivalRedPacket] 调试红包已发送(" + (grandBonus ? "大节全家桶" : "平日") +
-                    ")：" + itemText + "，参考价值约" + valueText + "白银" + skippedText);
             }
             catch (Exception ex)
             {
