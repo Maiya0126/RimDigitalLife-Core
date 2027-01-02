@@ -126,6 +126,7 @@
     <Compile Include="Source\Workers\InteractionWorker_SmartAssistant.cs" />
     <Compile Include="Source\Reminder\RealTimeReminder.cs" />
     <Compile Include="Source\FestivalRedPacket.cs" />
+    <Compile Include="Source\FestivalRedPacketDebug.cs" />
     <Compile Include="Source\Reminder\ReminderDialog.cs" />
     <Compile Include="Source\Harmony\Patch_UIRootUpdate.cs" />
     <Compile Include="Source\Harmony\Patch_BionicCompatibility.cs" />
