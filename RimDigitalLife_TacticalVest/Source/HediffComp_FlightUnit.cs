@@ -40,13 +40,34 @@ namespace RimDigitalLife.TacticalVest
     /// </summary>
     public class HediffComp_FlightUnit : HediffComp
     {
+        // 参考联合重工女武神飞行背包的高度插值：起飞/落地逐 tick 平滑过渡，并有正弦呼吸浮动
+        private const float MoveFlightHeight = 1.2f;
+        private const float HoverFlightHeight = 3.0f;
+        private const float TakeoffSpeed = 0.08f;
+        private const float LandingSpeed = 0.05f;
+        private const float HoverAmplitude = 0.12f;
+        private const float HoverFrequency = 0.3f;
+
         private int lastJumpTick = -99999;
         private TVFlightMode flightMode = TVFlightMode.Off;
+        private float currentHeight;
+        private int ticksFlying;
+        private bool wasAirborne;
         private static VerbProperties cachedVerbProps;
 
         public HediffCompProperties_FlightUnit Props => (HediffCompProperties_FlightUnit)props;
 
         public TVFlightMode RawFlightMode => flightMode;
+
+        public float CurrentHeight => currentHeight;
+
+        public bool IsAirborne => currentHeight > 0.05f;
+
+        public float BreathingOffset => currentHeight <= 0.01f
+            ? 0f
+            : Mathf.Sin(ticksFlying / 60f * Mathf.PI * HoverFrequency) * HoverAmplitude;
+
+        public float VisualHeight => currentHeight + BreathingOffset;
 
         public TVFlightMode EffectiveFlightMode
         {
@@ -76,6 +97,57 @@ namespace RimDigitalLife.TacticalVest
             base.CompExposeData();
             Scribe_Values.Look(ref lastJumpTick, "TV_flightLastJumpTick", -99999);
             Scribe_Values.Look(ref flightMode, "TV_flightMode", TVFlightMode.Off);
+            Scribe_Values.Look(ref currentHeight, "TV_flightCurrentHeight", 0f);
+        }
+
+        public override void CompPostTick(ref float severityAdjustment)
+        {
+            base.CompPostTick(ref severityAdjustment);
+            Pawn pawn = parent != null ? parent.pawn : null;
+            if (pawn == null || !pawn.Spawned || pawn.Map == null)
+            {
+                if (currentHeight > 0f)
+                {
+                    currentHeight = 0f;
+                    ticksFlying = 0;
+                    wasAirborne = false;
+                }
+                return;
+            }
+
+            TVFlightMode mode = EffectiveFlightMode;
+            bool shouldFly = mode == TVFlightMode.HoverAlways
+                || (mode == TVFlightMode.HoverMove && pawn.pather != null && pawn.pather.Moving);
+            if (pawn.Downed || RestUtility.InBed(pawn)) shouldFly = false;
+
+            float target = shouldFly
+                ? (mode == TVFlightMode.HoverAlways ? HoverFlightHeight : MoveFlightHeight)
+                : 0f;
+            bool rising = target > currentHeight;
+            if (Mathf.Abs(currentHeight - target) > 0.001f)
+            {
+                float speed = rising ? TakeoffSpeed : LandingSpeed;
+                currentHeight = Mathf.MoveTowards(currentHeight, target, speed);
+            }
+
+            if (currentHeight > 0.01f)
+            {
+                ticksFlying++;
+                if (rising && Gen.IsHashIntervalTick(pawn, 8))
+                {
+                    FleckMaker.ThrowDustPuff(pawn.Position.ToVector3Shifted(), pawn.Map, 1.1f);
+                }
+            }
+            else
+            {
+                if (wasAirborne)
+                {
+                    FleckMaker.ThrowDustPuff(pawn.Position.ToVector3Shifted(), pawn.Map, 1.3f);
+                }
+                currentHeight = 0f;
+                ticksFlying = 0;
+            }
+            wasAirborne = currentHeight > 0.05f;
         }
 
         public void SetFlightMode(TVFlightMode mode, Pawn pawn)

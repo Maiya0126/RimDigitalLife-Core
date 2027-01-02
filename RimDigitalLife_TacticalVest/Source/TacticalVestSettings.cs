@@ -61,7 +61,7 @@ namespace RimDigitalLife.TacticalVest
 
         public const float MinWingScale = 1.0f;
         public const float MaxWingScale = 3.5f;
-        public const float DefaultWingScale = 2.25f;
+        public const float DefaultWingScale = 2.5f;
 
         public bool durabilityWarningEnabled = true;
         public float durabilityWarningThreshold = DefaultDurabilityWarningThreshold;

@@ -119,7 +119,7 @@
   <TV_GameSuite_NoConsole>No digital handheld console available in inventory or on waist.</TV_GameSuite_NoConsole>
   <TV_Settings_Group_Visual>Visual &amp; Wings</TV_Settings_Group_Visual>
   <TV_Settings_WingScale>Wing Display Scale</TV_Settings_WingScale>
-  <TV_Settings_WingScaleDesc>Adjust the visual size multiplier for equipped wing-type flight packs (default 2.25x).</TV_Settings_WingScaleDesc>
+  <TV_Settings_WingScaleDesc>Adjust the visual size multiplier for equipped wing-type flight packs (default 2.5x).</TV_Settings_WingScaleDesc>
   <TV_Settings_Unit_Scale>x</TV_Settings_Unit_Scale>
   <TV_FlightMode_Off_Label>Thruster State: Grounded</TV_FlightMode_Off_Label>
   <TV_FlightMode_Off_Desc>Engines idle. The wearer walks and works as usual, and the aerial leap command can still be used on its own.</TV_FlightMode_Off_Desc>

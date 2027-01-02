@@ -12,8 +12,8 @@ namespace RimDigitalLife.TacticalVest
     {
         private const float TopBarHeight = 84f;
         private const float FooterHeight = 36f;
-        private const float RowHeight = 44f;
-        private const float CardGap = 10f;
+        private const float RowHeight = 42f;
+        private const float CardGap = 8f;
         private const float LeftWidth = 200f;
 
         private static readonly Color BgColor = new Color(0.027f, 0.063f, 0.102f, 0.97f);
@@ -71,6 +71,7 @@ namespace RimDigitalLife.TacticalVest
         private readonly SliderDef carryDef;
         private readonly SliderDef flightMoveSpeed;
         private readonly SliderDef durabilityThresholdDef;
+        private Vector2 leftScroll;
         private Vector2 rightScroll;
         private Texture2D vestTex;
         private bool vestTexLoaded;
@@ -378,8 +379,8 @@ namespace RimDigitalLife.TacticalVest
                 body.width - LeftWidth - 18f, body.height);
             float colGap = 12f;
             float colW = (content.width - colGap) * 0.5f;
-            DrawColumn(new Rect(content.x, content.y, colW, content.height), leftGroups, false);
-            DrawColumn(new Rect(content.x + colW + colGap, content.y, colW, content.height), rightGroups, true);
+            DrawColumn(new Rect(content.x, content.y, colW, content.height), leftGroups, false, ref leftScroll);
+            DrawColumn(new Rect(content.x + colW + colGap, content.y, colW, content.height), rightGroups, true, ref rightScroll);
 
             DrawFooter(inRect);
 
@@ -512,18 +513,18 @@ namespace RimDigitalLife.TacticalVest
             return 10f + 22f + group.Items.Length * RowHeight + toggles + 8f;
         }
 
-        private void DrawColumn(Rect rect, GroupDef[] groups, bool withOps)
+        private void DrawColumn(Rect rect, GroupDef[] groups, bool withOps, ref Vector2 scroll)
         {
             float total = 0f;
             for (int i = 0; i < groups.Length; i++) total += GroupHeight(groups[i]) + CardGap;
             if (withOps) total += 96f;
-            if (!withOps || total <= rect.height)
+            if (total <= rect.height)
             {
                 DrawColumnContent(rect, groups, withOps);
                 return;
             }
             Rect view = new Rect(0f, 0f, rect.width - 16f, total);
-            Widgets.BeginScrollView(rect, ref rightScroll, view);
+            Widgets.BeginScrollView(rect, ref scroll, view);
             DrawColumnContent(view, groups, withOps);
             Widgets.EndScrollView();
         }

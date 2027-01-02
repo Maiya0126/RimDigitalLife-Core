@@ -119,7 +119,7 @@
   <TV_GameSuite_NoConsole>背包和腰部没有可装载的数码游戏机。</TV_GameSuite_NoConsole>
   <TV_Settings_Group_Visual>外观与翅膀</TV_Settings_Group_Visual>
   <TV_Settings_WingScale>翅膀绘制倍率</TV_Settings_WingScale>
-  <TV_Settings_WingScaleDesc>调整装备飞翼类背部推进器时的显示大小倍率（默认2.25倍）。</TV_Settings_WingScaleDesc>
+  <TV_Settings_WingScaleDesc>调整装备飞翼类背部推进器时的显示大小倍率（默认2.5倍）。</TV_Settings_WingScaleDesc>
   <TV_Settings_Unit_Scale>倍</TV_Settings_Unit_Scale>
   <TV_FlightMode_Off_Label>推进模式：地面步行</TV_FlightMode_Off_Label>
   <TV_FlightMode_Off_Desc>引擎怠速，佩戴者照常行走与工作，悬浮跳跃指令仍可单独使用。</TV_FlightMode_Off_Desc>

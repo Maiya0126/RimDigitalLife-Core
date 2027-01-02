@@ -6,38 +6,39 @@ using Verse;
 namespace RimDigitalLife.TacticalVest
 {
     /// <summary>
-    /// 悬浮推进单元的穿戴视觉：佩戴者身上挂有推进单元 hediff 时，把它整体上浮并做正弦悬浮，
-    /// 同时把影子拉回地面，形成悬浮错觉。只改渲染位置，不动 pawn.Position 等逻辑数据。
+    /// 悬浮推进单元的穿戴视觉：读取 HediffComp_FlightUnit 的当前高度（含起飞/落地插值与呼吸浮动），
+    /// 把佩戴者绘制位置上移，同时把影子拉回地面，形成高度可变的悬浮效果。只改渲染位置，不动逻辑数据。
     /// </summary>
     internal static class TVHoverUtility
     {
-        private const float LiftZ = 0.26f;
-        private const float LiftY = 0.016f;
-        private const float BobAmplitude = 0.035f;
-        private const float BobPeriodTicks = 120f;
-
         public static bool IsHovering(Pawn pawn)
         {
             return TVFlightUtility.ShouldVisuallyHover(pawn);
         }
 
-        public static Vector3 OffsetFor(Pawn pawn)
+        public static float HeightFor(Pawn pawn)
         {
-            float phase = (GenTicks.TicksAbs + pawn.thingIDNumber * 71) / BobPeriodTicks * Mathf.PI * 2f;
-            float bob = Mathf.Sin(phase) * BobAmplitude;
-            return new Vector3(0f, LiftY + bob * 0.3f, LiftZ + bob);
+            return TVFlightUtility.GetVisualHeight(pawn);
         }
     }
 
-    /// <summary>把悬浮佩戴者的绘制位置整体上浮。</summary>
+    /// <summary>把悬浮佩戴者的绘制位置按当前飞行高度上移（参考联合重工的高度偏移方式）。</summary>
     [HarmonyPatch(typeof(Pawn), "get_DrawPos")]
     public static class Patch_Pawn_DrawPos
     {
         [HarmonyPostfix]
         public static void Postfix(Pawn __instance, ref Vector3 __result)
         {
-            if (!TVHoverUtility.IsHovering(__instance)) return;
-            __result += TVHoverUtility.OffsetFor(__instance);
+            if (__instance == null || __instance.Map == null || !TVHoverUtility.IsHovering(__instance)) return;
+            float height = TVHoverUtility.HeightFor(__instance);
+            if (height <= 0.001f) return;
+            float maxZ = __instance.Map.Size.z - 1.5f;
+            if (__result.z + height > maxZ)
+            {
+                height = Mathf.Max(0f, maxZ - __result.z);
+            }
+            __result.z += height;
+            __result.y += 0.02f;
         }
     }
 
@@ -52,8 +53,11 @@ namespace RimDigitalLife.TacticalVest
         public static void Prefix(PawnRenderer __instance, ref Vector3 drawLoc)
         {
             Pawn pawn = PawnField != null ? PawnField.GetValue(__instance) as Pawn : null;
-            if (!TVHoverUtility.IsHovering(pawn)) return;
-            drawLoc -= TVHoverUtility.OffsetFor(pawn);
+            if (pawn == null || !TVHoverUtility.IsHovering(pawn)) return;
+            float height = TVHoverUtility.HeightFor(pawn);
+            if (height <= 0.001f) return;
+            drawLoc.z -= height;
+            drawLoc.y -= 0.02f;
         }
     }
 }

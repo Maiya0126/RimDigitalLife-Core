@@ -97,13 +97,16 @@ namespace RimDigitalLife.TacticalVest
             return GetEffectiveMode(pawn) != TVFlightMode.Off;
         }
 
+        public static float GetVisualHeight(Pawn pawn)
+        {
+            HediffComp_FlightUnit comp = GetFlightComp(pawn);
+            return comp != null ? comp.VisualHeight : 0f;
+        }
+
         public static bool ShouldVisuallyHover(Pawn pawn)
         {
-            if (pawn == null || !pawn.Spawned || pawn.Dead || pawn.Downed) return false;
-            TVFlightMode mode = GetEffectiveMode(pawn);
-            if (mode == TVFlightMode.HoverAlways) return true;
-            if (mode == TVFlightMode.HoverMove) return pawn.pather != null && pawn.pather.Moving;
-            return false;
+            if (pawn == null || !pawn.Spawned || pawn.Dead || pawn.Map == null) return false;
+            return GetVisualHeight(pawn) > 0.001f;
         }
 
         public static bool IsSolidBuilding(Building edifice)
