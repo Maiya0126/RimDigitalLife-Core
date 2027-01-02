@@ -208,6 +208,7 @@
       <skillRequirements>
         <Crafting>5</Crafting>
       </skillRequirements>
+      <researchPrerequisite>MicroelectronicsBasics</researchPrerequisite>
       <displayPriority>410</displayPriority>
     </recipeMaker>
     <graphicData>
@@ -251,6 +252,7 @@
       <skillRequirements>
         <Crafting>8</Crafting>
       </skillRequirements>
+      <researchPrerequisite>MicroelectronicsBasics</researchPrerequisite>
       <displayPriority>412</displayPriority>
     </recipeMaker>
     <graphicData>
@@ -294,6 +296,7 @@
       <skillRequirements>
         <Crafting>10</Crafting>
       </skillRequirements>
+      <researchPrerequisite>MicroelectronicsBasics</researchPrerequisite>
       <displayPriority>414</displayPriority>
     </recipeMaker>
     <graphicData>

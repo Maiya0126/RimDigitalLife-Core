@@ -18,12 +18,7 @@ namespace RimDigitalLife.TacticalVest
 
         public static bool IsHovering(Pawn pawn)
         {
-            if (pawn == null || pawn.health == null || pawn.health.hediffSet == null) return false;
-            if (!pawn.Spawned || pawn.Dead) return false;
-            HediffSet set = pawn.health.hediffSet;
-            return set.GetFirstHediffOfDef(TVDefOf.TV_Hediff_FlightUnit) != null
-                || set.GetFirstHediffOfDef(TVDefOf.TV_Hediff_WingZero) != null
-                || set.GetFirstHediffOfDef(TVDefOf.TV_Hediff_StrikeFreedom) != null;
+            return TVFlightUtility.ShouldVisuallyHover(pawn);
         }
 
         public static Vector3 OffsetFor(Pawn pawn)

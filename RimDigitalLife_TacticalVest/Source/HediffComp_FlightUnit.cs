@@ -3,9 +3,17 @@ using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 using Verse;
+using Verse.AI;
 
 namespace RimDigitalLife.TacticalVest
 {
+    public enum TVFlightMode
+    {
+        Off = 0,
+        HoverMove = 1,
+        HoverAlways = 2
+    }
+
     public class HediffCompProperties_FlightUnit : HediffCompProperties
     {
         /// <summary>可选落点距离上限。</summary>
@@ -33,9 +41,23 @@ namespace RimDigitalLife.TacticalVest
     public class HediffComp_FlightUnit : HediffComp
     {
         private int lastJumpTick = -99999;
+        private TVFlightMode flightMode = TVFlightMode.Off;
         private static VerbProperties cachedVerbProps;
 
         public HediffCompProperties_FlightUnit Props => (HediffCompProperties_FlightUnit)props;
+
+        public TVFlightMode RawFlightMode => flightMode;
+
+        public TVFlightMode EffectiveFlightMode
+        {
+            get
+            {
+                if (GearRepairUtility.IsBroken(parent)) return TVFlightMode.Off;
+                Pawn pawn = parent != null ? parent.pawn : null;
+                if (pawn == null || !pawn.Spawned || pawn.Dead || pawn.Downed) return TVFlightMode.Off;
+                return flightMode;
+            }
+        }
 
         private float EffectiveRange => Props.useSettings
             ? Mathf.Max(1f, TacticalVestSettings.FlightRange)
@@ -53,6 +75,21 @@ namespace RimDigitalLife.TacticalVest
         {
             base.CompExposeData();
             Scribe_Values.Look(ref lastJumpTick, "TV_flightLastJumpTick", -99999);
+            Scribe_Values.Look(ref flightMode, "TV_flightMode", TVFlightMode.Off);
+        }
+
+        public void SetFlightMode(TVFlightMode mode, Pawn pawn)
+        {
+            if (flightMode == mode) return;
+            flightMode = mode;
+            if (pawn != null)
+            {
+                TVFlightUtility.ClearCache(pawn);
+                if (pawn.pather != null && pawn.pather.Moving && pawn.pather.Destination.IsValid)
+                {
+                    pawn.pather.StartPath(pawn.pather.Destination, PathEndMode.OnCell);
+                }
+            }
         }
 
         public override IEnumerable<Gizmo> CompGetGizmos()
@@ -62,17 +99,52 @@ namespace RimDigitalLife.TacticalVest
             if (pawn.Downed) yield break;
             if (pawn.Faction != Faction.OfPlayer) yield break;
 
-            Command_Action cmd = new Command_Action();
-            cmd.defaultLabel = "TV_Command_FlightJump".Translate();
-            cmd.defaultDesc = "TV_Command_FlightJumpDesc".Translate(EffectiveRange.ToString("F0"));
             ThingDef itemDef = TVGearRegistry.ItemFor(parent.def);
             Texture2D icon = itemDef != null && itemDef.uiIcon != null
                 ? itemDef.uiIcon
                 : ContentFinder<Texture2D>.Get("TV/TV_Equip_FlightUnit", false);
-            cmd.icon = icon != null ? icon : TexCommand.Attack;
+            Texture2D safeIcon = icon != null ? icon : TexCommand.Attack;
+            bool broken = GearRepairUtility.IsBroken(parent);
+
+            Command_Action modeCmd = new Command_Action();
+            modeCmd.defaultLabel = GetModeLabel(flightMode);
+            modeCmd.defaultDesc = GetModeDesc(flightMode);
+            modeCmd.icon = safeIcon;
+            modeCmd.action = delegate
+            {
+                TVFlightMode next = (TVFlightMode)(((int)flightMode + 1) % 3);
+                SetFlightMode(next, pawn);
+            };
+            if (broken) modeCmd.Disable("TV_GearBrokenHint".Translate());
+            yield return modeCmd;
+
+            Command_Action cmd = new Command_Action();
+            cmd.defaultLabel = "TV_Command_FlightJump".Translate();
+            cmd.defaultDesc = "TV_Command_FlightJumpDesc".Translate(EffectiveRange.ToString("F0"));
+            cmd.icon = safeIcon;
             cmd.action = delegate { BeginJump(pawn); };
-            if (GearRepairUtility.IsBroken(parent)) cmd.Disable("TV_GearBrokenHint".Translate());
+            if (broken) cmd.Disable("TV_GearBrokenHint".Translate());
             yield return cmd;
+        }
+
+        private static string GetModeLabel(TVFlightMode mode)
+        {
+            switch (mode)
+            {
+                case TVFlightMode.HoverMove: return "TV_FlightMode_HoverMove_Label".Translate();
+                case TVFlightMode.HoverAlways: return "TV_FlightMode_HoverAlways_Label".Translate();
+                default: return "TV_FlightMode_Off_Label".Translate();
+            }
+        }
+
+        private static string GetModeDesc(TVFlightMode mode)
+        {
+            switch (mode)
+            {
+                case TVFlightMode.HoverMove: return "TV_FlightMode_HoverMove_Desc".Translate();
+                case TVFlightMode.HoverAlways: return "TV_FlightMode_HoverAlways_Desc".Translate();
+                default: return "TV_FlightMode_Off_Desc".Translate();
+            }
         }
 
         private void BeginJump(Pawn pawn)

@@ -59,6 +59,10 @@ namespace RimDigitalLife.TacticalVest
         public const float MaxDurabilityWarningThreshold = 0.9f;
         public const float DefaultDurabilityWarningThreshold = 0.2f;
 
+        public const float MinWingScale = 1.0f;
+        public const float MaxWingScale = 3.5f;
+        public const float DefaultWingScale = 2.25f;
+
         public bool durabilityWarningEnabled = true;
         public float durabilityWarningThreshold = DefaultDurabilityWarningThreshold;
         public bool autoRepairEnabled = true;
@@ -74,6 +78,7 @@ namespace RimDigitalLife.TacticalVest
         public float empStunSeconds = DefaultEMPStun;
         public float empDamage = DefaultEMPDamage;
         public float auxEffectMultiplier = DefaultAuxMultiplier;
+        public float wingScale = DefaultWingScale;
         private int settingsVersion;
 
         internal static TacticalVestSettings Loaded;
@@ -205,6 +210,15 @@ namespace RimDigitalLife.TacticalVest
             get { return Loaded == null || Loaded.autoRepairEnabled; }
         }
 
+        public static float WingScale
+        {
+            get
+            {
+                float value = Loaded != null ? Loaded.wingScale : DefaultWingScale;
+                return Mathf.Clamp(value, MinWingScale, MaxWingScale);
+            }
+        }
+
         public override void ExposeData()
         {
             base.ExposeData();
@@ -223,6 +237,7 @@ namespace RimDigitalLife.TacticalVest
             Scribe_Values.Look(ref empStunSeconds, "TV_empStunSeconds", DefaultEMPStun);
             Scribe_Values.Look(ref empDamage, "TV_empDamage", DefaultEMPDamage);
             Scribe_Values.Look(ref auxEffectMultiplier, "TV_auxEffectMultiplier", DefaultAuxMultiplier);
+            Scribe_Values.Look(ref wingScale, "TV_wingScale", DefaultWingScale);
             Scribe_Values.Look(ref settingsVersion, "TV_settingsVersion", 0);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
@@ -252,6 +267,7 @@ namespace RimDigitalLife.TacticalVest
             empStunSeconds = Mathf.Clamp(empStunSeconds, MinEMPStun, MaxEMPStun);
             empDamage = Mathf.Clamp(empDamage, MinEMPDamage, MaxEMPDamage);
             auxEffectMultiplier = Mathf.Clamp(auxEffectMultiplier, MinAuxMultiplier, MaxAuxMultiplier);
+            wingScale = Mathf.Clamp(wingScale, MinWingScale, MaxWingScale);
         }
 
         public void ResetToDefaults()
@@ -271,6 +287,7 @@ namespace RimDigitalLife.TacticalVest
             empStunSeconds = DefaultEMPStun;
             empDamage = DefaultEMPDamage;
             auxEffectMultiplier = DefaultAuxMultiplier;
+            wingScale = DefaultWingScale;
         }
 
         /// <summary>设置变更后清理缓存，让已穿戴货箱或推进单元的小人立刻按新数值计算负重与移速。</summary>

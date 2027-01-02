@@ -249,6 +249,20 @@ namespace RimDigitalLife.TacticalVest
                 Get = s => s.auxEffectMultiplier,
                 Set = (s, v) => s.auxEffectMultiplier = v
             };
+            SliderDef wingScaleDef = new SliderDef
+            {
+                Key = "wingScale",
+                LabelKey = "TV_Settings_WingScale",
+                DescKey = "TV_Settings_WingScaleDesc",
+                UnitKey = "TV_Settings_Unit_Multiplier",
+                Min = TacticalVestSettings.MinWingScale,
+                Max = TacticalVestSettings.MaxWingScale,
+                Step = 0.05f,
+                Default = TacticalVestSettings.DefaultWingScale,
+                Accent = Cyan,
+                Get = s => s.wingScale,
+                Set = (s, v) => s.wingScale = v
+            };
 
             durabilityThresholdDef = new SliderDef
             {
@@ -302,6 +316,12 @@ namespace RimDigitalLife.TacticalVest
                     TitleKey = "TV_Settings_Group_Aux",
                     Accent = Purple,
                     Items = new SliderDef[] { auxMultiplier }
+                },
+                new GroupDef
+                {
+                    TitleKey = "TV_Settings_Group_Visual",
+                    Accent = Cyan,
+                    Items = new SliderDef[] { wingScaleDef }
                 }
             };
             rightGroups = new GroupDef[]

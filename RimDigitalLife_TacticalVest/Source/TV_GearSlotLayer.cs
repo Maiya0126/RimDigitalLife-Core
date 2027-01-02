@@ -22,7 +22,6 @@ namespace RimDigitalLife.TacticalVest
         private const float ProjectorScale = 0.58f;
         private const float CarryScale = 0.62f;
         private const float FlightScale = 0.95f;
-        private const float WingScale = 1.65f;
         private const float WingZOffset = 0.08f;
         private const float WingSideXOffset = 0.32f;
         // 小人立姿贴图1格高，脚底约在 DrawPos.z - 0.44；圆盘顶面略高于中心，中心放在 -0.70 让顶面对齐脚底
@@ -203,7 +202,7 @@ namespace RimDigitalLife.TacticalVest
                     if (rot == Rot4.North && pawn.Spawned) continue;
                     Vector3 wingPos = WingPos(basePos, rot, bob);
                     // depth 加大以保证正面与侧面在底层列表中最先绘制，严格处于最底层
-                    AddItem(items, ref order, wingPos.z + 10f, wingPos, itemDef, WingScale, WingTexPath(itemDef, rot));
+                    AddItem(items, ref order, wingPos.z + 10f, wingPos, itemDef, TacticalVestSettings.WingScale, WingTexPath(itemDef, rot));
                     continue;
                 }
 
@@ -494,7 +493,8 @@ namespace RimDigitalLife.TacticalVest
             float xOff = 0f;
             if (rot == Rot4.East) xOff = -WingSideXOffset;
             else if (rot == Rot4.West) xOff = WingSideXOffset;
-            float yOff = rot == Rot4.North ? 0.30f : 0f;
+            // 朝北（背面）时 y 轴抬高到所有悬浮件（货箱、柱子、双臂、小人）之上，确保翅膀在最顶层压住其余图层
+            float yOff = rot == Rot4.North ? 0.90f : 0f;
             return new Vector3(basePos.x + xOff, basePos.y + yOff + bob * 0.4f, basePos.z + WingZOffset);
         }
 
@@ -523,8 +523,9 @@ namespace RimDigitalLife.TacticalVest
                 if (itemDef == null || itemDef.graphic == null) return;
                 Vector3 wingPos = WingPos(basePos, rot, bob);
                 string texPath = WingTexPath(itemDef, rot);
+                float wingScale = TacticalVestSettings.WingScale;
                 Graphic custom = !string.IsNullOrEmpty(texPath)
-                    ? GetCustomGraphic(texPath, WingScale, itemDef.graphic.Shader)
+                    ? GetCustomGraphic(texPath, wingScale, itemDef.graphic.Shader)
                     : null;
                 QualityCategory wingQuality = QualityFor(pawn, itemDef);
                 if (custom != null)
@@ -534,7 +535,7 @@ namespace RimDigitalLife.TacticalVest
                 }
                 else
                 {
-                    DrawScaled(itemDef, wingPos, WingScale, 0f, wingQuality);
+                    DrawScaled(itemDef, wingPos, wingScale, 0f, wingQuality);
                 }
                 return;
             }

@@ -117,6 +117,17 @@
   <TV_GameSuite_AutoMounted>The entertainment suite automatically docked {0}.</TV_GameSuite_AutoMounted>
   <TV_GameSuite_Ejected>Ejected {0} from the entertainment suite.</TV_GameSuite_Ejected>
   <TV_GameSuite_NoConsole>No digital handheld console available in inventory or on waist.</TV_GameSuite_NoConsole>
+  <TV_Settings_Group_Visual>Visual &amp; Wings</TV_Settings_Group_Visual>
+  <TV_Settings_WingScale>Wing Display Scale</TV_Settings_WingScale>
+  <TV_Settings_WingScaleDesc>Adjust the visual size multiplier for equipped wing-type flight packs (default 2.25x).</TV_Settings_WingScaleDesc>
+  <TV_Settings_Unit_Scale>x</TV_Settings_Unit_Scale>
+  <TV_FlightMode_Off_Label>Flight Mode: Walk</TV_FlightMode_Off_Label>
+  <TV_FlightMode_Off_Desc>Thrusters remain on standby and the wearer walks normally. Aerial leap command is still available.</TV_FlightMode_Off_Desc>
+  <TV_FlightMode_HoverMove_Label>Flight Mode: Low Flight</TV_FlightMode_HoverMove_Label>
+  <TV_FlightMode_HoverMove_Desc>Ignites low-altitude thrusters while moving: ignores terrain slowdown, flies over deep water and vacuum, avoids ground traps, and can pass through doors under roofs.</TV_FlightMode_HoverMove_Desc>
+  <TV_FlightMode_HoverAlways_Label>Flight Mode: Hover</TV_FlightMode_HoverAlways_Label>
+  <TV_FlightMode_HoverAlways_Desc>Maintains continuous airborne hover: ignores terrain slowdown, flies over deep water and vacuum, and avoids ground traps (cannot move directly under roofs).</TV_FlightMode_HoverAlways_Desc>
+  <TV_FlightMode_SwitchTip>Click to cycle between Walk, Low Flight, and Hover modes.</TV_FlightMode_SwitchTip>
   <TV_Settings_Group_Maintenance>Durability Care</TV_Settings_Group_Maintenance>
   <TV_Settings_DurabilityThreshold>Low durability warning threshold</TV_Settings_DurabilityThreshold>
   <TV_Settings_DurabilityThresholdDesc>Warn when a floating gear item's durability falls below this percentage, and trigger auto repair if enabled.</TV_Settings_DurabilityThresholdDesc>

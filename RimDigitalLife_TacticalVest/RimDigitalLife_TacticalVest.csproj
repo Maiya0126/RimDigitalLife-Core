@@ -19,7 +19,7 @@
     <RW17Root Condition=" '$(GameVer)' == '16' ">..\_refs16\</RW17Root>
     <RW17Root Condition=" '$(GameVer)' != '16' ">..\..\..\Games\steamapps\common\RimWorld\</RW17Root>
     <HarmonyDll Condition=" '$(GameVer)' == '16' ">..\..\..\Games\steamapps\workshop\content\294100\2009463077\1.6\Assemblies\0Harmony.dll</HarmonyDll>
-    <HarmonyDll Condition=" '$(GameVer)' != '16' ">..\..\..\Games\steamapps\workshop\content\294100\2009463077\1.7\Assemblies\0Harmony.dll</HarmonyDll>
+    <HarmonyDll Condition=" '$(GameVer)' != '16' ">..\..\..\Games\steamapps\workshop\content\294100\2009463077\1.6\Assemblies\0Harmony.dll</HarmonyDll>
     <CoreDll Condition=" '$(GameVer)' == '16' ">..\RimDigitalLife\bin\Release16\RimDigitalLife.dll</CoreDll>
     <CoreDll Condition=" '$(GameVer)' != '16' ">..\RimDigitalLife\bin\Release\RimDigitalLife.dll</CoreDll>
     <!-- 1.7 (Waylith)：Unity 类型全部在 UnityStubs.dll；1.6：各模块独立 DLL -->
@@ -130,6 +130,7 @@
     <Compile Include="Source\HediffComp_FieldProjector.cs" />
     <Compile Include="Source\TV_PersonalField.cs" />
     <Compile Include="Source\HediffComp_FlightUnit.cs" />
+    <Compile Include="Source\TVFlightPatches.cs" />
     <Compile Include="Source\TV_FlyingDeployer.cs" />
     <Compile Include="Source\TV_DeployedGear.cs" />
     <Compile Include="Source\ThingComp_TVTerminalLink.cs" />
