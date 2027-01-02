@@ -26,7 +26,7 @@ namespace RimDigitalLife.TacticalVest
         public float armorPenetration = 12f;
 
         /// <summary>每次发射消耗的耐久。</summary>
-        public float durabilityPerVolley = 40f;
+        public float durabilityPerVolley = 10f;
 
         /// <summary>是否读取模组设置滑块；强袭自由超级龙骑兵可设为 false 以使用独立数值。</summary>
         public bool useSettings = true;

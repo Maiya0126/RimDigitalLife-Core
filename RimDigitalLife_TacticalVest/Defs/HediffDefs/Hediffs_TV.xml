@@ -118,7 +118,7 @@
         <shotsPerPetal>3</shotsPerPetal>
         <damage>8</damage>
         <armorPenetration>12</armorPenetration>
-        <durabilityPerVolley>40</durabilityPerVolley>
+        <durabilityPerVolley>10</durabilityPerVolley>
       </li>
     </comps>
   </HediffDef>
