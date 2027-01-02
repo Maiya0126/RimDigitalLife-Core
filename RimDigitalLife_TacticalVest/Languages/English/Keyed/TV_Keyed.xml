@@ -35,9 +35,9 @@
   <TV_EquipLocationNearby>nearby</TV_EquipLocationNearby>
   <TV_EquipMaterialNone>no material</TV_EquipMaterialNone>
   <TV_Command_FireFunnels>Fire cannon pods</TV_Command_FireFunnels>
-  <TV_Command_FireFunnelsDesc>Launch {1} petals from the cannon box on your back at a target within {0} tiles. The funnels also launch automatically when a hostile enters range; use this button to pick a priority target. Each petal fires {2} cyan laser shots, automatically moves on to another hostile within 10 tiles if its target falls, and returns to the box when done. Each sortie drains {3} durability.</TV_Command_FireFunnelsDesc>
+  <TV_Command_FireFunnelsDesc>Launch {1} pods from the cannon box on your back at a target within {0} tiles. The cannon pods also launch automatically when a hostile enters range; use this button to pick a priority target. Each pod fires {2} cyan laser shots, automatically moves on to another hostile within 10 tiles if its target falls, and returns to the box when done. Each sortie drains {3} durability.</TV_Command_FireFunnelsDesc>
   <TV_FunnelOnCooldown>Cannon pods are recharging, ready in {0} seconds.</TV_FunnelOnCooldown>
-  <TV_FunnelStillActive>The previous cannon petals have not all returned to the box yet.</TV_FunnelStillActive>
+  <TV_FunnelStillActive>The previous cannon pods have not all returned to the box yet.</TV_FunnelStillActive>
   <TV_Settings_CarryHeader>Floating cargo pod</TV_Settings_CarryHeader>
   <TV_Settings_CarryDesc>Extra carrying capacity granted by the floating cargo pod. Range {0} to {1}, default {2}.</TV_Settings_CarryDesc>
   <TV_Settings_CarryBonus>Extra carrying capacity</TV_Settings_CarryBonus>
@@ -78,7 +78,7 @@
   <TV_Settings_FunnelCooldown>Recharge time</TV_Settings_FunnelCooldown>
   <TV_Settings_FunnelCooldownDesc>Cooldown between cannon sorties.</TV_Settings_FunnelCooldownDesc>
   <TV_Settings_FunnelDurability>Durability per sortie</TV_Settings_FunnelDurability>
-  <TV_Settings_FunnelDurabilityDesc>Durability consumed each time all three petals are launched.</TV_Settings_FunnelDurabilityDesc>
+  <TV_Settings_FunnelDurabilityDesc>Durability consumed each time all three pods are launched.</TV_Settings_FunnelDurabilityDesc>
   <TV_Settings_FlightMoveSpeed>Move speed bonus</TV_Settings_FlightMoveSpeed>
 <TV_Settings_FlightMoveSpeedDesc>Extra movement speed while wearing the thruster unit.</TV_Settings_FlightMoveSpeedDesc>
 <TV_Settings_FlightRange>Jump range</TV_Settings_FlightRange>

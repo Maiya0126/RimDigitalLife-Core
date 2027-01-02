@@ -7,7 +7,7 @@
   <TV_Hediff_BladeArm.label>斩击臂</TV_Hediff_BladeArm.label>
   <TV_Hediff_BladeArm.description>悬浮在佩戴者右侧的巨型斩击臂，会自动斩击3.5格内的敌对目标，每次造成 18 点切割伤害与 30 点护甲穿透，可与电磁打击臂同时装备。</TV_Hediff_BladeArm.description>
   <TV_Hediff_RailPistol.label>悬浮炮</TV_Hediff_RailPistol.label>
-  <TV_Hediff_RailPistol.description>收拢在背后炮箱里的悬浮炮。敌对目标进入射程后会自动从炮箱放出三瓣，每瓣连续发射六道青色激光，目标倒下后会自动寻找 10 格内的下一个敌对目标，打完后返回炮箱。佩戴者也可以手动指定攻击目标。</TV_Hediff_RailPistol.description>
+  <TV_Hediff_RailPistol.description>收拢在背后炮箱里的悬浮炮。敌对目标进入射程后会自动从炮箱放出三只，每只连续发射六道青色激光，目标倒下后会自动寻找 10 格内的下一个敌对目标，打完后返回炮箱。佩戴者也可以手动指定攻击目标。</TV_Hediff_RailPistol.description>
   <TV_Hediff_FlightUnit.label>悬浮推进单元</TV_Hediff_FlightUnit.label>
   <TV_Hediff_FlightUnit.description>悬浮推进单元，可让佩戴者跃过障碍跳到指定位置，并提升移动速度；每次跳跃消耗耐久。</TV_Hediff_FlightUnit.description>
   <TV_Hediff_SuiteResearch.label>研究套件</TV_Hediff_SuiteResearch.label>
