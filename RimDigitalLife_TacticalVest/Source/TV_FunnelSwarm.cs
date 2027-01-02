@@ -131,7 +131,9 @@ namespace RimDigitalLife.TacticalVest
                 if (owner == null || !owner.Spawned || owner.Dead || owner.Downed) return false;
                 if (Map == null || owner.Map != Map) return false;
                 if (owner.health == null || owner.health.hediffSet == null) return false;
-                return owner.health.hediffSet.GetFirstHediffOfDef(TVDefOf.TV_Hediff_RailPistol) != null;
+                HediffSet set = owner.health.hediffSet;
+                return set.GetFirstHediffOfDef(TVDefOf.TV_Hediff_RailPistol) != null
+                    || set.GetFirstHediffOfDef(TVDefOf.TV_Hediff_StrikeFreedom) != null;
             }
         }
 

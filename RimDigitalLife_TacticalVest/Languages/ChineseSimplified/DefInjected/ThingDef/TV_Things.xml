@@ -51,4 +51,8 @@
   <TV_DeployedGear.description>落在地上的悬浮装备，会永久维持运作，不再需要数码终端在范围内提供信号。</TV_DeployedGear.description>
   <TV_DeployedFieldProjector.label>部署态力场投射器</TV_DeployedFieldProjector.label>
   <TV_DeployedFieldProjector.description>部署在地上的悬浮力场投射器，会展开拦截来袭投射物的临时护盾，并永久维持运作。</TV_DeployedFieldProjector.description>
+  <TV_Equip_WingZero.label>飞翼零式EW羽翼背包</TV_Equip_WingZero.label>
+  <TV_Equip_WingZero.description>背负于身后的四翼天使羽翼飞行背包，内置战术预测核心（零式系统）。佩戴后可全图低空悬浮、远距18格飞跃，并提升移动速度、瞄准速度、近战闪避与护甲防护。每人限装一件飞行核心，与悬浮推进单元互斥。</TV_Equip_WingZero.description>
+  <TV_Equip_StrikeFreedom.label>强袭自由光之翼背包</TV_Equip_StrikeFreedom.label>
+  <TV_Equip_StrikeFreedom.description>背负于身后的高出力虹彩光之翼飞行背包，搭载八枚超级龙骑兵光束炮荚。佩戴后可全图低空悬浮、超远22格飞跃，并提供极高移速、射击精度加成，以及8枚浮游炮自动或手动齐射。每人限装一件飞行核心，与悬浮推进单元互斥。</TV_Equip_StrikeFreedom.description>
 </LanguageData>

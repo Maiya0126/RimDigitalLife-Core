@@ -376,7 +376,7 @@ namespace RimDigitalLife.TacticalVest
             if (!TVGearRegistry.TryGetHediff(thing.def, out hediffDef)) return false;
             if (!CategoryAllowed(hediffDef)) return false;
             if (PawnHasGear(pawn, hediffDef)) return false;
-            if (IsFootOnly(hediffDef) && HasFootOnlyGear()) return false;
+            if (IsFlightGear(hediffDef) && HasFlightGear()) return false;
             return true;
         }
 
@@ -440,7 +440,7 @@ namespace RimDigitalLife.TacticalVest
             if (pawn == null || pawn.health == null || pawn.health.hediffSet == null) return false;
             if (!CategoryAllowed(hediffDef)) return false;
             if (PawnHasGear(pawn, hediffDef)) return false;
-            if (IsFootOnly(hediffDef) && HasFootOnlyGear()) return false;
+            if (IsFlightGear(hediffDef) && HasFlightGear()) return false;
 
             EnsureSlots();
             GearSlot free = null;
@@ -502,6 +502,20 @@ namespace RimDigitalLife.TacticalVest
             return false;
         }
 
+        /// <summary>当前是否已装备一件飞行机动核心（悬浮推进单元、飞翼零式EW、强袭自由光之翼互斥）。</summary>
+        public bool HasFlightGear()
+        {
+            if (slots == null) return false;
+            for (int i = 0; i < slots.Count; i++)
+            {
+                GearSlot slot = slots[i];
+                if (slot == null || slot.IsEmpty) continue;
+                Hediff equipped = slot.EquipHediff;
+                if (equipped != null && IsFlightGear(equipped.def)) return true;
+            }
+            return false;
+        }
+
         /// <summary>当前是否已装备一件脚下位装备。</summary>
         public bool HasFootOnlyGear()
         {
@@ -534,6 +548,17 @@ namespace RimDigitalLife.TacticalVest
         {
             TVGearItemExtension ext = hediffDef != null ? hediffDef.GetModExtension<TVGearItemExtension>() : null;
             return ext != null && ext.footOnly;
+        }
+
+        public static bool IsWingGear(HediffDef hediffDef)
+        {
+            TVGearItemExtension ext = hediffDef != null ? hediffDef.GetModExtension<TVGearItemExtension>() : null;
+            return ext != null && ext.wingGear;
+        }
+
+        public static bool IsFlightGear(HediffDef hediffDef)
+        {
+            return IsFootOnly(hediffDef) || IsWingGear(hediffDef);
         }
 
         public static bool IsArmGear(HediffDef hediffDef)

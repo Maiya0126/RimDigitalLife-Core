@@ -156,6 +156,99 @@
     </comps>
   </HediffDef>
 
+  <!-- 飞翼零式EW羽翼背包 -->
+  <HediffDef>
+    <defName>TV_Hediff_WingZero</defName>
+    <label>Wing Zero EW flight pack</label>
+    <description>Back-mounted angel-wing flight binders with a tactical prediction core. Boosts movement speed, aiming speed, dodge chance, and armor, and supports 18-cell leaps.</description>
+    <defaultLabelColor>(0.85, 0.94, 1)</defaultLabelColor>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>10</initialSeverity>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <tendable>false</tendable>
+    <stages>
+      <li>
+        <statOffsets>
+          <MoveSpeed>2.2</MoveSpeed>
+          <AimingDelayFactor>-0.25</AimingDelayFactor>
+          <MeleeDodgeChance>0.12</MeleeDodgeChance>
+          <ArmorRating_Sharp>0.15</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.10</ArmorRating_Blunt>
+        </statOffsets>
+      </li>
+    </stages>
+    <modExtensions>
+      <li Class="RimDigitalLife.TacticalVest.TVGearItemExtension">
+        <itemDef>TV_Equip_WingZero</itemDef>
+        <gearCategory>mobility</gearCategory>
+        <wingGear>true</wingGear>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_TVGearQuality">
+        <baseDurability>900</baseDurability>
+      </li>
+      <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_FlightUnit">
+        <useSettings>false</useSettings>
+        <range>18</range>
+        <durabilityPerJump>45</durabilityPerJump>
+        <cooldownTicks>60</cooldownTicks>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <!-- 强袭自由光之翼背包 -->
+  <HediffDef>
+    <defName>TV_Hediff_StrikeFreedom</defName>
+    <label>Strike Freedom wing pack</label>
+    <description>Back-mounted Wings of Light flight pack with eight Super DRAGOON pods. Grants extreme speed, 22-cell jumps, improved shooting accuracy, and eight-pod beam volleys.</description>
+    <defaultLabelColor>(0.45, 0.85, 1)</defaultLabelColor>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>10</initialSeverity>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <tendable>false</tendable>
+    <stages>
+      <li>
+        <statOffsets>
+          <MoveSpeed>2.8</MoveSpeed>
+          <AimingDelayFactor>-0.15</AimingDelayFactor>
+          <MeleeDodgeChance>0.10</MeleeDodgeChance>
+          <ShootingAccuracyPawn>2.0</ShootingAccuracyPawn>
+        </statOffsets>
+      </li>
+    </stages>
+    <modExtensions>
+      <li Class="RimDigitalLife.TacticalVest.TVGearItemExtension">
+        <itemDef>TV_Equip_StrikeFreedom</itemDef>
+        <gearCategory>mobility</gearCategory>
+        <wingGear>true</wingGear>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_TVGearQuality">
+        <baseDurability>1100</baseDurability>
+      </li>
+      <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_FlightUnit">
+        <useSettings>false</useSettings>
+        <range>22</range>
+        <durabilityPerJump>40</durabilityPerJump>
+        <cooldownTicks>45</cooldownTicks>
+      </li>
+      <li Class="RimDigitalLife.TacticalVest.HediffCompProperties_FunnelLauncher">
+        <useSettings>false</useSettings>
+        <range>22</range>
+        <cooldownTicks>210</cooldownTicks>
+        <petalCount>8</petalCount>
+        <shotsPerPetal>2</shotsPerPetal>
+        <damage>9</damage>
+        <armorPenetration>15</armorPenetration>
+        <durabilityPerVolley>35</durabilityPerVolley>
+      </li>
+    </comps>
+  </HediffDef>
+
   <!-- 研究套件（三档设备协同） -->
   <HediffDef>
     <defName>TV_Hediff_SuiteResearch</defName>

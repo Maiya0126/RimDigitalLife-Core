@@ -28,6 +28,9 @@ namespace RimDigitalLife.TacticalVest
         /// <summary>每次发射消耗的耐久。</summary>
         public float durabilityPerVolley = 40f;
 
+        /// <summary>是否读取模组设置滑块；强袭自由超级龙骑兵可设为 false 以使用独立数值。</summary>
+        public bool useSettings = true;
+
         public HediffCompProperties_FunnelLauncher()
         {
             compClass = typeof(HediffComp_FunnelLauncher);
@@ -45,6 +48,22 @@ namespace RimDigitalLife.TacticalVest
         private int autoScanAccum;
 
         public HediffCompProperties_FunnelLauncher Props => (HediffCompProperties_FunnelLauncher)props;
+
+        private float EffectiveRange => Props.useSettings
+            ? TacticalVestSettings.FunnelRange
+            : Mathf.Max(1f, Props.range);
+
+        private int EffectiveCooldownTicks => Props.useSettings
+            ? Mathf.Max(1, Mathf.RoundToInt(TacticalVestSettings.FunnelCooldownSeconds * 60f))
+            : Mathf.Max(1, Props.cooldownTicks);
+
+        private float EffectiveDamage => Props.useSettings
+            ? TacticalVestSettings.FunnelDamage
+            : Mathf.Max(1f, Props.damage);
+
+        private float EffectiveDurabilityCost => Props.useSettings
+            ? TacticalVestSettings.FunnelDurabilityCost
+            : Mathf.Max(0f, Props.durabilityPerVolley);
 
         public override void CompExposeData()
         {
@@ -68,11 +87,11 @@ namespace RimDigitalLife.TacticalVest
             autoScanAccum = 0;
 
             int now = Find.TickManager.TicksGame;
-            int cooldown = Mathf.Max(1, Mathf.RoundToInt(TacticalVestSettings.FunnelCooldownSeconds * 60f));
+            int cooldown = EffectiveCooldownTicks;
             if (now - lastFireTick < cooldown) return;
             if (HasActiveSwarm(pawn, pawn.Map)) return;
 
-            Pawn target = FindAutoTarget(pawn);
+            Pawn target = FindAutoTarget(pawn, EffectiveRange);
             if (target == null) return;
             Fire(pawn, pawn.Map, target, false);
         }
@@ -93,14 +112,13 @@ namespace RimDigitalLife.TacticalVest
             return false;
         }
 
-        private static Pawn FindAutoTarget(Pawn pawn)
+        private static Pawn FindAutoTarget(Pawn pawn, float range)
         {
             Map map = pawn.Map;
             if (map == null || map.mapPawns == null) return null;
             IReadOnlyList<Pawn> pawns = map.mapPawns.AllPawnsSpawned;
             if (pawns == null) return null;
 
-            float range = TacticalVestSettings.FunnelRange;
             float bestSq = range * range;
             Pawn best = null;
             for (int i = 0; i < pawns.Count; i++)
@@ -128,11 +146,14 @@ namespace RimDigitalLife.TacticalVest
             cmd.defaultLabel = "TV_Command_FireFunnels".Translate();
             int shots = Props.shotsPerPetal > 0 ? Props.shotsPerPetal : 3;
             cmd.defaultDesc = "TV_Command_FireFunnelsDesc".Translate(
-                TacticalVestSettings.FunnelRange.ToString("F0"),
+                EffectiveRange.ToString("F0"),
                 Props.petalCount.ToString(),
                 shots.ToString(),
-                TacticalVestSettings.FunnelDurabilityCost.ToString("F0"));
-            Texture2D icon = ContentFinder<Texture2D>.Get("TV/TV_Equip_RailPistol", false);
+                EffectiveDurabilityCost.ToString("F0"));
+            ThingDef itemDef = TVGearRegistry.ItemFor(parent.def);
+            Texture2D icon = itemDef != null && itemDef.uiIcon != null
+                ? itemDef.uiIcon
+                : ContentFinder<Texture2D>.Get("TV/TV_Equip_RailPistol", false);
             cmd.icon = icon != null ? icon : TexCommand.Attack;
             cmd.action = delegate { BeginTarget(pawn); };
             if (GearRepairUtility.IsBroken(parent)) cmd.Disable("TV_GearBrokenHint".Translate());
@@ -152,7 +173,7 @@ namespace RimDigitalLife.TacticalVest
             tp.canTargetCorpses = false;
 
             Map map = pawn.Map;
-            float range = TacticalVestSettings.FunnelRange;
+            float range = EffectiveRange;
 
             Action<LocalTargetInfo> action = delegate (LocalTargetInfo targ)
             {
@@ -181,7 +202,7 @@ namespace RimDigitalLife.TacticalVest
                 return;
             }
             int now = Find.TickManager.TicksGame;
-            int cooldown = Mathf.Max(1, Mathf.RoundToInt(TacticalVestSettings.FunnelCooldownSeconds * 60f));
+            int cooldown = EffectiveCooldownTicks;
             if (now - lastFireTick < cooldown)
             {
                 if (notify)
@@ -206,12 +227,12 @@ namespace RimDigitalLife.TacticalVest
             GenSpawn.Spawn(swarm, pawn.PositionHeld, map, WipeMode.Vanish);
             int petals = Props.petalCount > 0 ? Props.petalCount : 3;
             int shots = Props.shotsPerPetal > 0 ? Props.shotsPerPetal : 3;
-            float damage = TacticalVestSettings.FunnelDamage;
+            float damage = EffectiveDamage;
             float armorPen = Props.armorPenetration > 0f ? Props.armorPenetration : 12f;
             swarm.Launch(pawn, target, damage, armorPen, petals, shots);
 
             lastFireTick = now;
-            float durabilityCost = TacticalVestSettings.FunnelDurabilityCost;
+            float durabilityCost = EffectiveDurabilityCost;
             if (durabilityCost > 0f && parent != null)
             {
                 parent.Severity -= durabilityCost;

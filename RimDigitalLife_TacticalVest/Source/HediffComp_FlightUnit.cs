@@ -17,6 +17,9 @@ namespace RimDigitalLife.TacticalVest
         /// <summary>两次跳跃之间的最短间隔（tick）。</summary>
         public int cooldownTicks = 90;
 
+        /// <summary>是否读取模组设置滑块；高阶翅膀装备可设为 false 以使用独立数值。</summary>
+        public bool useSettings = true;
+
         public HediffCompProperties_FlightUnit()
         {
             compClass = typeof(HediffComp_FlightUnit);
@@ -34,6 +37,18 @@ namespace RimDigitalLife.TacticalVest
 
         public HediffCompProperties_FlightUnit Props => (HediffCompProperties_FlightUnit)props;
 
+        private float EffectiveRange => Props.useSettings
+            ? Mathf.Max(1f, TacticalVestSettings.FlightRange)
+            : Mathf.Max(1f, Props.range);
+
+        private int EffectiveCooldownTicks => Props.useSettings
+            ? Mathf.Max(0, Mathf.RoundToInt(TacticalVestSettings.FlightCooldownSeconds * 60f))
+            : Mathf.Max(0, Props.cooldownTicks);
+
+        private float EffectiveDurabilityCost => Props.useSettings
+            ? Mathf.Max(0f, TacticalVestSettings.FlightDurabilityCost)
+            : Mathf.Max(0f, Props.durabilityPerJump);
+
         public override void CompExposeData()
         {
             base.CompExposeData();
@@ -49,8 +64,11 @@ namespace RimDigitalLife.TacticalVest
 
             Command_Action cmd = new Command_Action();
             cmd.defaultLabel = "TV_Command_FlightJump".Translate();
-            cmd.defaultDesc = "TV_Command_FlightJumpDesc".Translate(TacticalVestSettings.FlightRange.ToString("F0"));
-            Texture2D icon = ContentFinder<Texture2D>.Get("TV/TV_Equip_FlightUnit", false);
+            cmd.defaultDesc = "TV_Command_FlightJumpDesc".Translate(EffectiveRange.ToString("F0"));
+            ThingDef itemDef = TVGearRegistry.ItemFor(parent.def);
+            Texture2D icon = itemDef != null && itemDef.uiIcon != null
+                ? itemDef.uiIcon
+                : ContentFinder<Texture2D>.Get("TV/TV_Equip_FlightUnit", false);
             cmd.icon = icon != null ? icon : TexCommand.Attack;
             cmd.action = delegate { BeginJump(pawn); };
             if (GearRepairUtility.IsBroken(parent)) cmd.Disable("TV_GearBrokenHint".Translate());
@@ -75,7 +93,7 @@ namespace RimDigitalLife.TacticalVest
             tp.canTargetCorpses = false;
 
             Map map = pawn.Map;
-            float range = TacticalVestSettings.FlightRange;
+            float range = EffectiveRange;
 
             Action<LocalTargetInfo> action = delegate (LocalTargetInfo targ)
             {
@@ -101,11 +119,11 @@ namespace RimDigitalLife.TacticalVest
         {
             if (GearRepairUtility.IsBroken(parent)) return;
             int now = Find.TickManager.TicksGame;
-            int cooldown = Mathf.Max(0, Mathf.RoundToInt(TacticalVestSettings.FlightCooldownSeconds * 60f));
+            int cooldown = EffectiveCooldownTicks;
             if (now - lastJumpTick < cooldown) return;
             if (!JumpUtility.DoJump(pawn, new LocalTargetInfo(cell), null, VerbProps)) return;
             lastJumpTick = now;
-            float durabilityCost = TacticalVestSettings.FlightDurabilityCost;
+            float durabilityCost = EffectiveDurabilityCost;
             if (durabilityCost > 0f && parent != null)
             {
                 parent.Severity -= durabilityCost;

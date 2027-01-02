@@ -18,5 +18,8 @@ namespace RimDigitalLife.TacticalVest
 
         /// <summary>是否为脚下位装备：固定绘制在小人脚下，且同一个人身上只允许装备一件。</summary>
         public bool footOnly;
+
+        /// <summary>是否为背部翅膀飞行装备：绘制在小人背部，且与脚下推进单元互斥（同人限装一件飞行核心）。</summary>
+        public bool wingGear;
     }
 }

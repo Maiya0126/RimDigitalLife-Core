@@ -20,7 +20,10 @@ namespace RimDigitalLife.TacticalVest
         {
             if (pawn == null || pawn.health == null || pawn.health.hediffSet == null) return false;
             if (!pawn.Spawned || pawn.Dead) return false;
-            return pawn.health.hediffSet.GetFirstHediffOfDef(TVDefOf.TV_Hediff_FlightUnit) != null;
+            HediffSet set = pawn.health.hediffSet;
+            return set.GetFirstHediffOfDef(TVDefOf.TV_Hediff_FlightUnit) != null
+                || set.GetFirstHediffOfDef(TVDefOf.TV_Hediff_WingZero) != null
+                || set.GetFirstHediffOfDef(TVDefOf.TV_Hediff_StrikeFreedom) != null;
         }
 
         public static Vector3 OffsetFor(Pawn pawn)

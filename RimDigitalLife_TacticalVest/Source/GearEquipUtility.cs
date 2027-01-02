@@ -206,13 +206,13 @@ namespace RimDigitalLife.TacticalVest
                 return false;
             }
 
-            if (HediffComp_GearSlots.IsFootOnly(hediffDef))
+            if (HediffComp_GearSlots.IsFlightGear(hediffDef))
             {
                 List<Hediff> hediffs = pawn.health.hediffSet.hediffs;
                 for (int i = 0; i < hediffs.Count; i++)
                 {
                     HediffComp_GearSlots gearComp = HediffUtility.TryGetComp<HediffComp_GearSlots>(hediffs[i]);
-                    if (gearComp != null && gearComp.HasFootOnlyGear())
+                    if (gearComp != null && gearComp.HasFlightGear())
                     {
                         Messages.Message("TV_FootGearAlreadyEquipped".Translate(), MessageTypeDefOf.RejectInput, false);
                         return false;

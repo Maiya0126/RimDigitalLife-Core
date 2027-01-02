@@ -28,7 +28,7 @@
   <TV_RecallNoWearer>No wearer with a free slot nearby.</TV_RecallNoWearer>
   <TV_RecallSuccess>Recalled {0} into a floating gear slot.</TV_RecallSuccess>
   <TV_CoverCountdown>Cover: {0}s</TV_CoverCountdown>
-  <TV_FootGearAlreadyEquipped>Another foot-mounted floating gear is already equipped.</TV_FootGearAlreadyEquipped>
+  <TV_FootGearAlreadyEquipped>Another flight mobility unit is already equipped.</TV_FootGearAlreadyEquipped>
   <TV_GearAlreadyEquipped>{0} is already equipped. A vest can carry only one copy of each floating gear item.</TV_GearAlreadyEquipped>
   <TV_EquipMenuLabel>{0} ({1}, {2}, durability {3}%, {4})</TV_EquipMenuLabel>
   <TV_EquipLocationInventory>inventory</TV_EquipLocationInventory>

@@ -22,6 +22,9 @@ namespace RimDigitalLife.TacticalVest
         private const float ProjectorScale = 0.58f;
         private const float CarryScale = 0.62f;
         private const float FlightScale = 0.95f;
+        private const float WingScale = 1.65f;
+        private const float WingZOffset = 0.08f;
+        private const float WingSideXOffset = 0.32f;
         // 小人立姿贴图1格高，脚底约在 DrawPos.z - 0.44；圆盘顶面略高于中心，中心放在 -0.70 让顶面对齐脚底
         private const float FlightZOffset = 0.70f;
 
@@ -112,6 +115,12 @@ namespace RimDigitalLife.TacticalVest
         public static Vector3 GetFunnelBoxPos(Pawn pawn)
         {
             Vector3 b = pawn != null ? pawn.DrawPos : Vector3.zero;
+            if (pawn != null && pawn.health != null && pawn.health.hediffSet != null
+                && pawn.health.hediffSet.GetFirstHediffOfDef(TVDefOf.TV_Hediff_RailPistol) == null
+                && pawn.health.hediffSet.GetFirstHediffOfDef(TVDefOf.TV_Hediff_StrikeFreedom) != null)
+            {
+                return new Vector3(b.x, b.y + BigBoxY, b.z + 0.16f);
+            }
             return new Vector3(b.x + FunnelBoxX, b.y + BigBoxY, b.z + BigBoxZ);
         }
 
@@ -185,6 +194,15 @@ namespace RimDigitalLife.TacticalVest
                 {
                     Vector3 pos = new Vector3(basePos.x, basePos.y, basePos.z - FlightZOffset);
                     AddItem(items, ref order, basePos.z - FlightZOffset, pos, itemDef, FlightScale, null);
+                    continue;
+                }
+
+                if (HediffComp_GearSlots.IsWingGear(equipped.def))
+                {
+                    // 朝北（背面）且在地图上时由 RenderPawnAt 后置补画在小人图层之上；其余朝向与飞行中画在小人图层之下
+                    if (rot == Rot4.North && pawn.Spawned) continue;
+                    Vector3 wingPos = WingPos(basePos, rot, bob);
+                    AddItem(items, ref order, wingPos.z, wingPos, itemDef, WingScale, WingTexPath(itemDef, rot));
                     continue;
                 }
 
@@ -303,7 +321,8 @@ namespace RimDigitalLife.TacticalVest
             Rot4 rot = pawn.Rotation;
             if (rot == Rot4.North)
             {
-                // 背面：两臂在下，货箱居中，两根柱子最后绘制处于最高层级并遮住货箱
+                // 背面：翅膀贴背最内层，随后两臂、货箱，两根柱子最后绘制处于最高层级
+                DrawWingsOverlay(pawn, basePos, comp, rot);
                 DrawArmsOverlay(pawn, basePos, comp);
                 DrawCarryOverlay(pawn, basePos, comp, rot);
                 DrawColumnsOverlay(pawn, basePos, comp);
@@ -467,6 +486,57 @@ namespace RimDigitalLife.TacticalVest
                 return new Vector3(basePos.x + rearX, basePos.y + BigBoxY + bob, basePos.z);
             }
             return new Vector3(basePos.x + (isCover ? CoverBoxX : FunnelBoxX), basePos.y + BigBoxY + bob, basePos.z + BigBoxZ);
+        }
+
+        private static Vector3 WingPos(Vector3 basePos, Rot4 rot, float bob)
+        {
+            float xOff = 0f;
+            if (rot == Rot4.East) xOff = -WingSideXOffset;
+            else if (rot == Rot4.West) xOff = WingSideXOffset;
+            float yOff = rot == Rot4.North ? 0.30f : 0f;
+            return new Vector3(basePos.x + xOff, basePos.y + yOff + bob * 0.4f, basePos.z + WingZOffset);
+        }
+
+        private static string WingTexPath(ThingDef itemDef, Rot4 rot)
+        {
+            if (itemDef == null || itemDef.graphicData == null) return null;
+            string baseTex = itemDef.graphicData.texPath;
+            if (string.IsNullOrEmpty(baseTex)) return null;
+            if (rot == Rot4.East) return baseTex + "_East";
+            if (rot == Rot4.West) return baseTex + "_West";
+            return baseTex;
+        }
+
+        private static void DrawWingsOverlay(Pawn pawn, Vector3 basePos, HediffComp_GearSlots comp, Rot4 rot)
+        {
+            float ticks = GenTicks.TicksAbs;
+            float bob = BobFor(pawn, ticks, 0, HoverPeriodTicks, HoverBobAmplitude);
+            for (int i = 0; i < comp.slots.Count; i++)
+            {
+                GearSlot slot = comp.slots[i];
+                if (slot == null || slot.IsEmpty || !slot.showFloating) continue;
+                Hediff equipped = slot.EquipHediff;
+                if (equipped == null || !HediffComp_GearSlots.IsWingGear(equipped.def)) continue;
+
+                ThingDef itemDef = TVGearRegistry.ItemFor(equipped.def);
+                if (itemDef == null || itemDef.graphic == null) return;
+                Vector3 wingPos = WingPos(basePos, rot, bob);
+                string texPath = WingTexPath(itemDef, rot);
+                Graphic custom = !string.IsNullOrEmpty(texPath)
+                    ? GetCustomGraphic(texPath, WingScale, itemDef.graphic.Shader)
+                    : null;
+                QualityCategory wingQuality = QualityFor(pawn, itemDef);
+                if (custom != null)
+                {
+                    custom.DrawFromDef(wingPos, Rot4.North, itemDef, 0f);
+                    TVQualityGlow.DrawOverlay(custom, wingPos, 0f, wingQuality);
+                }
+                else
+                {
+                    DrawScaled(itemDef, wingPos, WingScale, 0f, wingQuality);
+                }
+                return;
+            }
         }
 
         private static void DrawCarryOverlay(Pawn pawn, Vector3 basePos, HediffComp_GearSlots comp, Rot4 rot)

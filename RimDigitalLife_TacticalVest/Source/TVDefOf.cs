@@ -8,6 +8,8 @@ namespace RimDigitalLife.TacticalVest
     {
         public static HediffDef TV_Hediff_GearSlots;
         public static HediffDef TV_Hediff_FlightUnit;
+        public static HediffDef TV_Hediff_WingZero;
+        public static HediffDef TV_Hediff_StrikeFreedom;
         public static HediffDef TV_Hediff_FieldProjector;
         public static HediffDef TV_Hediff_CoverProjector;
         public static HediffDef TV_Hediff_EMPArm;

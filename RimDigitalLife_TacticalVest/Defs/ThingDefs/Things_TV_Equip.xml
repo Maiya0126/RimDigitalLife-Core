@@ -227,6 +227,92 @@
     </graphicData>
   </ThingDef>
 
+  <!-- ============ 飞翼零式EW羽翼背包（机动，零式系统+远距飞跃，与推进单元互斥） ============ -->
+  <ThingDef ParentName="TV_GearItemBase">
+    <defName>TV_Equip_WingZero</defName>
+    <label>Wing Zero EW flight pack</label>
+    <description>A back-mounted pair of twin angel-wing flight binders with an integrated tactical prediction core. Lets the wearer hover across the map, leap up to 18 cells, and gain sharper aiming, evasion, and armor protection. Only one flight core can be equipped at a time.</description>
+    <costStuffCount>30</costStuffCount>
+    <costList>
+      <Plasteel>40</Plasteel>
+      <ComponentSpacer>3</ComponentSpacer>
+      <Gold>10</Gold>
+    </costList>
+    <recipeMaker>
+      <workAmount>9000</workAmount>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <recipeUsers>
+        <li>FabricationBench</li>
+        <li>TV_TacticalBench</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <displayPriority>412</displayPriority>
+    </recipeMaker>
+    <graphicData>
+      <texPath>TV/TV_Equip_WingZero</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.1</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="TV_GearHeldBase">
+    <defName>TV_Equip_WingZero_Held</defName>
+    <label>Wing Zero EW flight pack</label>
+    <graphicData>
+      <texPath>TV/TV_Equip_WingZero</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <!-- ============ 强袭自由光之翼背包（机动+8枚超级龙骑兵齐射，与推进单元互斥） ============ -->
+  <ThingDef ParentName="TV_GearItemBase">
+    <defName>TV_Equip_StrikeFreedom</defName>
+    <label>Strike Freedom wing pack</label>
+    <description>A high-output back-mounted flight pack radiating iridescent Wings of Light and carrying eight Super DRAGOON beam pods. Grants extreme mobility, 22-cell jumps, and autonomous or manual eight-pod beam volleys. Only one flight core can be equipped at a time.</description>
+    <costStuffCount>40</costStuffCount>
+    <costList>
+      <Plasteel>60</Plasteel>
+      <ComponentSpacer>5</ComponentSpacer>
+      <Gold>30</Gold>
+    </costList>
+    <recipeMaker>
+      <workAmount>14000</workAmount>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <recipeUsers>
+        <li>FabricationBench</li>
+        <li>TV_TacticalBench</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>10</Crafting>
+      </skillRequirements>
+      <displayPriority>414</displayPriority>
+    </recipeMaker>
+    <graphicData>
+      <texPath>TV/TV_Equip_StrikeFreedom</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.1</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="TV_GearHeldBase">
+    <defName>TV_Equip_StrikeFreedom_Held</defName>
+    <label>Strike Freedom wing pack</label>
+    <graphicData>
+      <texPath>TV/TV_Equip_StrikeFreedom</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+  </ThingDef>
+
   <!-- ============ 研究套件（工作套件） ============ -->
   <ThingDef ParentName="TV_GearItemBase">
     <defName>TV_Equip_ResearchSuite</defName>
