@@ -29,4 +29,8 @@
 	<LOHAS_Terminal_PriceGizmo_Decrease>Decrease by 0.1</LOHAS_Terminal_PriceGizmo_Decrease>
 	<LOHAS_Terminal_PriceGizmo_Increase>Increase by 0.1</LOHAS_Terminal_PriceGizmo_Increase>
 	<LOHAS_Terminal_PriceGizmo_Done>Done</LOHAS_Terminal_PriceGizmo_Done>
+	<RDL_Settings_LOHASExclusionsTitle>FoodFab terminal exclusions</RDL_Settings_LOHASExclusionsTitle>
+	<RDL_Settings_LOHASExclusionsDesc>Enter defNames or in-game names of meals or ingredients to exclude, separated by commas or new lines. Leave empty to exclude nothing.</RDL_Settings_LOHASExclusionsDesc>
+	<RDL_Settings_LOHASExcludedMeals>Excluded meals</RDL_Settings_LOHASExcludedMeals>
+	<RDL_Settings_LOHASExcludedIngredients>Excluded ingredients</RDL_Settings_LOHASExcludedIngredients>
 </LanguageData>

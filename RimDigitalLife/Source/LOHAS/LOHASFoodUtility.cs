@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
 using RimWorld;
@@ -27,6 +28,64 @@ namespace RimDigitalLife.LOHAS
         /// </summary>
         /// <summary>FoodOptimality探针：原版1.7的FoodOptimality会读取foodSource.def与CompRottable，传null会NRE，这里缓存未生成的小人食物实例仅供评估。</summary>
         private static readonly Dictionary<ThingDef, Thing> optimalityProbes = new Dictionary<ThingDef, Thing>();
+
+        private static string cachedMealFilterRaw;
+        private static HashSet<ThingDef> cachedMealFilter;
+        private static string cachedIngredientFilterRaw;
+        private static HashSet<ThingDef> cachedIngredientFilter;
+
+        private static HashSet<ThingDef> ParseExcludedDefs(string raw, ref string cachedRaw, ref HashSet<ThingDef> cache)
+        {
+            raw = raw ?? "";
+            if (cache != null && string.Equals(raw, cachedRaw, StringComparison.Ordinal))
+            {
+                return cache;
+            }
+            HashSet<ThingDef> set = new HashSet<ThingDef>();
+            string[] tokens = raw.Split(new[] { ',', '，', ';', '；', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
+            for (int i = 0; i < tokens.Length; i++)
+            {
+                string token = tokens[i].Trim();
+                if (token.Length == 0)
+                {
+                    continue;
+                }
+                ThingDef def = DefDatabase<ThingDef>.GetNamed(token, false);
+                if (def == null)
+                {
+                    def = DefDatabase<ThingDef>.AllDefsListForReading.FirstOrDefault(d =>
+                        string.Equals(d.defName, token, StringComparison.OrdinalIgnoreCase)
+                        || string.Equals(d.label, token, StringComparison.OrdinalIgnoreCase));
+                }
+                if (def != null)
+                {
+                    set.Add(def);
+                }
+            }
+            cachedRaw = raw;
+            cache = set;
+            return set;
+        }
+
+        public static bool IsMealExcluded(ThingDef food)
+        {
+            if (food == null)
+            {
+                return false;
+            }
+            string raw = RimDigitalMod.settings?.lohasExcludedMeals ?? "";
+            return ParseExcludedDefs(raw, ref cachedMealFilterRaw, ref cachedMealFilter).Contains(food);
+        }
+
+        public static bool IsIngredientExcluded(ThingDef ingredient)
+        {
+            if (ingredient == null)
+            {
+                return false;
+            }
+            string raw = RimDigitalMod.settings?.lohasExcludedIngredients ?? "";
+            return ParseExcludedDefs(raw, ref cachedIngredientFilterRaw, ref cachedIngredientFilter).Contains(ingredient);
+        }
 
         private static Thing OptimalityProbeFor(ThingDef food)
         {
@@ -62,9 +121,21 @@ namespace RimDigitalLife.LOHAS
                 {
                     continue;
                 }
-                // 排除婴儿食品与劣质餐
-                if (food == ThingDefOf.BabyFood
+                // 排除婴儿食品、劣质餐与非餐食加工品
+                if ((ModsConfig.BiotechActive && !eater.DevelopmentalStage.Baby() && food == ThingDefOf.BabyFood)
                     || (food == ThingDefOf.MealSimple && !ModsConfig.BiotechActive))
+                {
+                    continue;
+                }
+                if ((food.ingestible.foodType & (FoodTypeFlags.Meal | FoodTypeFlags.Processed)) == 0)
+                {
+                    continue;
+                }
+                if ((int)food.ingestible.preferability < 2)
+                {
+                    continue;
+                }
+                if (IsMealExcluded(food))
                 {
                     continue;
                 }
@@ -99,23 +170,134 @@ namespace RimDigitalLife.LOHAS
             return FoodUtility.FoodOptimality(eater, OptimalityProbeFor(meal), meal, dist);
         }
 
-        /// <summary>给CompIngredients餐随机填配料（简化版GenerateIngredients）。</summary>
+        private static bool IsAllowedIngredient(ThingDef def, Pawn eater, FoodPolicy policy)
+        {
+            if (def == null || def.ingestible == null || IsIngredientExcluded(def))
+            {
+                return false;
+            }
+            if (policy != null && !policy.Allows(def))
+            {
+                return false;
+            }
+            if (def.thingCategories == null || def.thingCategories.Contains(ThingCategoryDefOf.EggsFertilized))
+            {
+                return false;
+            }
+            MeatSourceCategory meat = FoodUtility.GetMeatSourceCategory(def);
+            if (meat == MeatSourceCategory.Humanlike || meat == MeatSourceCategory.Insect)
+            {
+                return false;
+            }
+            return !FoodUtility.IsVeneratedAnimalMeatOrCorpse(def, eater, null);
+        }
+
+        /// <summary>按配方填充餐品配料，并处理食物政策、尊崇动物肉、食人/昆虫肉与菌类文化（参考Replimat GenerateIngredients）。</summary>
         public static void FillIngredients(Thing meal, Pawn eater)
         {
             var comp = meal.TryGetComp<CompIngredients>();
-            if (comp == null)
+            if (comp == null || eater == null)
             {
                 return;
             }
-            var candidates = ThingCategoryDefOf.PlantFoodRaw.DescendantThingDefs
-                .Where(x => !x.thingCategories.Contains(ThingCategoryDefOf.EggsFertilized)
-                            && FoodUtility.GetMeatSourceCategory(x) != MeatSourceCategory.Humanlike
-                            && (eater?.foodRestriction?.CurrentFoodPolicy?.Allows(x) ?? true))
-                .ToList();
-            for (int i = 0; i < 3 && candidates.Count > 0; i++)
+            RecipeDef recipe = DefDatabase<RecipeDef>.AllDefsListForReading.FirstOrDefault(r =>
             {
-                comp.ingredients.Add(candidates.RandomElement());
+                if (r.ProducedThingDef == null)
+                {
+                    return false;
+                }
+                return r.ProducedThingDef == meal.def
+                    || string.Equals(r.ProducedThingDef.defName.Replace("Uncooked", "Cooked"), meal.def.defName, StringComparison.Ordinal);
+            });
+            if (recipe == null)
+            {
+                return;
             }
+            FoodPolicy policy = eater.foodRestriction?.CurrentFoodPolicy;
+            ThingCategoryDef foodRaw = DefDatabase<ThingCategoryDef>.GetNamed("FoodRaw", false);
+            if (foodRaw == null)
+            {
+                return;
+            }
+            HashSet<ThingDef> allowed = new HashSet<ThingDef>(
+                foodRaw.DescendantThingDefs.Where(d => IsAllowedIngredient(d, eater, policy)));
+            ThingCategoryDef condiments = DefDatabase<ThingCategoryDef>.GetNamed("VCE_Condiments", false);
+            if (condiments != null)
+            {
+                foreach (ThingDef def in condiments.DescendantThingDefs)
+                {
+                    if (IsAllowedIngredient(def, eater, policy))
+                    {
+                        allowed.Add(def);
+                    }
+                }
+            }
+            List<ThingDef> ingredients = new List<ThingDef>();
+            foreach (IngredientCount ingredient in recipe.ingredients)
+            {
+                if (ingredient?.filter == null)
+                {
+                    continue;
+                }
+                List<ThingDef> pool = ingredient.filter.AllowedThingDefs.Where(d => allowed.Contains(d)).ToList();
+                if (pool.Count == 0)
+                {
+                    continue;
+                }
+                int count = Math.Min((int)Math.Ceiling(ingredient.GetBaseCount() / 0.5f), 3);
+                for (int i = 0; i < count; i++)
+                {
+                    ThingDef pick = pool.RandomElement();
+                    if (!ingredients.Contains(pick))
+                    {
+                        ingredients.Add(pick);
+                    }
+                }
+            }
+
+            Ideo ideo = eater.Ideo;
+            List<ThingDef> meats = ingredients.FindAll(d => d.thingCategories != null && d.thingCategories.Contains(ThingCategoryDefOf.MeatRaw));
+            if (meats.Count > 0)
+            {
+                TraitDef cannibal = DefDatabase<TraitDef>.GetNamed("Cannibal", false);
+                bool eatsHuman = (ideo != null && FoodUtility.HasHumanMeatEatingRequiredPrecept(ideo))
+                    || (cannibal != null && eater.story != null && eater.story.traits != null && eater.story.traits.HasTrait(cannibal));
+                if (eatsHuman)
+                {
+                    ingredients = ingredients.Except(meats).ToList();
+                    ingredients.Add(ThingDefOf.Meat_Human);
+                }
+                else if (ideo != null)
+                {
+                    PreceptDef insectLoved = DefDatabase<PreceptDef>.GetNamed("InsectMeatEating_Loved", false);
+                    if (insectLoved != null && ideo.HasPrecept(insectLoved))
+                    {
+                        ThingDef insectMeat = DefDatabase<ThingDef>.GetNamed("Meat_Megaspider", false);
+                        if (insectMeat != null)
+                        {
+                            ingredients.Add(insectMeat);
+                        }
+                    }
+                }
+            }
+
+            PreceptDef fungusPreferred = DefDatabase<PreceptDef>.GetNamed("FungusEating_Preferred", false);
+            PreceptDef fungusDespised = DefDatabase<PreceptDef>.GetNamed("FungusEating_Despised", false);
+            ThingDef rawFungus = DefDatabase<ThingDef>.GetNamed("RawFungus", false);
+            if (ideo != null && fungusPreferred != null && ideo.HasPrecept(fungusPreferred))
+            {
+                ingredients.RemoveAll(d => (d.thingCategories != null && d.thingCategories.Contains(ThingCategoryDefOf.PlantFoodRaw))
+                    || (d.ingestible != null && (int)d.ingestible.foodType == 1));
+                if (rawFungus != null && IsAllowedIngredient(rawFungus, eater, policy))
+                {
+                    ingredients.Add(rawFungus);
+                }
+            }
+            if (ideo != null && fungusDespised != null && ideo.HasPrecept(fungusDespised) && rawFungus != null)
+            {
+                ingredients.Remove(rawFungus);
+            }
+            comp.ingredients.AddRange(ingredients.Distinct());
         }
 
         /// <summary>同电网营养输送触发阈值与目标饱食度（医疗舱/育婴舱共用）。</summary>

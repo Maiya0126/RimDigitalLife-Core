@@ -44,6 +44,10 @@ namespace RimDigitalLife
         public bool reminderPauseGame = false;         // 提醒时暂停游戏
         public bool reminderAutoClose = true;          // 对话框提醒在10秒后自动关闭
 
+        // === 出餐终端排除项 ===
+        public string lohasExcludedMeals = "";         // 排除的餐食（逗号或换行分隔的defName/名称）
+        public string lohasExcludedIngredients = "";   // 排除的配料（逗号或换行分隔的defName/名称）
+
         // === 保存与读取 ===
         public override void ExposeData()
         {
@@ -78,6 +82,8 @@ namespace RimDigitalLife
             Scribe_Values.Look(ref reminderUseDialog, "reminderUseDialog", true);
             Scribe_Values.Look(ref reminderPauseGame, "reminderPauseGame", false);
             Scribe_Values.Look(ref reminderAutoClose, "reminderAutoClose", true);
+            Scribe_Values.Look(ref lohasExcludedMeals, "lohasExcludedMeals", "");
+            Scribe_Values.Look(ref lohasExcludedIngredients, "lohasExcludedIngredients", "");
 
             base.ExposeData();
         }

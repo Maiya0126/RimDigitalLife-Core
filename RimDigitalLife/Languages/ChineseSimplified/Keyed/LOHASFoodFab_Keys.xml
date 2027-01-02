@@ -29,4 +29,8 @@
 	<LOHAS_Terminal_PriceGizmo_Decrease>降低0.1</LOHAS_Terminal_PriceGizmo_Decrease>
 	<LOHAS_Terminal_PriceGizmo_Increase>提高0.1</LOHAS_Terminal_PriceGizmo_Increase>
 	<LOHAS_Terminal_PriceGizmo_Done>完成</LOHAS_Terminal_PriceGizmo_Done>
+	<RDL_Settings_LOHASExclusionsTitle>出餐终端排除项</RDL_Settings_LOHASExclusionsTitle>
+	<RDL_Settings_LOHASExclusionsDesc>填写要排除的食物或配料defName或游戏内名称，用逗号或换行分隔；留空表示不排除。</RDL_Settings_LOHASExclusionsDesc>
+	<RDL_Settings_LOHASExcludedMeals>排除的餐食</RDL_Settings_LOHASExcludedMeals>
+	<RDL_Settings_LOHASExcludedIngredients>排除的配料</RDL_Settings_LOHASExcludedIngredients>
 </LanguageData>

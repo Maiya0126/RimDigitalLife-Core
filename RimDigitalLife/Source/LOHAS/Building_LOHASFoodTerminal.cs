@@ -155,6 +155,10 @@ namespace RimDigitalLife.LOHAS
             List<FloatMenuOption> options = new List<FloatMenuOption>();
             foreach (ThingDef food in CookableFoods())
             {
+                if (LOHASFoodUtility.IsMealExcluded(food))
+                {
+                    continue;
+                }
                 ThingDef localFood = food;
                 float nutrition = localFood.ingestible.CachedNutrition;
                 options.Add(new FloatMenuOption(
@@ -172,6 +176,7 @@ namespace RimDigitalLife.LOHAS
         public bool TryExtractFood(ThingDef foodDef)
         {
             if (foodDef == null || foodDef.ingestible == null) return false;
+            if (LOHASFoodUtility.IsMealExcluded(foodDef)) return false;
             if (!CanDispenseNow)
             {
                 Messages.Message("LOHAS_Terminal_ExtractFoodUnavailable".Translate(), this, MessageTypeDefOf.RejectInput, false);
